@@ -18,21 +18,21 @@
   <meta name="description" content="UniverseFacts is an interactive cosmic atlas and space mission explorer. Discover verified astrophysics data, 3D Earth & planetary models, galaxies, stars, and space exploration records from NASA, ESA, and ISRO." />
   <meta name="keywords" content="UniverseFacts, space exploration, NASA, ISRO, ESA, JWST, solar system, galaxies, astronomy, astrophysics" />
   <meta name="author" content="UniverseFacts Science Engineering Team" />
-  <link rel="canonical" href="https://universefacts.org/" />
+  <link rel="canonical" href="https://www.universefacts.space/" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://universefacts.org/" />
+  <meta property="og:url" content="https://www.universefacts.space/" />
   <meta property="og:title" content="UniverseFacts | Interactive Cosmic Atlas & Space Mission Database" />
   <meta property="og:description" content="Explore everything humanity knows about the observable cosmos—from Earth and the Solar System to deep space galaxies and space missions." />
-  <meta property="og:image" content="https://universefacts.org/favicon.svg" />
+  <meta property="og:image" content="https://www.universefacts.space/favicon.svg" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://universefacts.org/" />
+  <meta name="twitter:url" content="https://www.universefacts.space/" />
   <meta name="twitter:title" content="UniverseFacts | Interactive Cosmic Atlas & Space Exploration" />
   <meta name="twitter:description" content="Interactive 3D Earth & planets, verified astrophysics metrics, real mission telemetry, and cosmic exploration." />
-  <meta name="twitter:image" content="https://universefacts.org/favicon.svg" />
+  <meta name="twitter:image" content="https://www.universefacts.space/favicon.svg" />
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -41,7 +41,7 @@
       "@type": "WebSite",
       "name": "UniverseFacts",
       "alternateName": "Interactive Cosmic Atlas",
-      "url": "https://universefacts.org/",
+      "url": "https://www.universefacts.space/",
       "description": "Interactive astronomy and space exploration platform powered by NASA, ESA, and ISRO scientific records."
     }
   </script>
@@ -59,11 +59,20 @@
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 
-  <!-- Service Worker Registration for Caching & Offline Capabilities -->
+  <!-- Service Worker Registration (Network-First HTML updates) -->
   <script>
     if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch((err) => {
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!refreshing) {
+            refreshing = true;
+            window.location.reload();
+          }
+        });
+        navigator.serviceWorker.register('/sw.js').then((reg) => {
+          reg.update().catch(() => {});
+        }).catch((err) => {
           console.warn('SW registration failed:', err);
         });
       });
