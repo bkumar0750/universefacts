@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
-import { Compass, Sparkles, ChevronRight, Zap } from 'lucide-react';
+import { ArrowRight, Compass, HelpCircle, Telescope } from 'lucide-react';
 
 export const UniverseHero: React.FC = () => {
   const [zoomStep, setZoomStep] = useState<number>(0);
   const [isZooming, setIsZooming] = useState<boolean>(false);
 
   const HERO_ZOOM_STEPS = [
-    { label: 'EARTH', scale: '12,742 km', desc: 'Human Observer Home' },
-    { label: 'MOON', scale: '384,400 km', desc: 'Earth-Moon Orbital System' },
-    { label: 'SOLAR SYSTEM', scale: '100 AU (~15 Billion km)', desc: 'Heliosphere Horizon' },
-    { label: 'MILKY WAY', scale: '100,000 Light-Years', desc: 'Barred Spiral Home' },
-    { label: 'LOCAL GROUP', scale: '10 Million Light-Years', desc: '50+ Bound Galaxies' },
-    { label: 'GALAXY CLUSTERS', scale: '100 Million Light-Years', desc: 'Virgo Supercluster Basin' },
-    { label: 'COSMIC WEB', scale: '1 Billion Light-Years', desc: 'Filaments & Great Voids' },
-    { label: 'OBSERVABLE UNIVERSE', scale: '93 Billion Light-Years', desc: 'Light Travel Horizon' }
+    { label: 'Earth', scale: '12,742 km', desc: 'Planetary reference surface' },
+    { label: 'Earth-Moon', scale: '384,400 km', desc: 'Mean orbital separation' },
+    { label: 'Solar System', scale: '100 AU (~15B km)', desc: 'Heliospheric boundary' },
+    { label: 'Milky Way', scale: '100,000 ly', desc: 'Barred spiral disk' },
+    { label: 'Local Group', scale: '10M ly', desc: 'Bound galaxy cluster' },
+    { label: 'Virgo Basin', scale: '100M ly', desc: 'Supercluster filament' },
+    { label: 'Cosmic Web', scale: '1B ly', desc: 'Baryon & dark-matter filaments' },
+    { label: 'Observable Universe', scale: '93B ly', desc: 'Comoving particle horizon' },
   ];
 
   const handleTakeJourney = () => {
@@ -27,114 +27,101 @@ export const UniverseHero: React.FC = () => {
         clearInterval(interval);
         setIsZooming(false);
       }
-    }, 800);
+    }, 650);
   };
 
   const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="universe-hero-cinematic" className="relative w-full rounded-3xl overflow-hidden border border-slate-200 dark:border-cyan-500/20 bg-white/95 dark:bg-slate-950 text-slate-900 dark:text-white shadow-2xl p-6 sm:p-12 min-h-[560px] flex flex-col justify-between transition-colors duration-300">
-      
-      {/* Background Deep Cosmic Web Simulation Grid */}
-      <div className="absolute inset-0 bg-gradient-to-b from-cyan-50 via-slate-100 to-white dark:from-cyan-950/30 dark:via-slate-950 dark:to-slate-950 pointer-events-none" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#080e29_1px,transparent_1px),linear-gradient(to_bottom,#080e29_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-10 dark:opacity-30 pointer-events-none" />
-      
-      {/* Particle Flythrough Background Effect */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/3 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/3 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-700" />
-      </div>
-
-      {/* Top Banner Tag */}
-      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-800 dark:text-cyan-300 backdrop-blur-md">
-          <Compass className="w-4 h-4 text-cyan-600 dark:text-cyan-400 animate-spin-slow" />
-          <span>SCIENTIFIC COSMIC ATLAS · NASA / JWST / EUCLID DATA</span>
+    <section
+      id="universe-hero-cinematic"
+      className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070d1b] text-slate-900 dark:text-white p-6 sm:p-10 space-y-6 shadow-sm"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div className="eyebrow">
+          <Telescope className="w-3.5 h-3.5" strokeWidth={1.75} />
+          <span>Cosmology & Observable Universe</span>
         </div>
         <div className="text-xs font-mono text-slate-600 dark:text-slate-400 flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-          <span>COSMOLOGICAL MODEL: ΛCDM STANDARD</span>
+          <span className="w-2 h-2 rounded-full bg-emerald-500" />
+          <span>Standard Model: ΛCDM Cosmology</span>
         </div>
       </div>
 
-      {/* Main Title Content */}
-      <div className="relative z-10 space-y-6 my-8 max-w-4xl">
-        <div className="space-y-2">
-          <span className="text-xs font-mono text-cyan-700 dark:text-cyan-400 tracking-widest uppercase font-bold">
-            ZOOM LEVEL: {HERO_ZOOM_STEPS[zoomStep].label} ({HERO_ZOOM_STEPS[zoomStep].scale})
-          </span>
-          <h1 className="text-4xl sm:text-6xl font-display font-extrabold tracking-tight text-slate-900 dark:text-white leading-none drop-shadow-md">
-            THE UNIVERSE
-          </h1>
-        </div>
-
-        <p className="text-lg sm:text-xl font-sans text-slate-700 dark:text-slate-300 leading-relaxed max-w-2xl italic font-light border-l-2 border-cyan-500/50 pl-4">
-          "Everything we can observe. Everything we can measure. And everything we still don't understand."
+      <div className="space-y-4 max-w-3xl">
+        <p className="text-xs font-mono text-sky-700 dark:text-sky-400 uppercase tracking-wider font-semibold">
+          Active Horizon: {HERO_ZOOM_STEPS[zoomStep].label} ({HERO_ZOOM_STEPS[zoomStep].scale})
         </p>
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-slate-900 dark:text-white leading-[1.05]">
+          The Observable Universe
+        </h1>
+        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed border-l-2 border-sky-500/40 pl-4">
+          Measurements from Planck, Hubble, JWST, and Euclid constrain the age, expansion rate, and composition of the cosmos—alongside open questions in dark matter and dark energy.
+        </p>
+      </div>
 
-        {/* Dynamic Zoom Ribbon */}
-        <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 font-mono text-xs space-y-2 backdrop-blur-md">
-          <div className="flex justify-between items-center text-slate-500 dark:text-slate-400 text-[10px] uppercase font-bold">
-            <span>EARTH SURFACE</span>
-            <span className="text-cyan-700 dark:text-cyan-400 font-bold">{HERO_ZOOM_STEPS[zoomStep].desc}</span>
-            <span>OBSERVABLE HORIZON</span>
-          </div>
-          <div className="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-gradient-to-r from-cyan-500 via-indigo-500 to-amber-500 rounded-full transition-all duration-500"
-              style={{ width: `${((zoomStep + 1) / HERO_ZOOM_STEPS.length) * 100}%` }}
-            />
-          </div>
-          <div className="flex flex-wrap gap-1.5 pt-1">
-            {HERO_ZOOM_STEPS.map((s, idx) => (
-              <span
-                key={s.label}
-                onClick={() => setZoomStep(idx)}
-                className={`px-2 py-0.5 rounded text-[10px] cursor-pointer transition-all ${
-                  zoomStep === idx ? 'bg-cyan-500 text-white font-bold' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
-                }`}
-              >
-                {s.label}
-              </span>
-            ))}
-          </div>
+      {/* Interactive Scale Bar */}
+      <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 font-mono text-xs space-y-2.5">
+        <div className="flex justify-between items-center text-slate-500 dark:text-slate-400 text-[11px]">
+          <span>Planetary Scale</span>
+          <span className="text-sky-700 dark:text-sky-400 font-semibold">{HERO_ZOOM_STEPS[zoomStep].desc}</span>
+          <span>Particle Horizon</span>
+        </div>
+        <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div
+            className="h-full bg-sky-600 dark:bg-sky-400 rounded-full transition-all duration-300"
+            style={{ width: `${((zoomStep + 1) / HERO_ZOOM_STEPS.length) * 100}%` }}
+          />
+        </div>
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {HERO_ZOOM_STEPS.map((s, idx) => (
+            <button
+              key={s.label}
+              type="button"
+              onClick={() => setZoomStep(idx)}
+              className={`px-2.5 py-1 rounded-md text-[11px] transition-colors ${
+                zoomStep === idx
+                  ? 'bg-sky-600 text-white font-semibold'
+                  : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
+              }`}
+            >
+              {s.label}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Action Buttons Bar */}
-      <div className="relative z-10 flex flex-wrap items-center gap-4 pt-4 border-t border-slate-200 dark:border-white/10">
+      <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
         <button
+          type="button"
           onClick={() => scrollToSection('scale-explorer')}
-          className="px-6 py-3 rounded-2xl bg-cyan-600 hover:bg-cyan-500 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-lg shadow-cyan-500/20 flex items-center gap-2"
+          className="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition-colors inline-flex items-center gap-2"
         >
-          <Sparkles className="w-4 h-4" />
-          <span>EXPLORE THE UNIVERSE</span>
+          <span>Explore Cosmic Scale</span>
+          <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
         </button>
 
         <button
+          type="button"
           onClick={handleTakeJourney}
           disabled={isZooming}
-          className="px-6 py-3 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-cyan-800 dark:text-cyan-300 border border-cyan-500/40 font-mono font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 shadow-xs"
+          className="px-5 py-2.5 rounded-xl glass-button text-slate-800 dark:text-slate-200 font-semibold text-xs transition-colors inline-flex items-center gap-2 disabled:opacity-60"
         >
-          <Compass className={`w-4 h-4 ${isZooming ? 'animate-spin' : ''}`} />
-          <span>{isZooming ? 'ZOOMING ACROSS COSMOS...' : 'TAKE THE COSMIC JOURNEY'}</span>
+          <Compass className="w-4 h-4 text-sky-600 dark:text-sky-400" strokeWidth={1.75} />
+          <span>{isZooming ? 'Stepping Scales…' : 'Animate Scale Ladder'}</span>
         </button>
 
         <button
-          onClick={() => scrollToSection('impossible-facts-hub')}
-          className="px-6 py-3 rounded-2xl bg-purple-50 dark:bg-purple-500/20 hover:bg-purple-100 dark:hover:bg-purple-500/30 text-purple-900 dark:text-purple-200 border border-purple-300 dark:border-purple-500/40 font-mono font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 shadow-xs"
+          type="button"
+          onClick={() => scrollToSection('open-questions-and-mythbuster')}
+          className="px-4 py-2.5 rounded-xl glass-button text-slate-700 dark:text-slate-300 font-semibold text-xs transition-colors inline-flex items-center gap-2"
         >
-          <Zap className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-          <span>SHOW ME SOMETHING IMPOSSIBLE</span>
-          <ChevronRight className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+          <HelpCircle className="w-4 h-4 text-amber-600 dark:text-amber-400" strokeWidth={1.75} />
+          <span>Open Questions</span>
         </button>
       </div>
-
     </section>
   );
 };

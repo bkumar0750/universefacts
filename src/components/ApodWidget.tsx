@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { fetchAPOD, truncateExplanation } from '../lib/nasaApi';
 import type { APODResponse } from '../lib/nasaApi';
-import { ExternalLink, Sparkles, AlertCircle } from 'lucide-react';
+import { ExternalLink, Telescope, AlertCircle } from 'lucide-react';
 
 export const ApodWidget: React.FC = () => {
   const [apod, setApod] = useState<APODResponse | null>(null);
@@ -57,7 +57,7 @@ export const ApodWidget: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-white/10 pb-4">
         <div className="flex items-center gap-2.5">
           <span className="p-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400">
-            <Sparkles className="w-4 h-4" />
+            <Telescope className="w-4 h-4" strokeWidth={1.75} />
           </span>
           <div>
             <h3 className="font-mono text-xs font-bold text-amber-700 dark:text-amber-300 uppercase tracking-widest">
@@ -81,7 +81,7 @@ export const ApodWidget: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         
         {/* Media view */}
-        <div className="lg:col-span-7 relative group rounded-2xl overflow-hidden bg-slate-950 aspect-video border border-slate-200 dark:border-white/10 shadow-2xl">
+        <div className="lg:col-span-7 min-w-0 relative group rounded-2xl overflow-hidden bg-slate-950 aspect-video border border-slate-200 dark:border-white/10 shadow-2xl">
           {apod.media_type === 'image' ? (
             <img
               src={apod.hdurl || apod.url}
@@ -114,7 +114,7 @@ export const ApodWidget: React.FC = () => {
         </div>
 
         {/* Info */}
-        <div className="lg:col-span-5 space-y-4">
+        <div className="lg:col-span-5 min-w-0 space-y-4">
           <h4 className="font-display text-2xl font-bold text-slate-900 dark:text-white leading-tight">
             {apod.title}
           </h4>
@@ -125,10 +125,16 @@ export const ApodWidget: React.FC = () => {
 
           <div className="pt-2 flex items-center justify-between border-t border-slate-200 dark:border-white/10 text-[11px] font-mono text-slate-600 dark:text-slate-400">
             <span>Source: NASA Open API</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-              Live Verified
-            </span>
+            {apod._meta?.fallback ? (
+              <span className="text-amber-600 dark:text-amber-400 font-semibold">
+                Cached Baseline
+              </span>
+            ) : (
+              <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Live Verified
+              </span>
+            )}
           </div>
         </div>
       </div>

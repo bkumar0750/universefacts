@@ -8,10 +8,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        void:  '#020408',
-        deep:  '#04060f',
-        surface: '#070b17',
-        raised: '#0d1220',
+        void:    '#03060d',
+        deep:    '#050914',
+        surface: '#09101f',
+        raised:  '#0f172a',
       },
       fontFamily: {
         sans:    ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
@@ -22,9 +22,7 @@ export default {
       animation: {
         'orbit-slow': 'orbit-rotate 120s linear infinite',
         'orbit-fast': 'orbit-rotate 20s linear infinite',
-        'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
-        'float':      'float 6s ease-in-out infinite',
-        'fade-in-up': 'fade-in-up 0.5s ease both',
+        'fade-in-up': 'fade-in-up 0.35s cubic-bezier(0.16,1,0.3,1) both',
       },
     },
   },

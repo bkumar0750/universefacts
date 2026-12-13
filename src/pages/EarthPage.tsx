@@ -13,6 +13,7 @@ import { EarthMoonPhases } from '../components/EarthMoonPhases';
 import { SourceBadge } from '../components/SourceBadge';
 import { planetsData } from '../data/planetsData';
 import { EarthSatelliteControlRoom } from '../components/EarthSatelliteControlRoom';
+import { EarthStructureDiagram } from '../components/diagrams/EarthStructureDiagram';
 import { EarthDeepOceanGallery } from '../components/EarthDeepOceanGallery';
 import { EarthTectonicPlates } from '../components/EarthTectonicPlates';
 import { EarthTimelineSlider } from '../components/EarthTimelineSlider';
@@ -38,6 +39,10 @@ import {
   Flame,
   Award,
   BookOpen,
+  Satellite,
+  Clock,
+  Camera,
+  Layers,
 } from 'lucide-react';
 
 export const EarthPage: React.FC = () => {
@@ -166,10 +171,10 @@ export const EarthPage: React.FC = () => {
   });
 
   return (
-    <div className="space-y-16 pb-16">
+    <div className="space-y-10 pb-8">
       
-      {/* 🚀 1. CINEMATIC HERO SECTION: "THIS IS WHERE YOU ARE" */}
-      <section className="glass-panel p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-cyan-500/20 bg-white/90 dark:bg-gradient-to-br dark:from-slate-950 dark:via-slate-900 dark:to-cyan-950/50 text-slate-900 dark:text-white relative overflow-hidden shadow-2xl space-y-8 animate-fade-in-up">
+      {/* 🚀 1. DIGITAL TWIN EARTH HERO */}
+      <section className="glass-panel p-5 sm:p-7 rounded-2xl border border-slate-200 dark:border-cyan-500/20 bg-white/95 dark:bg-slate-950/90 text-slate-900 dark:text-white relative overflow-hidden space-y-6">
         
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
           <div>
@@ -219,27 +224,33 @@ export const EarthPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Hero Quick Navigation CTA Buttons */}
         <div className="flex flex-wrap gap-3 pt-2 relative z-10 justify-center sm:justify-start">
           <button
+            type="button"
             onClick={() => scrollToRef(controlRoomRef)}
-            className="px-5 py-3 rounded-2xl text-xs font-mono font-bold bg-cyan-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:bg-cyan-500 transition-all shadow-lg flex items-center gap-1.5"
+            className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors inline-flex items-center gap-2"
           >
-            <span>See Earth From Space 🛰️</span>
+            <Satellite className="w-4 h-4" strokeWidth={1.75} />
+            <span>Satellite Telemetry Room</span>
           </button>
 
           <button
+            type="button"
             onClick={() => scrollToRef(timelineRef)}
-            className="px-5 py-3 rounded-2xl text-xs font-mono font-bold bg-purple-100 dark:bg-purple-600/40 text-purple-900 dark:text-purple-200 border border-purple-300 dark:border-purple-500/40 hover:bg-purple-200 dark:hover:bg-purple-600/60 transition-all flex items-center gap-1.5"
+            className="px-5 py-2.5 rounded-xl text-xs font-semibold glass-button text-slate-800 dark:text-slate-100 inline-flex items-center gap-2"
           >
-            <span>Enter 4.5 Billion Years 🕰️</span>
+            <Clock className="w-4 h-4 text-sky-600 dark:text-sky-400" strokeWidth={1.75} />
+            <span>4.54 Billion Year History</span>
           </button>
         </div>
 
       </section>
 
+      {/* 🌍 1B. LABELED EARTH INTERIOR, ATMOSPHERE & MAGNETOSPHERE DIAGRAM */}
+      <EarthStructureDiagram />
+
       {/* 🛰️ 2. EARTH FROM SPACE & EYES ON EARTH (CONTROL ROOM) */}
-      <div ref={controlRoomRef}>
+      <div id="satellites" ref={controlRoomRef} className="scroll-mt-28">
         <EarthSatelliteControlRoom />
       </div>
 
@@ -249,9 +260,9 @@ export const EarthPage: React.FC = () => {
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-500/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex flex-wrap items-center justify-between gap-4 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-extrabold bg-amber-500/10 dark:bg-amber-500/20 border border-amber-500/30 text-amber-800 dark:text-amber-300">
-            <Zap className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 animate-bounce" />
-            <span>TOP FEATURED DISCOVERY SPOTLIGHT</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300">
+            <Zap className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" strokeWidth={1.75} />
+            <span>Featured Planetary Science Spotlight</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -284,8 +295,8 @@ export const EarthPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10 py-2">
           
           <div className="lg:col-span-7 space-y-4">
-            <div className="text-xs font-mono text-cyan-700 dark:text-cyan-400 uppercase tracking-widest font-bold">
-              UNIVERSEFACT FEATURED SPOTLIGHT
+            <div className="text-xs font-mono text-sky-700 dark:text-sky-400 uppercase tracking-wider font-semibold">
+              UniverseFacts Planetary Spotlight
             </div>
             <h2 className="text-2xl sm:text-3xl font-display font-black text-slate-900 dark:text-white leading-tight">
               {TOP_15_FEATURED_WOW_FACTS[spotlightIndex].title}
@@ -321,8 +332,9 @@ export const EarthPage: React.FC = () => {
                 className="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
-              <span className="absolute bottom-3 left-3 right-3 text-[11px] font-mono text-slate-300 bg-slate-950/80 p-2 rounded-lg border border-white/10 truncate">
-                📷 {TOP_15_FEATURED_WOW_FACTS[spotlightIndex].imageCaption}
+              <span className="absolute bottom-3 left-3 right-3 text-[11px] font-mono text-slate-200 bg-slate-950/85 p-2 rounded-lg border border-white/10 truncate flex items-center gap-1.5">
+                <Camera className="w-3.5 h-3.5 text-sky-400 shrink-0" strokeWidth={1.75} />
+                <span className="truncate">{TOP_15_FEATURED_WOW_FACTS[spotlightIndex].imageCaption}</span>
               </span>
             </div>
           </div>
@@ -434,8 +446,9 @@ export const EarthPage: React.FC = () => {
 
         {/* 🍎 "IF EARTH WERE AN APPLE..." VISUAL RATIO COMPARISON */}
         <div className="glass-panel p-6 rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-950/40 text-slate-900 dark:text-white space-y-3">
-          <span className="text-xs font-mono text-amber-700 dark:text-amber-400 font-bold uppercase tracking-wider block">
-            🍎 "IF EARTH WERE AN APPLE..." VISUAL SCALE RATIO
+          <span className="text-xs font-mono text-amber-700 dark:text-amber-400 font-semibold uppercase tracking-wider flex items-center gap-1.5">
+            <Layers className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <span>Crust Thickness vs. Planetary Radius ("Apple Skin" Ratio)</span>
           </span>
           <p className="text-xs sm:text-sm font-sans text-slate-800 dark:text-slate-200 leading-relaxed">
             Earth crust (0-35 km thick) makes up less than <strong>0.5%</strong> of the planet total radius. If Earth were scaled down to the size of an apple, Earth crust would be <strong>thinner than the skin of the apple!</strong>
@@ -531,7 +544,9 @@ export const EarthPage: React.FC = () => {
       </section>
 
       {/* 🌊 6. DEEP OCEAN EXPEDITION & GALLERY */}
-      <EarthDeepOceanGallery />
+      <div id="oceans" className="scroll-mt-28">
+        <EarthDeepOceanGallery />
+      </div>
 
       {/* 🏔️ 7. UNDERWATER MID-OCEAN RIDGE VS MOUNTAINS COMPARISON */}
       <section className="glass-panel p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 space-y-6">
@@ -570,7 +585,9 @@ export const EarthPage: React.FC = () => {
       </section>
 
       {/* 🌋 8. EARTH IS ALIVE & INTERACTIVE TECTONIC PLATES */}
-      <EarthTectonicPlates />
+      <div id="tectonics" className="scroll-mt-28">
+        <EarthTectonicPlates />
+      </div>
 
       {/* 🕰️ 9. EARTH THROUGH 4.54 BILLION YEARS */}
       <div ref={timelineRef}>
@@ -747,7 +764,7 @@ export const EarthPage: React.FC = () => {
                 : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-purple-500'
             }`}
           >
-            {showPlanetStacking ? "Hide Planet Stacking View" : "✨ Can All 7 Planets Fit Between Earth & Moon?"}
+            {showPlanetStacking ? 'Hide Planetary Stacking Model' : 'Compare: Can All 7 Other Planets Fit Between Earth & Moon?'}
           </button>
         </div>
 
@@ -794,7 +811,7 @@ export const EarthPage: React.FC = () => {
 
             {/* Geocorona Callout */}
             <div className="bg-cyan-950/40 p-4 rounded-xl border border-cyan-500/30 font-mono text-xs space-y-1">
-              <span className="text-cyan-400 font-bold block">🌌 GEOCORONA ATMOSPHERE DISCOVERY (ESA/NASA SOHO)</span>
+              <span className="text-sky-400 font-bold block">Geocorona Atmosphere Discovery (ESA/NASA SOHO)</span>
               <p className="text-slate-300 font-sans text-xs leading-relaxed">
                 Earth outermost sparse hydrogen atmosphere cloud (geocorona) extends out to <strong>~629,300 km</strong>—meaning the Moon actually orbits inside Earth hydrogen cloud envelope!
               </p>
@@ -889,7 +906,7 @@ export const EarthPage: React.FC = () => {
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-            <span>51 UNIVERSEFACT SCIENTIFIC DISCOVERIES</span>
+            <span>51 UniverseFacts Scientific Discoveries</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -955,8 +972,9 @@ export const EarthPage: React.FC = () => {
                 <span className="absolute top-3 right-3 text-[11px] font-mono font-semibold text-emerald-400 bg-slate-950/80 px-2 py-0.5 rounded-full border border-emerald-500/30">
                   Status: {fact.scientificStatus}
                 </span>
-                <span className="absolute bottom-2 left-3 right-3 text-[10px] font-mono text-slate-300 truncate">
-                  📷 {fact.imageCaption}
+                <span className="absolute bottom-2 left-3 right-3 text-[10px] font-mono text-slate-200 truncate flex items-center gap-1">
+                  <Camera className="w-3 h-3 text-sky-400 shrink-0" strokeWidth={1.75} />
+                  <span className="truncate">{fact.imageCaption}</span>
                 </span>
               </div>
 

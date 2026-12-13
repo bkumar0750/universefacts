@@ -1,287 +1,441 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles, Rocket, Globe, Compass } from 'lucide-react';
+import {
+  ArrowRight,
+  Atom,
+  BookOpen,
+  Calendar,
+  Compass,
+  Dna,
+  Flame,
+  Globe,
+  Orbit,
+  PawPrint,
+  RefreshCw,
+  Rocket,
+  Satellite,
+  Search,
+  Shuffle,
+  Star,
+  Sun,
+  Telescope,
+  Users,
+} from 'lucide-react';
 import { cosmicStats } from '../data/cosmicStats';
 import { missionsData } from '../data/missionsData';
+import { randomFacts } from '../data/randomFacts';
+import { ATLAS_DIRECTORY_ITEMS } from '../lib/navigationConfig';
 import { ApodWidget } from '../components/ApodWidget';
 import { AsteroidTrackerWidget } from '../components/AsteroidTrackerWidget';
+import { ScienceMediaBadge, type ScienceMediaKind } from '../components/ScienceMediaBadge';
+import { getPublicHome, type PublicFact } from '../lib/api/publicApi';
+import type { ExtendedMission } from '../types';
+import { GalaxySpiralIcon } from '../components/AstronomyIcons';
 
 interface HomePageProps {
-  onOpenSearch: () => void;
+  onOpenSearch: (initialQuery?: string) => void;
   onOpenRandomFact: () => void;
 }
 
-const EXPLORE_ITEMS = [
+const PRIMARY_DISCOVERY_CARDS: {
+  title: string;
+  eyebrow: string;
+  mediaKind: ScienceMediaKind;
+  sub: string;
+  path: string;
+  img: string;
+}[] = [
   {
     title: 'Earth',
-    sub: 'Our Home Planet',
+    eyebrow: 'Planetary Home',
+    mediaKind: 'Real Photograph',
+    sub: 'Interactive 3D Earth digital twin, oceans, atmosphere, satellites, and plate tectonics.',
     path: '/earth',
-    img: 'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=600&auto=format&fit=crop',
-    accent: 'rgba(6,182,212,0.5)',
+    img: 'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=700&auto=format&fit=crop',
   },
   {
     title: 'Solar System',
-    sub: 'Our Planetary System',
+    eyebrow: 'Orbital Atlas',
+    mediaKind: 'Scientific Illustration',
+    sub: 'Eight major planets, dwarf worlds, moons Explorer, and real-time planetary comparisons.',
     path: '/solar-system',
-    img: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?q=80&w=600&auto=format&fit=crop',
-    accent: 'rgba(245,158,11,0.5)',
+    img: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?q=80&w=700&auto=format&fit=crop',
+  },
+  {
+    title: 'Species Explorer',
+    eyebrow: 'Life on Earth',
+    mediaKind: 'Real Photograph',
+    sub: 'Animals, plants, fungi, microorganisms, sensory biology, and live GBIF/iNaturalist taxa.',
+    path: '/species',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Walking_tiger_female.jpg/800px-Walking_tiger_female.jpg',
   },
   {
     title: 'Galaxies',
-    sub: 'Billions of Islands of Stars',
+    eyebrow: 'Extragalactic',
+    mediaKind: 'Scientific Observation',
+    sub: 'Milky Way 3D structure, Andromeda, dark matter rotation curves, and galaxy merger labs.',
     path: '/galaxies',
-    img: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=600&auto=format&fit=crop',
-    accent: 'rgba(139,92,246,0.5)',
+    img: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=700&auto=format&fit=crop',
   },
   {
-    title: 'Exoplanets',
-    sub: 'Worlds Beyond Our Sun',
-    path: '/exoplanets',
-    img: 'https://images.unsplash.com/photo-1543722530-d2c3201371e7?q=80&w=600&auto=format&fit=crop',
-    accent: 'rgba(16,185,129,0.5)',
-  },
-  {
-    title: 'Nebulae',
-    sub: 'Stellar Nurseries in Space',
-    path: '/nebulae',
-    img: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=600&auto=format&fit=crop',
-    accent: 'rgba(236,72,153,0.5)',
-  },
-  {
-    title: 'Black Holes',
-    sub: 'The Most Mysterious Objects',
-    path: '/black-holes',
-    img: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=600&auto=format&fit=crop',
-    accent: 'rgba(244,63,94,0.5)',
+    title: 'Deep Space',
+    eyebrow: 'Cosmology',
+    mediaKind: "Artist's Concept",
+    sub: 'Observable 93B ly universe, stars, nebulae, black holes, and 5,600+ confirmed exoplanets.',
+    path: '/universe',
+    img: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=700&auto=format&fit=crop',
   },
   {
     title: 'Space Missions',
-    sub: "Humanity's Journey Beyond Earth",
+    eyebrow: 'Spaceflight',
+    mediaKind: 'Real Photograph',
+    sub: 'NASA, ESA, ISRO & JAXA active spacecraft, launch timelines, and primary science goals.',
     path: '/missions',
-    img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=600&auto=format&fit=crop',
-    accent: 'rgba(59,130,246,0.5)',
+    img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=700&auto=format&fit=crop',
+  },
+];
+
+const COSMIC_SCALES = [
+  {
+    step: '01',
+    name: 'Earth',
+    span: '12,756 km',
+    summary: 'Habitable rocky world shielded by a dipolar magnetosphere, liquid oceans, and nitrogen-oxygen air.',
+    path: '/earth',
+    cta: 'Explore Earth 3D',
   },
   {
-    title: 'Multiverse',
-    sub: 'Theories Beyond Our Universe',
-    path: '/multiverse',
-    img: 'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=600&auto=format&fit=crop',
-    accent: 'rgba(168,85,247,0.5)',
+    step: '02',
+    name: 'Solar System',
+    span: '~100+ AU',
+    summary: 'One G-type main-sequence star binding 8 planets, over 290 moons, asteroid belts, and icy Kuiper worlds.',
+    path: '/solar-system',
+    cta: 'Open Orbital Atlas',
   },
+  {
+    step: '03',
+    name: 'Milky Way',
+    span: '105,700 ly',
+    summary: 'Barred spiral galaxy housing 100–400 billion stars anchored around Sagittarius A*.',
+    path: '/galaxies/milky-way',
+    cta: 'Inspect Milky Way',
+  },
+  {
+    step: '04',
+    name: 'Observable Universe',
+    span: '93 Billion ly',
+    summary: 'Vast cosmic web of galactic filaments, superclusters, and voids expanding after the Big Bang.',
+    path: '/universe',
+    cta: 'Explore Universe',
+  },
+];
+
+const POPULAR_TOPIC_SHORTCUTS = [
+  { label: 'Planets Catalog', sub: '8 Worlds + Dwarf Planets', path: '/planets' },
+  { label: 'Moons Explorer', sub: 'Titan, Europa, Enceladus, Io', path: '/moons' },
+  { label: 'Planet Compare', sub: 'Size, Gravity & Orbit Lab', path: '/planet-compare' },
+  { label: 'Black Holes', sub: 'M87*, Sgr A* & Event Horizons', path: '/black-holes' },
+  { label: 'Nebulae Gallery', sub: 'Star-Forming Clouds & Pillars', path: '/nebulae' },
+  { label: 'Confirmed Exoplanets', sub: 'Caltech NASA TAP Archive', path: '/exoplanets' },
+  { label: 'Evolution of Life', sub: 'From Nucleosynthesis to Humans', path: '/evolution' },
+  { label: 'Verified Facts', sub: 'Peer-Reviewed Fact Library', path: '/facts' },
 ];
 
 const TIMELINE_HIGHLIGHTS = [
-  { title: 'Big Bang', time: '13.8 BYA', icon: '💥', color: 'from-amber-500 to-red-500' },
-  { title: 'First Stars', time: '200 MYA', icon: '⭐', color: 'from-yellow-400 to-amber-500' },
-  { title: 'Milky Way Formation', time: '13.2 BYA', icon: '🌌', color: 'from-purple-500 to-indigo-500' },
-  { title: 'Solar System Formation', time: '4.6 BYA', icon: '☀️', color: 'from-amber-400 to-orange-500' },
-  { title: 'Earth Formation', time: '4.5 BYA', icon: '🌍', color: 'from-cyan-500 to-blue-500' },
-  { title: 'First Life', time: '3.5 BYA', icon: '🧪', color: 'from-emerald-400 to-teal-600' },
-  { title: 'Dinosaurs', time: '250 MYA', icon: '🦖', color: 'from-green-500 to-emerald-700' },
-  { title: 'Humans', time: '300 KYA', icon: '👤', color: 'from-blue-400 to-indigo-600' },
-  { title: 'Today', time: 'Present Day', icon: '🛰️', color: 'from-cyan-400 to-blue-600' },
+  { title: 'Big Bang', time: '13.8 BYA', icon: Flame },
+  { title: 'First Stars', time: '200 MYA', icon: Star },
+  { title: 'Milky Way', time: '13.2 BYA', icon: GalaxySpiralIcon },
+  { title: 'Solar System', time: '4.6 BYA', icon: Sun },
+  { title: 'Earth Forms', time: '4.5 BYA', icon: Globe },
+  { title: 'First Life', time: '3.5 BYA', icon: Dna },
+  { title: 'Complex Eukarya', time: '1.8 BYA', icon: Atom },
+  { title: 'Homo Sapiens', time: '300 KYA', icon: Users },
+  { title: 'Space Age', time: 'Present', icon: Satellite },
 ];
 
-const DISTANCE_SCALES = [
-  { name: 'Moon', val: '384,400 km', sub: '1.3 light seconds' },
-  { name: 'Sun', val: '149.6 million km', sub: '8.3 light minutes' },
-  { name: 'Proxima Centauri', val: '4.24 light years', sub: 'Nearest Star System' },
-  { name: 'Andromeda Galaxy', val: '2.54 million light years', sub: 'Nearest Major Galaxy' },
-  { name: 'Observable Universe', val: '93 billion light years', sub: 'The Cosmic Horizon' },
-];
+const DIRECTORY_CATEGORIES = ['All', 'Earth & Life', 'Solar System', 'Deep Space', 'Missions', 'Knowledge Base'] as const;
 
-export const HomePage: React.FC<HomePageProps> = () => {
-  const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
-  const heroRef = useRef<HTMLDivElement>(null);
+export const HomePage: React.FC<HomePageProps> = ({ onOpenSearch, onOpenRandomFact }) => {
+  const [featuredFacts, setFeaturedFacts] = useState<PublicFact[]>([]);
+  const [latestMissions, setLatestMissions] = useState<ExtendedMission[]>([]);
+  const [heroSettings, setHeroSettings] = useState<Record<string, any>>({});
+  const [heroSearchQuery, setHeroSearchQuery] = useState('');
+  const [factIndex, setFactIndex] = useState(0);
+  const [directoryCategory, setDirectoryCategory] = useState<string>('All');
+  const [directoryFilter, setDirectoryFilter] = useState('');
+  const [orbitPaused, setOrbitPaused] = useState(false);
 
   useEffect(() => {
-    const handleMove = (e: MouseEvent) => {
-      if (!heroRef.current) return;
-      const rect = heroRef.current.getBoundingClientRect();
-      setMousePos({
-        x: (e.clientX - rect.left) / rect.width,
-        y: (e.clientY - rect.top) / rect.height,
-      });
-    };
-    const el = heroRef.current;
-    el?.addEventListener('mousemove', handleMove);
-    return () => el?.removeEventListener('mousemove', handleMove);
+    getPublicHome()
+      .then((res) => {
+        if (res.featuredFacts.length > 0) setFeaturedFacts(res.featuredFacts);
+        if (res.latestMissions.length > 0) setLatestMissions(res.latestMissions);
+        if (res.settings) setHeroSettings(res.settings);
+      })
+      .catch(() => {});
   }, []);
 
-  const px = (mousePos.x - 0.5) * 24;
-  const py = (mousePos.y - 0.5) * 14;
+  const factPool = useMemo(() => {
+    if (featuredFacts.length > 0) return featuredFacts;
+    return randomFacts.map((rf) => ({
+      id: rf.id,
+      fact: rf.fact,
+      category: rf.category,
+      source: { name: rf.source.name, url: rf.source.url },
+    }));
+  }, [featuredFacts]);
+
+  const activeRandomFact = factPool[factIndex % factPool.length];
+
+  const handleNextFact = () => {
+    if (factPool.length <= 1) return;
+    setFactIndex((prev) => {
+      const next = (prev + 1) % factPool.length;
+      return next;
+    });
+  };
+
+  const filteredDirectory = useMemo(() => {
+    const q = directoryFilter.trim().toLowerCase();
+    return ATLAS_DIRECTORY_ITEMS.filter((item) => {
+      if (directoryCategory !== 'All' && item.category !== directoryCategory) return false;
+      if (!q) return true;
+      return (
+        item.title.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q) ||
+        item.keywords.some((k) => k.includes(q))
+      );
+    });
+  }, [directoryCategory, directoryFilter]);
+
+  const announcement =
+    typeof heroSettings.announcementBanner === 'string' ? heroSettings.announcementBanner.trim() : '';
+
+  const handleHeroSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onOpenSearch(heroSearchQuery.trim());
+  };
 
   return (
-    <div className="space-y-0 pb-24 overflow-x-hidden">
-      
-      {/* ── HERO SECTION ────────────────────────────────────────── */}
-      <section
-        ref={heroRef}
-        className="relative min-h-[95vh] flex flex-col justify-center overflow-hidden"
-      >
-        {/* Animated starfield background */}
-        <div className="stars-bg pointer-events-none" />
-
-        {/* Floating nebula glows */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -top-32 left-1/4 w-96 h-96 bg-cyan-500/8 dark:bg-cyan-500/12 rounded-full blur-[100px] animate-nebula" />
-          <div className="absolute top-1/3 -right-32 w-80 h-80 bg-violet-500/8 dark:bg-violet-500/10 rounded-full blur-[80px] animate-nebula delay-300" />
-          <div className="absolute bottom-0 left-10 w-64 h-64 bg-blue-500/6 dark:bg-blue-500/8 rounded-full blur-[80px] animate-nebula delay-700" />
+    <div className="space-y-0 pb-6 overflow-x-hidden">
+      {/* Optional Admin Announcement */}
+      {announcement && (
+        <div className="atlas-container pt-20 sm:pt-24">
+          <div className="rounded-xl px-4 py-2 bg-sky-500/10 border border-sky-500/25 text-xs font-mono text-sky-800 dark:text-sky-200 text-center">
+            {announcement}
+          </div>
         </div>
+      )}
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full pt-24 pb-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* LEFT: Headline & Actions */}
-          <div className="lg:col-span-6 space-y-7">
-            {/* Animated eyebrow badge */}
-            <div className="animate-fade-in-down">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-cyan-500/10 dark:bg-cyan-500/15 border border-cyan-500/40 dark:border-cyan-400/40 text-cyan-700 dark:text-cyan-300 shadow-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 dark:bg-cyan-400 animate-pulse" />
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>INTERACTIVE COSMIC ATLAS</span>
-              </div>
+      {/* ── 1. HERO DISCOVERY SECTION ─────────────────────────────────────────── */}
+      <section className={`relative ${announcement ? 'pt-6' : 'pt-20 sm:pt-24'} pb-10 sm:pb-12 overflow-hidden`}>
+        <div className="atlas-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* LEFT: Editorial Typography, Global Search Bar & Primary Actions */}
+          <div className="lg:col-span-6 min-w-0 space-y-5">
+            <div className="eyebrow">
+              <Orbit className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <span>Interactive Cosmic Atlas · universefacts.space</span>
             </div>
 
-            <div className="space-y-3 animate-fade-in-up delay-100">
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.02]">
-                The Universe{' '}
-                <br />
-                <span
-                  className="animate-gradient"
-                  style={{
-                    background: 'linear-gradient(135deg, #38bdf8, #818cf8, #c084fc, #38bdf8)',
-                    backgroundSize: '200% 200%',
-                    WebkitBackgroundClip: 'text',
-                    backgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                  }}
-                >
-                  Is Infinite
-                </span>
+            <div className="space-y-3">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold text-slate-900 dark:text-white tracking-tight leading-[1.05]">
+                {heroSettings.heroHeadline ? (
+                  heroSettings.heroHeadline
+                ) : (
+                  <>
+                    The Universe{' '}
+                    <span className="text-gradient-cosmic">Is Infinite</span>
+                  </>
+                )}
               </h1>
-              <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 font-sans max-w-lg leading-relaxed">
-                Explore worlds, stars, galaxies and the mysteries of existence through one interactive cosmic atlas — powered by real NASA data.
-              </p>
-              <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 tracking-widest uppercase">
-                YOUR CURIOSITY DOESN'T HAVE TO BE.
+              <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
+                {heroSettings.heroDescription ||
+                  'Explore planets, stars, galaxies, spacecraft missions, and biodiversity on Earth through one scientific atlas grounded in NASA, ESA, ISRO, and GBIF data.'}
               </p>
             </div>
 
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 animate-fade-in-up delay-200">
+            {/* Prominent Hero Global Search */}
+            <form onSubmit={handleHeroSearchSubmit} className="max-w-xl space-y-2">
+              <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/90 shadow-md focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-500/20">
+                <Search className="w-4 h-4 text-sky-600 dark:text-sky-400 ml-2.5 shrink-0" />
+                <input
+                  type="search"
+                  value={heroSearchQuery}
+                  onChange={(e) => setHeroSearchQuery(e.target.value)}
+                  placeholder="Search planets, moons, species, stars, missions, facts…"
+                  aria-label="Search UniverseFacts Atlas"
+                  className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 outline-none py-2"
+                />
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors shrink-0"
+                >
+                  Search
+                </button>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                <span>Quick jump:</span>
+                {['Mars', 'Tiger', 'James Webb', 'Andromeda', 'Black Holes'].map((term) => (
+                  <button
+                    key={term}
+                    type="button"
+                    onClick={() => onOpenSearch(term)}
+                    className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 text-slate-700 dark:text-slate-300"
+                  >
+                    {term}
+                  </button>
+                ))}
+              </div>
+            </form>
+
+            {/* Primary CTA Buttons */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <Link
                 to="/solar-system"
-                className="flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-bold text-white transition-all hover:scale-[1.05] hover:shadow-2xl active:scale-[0.98]"
-                style={{
-                  background: 'linear-gradient(135deg, #0284c7, #6366f1, #8b5cf6)',
-                  boxShadow: '0 0 28px rgba(99,102,241,0.40)',
-                }}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-sky-600 hover:bg-sky-500 transition-colors shadow-sm"
               >
                 <span>Launch Explorer</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
               </Link>
 
               <Link
                 to="/earth"
-                className="glass-button flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-slate-800 dark:text-slate-100 hover:text-slate-950 dark:hover:text-white transition-all hover:scale-[1.03]"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 glass-button"
               >
-                <Globe className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+                <Globe className="w-4 h-4 text-sky-600 dark:text-sky-400" strokeWidth={1.75} />
                 <span>View Earth 3D</span>
               </Link>
+
+              <Link
+                to="/species"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/15 transition-colors"
+              >
+                <PawPrint className="w-4 h-4" strokeWidth={1.75} />
+                <span>Species</span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={onOpenRandomFact}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-amber-800 dark:text-amber-300 border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/15 transition-colors"
+              >
+                <Shuffle className="w-4 h-4" strokeWidth={1.75} />
+                <span>Random Fact</span>
+              </button>
             </div>
 
-            {/* Stat pills row */}
-            <div className="flex flex-wrap gap-3 animate-fade-in-up delay-300">
+            {/* Key Astronomical Scale Metrics */}
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-1 max-w-lg">
               {[
-                { val: '2 Trillion', label: 'Galaxies' },
-                { val: '93 Billion ly', label: 'Observable Universe' },
+                { val: '2 Trillion', label: 'Est. Galaxies' },
+                { val: '93B ly', label: 'Observable Span' },
                 { val: '5,600+', label: 'Exoplanets' },
               ].map((s) => (
-                <div key={s.label} className="glass-button px-4 py-2 rounded-xl text-xs font-mono">
-                  <span className="font-bold text-cyan-700 dark:text-cyan-300">{s.val}</span>
-                  <span className="text-slate-600 dark:text-slate-400 ml-1.5">{s.label}</span>
+                <div
+                  key={s.label}
+                  className="px-2.5 sm:px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 min-w-0"
+                >
+                  <span className="font-mono font-bold text-xs sm:text-sm text-sky-700 dark:text-sky-300 block truncate">
+                    {s.val}
+                  </span>
+                  <span className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 block truncate">{s.label}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* RIGHT: 3D Earth Globe Visual & Live Stats Overlay */}
-          <div className="lg:col-span-6 relative flex items-center justify-center animate-slide-in">
-            
-            {/* Photorealistic Floating 3D Earth Graphic */}
-            <div
-              className="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center transition-transform duration-300 ease-out"
-              style={{ transform: `translate(${px * 0.35}px, ${py * 0.35}px)` }}
-            >
-              {/* Multi-layer atmospheric glow */}
-              <div className="absolute inset-[-20px] rounded-full bg-cyan-400/10 dark:bg-cyan-400/20 blur-3xl animate-pulse-glow" />
-              <div className="absolute inset-[-8px] rounded-full bg-blue-500/8 dark:bg-blue-500/15 blur-2xl" />
-              
-              {/* Orbit ring decoration */}
-              <div className="absolute inset-[-30px] rounded-full border border-cyan-400/15 dark:border-cyan-400/20 animate-spin-slower" style={{borderStyle:'dashed'}} />
-              <div className="absolute inset-[-50px] rounded-full border border-violet-400/10 dark:border-violet-400/12 animate-spin-slow" style={{animationDirection:'reverse'}} />
+          {/* RIGHT: Interactive Earth Visual + Live Universe Statistics Card */}
+          <div className="lg:col-span-6 min-w-0 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-center gap-5">
+            <div className="flex flex-col items-center gap-2.5 shrink-0">
+              <div className="relative w-48 h-48 sm:w-60 sm:h-60 flex items-center justify-center my-2 sm:my-0">
+                <div
+                  className={`absolute inset-[-12px] rounded-full border border-sky-500/20 border-dashed pointer-events-none ${orbitPaused ? '' : 'animate-spin-slower'}`}
+                />
+                <div className="absolute inset-[-22px] rounded-full border border-slate-300/30 dark:border-slate-700/40 pointer-events-none" />
 
-              {/* Earth Sphere Image */}
-              <img
-                src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=600&auto=format&fit=crop"
-                alt="Earth Planet"
-                className="w-full h-full object-cover rounded-full shadow-[0_0_80px_rgba(56,189,248,0.25)] relative z-10 border-2 border-cyan-500/25 animate-float"
-              />
-
-              {/* Orbiting Moon */}
-              <div
-                className="absolute z-20"
-                style={{
-                  width: '110%',
-                  height: '110%',
-                  animation: 'orbit-rotate 18s linear infinite',
-                }}
-              >
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full overflow-hidden shadow-xl border-2 border-white/25">
+                <div
+                  className="w-full h-full rounded-full relative z-10 border border-sky-500/30 shadow-xl overflow-hidden"
+                  style={{
+                    background: 'radial-gradient(circle at 32% 32%, #38bdf8 0%, #0284c7 45%, #0c4a6e 78%, #020617 100%)',
+                  }}
+                >
                   <img
-                    src="https://images.unsplash.com/photo-1532693322450-2cb5c511067d?q=80&w=200&auto=format&fit=crop"
-                    alt="Moon"
+                    src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=600&auto=format&fit=crop"
+                    alt="Real orbital photograph of Planet Earth"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
                     className="w-full h-full object-cover"
                   />
                 </div>
-              </div>
 
-              {/* ISS satellite dot */}
-              <div
-                className="absolute z-30"
-                style={{
-                  width: '130%',
-                  height: '130%',
-                  animation: 'orbit-rotate 8s linear infinite',
-                  animationDirection: 'reverse',
-                }}
-              >
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)] border border-amber-300/50" title="ISS" />
+                {/* Orbiting Moon */}
+                <div
+                  className="absolute z-20 pointer-events-none"
+                  style={{
+                    width: '112%',
+                    height: '112%',
+                    animation: 'orbit-rotate 22s linear infinite',
+                    animationPlayState: orbitPaused ? 'paused' : 'running',
+                  }}
+                >
+                  <div
+                    className="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden shadow-md border border-white/30"
+                    style={{
+                      background: 'radial-gradient(circle at 35% 35%, #e2e8f0 0%, #94a3b8 65%, #334155 100%)',
+                    }}
+                  >
+                    <img
+                      src="https://images.unsplash.com/photo-1532693322450-2cb5c511067d?q=80&w=200&auto=format&fit=crop"
+                      alt="Lunar satellite orbiter view"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <ScienceMediaBadge kind="Real Photograph" source="NASA" compact className="!bg-slate-900/90" />
+                <button
+                  type="button"
+                  onClick={() => setOrbitPaused((p) => !p)}
+                  className="px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 text-[10px] font-mono text-slate-600 dark:text-slate-300 hover:border-sky-500/40"
+                >
+                  {orbitPaused ? 'Play Orbit' : 'Pause Orbit'}
+                </button>
               </div>
             </div>
 
-            {/* LIVE UNIVERSE STATS Card */}
-            <div className="absolute top-0 right-0 sm:-right-6 glass-panel bg-white/90 dark:bg-slate-900/90 rounded-2xl p-4 sm:p-5 w-64 sm:w-72 border border-slate-200 dark:border-white/10 shadow-2xl z-30 space-y-3 font-mono text-xs animate-slide-in delay-200">
-              <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-2">
+            <aside className="w-full sm:w-72 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-5 shadow-lg space-y-3.5">
+              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                  <span className="text-[10px] font-bold text-slate-700 dark:text-cyan-300 uppercase tracking-widest">
-                    LIVE UNIVERSE STATS
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  <span className="text-[11px] font-mono font-semibold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
+                    Universe Statistics
                   </span>
                 </div>
-                <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold">
-                  LIVE
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 font-semibold">
+                  Verified
                 </span>
               </div>
 
-              <div className="space-y-2.5 text-xs">
+              <div className="space-y-3">
                 {cosmicStats.slice(0, 4).map((stat) => (
-                  <div key={stat.id} className="flex items-center justify-between">
-                    <div>
-                      <p className="text-[9px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">{stat.label}</p>
-                      <p className="font-bold text-slate-900 dark:text-white text-sm">{stat.value} <span className="text-[10px] text-slate-500 dark:text-slate-400 font-normal">{stat.unit}</span></p>
+                  <div key={stat.id} className="flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase truncate">
+                        {stat.label}
+                      </p>
+                      <p className="font-mono font-bold text-slate-900 dark:text-white text-sm">
+                        {stat.value}{' '}
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 font-normal">
+                          {stat.unit}
+                        </span>
+                      </p>
                     </div>
-                    <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25 font-bold">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20 shrink-0">
                       {stat.statusLabel}
                     </span>
                   </div>
@@ -290,65 +444,73 @@ export const HomePage: React.FC<HomePageProps> = () => {
 
               <Link
                 to="/universe"
-                className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-white/10 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors font-bold"
+                className="flex items-center justify-between pt-2.5 border-t border-slate-200 dark:border-slate-800 text-xs font-mono text-sky-600 dark:text-sky-400 hover:underline font-semibold"
               >
                 <span>View All Statistics</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
               </Link>
-            </div>
+            </aside>
           </div>
-
         </div>
       </section>
 
-      {/* ── 01. EXPLORE THE COSMOS GRID ────────────────────────────── */}
-      <section className="py-16 px-6 max-w-7xl mx-auto space-y-8">
-        <div className="flex items-center justify-between">
+      <hr className="section-divider" />
+
+      {/* ── 2. SIX LARGE VISUAL EXPLORATION DOMAINS ───────────────────────────── */}
+      <section className="py-8 sm:py-10 atlas-container space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-mono text-cyan-600 dark:text-cyan-400 uppercase tracking-widest font-bold">
-              EXPLORE THE COSMOS
+            <p className="text-xs font-mono text-sky-600 dark:text-sky-400 uppercase tracking-wider font-semibold">
+              Primary Explorations
             </p>
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
-              Interactive Space Explorer
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white mt-1">
+              Explore Earth, Space &amp; Life
             </h2>
           </div>
+          <Link
+            to="/facts"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 hover:bg-amber-500/15 transition-colors"
+          >
+            <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <span>All Verified Facts</span>
+          </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {EXPLORE_ITEMS.map((item, idx) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {PRIMARY_DISCOVERY_CARDS.map((card) => (
             <Link
-              key={item.path}
-              to={item.path}
-              className={`glass-card rounded-2xl overflow-hidden relative group border border-slate-200 dark:border-white/10 flex flex-col h-48 animate-fade-in-up`}
-              style={{ animationDelay: `${idx * 60}ms` }}
+              key={card.path}
+              to={card.path}
+              className="group rounded-2xl overflow-hidden relative border border-slate-200 dark:border-slate-800 flex flex-col h-52 bg-slate-950 transition-colors hover:border-sky-500/60 shadow-sm"
             >
-              {/* Background image */}
-              <div className="absolute inset-0">
-                <img
-                  src={item.img}
-                  alt={item.title}
-                  className="w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-110 transition-all duration-600"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
-              </div>
-
-              {/* Accent glow on hover */}
-              <div
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"
-                style={{ boxShadow: `inset 0 0 30px ${item.accent}` }}
+              <img
+                src={card.img}
+                alt={card.title}
+                loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+                className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-85 transition-opacity duration-300"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/55 to-slate-950/15" />
 
-              {/* Content */}
-              <div className="relative z-10 mt-auto p-4">
-                <h3 className="font-display font-bold text-sm text-white group-hover:text-cyan-200 transition-colors leading-tight">
-                  {item.title}
-                </h3>
-                <p className="text-[10px] text-slate-300 font-sans mt-0.5">{item.sub}</p>
+              <div className="relative z-10 p-4 flex items-center justify-between gap-2">
+                <span className="inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-slate-950/80 text-sky-200 border border-sky-400/30">
+                  {card.eyebrow}
+                </span>
+                <ScienceMediaBadge kind={card.mediaKind} compact />
               </div>
 
-              {/* Arrow */}
-              <div className="absolute top-3 right-3 w-6 h-6 rounded-full bg-white/10 dark:bg-white/10 border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-1 group-hover:translate-x-0">
-                <ArrowRight className="w-3 h-3 text-white" />
+              <div className="relative z-10 mt-auto p-4 pt-0 space-y-1">
+                <div className="flex items-end justify-between gap-3">
+                  <div>
+                    <h3 className="font-display font-bold text-lg text-white group-hover:text-sky-300 transition-colors">
+                      {card.title}
+                    </h3>
+                    <p className="text-xs text-slate-300 mt-0.5 line-clamp-2">{card.sub}</p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-sky-300 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                </div>
               </div>
             </Link>
           ))}
@@ -357,144 +519,303 @@ export const HomePage: React.FC<HomePageProps> = () => {
 
       <hr className="section-divider" />
 
-
-      {/* ── 02. COSMIC TIMELINE WIDGET ────────────────────────────── */}
-      <section className="py-14 px-6 max-w-7xl mx-auto space-y-6">
-        <div className="flex items-center justify-between">
+      {/* ── 3. EXPLORE BY SCALE: EARTH -> SOLAR SYSTEM -> MILKY WAY -> UNIVERSE ── */}
+      <section className="py-8 sm:py-10 atlas-container space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-mono text-amber-500 dark:text-amber-400 uppercase tracking-widest">
-              COSMIC TIMELINE
+            <p className="text-xs font-mono text-sky-600 dark:text-sky-400 uppercase tracking-wider font-semibold">
+              Cosmic Ladder
             </p>
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white">
-              13.8 Billion Years of Evolution
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white mt-1">
+              Explore by Scale: Earth to the Observable Universe
             </h2>
           </div>
-          <Link
-            to="/timeline"
-            className="text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1"
-          >
-            View Full Timeline →
+          <Link to="/universe" className="text-xs font-mono text-sky-600 dark:text-sky-400 hover:underline font-semibold inline-flex items-center gap-1">
+            <span>Scale Atlas</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        {/* Horizontal Timeline Bar */}
-        <div className="glass-panel rounded-2xl p-6 overflow-x-auto">
-          <div className="flex items-center justify-between min-w-[700px] relative py-4">
-            
-            {/* Connecting Timeline Bar Line */}
-            <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-0.5 bg-cyan-500/20 z-0" />
-
-            {TIMELINE_HIGHLIGHTS.map((t) => (
-              <div key={t.title} className="relative z-10 flex flex-col items-center text-center space-y-2">
-                <div className="w-10 h-10 rounded-full bg-slate-900 border border-white/20 flex items-center justify-center shadow-lg text-base hover:scale-110 transition-transform">
-                  {t.icon}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {COSMIC_SCALES.map((scale) => (
+            <Link
+              key={scale.name}
+              to={scale.path}
+              className="group rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-sky-500/45 p-5 flex flex-col justify-between space-y-4 transition-colors"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs font-mono">
+                  <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
+                    Scale {scale.step}
+                  </span>
+                  <span className="text-sky-700 dark:text-sky-300 font-bold">{scale.span}</span>
                 </div>
-                <div className="space-y-0.5">
-                  <p className="text-xs font-bold text-slate-900 dark:text-white font-display">{t.title}</p>
-                  <p className="text-[10px] font-mono text-cyan-600 dark:text-cyan-400">{t.time}</p>
-                </div>
+                <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                  {scale.name}
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{scale.summary}</p>
               </div>
-            ))}
+              <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-sky-600 dark:text-sky-400">
+                <span>{scale.cta}</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
 
+      <hr className="section-divider" />
+
+      {/* ── 4. FEATURED DISCOVERIES, NASA WIDGETS & POPULAR TOPICS ────────────── */}
+      <section className="py-8 sm:py-10 atlas-container space-y-6">
+        <ApodWidget />
+        <AsteroidTrackerWidget />
+
+        {/* Popular Topics & Frequently Visited Pages */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Compass className="w-5 h-5 text-sky-600 dark:text-sky-400" />
+              <span>Popular Topics &amp; Reference Tools</span>
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {POPULAR_TOPIC_SHORTCUTS.map((topic) => (
+              <Link
+                key={topic.path}
+                to={topic.path}
+                className="p-3.5 rounded-xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-sky-500/45 transition-colors flex flex-col justify-between gap-1"
+              >
+                <span className="font-display font-bold text-sm text-slate-900 dark:text-white">{topic.label}</span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">{topic.sub}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Interactive Random Facts + Latest Missions */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* 6. Random Facts Interactive Card */}
+          <div className="lg:col-span-5 min-w-0 rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between space-y-5">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-amber-700 dark:text-amber-300 uppercase">
+                  <Shuffle className="w-3.5 h-3.5" />
+                  <span>Random Astronomy Fact</span>
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">
+                  {activeRandomFact.category}
+                </span>
+              </div>
+
+              <blockquote className="text-base sm:text-lg font-display font-medium text-slate-900 dark:text-white leading-relaxed">
+                "{activeRandomFact.fact}"
+              </blockquote>
+            </div>
+
+            <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <a
+                href={activeRandomFact.source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-mono text-sky-600 dark:text-sky-400 hover:underline block"
+              >
+                Scientific Source: {activeRandomFact.source.name} ↗
+              </a>
+
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={handleNextFact}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white transition-colors"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  <span>Next Random Fact</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenRandomFact}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-sky-500/40"
+                >
+                  <span>Open Fact Drawer</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* 7. Latest Mission & Discovery Updates */}
+          <div className="lg:col-span-7 min-w-0 rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+              <h2 className="font-display font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                <Rocket className="w-5 h-5 text-sky-600 dark:text-sky-400" strokeWidth={1.75} />
+                <span>Latest Space Missions &amp; Discovery Updates</span>
+              </h2>
+              <Link to="/missions" className="text-xs font-mono text-sky-600 dark:text-sky-400 hover:underline font-semibold">
+                All Missions →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {(latestMissions.length > 0 ? latestMissions.slice(0, 4) : missionsData.slice(0, 4)).map((m) => (
+                <Link
+                  key={m.id}
+                  to={`/missions/${m.id}`}
+                  className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 transition-colors flex flex-col justify-between space-y-2"
+                >
+                  <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
+                    <span className="font-bold text-sky-700 dark:text-sky-300">{m.agency}</span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full border ${
+                        m.status === 'Active'
+                          ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
+                          : 'bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/30'
+                      }`}
+                    >
+                      {m.status}
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white truncate">{m.name}</h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mt-0.5">{m.description}</p>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[10px] font-mono text-slate-500 pt-1">
+                    <Calendar className="w-3 h-3" />
+                    <span>Launch: {m.launchDate} · {m.destination}</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       <hr className="section-divider" />
 
-      {/* ── 03. LIVE NASA WIDGETS & DISTANCE SCALE ───────────────── */}
-      <section className="py-14 px-6 max-w-7xl mx-auto space-y-10">
-        
-        {/* Top Widgets: APOD & Asteroid Monitor */}
-        <ApodWidget />
-        <AsteroidTrackerWidget />
-
-        {/* Bottom 3-Column Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          
-          {/* Column 1: LATEST FROM SPACE MISSIONS */}
-          <div className="glass-panel rounded-2xl p-6 space-y-4 flex flex-col justify-between">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <h3 className="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
-                <Rocket className="w-4 h-4 text-cyan-500" />
-                <span>LATEST FROM SPACE MISSIONS</span>
-              </h3>
-              <Link to="/missions" className="text-[10px] font-mono text-cyan-600 dark:text-cyan-400 hover:underline">
-                View All Missions →
-              </Link>
-            </div>
-
-            <div className="space-y-3">
-              {missionsData.slice(0, 3).map((m) => (
-                <div key={m.id} className="p-3 rounded-xl glass-card flex items-start justify-between gap-3">
-                  <div>
-                    <h4 className="font-display font-bold text-xs text-slate-900 dark:text-white">{m.name}</h4>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 line-clamp-1">{m.description}</p>
-                  </div>
-                  <span className={`text-[9px] font-mono px-2 py-0.5 rounded-full flex-shrink-0 ${
-                    m.status === 'Active' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30' :
-                    'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30'
-                  }`}>
-                    {m.status}
-                  </span>
-                </div>
-              ))}
-            </div>
+      {/* ── TIMELINE RIBBON ───────────────────────────────────────────────────── */}
+      <section className="py-8 sm:py-10 atlas-container space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-mono text-amber-600 dark:text-amber-400 uppercase tracking-wider font-semibold">
+              Cosmic Timeline
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white mt-1">
+              13.8 Billion Years of Cosmic History
+            </h2>
           </div>
-
-          {/* Column 2: DISTANCE SCALE */}
-          <div className="glass-panel rounded-2xl p-6 space-y-4 flex flex-col justify-between">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <h3 className="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
-                <Compass className="w-4 h-4 text-purple-500" />
-                <span>DISTANCE SCALE</span>
-              </h3>
-              <Link to="/universe" className="text-[10px] font-mono text-purple-500 dark:text-purple-400 hover:underline">
-                Scale Atlas →
-              </Link>
-            </div>
-
-            <div className="space-y-2.5 font-mono text-xs">
-              {DISTANCE_SCALES.map((d) => (
-                <div key={d.name} className="flex items-center justify-between border-b border-white/5 pb-1.5">
-                  <div>
-                    <span className="text-slate-900 dark:text-white font-bold block text-xs">{d.name}</span>
-                    <span className="text-[10px] text-slate-500">{d.sub}</span>
-                  </div>
-                  <span className="text-cyan-600 dark:text-cyan-300 font-bold">{d.val}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Column 3: COSMIC DISCOVERY ACTION */}
-          <div className="glass-panel rounded-2xl p-6 space-y-4 flex flex-col justify-between bg-gradient-to-br from-cyan-500/5 to-purple-500/5">
-            <div className="space-y-2">
-              <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30">
-                RECOMMENDED DISCOVERY
-              </span>
-              <h3 className="font-display font-extrabold text-xl text-slate-900 dark:text-white">
-                Deep Space Exoplanets Catalog
-              </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 font-sans leading-relaxed">
-                Query over 5,600 confirmed extrasolar planets streamed directly from the NASA Exoplanet Archive TAP service.
-              </p>
-            </div>
-
-            <Link
-              to="/exoplanets"
-              className="flex items-center justify-between w-full px-5 py-3 rounded-xl text-xs font-bold text-white shadow-md transition-all hover:scale-[1.02]"
-              style={{ background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)' }}
-            >
-              <span>Explore Exoplanets</span>
-              <ArrowRight className="w-4 h-4" />
+          <div className="flex items-center gap-4">
+            <Link to="/evolution" className="text-xs font-mono text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 font-semibold">
+              <span>Evolution of Life</span>
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+            </Link>
+            <Link to="/timeline" className="text-xs font-mono text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1 font-semibold">
+              <span>Full Timeline</span>
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
             </Link>
           </div>
-
         </div>
 
+        <div className="rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-4 sm:p-6">
+          <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-4 relative">
+            <div className="hidden lg:block absolute left-6 right-6 top-5 h-px bg-slate-200 dark:bg-slate-800 z-0" />
+            {TIMELINE_HIGHLIGHTS.map((t) => {
+              const IconComp = t.icon;
+              return (
+                <div key={t.title} className="relative z-10 flex flex-col items-center text-center space-y-2 px-1">
+                  <div className="w-10 h-10 rounded-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-sky-600 dark:text-sky-400">
+                    <IconComp className="w-4 h-4" strokeWidth={1.75} />
+                  </div>
+                  <div className="space-y-0.5">
+                    <p className="text-xs font-semibold text-slate-900 dark:text-white font-display">{t.title}</p>
+                    <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400">{t.time}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
+      <hr className="section-divider" />
+
+      {/* ── 8. COMPLETE SEARCHABLE ATLAS DIRECTORY ────────────────────────────── */}
+      <section className="py-8 sm:py-10 atlas-container space-y-5">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-mono text-sky-600 dark:text-sky-400 uppercase tracking-wider font-semibold">
+              Site Directory
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white mt-1 flex items-center gap-2">
+              <Telescope className="w-6 h-6 text-sky-600 dark:text-sky-400" />
+              <span>Complete Atlas Directory</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Jump directly to every scientific portal, dataset, and comparison tool across UniverseFacts.
+            </p>
+          </div>
+
+          <div className="relative w-full md:w-72">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="search"
+              value={directoryFilter}
+              onChange={(e) => setDirectoryFilter(e.target.value)}
+              placeholder="Filter atlas pages…"
+              aria-label="Filter complete atlas directory"
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs outline-none focus:border-sky-500"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {DIRECTORY_CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setDirectoryCategory(cat)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
+                directoryCategory === cat
+                  ? 'bg-sky-600 text-white font-semibold'
+                  : 'bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-sky-500/40'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {filteredDirectory.length === 0 ? (
+          <div className="p-8 text-center rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-xs text-slate-500">
+            No atlas pages matched "{directoryFilter}". Clear the filter or press Search to query deep records.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {filteredDirectory.map((entry) => {
+              const IconComp = entry.icon;
+              return (
+                <Link
+                  key={entry.path}
+                  to={entry.path}
+                  className="group p-4 rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-sky-500/50 transition-colors flex flex-col justify-between space-y-2.5"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase text-sky-700 dark:text-sky-300 font-semibold">
+                        <IconComp className="w-3.5 h-3.5" strokeWidth={1.75} />
+                        <span>{entry.category}</span>
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-500 transition-colors" />
+                    </div>
+                    <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400">
+                      {entry.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">{entry.description}</p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        )}
+      </section>
     </div>
   );
 };

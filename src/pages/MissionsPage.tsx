@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { MissionHero } from '../components/missions/MissionHero';
 import { MissionCategories } from '../components/missions/MissionCategories';
 import { MissionCards } from '../components/missions/MissionCards';
@@ -12,13 +12,24 @@ import { RealMissionImageManifestViewer } from '../components/missions/RealMissi
 import { MissionImageGallery } from '../components/missions/MissionImageGallery';
 import { MissionSearchAndComparison } from '../components/missions/MissionSearchAndComparison';
 import { EXTENDED_MISSIONS_DATA } from '../data/missionsData';
+import { getPublicMissions } from '../lib/api/publicApi';
+import type { ExtendedMission } from '../types';
 
 export const MissionsPage: React.FC = () => {
+  const [missions, setMissions] = useState<ExtendedMission[]>(EXTENDED_MISSIONS_DATA);
   const [agencyFilter, setAgencyFilter] = useState<string>('ALL');
   const [categoryFilter, setCategoryFilter] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const filteredMissions = EXTENDED_MISSIONS_DATA.filter((m) => {
+  useEffect(() => {
+    getPublicMissions()
+      .then((list) => {
+        if (list.length > 0) setMissions(list);
+      })
+      .catch(() => {});
+  }, []);
+
+  const filteredMissions = missions.filter((m) => {
     // Agency Filter
     if (agencyFilter !== 'ALL') {
       if (agencyFilter === 'INTERNATIONAL') {
@@ -53,7 +64,7 @@ export const MissionsPage: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#010410] text-slate-900 dark:text-slate-100 transition-colors duration-300 space-y-12 sm:space-y-16 pb-20">
+    <div className="text-slate-900 dark:text-slate-100 transition-colors duration-300 space-y-8 pb-8">
       
       {/* 1. Cinematic Hero with 6-step lifecycle ribbon & CTAs */}
       <MissionHero />

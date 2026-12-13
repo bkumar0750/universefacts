@@ -1,0 +1,940 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  Dna,
+  Edit3,
+  ExternalLink,
+  Image as ImageIcon,
+  Plus,
+  Search,
+  ShieldAlert,
+  Trash2,
+  X,
+} from 'lucide-react';
+import { adminApi, type AdminMediaItem } from '../api/adminClient';
+import { ConfirmDialog, MediaPickerModal, StatusBadge, useAdminToast } from '../components/AdminUI';
+import type {
+  ConservationCode,
+  ConservationStatus,
+  DataConfidence,
+  DiscoveryTag,
+  SensoryEntry,
+  SpeciesCategory,
+  SpeciesRecord,
+} from '../../types/species';
+
+const CATEGORIES: SpeciesCategory[] = [
+  'Mammals',
+  'Birds',
+  'Reptiles',
+  'Amphibians',
+  'Fish',
+  'Insects',
+  'Arachnids',
+  'Marine Animals',
+  'Plants',
+  'Fungi',
+  'Microorganisms',
+];
+
+const CONSERVATION_OPTIONS: { code: ConservationCode; label: ConservationStatus }[] = [
+  { code: 'LC', label: 'Least Concern' },
+  { code: 'NT', label: 'Near Threatened' },
+  { code: 'VU', label: 'Vulnerable' },
+  { code: 'EN', label: 'Endangered' },
+  { code: 'CR', label: 'Critically Endangered' },
+  { code: 'DD', label: 'Data Deficient' },
+  { code: 'NE', label: 'Not Evaluated' },
+];
+
+const FEEDING_TYPES: SpeciesRecord['dietAndBehavior']['feedingType'][] = [
+  'Carnivore',
+  'Herbivore',
+  'Omnivore',
+  'Filter Feeder',
+  'Photoautotroph',
+  'Saprotroph / Parasite',
+  'Insectivore',
+  'Mixotroph',
+];
+
+type ModalTab = 'core' | 'physical' | 'senses' | 'ecology' | 'conservation';
+type SpeciesAdminItem = SpeciesRecord & { id?: string; status?: string };
+
+interface SpeciesFormState {
+  commonName: string;
+  scientificName: string;
+  alternativeNamesText: string;
+  category: SpeciesCategory;
+  tagsText: string;
+  shortFact: string;
+  description: string;
+  discoveryHistory: string;
+  status: 'draft' | 'published' | 'archived';
+  taxonomy: SpeciesRecord['taxonomy'];
+  physical: SpeciesRecord['physical'];
+  senses: SpeciesRecord['senses'];
+  specialAbilities: SpeciesRecord['specialAbilities'];
+  habitat: {
+    primaryHabitat: string;
+    habitatsText: string;
+    nativeRange: string;
+    continentsText: string;
+    countriesOrRegionsText: string;
+    climatePreferences: string;
+    ecologicalRole: string;
+    approximateCoordinates: SpeciesRecord['habitat']['approximateCoordinates'];
+  };
+  dietAndBehavior: SpeciesRecord['dietAndBehavior'];
+  conservation: {
+    status: ConservationStatus;
+    code: ConservationCode;
+    populationEstimate: string;
+    estimateDate: string;
+    populationSource: string;
+    majorThreatsText: string;
+    habitatAndClimateImpact: string;
+    conservationEffortsText: string;
+  };
+  primaryImageUrl: string;
+  primaryImageCaption: string;
+  primaryImageAttribution: string;
+  primaryImageSourceUrl: string;
+  mediaExtras: SpeciesRecord['media'];
+  amazingFactsText: string;
+  gbifUsageKey: string;
+  inatTaxonId: string;
+  referenceTitle: string;
+  referencePublisher: string;
+  referenceUrl: string;
+  referenceExtras: SpeciesRecord['references'];
+}
+
+function emptySense(summary = 'Not well studied in peer-reviewed literature.'): SensoryEntry {
+  return { status: 'Unknown', summary, measuredRange: 'Unknown' };
+}
+
+function createEmptySpeciesForm(): SpeciesFormState {
+  return {
+    commonName: '',
+    scientificName: '',
+    alternativeNamesText: '',
+    category: 'Mammals',
+    tagsText: 'featured',
+    shortFact: '',
+    description: '',
+    discoveryHistory: 'Documented in peer-reviewed taxonomic literature.',
+    status: 'published',
+    taxonomy: {
+      kingdom: 'Animalia',
+      phylum: 'Chordata',
+      class: 'Mammalia',
+      order: '',
+      family: '',
+      genus: '',
+      species: '',
+    },
+    physical: {
+      averageSize: 'Unknown',
+      maxRecordedSize: 'Unknown',
+      averageWeight: 'Unknown',
+      maxRecordedWeight: 'Unknown',
+      lifespan: 'Unknown',
+      bodyStructure: '',
+      colorAndAppearance: '',
+      sexualDimorphism: 'Unknown',
+      specialAdaptations: [],
+    },
+    senses: {
+      vision: emptySense(),
+      hearing: emptySense(),
+      smell: emptySense(),
+      taste: emptySense(),
+      touch: emptySense(),
+      otherSenses: [],
+    },
+    specialAbilities: {
+      speedAndMovement: 'Unknown',
+      locomotionModes: [],
+      camouflageAndMimicry: 'None documented',
+      regeneration: 'None documented',
+      venomOrPoison: 'None',
+      defenseMechanisms: [],
+      huntingOrSurvivalStrategies: '',
+      communicationMethods: [],
+      intelligenceAndProblemSolving: 'Unknown',
+      uniqueAdaptations: [],
+    },
+    habitat: {
+      primaryHabitat: '',
+      habitatsText: '',
+      nativeRange: '',
+      continentsText: '',
+      countriesOrRegionsText: '',
+      climatePreferences: '',
+      ecologicalRole: '',
+      approximateCoordinates: [],
+    },
+    dietAndBehavior: {
+      feedingType: 'Carnivore',
+      foodSources: [],
+      feedingBehavior: '',
+      predatorsAndThreats: '',
+      socialStructure: '',
+      reproductionAndLifeCycle: '',
+      migrationAndSeasonality: 'Non-migratory or undocumented',
+    },
+    conservation: {
+      status: 'Least Concern',
+      code: 'LC',
+      populationEstimate: 'Unknown',
+      estimateDate: '2024',
+      populationSource: 'IUCN Red List',
+      majorThreatsText: '',
+      habitatAndClimateImpact: '',
+      conservationEffortsText: '',
+    },
+    primaryImageUrl: '',
+    primaryImageCaption: '',
+    primaryImageAttribution: 'Wikimedia Commons / iNaturalist',
+    primaryImageSourceUrl: 'https://www.inaturalist.org/',
+    mediaExtras: [],
+    amazingFactsText: '',
+    gbifUsageKey: '',
+    inatTaxonId: '',
+    referenceTitle: 'GBIF Backbone Taxonomy',
+    referencePublisher: 'GBIF',
+    referenceUrl: 'https://www.gbif.org/',
+    referenceExtras: [],
+  };
+}
+
+function splitCsv(text: string): string[] {
+  return text
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function splitLines(text: string): string[] {
+  return text
+    .split('\n')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+export const AdminSpeciesPage: React.FC = () => {
+  const { notify } = useAdminToast();
+  const [speciesList, setSpeciesList] = useState<SpeciesAdminItem[]>([]);
+  const [media, setMedia] = useState<AdminMediaItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('all');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalTab, setModalTab] = useState<ModalTab>('core');
+  const [mediaOpen, setMediaOpen] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [form, setForm] = useState<SpeciesFormState>(createEmptySpeciesForm);
+  const [saving, setSaving] = useState(false);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+
+  const loadData = useCallback(() => {
+    setLoading(true);
+    Promise.all([adminApi.getSpecies(), adminApi.getMedia()])
+      .then(([sRes, mRes]) => {
+        setSpeciesList(sRes.species || []);
+        setMedia(mRes.media || []);
+      })
+      .catch((err) => notify(err.message, 'error'))
+      .finally(() => setLoading(false));
+  }, [notify]);
+
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  const filteredSpecies = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return speciesList.filter((sp) => {
+      if (categoryFilter !== 'all' && sp.category !== categoryFilter) return false;
+      const st = sp.status || 'published';
+      if (statusFilter !== 'all' && st !== statusFilter) return false;
+      if (!q) return true;
+      return (
+        sp.commonName.toLowerCase().includes(q) ||
+        sp.scientificName.toLowerCase().includes(q) ||
+        sp.category.toLowerCase().includes(q)
+      );
+    });
+  }, [speciesList, search, categoryFilter, statusFilter]);
+
+  const openCreate = () => {
+    setEditingId(null);
+    setModalTab('core');
+    setForm(createEmptySpeciesForm());
+    setModalOpen(true);
+  };
+
+  const openEdit = (sp: SpeciesAdminItem) => {
+    setEditingId(sp.id || sp.slug);
+    setModalTab('core');
+    const firstMedia = sp.media?.[0];
+    const firstRef = sp.references?.[0];
+    setForm({
+      commonName: sp.commonName,
+      scientificName: sp.scientificName,
+      alternativeNamesText: (sp.alternativeNames || []).join(', '),
+      category: sp.category,
+      tagsText: (sp.tags || []).join(', '),
+      shortFact: sp.shortFact,
+      description: sp.description,
+      discoveryHistory: sp.discoveryHistory || '',
+      status: (sp.status as 'draft' | 'published' | 'archived') || 'published',
+      taxonomy: { ...sp.taxonomy },
+      physical: {
+        ...sp.physical,
+        specialAdaptations: sp.physical?.specialAdaptations || [],
+      },
+      senses: {
+        vision: sp.senses?.vision || emptySense(),
+        hearing: sp.senses?.hearing || emptySense(),
+        smell: sp.senses?.smell || emptySense(),
+        taste: sp.senses?.taste || emptySense(),
+        touch: sp.senses?.touch || emptySense(),
+        otherSenses: sp.senses?.otherSenses || [],
+      },
+      specialAbilities: {
+        ...sp.specialAbilities,
+        locomotionModes: sp.specialAbilities?.locomotionModes || [],
+        defenseMechanisms: sp.specialAbilities?.defenseMechanisms || [],
+        communicationMethods: sp.specialAbilities?.communicationMethods || [],
+        uniqueAdaptations: sp.specialAbilities?.uniqueAdaptations || [],
+      },
+      habitat: {
+        primaryHabitat: sp.habitat?.primaryHabitat || '',
+        habitatsText: (sp.habitat?.habitats || []).join(', '),
+        nativeRange: sp.habitat?.nativeRange || '',
+        continentsText: (sp.habitat?.continents || []).join(', '),
+        countriesOrRegionsText: (sp.habitat?.countriesOrRegions || []).join(', '),
+        climatePreferences: sp.habitat?.climatePreferences || '',
+        ecologicalRole: sp.habitat?.ecologicalRole || '',
+        approximateCoordinates: sp.habitat?.approximateCoordinates || [],
+      },
+      dietAndBehavior: {
+        ...sp.dietAndBehavior,
+        foodSources: sp.dietAndBehavior?.foodSources || [],
+      },
+      conservation: {
+        status: sp.conservation?.status || 'Least Concern',
+        code: sp.conservation?.code || 'LC',
+        populationEstimate: sp.conservation?.populationEstimate || 'Unknown',
+        estimateDate: sp.conservation?.estimateDate || '2024',
+        populationSource: sp.conservation?.populationSource || 'IUCN Red List',
+        majorThreatsText: (sp.conservation?.majorThreats || []).join(', '),
+        habitatAndClimateImpact: sp.conservation?.habitatAndClimateImpact || '',
+        conservationEffortsText: (sp.conservation?.conservationEfforts || []).join('\n'),
+      },
+      primaryImageUrl: firstMedia?.url || '',
+      primaryImageCaption: firstMedia?.caption || `${sp.commonName} (${sp.scientificName})`,
+      primaryImageAttribution: firstMedia?.attribution || 'Wikimedia Commons / iNaturalist',
+      primaryImageSourceUrl: firstMedia?.sourceUrl || 'https://www.inaturalist.org/',
+      mediaExtras: (sp.media || []).slice(1),
+      amazingFactsText: (sp.amazingFacts || []).map((f) => f.fact).join('\n'),
+      gbifUsageKey: sp.externalIds?.gbifUsageKey ? String(sp.externalIds.gbifUsageKey) : '',
+      inatTaxonId: sp.externalIds?.inatTaxonId ? String(sp.externalIds.inatTaxonId) : '',
+      referenceTitle: firstRef?.title || 'GBIF Backbone Taxonomy',
+      referencePublisher: firstRef?.publisher || 'GBIF',
+      referenceUrl: firstRef?.url || 'https://www.gbif.org/',
+      referenceExtras: (sp.references || []).slice(1),
+    });
+    setModalOpen(true);
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      const payload = {
+        commonName: form.commonName,
+        scientificName: form.scientificName,
+        alternativeNames: splitCsv(form.alternativeNamesText),
+        category: form.category,
+        secondaryCategories: [],
+        tags: splitCsv(form.tagsText) as DiscoveryTag[],
+        shortFact: form.shortFact,
+        description: form.description,
+        taxonomy: {
+          ...form.taxonomy,
+          species: form.taxonomy.species || form.scientificName,
+        },
+        discoveryHistory: form.discoveryHistory || 'Documented in taxonomic literature.',
+        physical: form.physical,
+        senses: form.senses,
+        specialAbilities: form.specialAbilities,
+        habitat: {
+          primaryHabitat: form.habitat.primaryHabitat,
+          habitats: splitCsv(form.habitat.habitatsText),
+          nativeRange: form.habitat.nativeRange,
+          countriesOrRegions: splitCsv(form.habitat.countriesOrRegionsText),
+          continents: splitCsv(form.habitat.continentsText),
+          climatePreferences: form.habitat.climatePreferences,
+          ecologicalRole: form.habitat.ecologicalRole,
+          approximateCoordinates: form.habitat.approximateCoordinates,
+        },
+        dietAndBehavior: form.dietAndBehavior,
+        conservation: {
+          status: form.conservation.status,
+          code: form.conservation.code,
+          populationEstimate: form.conservation.populationEstimate,
+          estimateDate: form.conservation.estimateDate,
+          populationSource: form.conservation.populationSource,
+          majorThreats: splitCsv(form.conservation.majorThreatsText),
+          habitatAndClimateImpact: form.conservation.habitatAndClimateImpact,
+          conservationEfforts: splitLines(form.conservation.conservationEffortsText),
+        },
+        amazingFacts: splitLines(form.amazingFactsText).map((fact) => ({
+          fact,
+          status: 'Observed' as const,
+          source: form.referencePublisher || 'Peer-reviewed biological literature',
+        })),
+        media: form.primaryImageUrl.trim()
+          ? [
+              {
+                type: 'Photograph' as const,
+                url: form.primaryImageUrl.trim(),
+                caption: form.primaryImageCaption || `${form.commonName} (${form.scientificName})`,
+                attribution: form.primaryImageAttribution || 'Wikimedia Commons / iNaturalist',
+                license: 'CC / Public Domain',
+                sourceName: form.primaryImageAttribution || 'Wikimedia Commons / iNaturalist',
+                sourceUrl: form.primaryImageSourceUrl || 'https://www.inaturalist.org/',
+              },
+              ...form.mediaExtras,
+            ]
+          : form.mediaExtras,
+        externalIds: {
+          ...(form.gbifUsageKey.trim() ? { gbifUsageKey: Number(form.gbifUsageKey) } : {}),
+          ...(form.inatTaxonId.trim() ? { inatTaxonId: Number(form.inatTaxonId) } : {}),
+        },
+        references: [
+          {
+            title: form.referenceTitle || 'GBIF Backbone Taxonomy',
+            url: form.referenceUrl || 'https://www.gbif.org/',
+            publisher: form.referencePublisher || 'GBIF',
+          },
+          ...form.referenceExtras,
+        ],
+        status: form.status,
+      };
+
+      if (editingId) {
+        await adminApi.updateSpecies(editingId, payload);
+        notify(`Updated ${form.commonName}`);
+      } else {
+        await adminApi.createSpecies(payload);
+        notify(`Added ${form.commonName} to Species Explorer`);
+      }
+      setModalOpen(false);
+      loadData();
+    } catch (err: any) {
+      notify(err.message || 'Failed to save species record', 'error');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!deleteId) return;
+    try {
+      await adminApi.deleteSpecies(deleteId);
+      notify('Species deleted');
+      setDeleteId(null);
+      loadData();
+    } catch (err: any) {
+      notify(err.message, 'error');
+    }
+  };
+
+  const updateSense = (key: 'vision' | 'hearing' | 'smell' | 'taste' | 'touch', patch: Partial<SensoryEntry>) => {
+    setForm((prev) => ({
+      ...prev,
+      senses: {
+        ...prev.senses,
+        [key]: { ...prev.senses[key], ...patch },
+      },
+    }));
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="font-display text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+            <Dna className="w-6 h-6 text-emerald-500" />
+            <span>Species Explorer (Biodiversity CMS)</span>
+          </h1>
+          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+            Manage taxonomy, physical specs, sensory biology, habitat distribution, IUCN status, and verified facts shown on /species.
+          </p>
+        </div>
+        <button
+          onClick={openCreate}
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md"
+        >
+          <Plus className="w-4 h-4" />
+          <span>Add Species</span>
+        </button>
+      </div>
+
+      {/* Filters */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-3 bg-white dark:bg-slate-900/75 p-4 rounded-2xl border border-slate-200 dark:border-white/10">
+        <div className="md:col-span-2 relative">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search common name, scientific binomial, or group..."
+            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
+          />
+        </div>
+        <select
+          value={categoryFilter}
+          onChange={(e) => setCategoryFilter(e.target.value)}
+          className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-medium"
+        >
+          <option value="all">All 11 Groups ({speciesList.length})</option>
+          {CATEGORIES.map((c) => (
+            <option key={c} value={c}>{c}</option>
+          ))}
+        </select>
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-medium"
+        >
+          <option value="all">All Statuses</option>
+          <option value="published">Published</option>
+          <option value="draft">Draft</option>
+          <option value="archived">Archived</option>
+        </select>
+      </div>
+
+      {/* List */}
+      {loading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 animate-pulse">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="h-52 rounded-2xl bg-slate-200 dark:bg-slate-800" />
+          ))}
+        </div>
+      ) : filteredSpecies.length === 0 ? (
+        <div className="p-10 text-center rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-white/10 text-xs text-slate-500">
+          No species records match the selected filters.
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {filteredSpecies.map((sp) => {
+            const recordId = sp.id || sp.slug;
+            return (
+              <div
+                key={recordId}
+                className="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col justify-between shadow-sm"
+              >
+                <div className="relative h-36 bg-slate-950">
+                  {sp.media?.[0]?.url && (
+                    <img src={sp.media[0].url} alt={sp.commonName} className="w-full h-full object-cover opacity-85" />
+                  )}
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-950/80 text-emerald-300 border border-emerald-500/30">
+                      {sp.category}
+                    </span>
+                    <StatusBadge status={sp.status || 'published'} />
+                  </div>
+                </div>
+
+                <div className="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-display font-bold text-base text-slate-900 dark:text-white">{sp.commonName}</h3>
+                    <p className="text-xs italic text-slate-500 dark:text-slate-400">{sp.scientificName}</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 mt-1.5">{sp.shortFact}</p>
+                  </div>
+
+                  <div className="flex items-center justify-between text-[11px] font-mono pt-2 border-t border-slate-100 dark:border-white/5">
+                    <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400">
+                      <ShieldAlert className="w-3.5 h-3.5" />
+                      {sp.conservation?.code || 'LC'}
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <a
+                        href={`/species/${sp.slug}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500"
+                        title="View public detail page"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                      <button
+                        onClick={() => openEdit(sp)}
+                        className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300"
+                        title="Edit species"
+                      >
+                        <Edit3 className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => setDeleteId(recordId)}
+                        className="p-1.5 rounded-lg hover:bg-rose-500/15 text-rose-500"
+                        title="Delete species"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Modal */}
+      {modalOpen && (
+        <div className="fixed inset-0 z-[105] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+          <form
+            onSubmit={handleSave}
+            className="w-full max-w-4xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto"
+          >
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3">
+              <div>
+                <h2 className="font-display font-bold text-lg text-slate-900 dark:text-white">
+                  {editingId ? `Edit ${form.commonName}` : 'Add New Species'}
+                </h2>
+                <p className="text-[11px] text-slate-500">All 8 scientific sections save directly to the live Species Explorer database.</p>
+              </div>
+              <button type="button" onClick={() => setModalOpen(false)} className="p-1 text-slate-400 hover:text-white">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Modal Section Tabs */}
+            <div className="flex flex-wrap gap-1.5 border-b border-slate-200 dark:border-white/10 pb-3">
+              {([
+                ['core', 'A. Core & Taxonomy'],
+                ['physical', 'B. Physical Specs'],
+                ['senses', 'C. Senses & Abilities'],
+                ['ecology', 'D–F. Adaptations, Habitat & Diet'],
+                ['conservation', 'G–H. IUCN, Media & Facts'],
+              ] as [ModalTab, string][]).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setModalTab(key)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                    modalTab === key
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {modalTab === 'core' && (
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Common Name *</label>
+                    <input required value={form.commonName} onChange={(e) => setForm({ ...form, commonName: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Scientific Name *</label>
+                    <input required value={form.scientificName} onChange={(e) => setForm({ ...form, scientificName: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs italic" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Group *</label>
+                    <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as SpeciesCategory })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs">
+                      {CATEGORIES.map((c) => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Alternative Names (comma-separated)</label>
+                    <input value={form.alternativeNamesText} onChange={(e) => setForm({ ...form, alternativeNamesText: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Discovery Tags (comma-separated)</label>
+                    <input value={form.tagsText} onChange={(e) => setForm({ ...form, tagsText: e.target.value })} placeholder="featured, rare, endangered, fascinating" className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Publish Status</label>
+                    <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value as any })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs">
+                      <option value="published">Published</option>
+                      <option value="draft">Draft</option>
+                      <option value="archived">Archived</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold">Short Interesting Fact *</label>
+                  <input required minLength={10} value={form.shortFact} onChange={(e) => setForm({ ...form, shortFact: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold">Scientific Description *</label>
+                  <textarea required minLength={15} rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  {(['kingdom', 'phylum', 'class', 'order', 'family', 'genus', 'species'] as const).map((rank) => (
+                    <div key={rank} className="space-y-1">
+                      <label className="text-[11px] font-mono uppercase font-semibold">{rank}</label>
+                      <input
+                        required={rank === 'kingdom' || rank === 'species'}
+                        value={form.taxonomy[rank]}
+                        onChange={(e) => setForm({ ...form, taxonomy: { ...form.taxonomy, [rank]: e.target.value } })}
+                        className="w-full p-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold">Discovery & Naming History</label>
+                  <textarea rows={2} value={form.discoveryHistory} onChange={(e) => setForm({ ...form, discoveryHistory: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                </div>
+              </div>
+            )}
+
+            {modalTab === 'physical' && (
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Average Size</label>
+                    <input value={form.physical.averageSize} onChange={(e) => setForm({ ...form, physical: { ...form.physical, averageSize: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Max Recorded Size</label>
+                    <input value={form.physical.maxRecordedSize} onChange={(e) => setForm({ ...form, physical: { ...form.physical, maxRecordedSize: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Average Weight</label>
+                    <input value={form.physical.averageWeight} onChange={(e) => setForm({ ...form, physical: { ...form.physical, averageWeight: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Max Recorded Weight</label>
+                    <input value={form.physical.maxRecordedWeight} onChange={(e) => setForm({ ...form, physical: { ...form.physical, maxRecordedWeight: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Lifespan</label>
+                    <input value={form.physical.lifespan} onChange={(e) => setForm({ ...form, physical: { ...form.physical, lifespan: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Sexual Dimorphism</label>
+                    <input value={form.physical.sexualDimorphism} onChange={(e) => setForm({ ...form, physical: { ...form.physical, sexualDimorphism: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold">Body Structure</label>
+                  <textarea rows={2} value={form.physical.bodyStructure} onChange={(e) => setForm({ ...form, physical: { ...form.physical, bodyStructure: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold">Colour & Appearance</label>
+                  <textarea rows={2} value={form.physical.colorAndAppearance} onChange={(e) => setForm({ ...form, physical: { ...form.physical, colorAndAppearance: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold">Special Physical Adaptations (one per line)</label>
+                  <textarea rows={3} value={(form.physical.specialAdaptations || []).join('\n')} onChange={(e) => setForm({ ...form, physical: { ...form.physical, specialAdaptations: splitLines(e.target.value) } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                </div>
+              </div>
+            )}
+
+            {modalTab === 'senses' && (
+              <div className="space-y-3">
+                {(['vision', 'hearing', 'smell', 'taste', 'touch'] as const).map((senseKey) => {
+                  const s = form.senses[senseKey];
+                  return (
+                    <div key={senseKey} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 space-y-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <div className="text-xs font-bold capitalize flex items-center">{senseKey}</div>
+                        <select
+                          value={s.status}
+                          onChange={(e) => updateSense(senseKey, { status: e.target.value as DataConfidence })}
+                          className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs"
+                        >
+                          <option value="Measured">Measured</option>
+                          <option value="Observed">Observed</option>
+                          <option value="Estimated">Estimated</option>
+                          <option value="Unknown">Unknown</option>
+                          <option value="Not well studied">Not well studied</option>
+                        </select>
+                        <input
+                          value={s.measuredRange || ''}
+                          onChange={(e) => updateSense(senseKey, { measuredRange: e.target.value })}
+                          placeholder="Measured range / Hz / UV..."
+                          className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs font-mono"
+                        />
+                      </div>
+                      <input
+                        value={s.summary}
+                        onChange={(e) => updateSense(senseKey, { summary: e.target.value })}
+                        placeholder="Scientific sensory description..."
+                        className="w-full p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs"
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {modalTab === 'ecology' && (
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Speed & Movement</label>
+                    <input value={form.specialAbilities.speedAndMovement} onChange={(e) => setForm({ ...form, specialAbilities: { ...form.specialAbilities, speedAndMovement: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Primary Habitat</label>
+                    <input value={form.habitat.primaryHabitat} onChange={(e) => setForm({ ...form, habitat: { ...form.habitat, primaryHabitat: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Feeding Type</label>
+                    <select value={form.dietAndBehavior.feedingType} onChange={(e) => setForm({ ...form, dietAndBehavior: { ...form.dietAndBehavior, feedingType: e.target.value as any } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs">
+                      {FEEDING_TYPES.map((f) => (
+                        <option key={f} value={f}>{f}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Camouflage & Mimicry</label>
+                    <input value={form.specialAbilities.camouflageAndMimicry} onChange={(e) => setForm({ ...form, specialAbilities: { ...form.specialAbilities, camouflageAndMimicry: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Venom / Poison</label>
+                    <input value={form.specialAbilities.venomOrPoison} onChange={(e) => setForm({ ...form, specialAbilities: { ...form.specialAbilities, venomOrPoison: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Habitats / Biomes (comma-separated)</label>
+                    <input value={form.habitat.habitatsText} onChange={(e) => setForm({ ...form, habitat: { ...form.habitat, habitatsText: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Continents (comma-separated)</label>
+                    <input value={form.habitat.continentsText} onChange={(e) => setForm({ ...form, habitat: { ...form.habitat, continentsText: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold">Native Geographical Range</label>
+                  <textarea rows={2} value={form.habitat.nativeRange} onChange={(e) => setForm({ ...form, habitat: { ...form.habitat, nativeRange: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold">Reproduction & Life Cycle</label>
+                  <textarea rows={2} value={form.dietAndBehavior.reproductionAndLifeCycle} onChange={(e) => setForm({ ...form, dietAndBehavior: { ...form.dietAndBehavior, reproductionAndLifeCycle: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                </div>
+              </div>
+            )}
+
+            {modalTab === 'conservation' && (
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">IUCN Conservation Status</label>
+                    <select
+                      value={form.conservation.code}
+                      onChange={(e) => {
+                        const found = CONSERVATION_OPTIONS.find((c) => c.code === e.target.value) || CONSERVATION_OPTIONS[0];
+                        setForm({ ...form, conservation: { ...form.conservation, code: found.code, status: found.label } });
+                      }}
+                      className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
+                    >
+                      {CONSERVATION_OPTIONS.map((c) => (
+                        <option key={c.code} value={c.code}>{c.code} — {c.label}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Population Estimate</label>
+                    <input value={form.conservation.populationEstimate} onChange={(e) => setForm({ ...form, conservation: { ...form.conservation, populationEstimate: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Major Threats (comma-separated)</label>
+                    <input value={form.conservation.majorThreatsText} onChange={(e) => setForm({ ...form, conservation: { ...form.conservation, majorThreatsText: e.target.value } })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold">Primary Photograph URL</label>
+                  <div className="flex gap-2">
+                    <input value={form.primaryImageUrl} onChange={(e) => setForm({ ...form, primaryImageUrl: e.target.value })} className="flex-1 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono" />
+                    <button
+                      type="button"
+                      onClick={() => setMediaOpen(true)}
+                      className="px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-semibold inline-flex items-center gap-1"
+                    >
+                      <ImageIcon className="w-3.5 h-3.5" />
+                      <span>Media</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">Photo Attribution / Credit</label>
+                    <input value={form.primaryImageAttribution} onChange={(e) => setForm({ ...form, primaryImageAttribution: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">External Reference URL</label>
+                    <input value={form.referenceUrl} onChange={(e) => setForm({ ...form, referenceUrl: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">GBIF Usage Key (optional)</label>
+                    <input value={form.gbifUsageKey} onChange={(e) => setForm({ ...form, gbifUsageKey: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono" />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold">iNaturalist Taxon ID (optional)</label>
+                    <input value={form.inatTaxonId} onChange={(e) => setForm({ ...form, inatTaxonId: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono" />
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold">Verified Amazing Facts (5–10 recommended, one fact per line)</label>
+                  <textarea rows={5} value={form.amazingFactsText} onChange={(e) => setForm({ ...form, amazingFactsText: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                </div>
+              </div>
+            )}
+
+            <div className="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-white/10">
+              <button type="button" onClick={() => setModalOpen(false)} className="px-4 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-semibold">
+                Cancel
+              </button>
+              <button type="submit" disabled={saving} className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold disabled:opacity-60">
+                {saving ? 'Saving...' : editingId ? 'Save Species' : 'Create Species'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      <MediaPickerModal
+        open={mediaOpen}
+        media={media}
+        onClose={() => setMediaOpen(false)}
+        onSelect={(url) => setForm({ ...form, primaryImageUrl: url })}
+      />
+
+      <ConfirmDialog
+        open={Boolean(deleteId)}
+        title="Delete Species Record?"
+        description="This will permanently remove this organism from the Species Explorer database and public pages."
+        confirmLabel="Delete Species"
+        onConfirm={handleDelete}
+        onCancel={() => setDeleteId(null)}
+      />
+    </div>
+  );
+};

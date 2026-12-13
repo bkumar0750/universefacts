@@ -1,83 +1,107 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { blackHolesData } from '../data/blackHolesData';
+import { getPublicBlackHoles } from '../lib/api/publicApi';
+import type { BlackHole } from '../types';
 import { BlackHoleVisualizer } from '../components/BlackHoleVisualizer';
+import { BlackHoleLensingDiagram } from '../components/diagrams/CosmicAstrophysicsVisuals';
 import { Flame } from 'lucide-react';
 import { SourceBadge } from '../components/SourceBadge';
+import { ScienceMediaBadge } from '../components/ScienceMediaBadge';
 
 export const BlackHolesPage: React.FC = () => {
+  const [blackHoles, setBlackHoles] = useState<BlackHole[]>(blackHolesData);
+
+  useEffect(() => {
+    getPublicBlackHoles().then(setBlackHoles);
+  }, []);
+
   return (
-    <div className="space-y-12 pb-12">
-      
+    <div className="space-y-8 pb-8">
       {/* Header */}
-      <div className="space-y-4 animate-fade-in-up">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-purple-500/10 border border-purple-500/30 text-purple-700 dark:text-purple-300">
+      <div className="space-y-2">
+        <div className="eyebrow">
           <Flame className="w-3.5 h-3.5" />
           <span>EXTREME GRAVITATIONAL ASTROPHYSICS</span>
         </div>
-        <h1 className="text-4xl sm:text-5xl font-display font-extrabold text-slate-900 dark:text-white leading-tight">
+        <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white leading-tight">
           Black Holes
         </h1>
-        <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-sans max-w-3xl leading-relaxed">
-          Black holes are regions of spacetime where gravity is so strong that nothing—not even light—can escape. They are predicted by Einstein's theory of general relativity and have been confirmed through gravitational wave detections and direct imaging.
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans max-w-3xl leading-relaxed">
+          Regions of spacetime where gravitational curvature prevents even photons from escaping beyond the event horizon—confirmed via Event Horizon Telescope VLBI imaging and LIGO/Virgo gravitational waves.
         </p>
       </div>
 
-      {/* INTERACTIVE BLACK HOLE STRUCTURE VISUALIZER */}
-      <div className="animate-fade-in-up delay-100">
-        <BlackHoleVisualizer />
-      </div>
+      {/* Gravitational Lensing, Photon Ring & Horizon Comparison Schematic */}
+      <BlackHoleLensingDiagram />
 
-      {/* FAMOUS OBSERVED BLACK HOLES GRID */}
-      <section className="space-y-6 animate-fade-in-up delay-200">
-        <h2 className="text-2xl font-display font-bold text-slate-900 dark:text-white">
-          Famous Cataloged & Imaged Black Holes
+      {/* Interactive Black Hole Structure Visualizer */}
+      <BlackHoleVisualizer />
+
+      {/* Famous Cataloged & Imaged Black Holes */}
+      <section className="space-y-4">
+        <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white">
+          Cataloged &amp; Imaged Black Holes
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {blackHolesData.map((bh, idx) => (
-            <div
-              key={bh.id}
-              className="glass-panel rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col justify-between glass-panel-hover animate-fade-in-up"
-              style={{ animationDelay: `${idx * 80}ms` }}
-            >
-              {bh.image && (
-                <div className="h-44 w-full relative overflow-hidden">
-                  <img
-                    src={bh.image}
-                    alt={bh.name}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
-                    <span className="text-xs font-mono font-bold text-purple-300 bg-slate-950/80 px-2.5 py-1 rounded-full border border-purple-500/40 backdrop-blur-md">
-                      {bh.type}
-                    </span>
-                    <span className="text-xs font-mono text-white/90 bg-slate-950/80 px-2.5 py-1 rounded-full border border-white/20 backdrop-blur-md">{bh.distanceFromEarth}</span>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {blackHoles.map((bh) => {
+            const isEhtReal = /m87|sagittarius/i.test(bh.name);
+            return (
+              <div
+                key={bh.id}
+                className="glass-panel rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col justify-between"
+              >
+                {bh.image && (
+                  <div className="h-44 w-full relative overflow-hidden bg-slate-950">
+                    <img
+                      src={bh.image}
+                      alt={`${bh.name} — ${bh.type} black hole`}
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                      className="w-full h-full object-cover opacity-90"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
+                      <ScienceMediaBadge
+                        kind={isEhtReal ? 'Scientific Observation' : "Artist's Concept"}
+                        source={isEhtReal ? 'EHT VLBI' : 'NASA Simulation'}
+                        compact
+                      />
+                      <span className="text-[10px] font-mono text-white/95 bg-slate-950/85 px-2.5 py-0.5 rounded-md border border-white/15">
+                        {bh.distanceFromEarth}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              <div className="p-6 space-y-4 flex flex-col justify-between flex-1">
-                <div>
-                  <h3 className="text-2xl font-display font-bold text-slate-900 dark:text-white">{bh.name}</h3>
-                  <span className="text-xs font-mono text-cyan-600 dark:text-cyan-400 block mt-0.5 font-semibold">{bh.location}</span>
-                  <p className="text-xs text-slate-700 dark:text-slate-300 font-sans mt-2 leading-relaxed">
-                    {bh.description}
-                  </p>
-                </div>
+                <div className="p-5 space-y-3.5 flex flex-col justify-between flex-1">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white">{bh.name}</h3>
+                      <span className="text-[10px] font-mono font-semibold text-sky-700 dark:text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/25">
+                        {bh.type}
+                      </span>
+                    </div>
+                    <span className="text-xs font-mono text-sky-600 dark:text-sky-400 block mt-0.5 font-semibold">{bh.location}</span>
+                    <p className="text-xs text-slate-700 dark:text-slate-300 font-sans mt-2 leading-relaxed">
+                      {bh.description}
+                    </p>
+                  </div>
 
-                <div className="grid grid-cols-2 gap-2 text-xs font-mono pt-3 border-t border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400">
-                  <div>Mass: <strong className="text-slate-900 dark:text-white">{bh.mass}</strong></div>
-                  <div>Horizon: <strong className="text-purple-700 dark:text-purple-300">{bh.eventHorizonRadius}</strong></div>
-                </div>
+                  <div className="grid grid-cols-2 gap-2 text-xs font-mono pt-3 border-t border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400">
+                    <div>Mass: <strong className="text-slate-900 dark:text-white">{bh.mass}</strong></div>
+                    <div>Horizon: <strong className="text-sky-700 dark:text-sky-300">{bh.eventHorizonRadius}</strong></div>
+                  </div>
 
-                <SourceBadge sources={bh.sources} />
+                  <SourceBadge sources={bh.sources} />
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
-
     </div>
   );
 };

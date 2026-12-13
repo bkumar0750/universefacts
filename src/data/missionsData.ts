@@ -1,5 +1,4 @@
-import type { SpaceMission } from '../types';
-import type { ExtendedMission } from '../components/missions/MissionCards';
+import type { SpaceMission, ExtendedMission } from '../types';
 
 export const EXTENDED_MISSIONS_DATA: ExtendedMission[] = [
   {

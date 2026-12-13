@@ -1,0 +1,568 @@
+import React, { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import {
+  AlertCircle,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Database,
+  Dna,
+  ExternalLink,
+  Globe,
+  Loader2,
+  Search,
+  ShieldCheck,
+  Shuffle,
+  X,
+} from 'lucide-react';
+import { SpeciesCard } from '../components/species/SpeciesCard';
+import { SpeciesFilters } from '../components/species/SpeciesFilters';
+import { getConservationBadgeStyle } from '../components/species/SpeciesBadgeHelpers';
+import {
+  getPublicSpeciesList,
+  getRandomSpecies,
+  searchLiveGlobalSpecies,
+  type SpeciesListResponse,
+} from '../lib/api/speciesApi';
+import type { LiveTaxonSearchResult, SpeciesRecord } from '../types/species';
+
+const PAGE_SIZE = 9;
+
+export const SpeciesPage: React.FC = () => {
+  const navigate = useNavigate();
+
+  // Filter & pagination state
+  const [query, setQuery] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
+  const [category, setCategory] = useState('All');
+  const [habitat, setHabitat] = useState('All');
+  const [continent, setContinent] = useState('All');
+  const [conservationStatus, setConservationStatus] = useState('All');
+  const [collectionTag, setCollectionTag] = useState('All');
+  const [sort, setSort] = useState('featured');
+  const [page, setPage] = useState(1);
+
+  const [catalog, setCatalog] = useState<SpeciesListResponse | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  // Random spotlight
+  const [spotlight, setSpotlight] = useState<SpeciesRecord | null>(null);
+  const [seenSlugs, setSeenSlugs] = useState<string[]>([]);
+  const [randomLoading, setRandomLoading] = useState(false);
+
+  // Live GBIF + iNaturalist global search
+  const [liveQuery, setLiveQuery] = useState('');
+  const [liveResults, setLiveResults] = useState<LiveTaxonSearchResult[]>([]);
+  const [liveLoading, setLiveLoading] = useState(false);
+  const [liveError, setLiveError] = useState<string | null>(null);
+  const [liveDegraded, setLiveDegraded] = useState(false);
+  const [liveSearchedTerm, setLiveSearchedTerm] = useState('');
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setDebouncedQuery(query);
+      setPage(1);
+    }, 200);
+    return () => clearTimeout(t);
+  }, [query]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setLoadError(null);
+
+    getPublicSpeciesList({
+      category,
+      habitat,
+      continent,
+      conservationStatus,
+      tag: collectionTag,
+      q: debouncedQuery,
+      sort,
+      page,
+      limit: PAGE_SIZE,
+    })
+      .then((res) => {
+        if (!cancelled) setCatalog(res);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadError('Unable to load the Species catalog right now.');
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [category, habitat, continent, conservationStatus, collectionTag, debouncedQuery, sort, page]);
+
+  const handleReset = () => {
+    setQuery('');
+    setDebouncedQuery('');
+    setCategory('All');
+    setHabitat('All');
+    setContinent('All');
+    setConservationStatus('All');
+    setCollectionTag('All');
+    setSort('featured');
+    setPage(1);
+  };
+
+  const handleRandomSpecies = async () => {
+    setRandomLoading(true);
+    try {
+      const picked = await getRandomSpecies(category, seenSlugs);
+      setSpotlight(picked);
+      setSeenSlugs((prev) => [...prev.slice(-14), picked.slug]);
+    } finally {
+      setRandomLoading(false);
+    }
+  };
+
+  const handleLiveSearchSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = liveQuery.trim();
+    if (trimmed.length < 2) return;
+    setLiveLoading(true);
+    setLiveError(null);
+    setLiveDegraded(false);
+    setLiveSearchedTerm(trimmed);
+    try {
+      const data = await searchLiveGlobalSpecies(trimmed, 9);
+      setLiveResults(data.results);
+      setLiveDegraded(data.degraded);
+    } catch {
+      setLiveError('Live GBIF & iNaturalist registries are temporarily unreachable or rate-limited.');
+      setLiveResults([]);
+    } finally {
+      setLiveLoading(false);
+    }
+  };
+
+  const items = catalog?.items || [];
+  const total = catalog?.total ?? 0;
+  const totalPages = catalog?.totalPages ?? 1;
+  const categoryCounts = catalog?.categoryCounts || {};
+
+  return (
+    <div className="space-y-10 pb-16">
+      {/* ── MUSEUM HERO ────────────────────────────────────────────────── */}
+      <section className="pt-2 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="lg:col-span-8 space-y-4 min-w-0">
+          <div className="eyebrow">
+            <Dna className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <span>Interactive Natural History Atlas</span>
+          </div>
+
+          <h1 className="text-3xl sm:text-5xl font-display font-bold text-slate-900 dark:text-white tracking-tight leading-[1.08]">
+            Species Explorer — Discover Life on Earth
+          </h1>
+
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+            Inspect Earth’s biological diversity across 11 taxonomic groups—from microscopic tardigrades and cyanobacteria to blue whales, giant redwoods, and hunting falcons. Every dossier separates measured sensory biology from unstudied traits and connects directly to live GBIF and iNaturalist global records.
+          </p>
+
+          {/* Quick Shelf Shortcuts */}
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            {[
+              { tag: 'All', label: 'Full Curated Catalog' },
+              { tag: 'featured', label: 'Featured Flagships' },
+              { tag: 'endangered', label: 'Imperiled Species' },
+              { tag: 'fascinating', label: 'Extraordinary Senses' },
+              { tag: 'rare', label: 'Rare & Endemic' },
+            ].map((pill) => {
+              const active = collectionTag === pill.tag;
+              return (
+                <button
+                  key={pill.tag}
+                  type="button"
+                  onClick={() => {
+                    setCollectionTag(pill.tag);
+                    setPage(1);
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                    active
+                      ? 'bg-emerald-600 text-white border-emerald-600 font-semibold'
+                      : 'bg-white dark:bg-slate-900/70 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-emerald-500/40'
+                  }`}
+                >
+                  {pill.label}
+                </button>
+              );
+            })}
+
+            <Link
+              to="/evolution"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-sky-700 dark:text-sky-300 bg-sky-500/10 border border-sky-500/25 hover:bg-sky-500/15 transition-colors"
+            >
+              <span>Evolution Context</span>
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+            </Link>
+          </div>
+        </div>
+
+        {/* Biodiversity Scope & Attribution Notice */}
+        <aside className="lg:col-span-4 rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-5 space-y-3">
+          <div className="flex items-center gap-2 text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400 uppercase">
+            <ShieldCheck className="w-4 h-4" strokeWidth={1.75} />
+            <span>Scientific Transparency</span>
+          </div>
+          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Earth hosts an estimated <strong className="text-slate-900 dark:text-white">~8.7 million</strong> eukaryotic species plus vast microbial diversity. This curated atlas features detailed scientific dossiers alongside live queries into millions of community & museum records.
+          </p>
+          <div className="grid grid-cols-2 gap-2 pt-1 text-center font-mono">
+            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <span className="text-base font-bold text-sky-700 dark:text-sky-300 block">11 Groups</span>
+              <span className="text-[10px] text-slate-500">Taxonomic Coverage</span>
+            </div>
+            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <span className="text-base font-bold text-emerald-700 dark:text-emerald-300 block">GBIF + iNat</span>
+              <span className="text-[10px] text-slate-500">Live Global Links</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      {/* ── RANDOM SPECIES SPOTLIGHT BANNER (WHEN TRIGGERED) ────────────── */}
+      {spotlight && (
+        <section className="rounded-2xl bg-white dark:bg-slate-900 border border-amber-500/40 p-5 sm:p-6 shadow-md">
+          <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center gap-2 text-xs font-mono font-semibold text-amber-700 dark:text-amber-300 uppercase">
+              <Shuffle className="w-4 h-4" strokeWidth={1.75} />
+              <span>Random Species Discovery</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleRandomSpecies}
+                className="text-xs font-mono font-semibold text-sky-600 dark:text-sky-400 hover:underline"
+              >
+                Next Random →
+              </button>
+              <button
+                type="button"
+                onClick={() => setSpotlight(null)}
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                aria-label="Dismiss random species spotlight"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            {spotlight.media[0] && (
+              <div className="md:col-span-4 h-44 rounded-xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <img
+                  src={spotlight.media[0].thumbnailUrl || spotlight.media[0].url}
+                  alt={spotlight.commonName}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
+            <div className="md:col-span-8 space-y-2.5 min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-mono text-sky-700 dark:text-sky-300 font-semibold">
+                  {spotlight.category}
+                </span>
+                <span
+                  className={`px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${getConservationBadgeStyle(
+                    spotlight.conservation.code,
+                  )}`}
+                >
+                  {spotlight.conservation.code} · {spotlight.conservation.status}
+                </span>
+              </div>
+              <h2 className="text-2xl font-display font-bold text-slate-900 dark:text-white">
+                {spotlight.commonName}{' '}
+                <span className="text-base font-mono italic font-normal text-slate-500 dark:text-slate-400">
+                  ({spotlight.scientificName})
+                </span>
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{spotlight.shortFact}</p>
+              <button
+                type="button"
+                onClick={() => navigate(`/species/${spotlight.slug}`)}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-sky-600 hover:bg-sky-500 transition-colors"
+              >
+                <span>Open Full Species Dossier</span>
+                <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── SEARCH & MULTI-FACET FILTERS ────────────────────────────────── */}
+      <SpeciesFilters
+        query={query}
+        onQueryChange={setQuery}
+        category={category}
+        onCategoryChange={(v) => {
+          setCategory(v);
+          setPage(1);
+        }}
+        habitat={habitat}
+        onHabitatChange={(v) => {
+          setHabitat(v);
+          setPage(1);
+        }}
+        continent={continent}
+        onContinentChange={(v) => {
+          setContinent(v);
+          setPage(1);
+        }}
+        conservationStatus={conservationStatus}
+        onConservationStatusChange={(v) => {
+          setConservationStatus(v);
+          setPage(1);
+        }}
+        collectionTag={collectionTag}
+        onCollectionTagChange={(v) => {
+          setCollectionTag(v);
+          setPage(1);
+        }}
+        sort={sort}
+        onSortChange={(v) => {
+          setSort(v);
+          setPage(1);
+        }}
+        categoryCounts={categoryCounts}
+        totalShown={total}
+        onReset={handleReset}
+        onRandomSpecies={handleRandomSpecies}
+        randomLoading={randomLoading}
+      />
+
+      {/* ── SPECIES GRID STATES (LOADING / ERROR / EMPTY / RESULTS) ─────── */}
+      {loading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {Array.from({ length: 6 }).map((_, idx) => (
+            <div
+              key={idx}
+              className="h-96 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 animate-pulse"
+            />
+          ))}
+        </div>
+      ) : loadError ? (
+        <div className="rounded-2xl bg-white dark:bg-slate-900/75 border border-rose-500/30 p-8 text-center space-y-3">
+          <AlertCircle className="w-7 h-7 text-rose-500 mx-auto" />
+          <p className="text-sm font-semibold text-slate-900 dark:text-white">{loadError}</p>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-sky-600"
+          >
+            Retry Catalog Load
+          </button>
+        </div>
+      ) : items.length === 0 ? (
+        <div className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
+          <Globe className="w-8 h-8 text-sky-500 mx-auto" />
+          <h2 className="font-display font-bold text-lg text-slate-900 dark:text-white">
+            No curated species matched those filters
+          </h2>
+          <p className="text-xs text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+            Try clearing a filter below or query the live GBIF & iNaturalist registry directly for any species on Earth.
+          </p>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-sky-600 hover:bg-sky-500"
+          >
+            Reset Curated Filters
+          </button>
+        </div>
+      ) : (
+        <section className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {items.map((species) => (
+              <SpeciesCard key={species.slug} species={species} />
+            ))}
+          </div>
+
+          {/* Pagination Controls */}
+          {totalPages > 1 && (
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                Showing page {page} of {totalPages} ({total} curated species)
+              </span>
+
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  disabled={page <= 1}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 disabled:opacity-40 hover:border-sky-500/40"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                  <span>Prev</span>
+                </button>
+
+                {Array.from({ length: totalPages }).map((_, idx) => {
+                  const n = idx + 1;
+                  return (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => setPage(n)}
+                      className={`w-8 h-8 rounded-lg text-xs font-mono font-semibold border transition-colors ${
+                        page === n
+                          ? 'bg-sky-600 text-white border-sky-600'
+                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-500/40'
+                      }`}
+                    >
+                      {n}
+                    </button>
+                  );
+                })}
+
+                <button
+                  type="button"
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  disabled={page >= totalPages}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 disabled:opacity-40 hover:border-sky-500/40"
+                >
+                  <span>Next</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
+      <hr className="section-divider" />
+
+      {/* ── LIVE GLOBAL BIODIVERSITY REGISTRY (GBIF + iNATURALIST PROXY) ──── */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-5">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400 uppercase">
+              <Database className="w-4 h-4" strokeWidth={1.75} />
+              <span>Live External Biodiversity Lookup</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white">
+              Search Any Species Globally (iNaturalist & GBIF)
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
+              Looking for an organism outside the curated catalog? Query live iNaturalist taxa and the Global Biodiversity Information Facility backbone via our cached server proxy.
+            </p>
+          </div>
+        </div>
+
+        <form onSubmit={handleLiveSearchSubmit} className="flex flex-col sm:flex-row gap-2.5 max-w-2xl">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-emerald-600 dark:text-emerald-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={liveQuery}
+              onChange={(e) => setLiveQuery(e.target.value)}
+              placeholder="Enter any species (e.g. Snow Leopard, Platypus, Venus' Flower Basket, Ginkgo)…"
+              aria-label="Search live GBIF and iNaturalist taxa"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white outline-none focus:border-emerald-500"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={liveLoading || liveQuery.trim().length < 2}
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors disabled:opacity-50"
+          >
+            {liveLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Globe className="w-3.5 h-3.5" />}
+            <span>Query Global Registries</span>
+          </button>
+        </form>
+
+        {liveDegraded && (
+          <p className="text-xs font-mono text-amber-700 dark:text-amber-300">
+            One upstream registry timed out or rate-limited; showing available verified records cleanly.
+          </p>
+        )}
+
+        {liveError && (
+          <p className="text-xs font-mono text-rose-600 dark:text-rose-400">{liveError}</p>
+        )}
+
+        {!liveLoading && liveSearchedTerm && !liveError && liveResults.length === 0 && (
+          <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
+            No live biodiversity matches returned for “{liveSearchedTerm}”.
+          </p>
+        )}
+
+        {liveResults.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+            {liveResults.map((item) => (
+              <div
+                key={`${item.source}-${item.taxonId}`}
+                className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-3"
+              >
+                <div className="flex items-start gap-3">
+                  {item.imageUrl ? (
+                    <img
+                      src={item.imageUrl}
+                      alt={item.commonName}
+                      loading="lazy"
+                      className="w-16 h-16 rounded-lg object-cover bg-slate-900 shrink-0"
+                    />
+                  ) : (
+                    <div className="w-16 h-16 rounded-lg bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-500 shrink-0">
+                      <Globe className="w-5 h-5" />
+                    </div>
+                  )}
+
+                  <div className="min-w-0 space-y-0.5">
+                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                      {item.source} · {item.rank}
+                    </span>
+                    <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white truncate pt-0.5">
+                      {item.commonName}
+                    </h3>
+                    <p className="text-[11px] font-mono italic text-slate-500 dark:text-slate-400 truncate">
+                      {item.scientificName}
+                    </p>
+                    <p className="text-[10px] text-slate-500 truncate">{item.taxonomySummary}</p>
+                  </div>
+                </div>
+
+                {item.attribution && (
+                  <p className="text-[10px] font-mono text-slate-500 truncate">
+                    Credit: {item.attribution} {item.license ? `(${item.license.toUpperCase()})` : ''}
+                  </p>
+                )}
+
+                <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px] font-mono">
+                  {item.matchedCuratedSlug ? (
+                    <Link
+                      to={`/species/${item.matchedCuratedSlug}`}
+                      className="text-sky-600 dark:text-sky-400 font-semibold hover:underline"
+                    >
+                      Open Curated Dossier →
+                    </Link>
+                  ) : (
+                    <span className="text-slate-400">
+                      {typeof item.observationsCount === 'number'
+                        ? `${item.observationsCount.toLocaleString()} obs.`
+                        : 'Global Taxon'}
+                    </span>
+                  )}
+
+                  <a
+                    href={item.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1"
+                  >
+                    <span>Official Record</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
+};

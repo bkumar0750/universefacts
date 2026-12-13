@@ -1,5 +1,5 @@
 import React from 'react';
-import { Filter, Search } from 'lucide-react';
+import { Filter, Globe, Moon, Orbit, Rocket, Search, Sun, Telescope, Users } from 'lucide-react';
 
 interface Props {
   selectedAgency: string;
@@ -18,92 +18,100 @@ export const MissionCategories: React.FC<Props> = ({
   onCategoryChange,
   searchQuery,
   onSearchChange,
-  totalCount
+  totalCount,
 }) => {
   const AGENCIES = [
-    { id: 'ALL', label: 'ALL AGENCIES' },
-    { id: 'ISRO', label: '🇮🇳 ISRO' },
-    { id: 'NASA', label: '🇺🇸 NASA' },
-    { id: 'ESA', label: '🇪🇺 ESA' },
-    { id: 'JAXA', label: '🇯🇵 JAXA' },
-    { id: 'CSA', label: '🇨🇦 CSA' },
-    { id: 'INTERNATIONAL', label: '🌍 International' }
+    { id: 'ALL', label: 'All Agencies' },
+    { id: 'ISRO', label: 'ISRO' },
+    { id: 'NASA', label: 'NASA' },
+    { id: 'ESA', label: 'ESA' },
+    { id: 'JAXA', label: 'JAXA' },
+    { id: 'CSA', label: 'CSA' },
+    { id: 'INTERNATIONAL', label: 'Multi-Agency' },
   ];
 
   const CATEGORIES = [
-    { id: 'ALL', label: 'ALL CATEGORIES' },
-    { id: 'MOON', label: '🌙 Moon' },
-    { id: 'SUN', label: '☀️ Sun' },
-    { id: 'PLANETS', label: '🪐 Planets' },
-    { id: 'TELESCOPES', label: '🔭 Space Telescopes' },
-    { id: 'OUTER_SOLAR', label: '🌌 Outer Solar System' },
-    { id: 'HUMAN', label: '👨‍🚀 Human Spaceflight' },
-    { id: 'EARTH', label: '🌍 Earth Observation' }
+    { id: 'ALL', label: 'All Destinations', icon: Orbit },
+    { id: 'MOON', label: 'Lunar', icon: Moon },
+    { id: 'SUN', label: 'Solar', icon: Sun },
+    { id: 'PLANETS', label: 'Planetary', icon: Globe },
+    { id: 'TELESCOPE', label: 'Observatories', icon: Telescope },
+    { id: 'OUTER_SOLAR', label: 'Outer System', icon: Rocket },
+    { id: 'HUMAN', label: 'Crewed', icon: Users },
   ];
 
   return (
-    <div id="mission-categories-bar" className="glass-panel p-6 rounded-3xl border border-slate-200 dark:border-white/10 space-y-4 dark:bg-[#02071a] bg-white/90 shadow-xl font-mono text-xs">
-      
-      {/* Top Bar: Label & Search */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-3">
-        <div className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-bold uppercase tracking-wider">
-          <Filter className="w-4 h-4 text-cyan-500" />
-          <span>FILTER MISSION ATLAS ({totalCount} MISSIONS AVAILABLE)</span>
+    <div
+      id="mission-categories-bar"
+      className="rounded-2xl bg-white dark:bg-[#070d1b] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4 text-xs shadow-sm"
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-3.5">
+        <div className="flex items-center gap-2 text-sky-700 dark:text-sky-400 font-mono font-semibold">
+          <Filter className="w-4 h-4" strokeWidth={1.75} />
+          <span>Mission Directory Filters ({totalCount} shown)</span>
         </div>
 
-        {/* Search Input */}
         <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" strokeWidth={1.75} />
           <input
             type="text"
-            placeholder="Search missions, targets, rockets..."
+            placeholder="Search missions, targets, rockets…"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 text-xs font-mono"
+            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 text-xs"
           />
         </div>
       </div>
 
-      {/* Filter Ribbon: Agencies */}
-      <div className="space-y-2">
-        <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold block">SPACE AGENCIES</span>
-        <div className="flex flex-wrap gap-1.5">
-          {AGENCIES.map((agency) => (
-            <button
-              key={agency.id}
-              onClick={() => onAgencyChange(agency.id)}
-              className={`px-3 py-1.5 rounded-xl border transition-all cursor-pointer ${
-                selectedAgency === agency.id
-                  ? 'bg-cyan-500/20 text-cyan-900 dark:text-cyan-200 border-cyan-500/50 font-bold scale-105 shadow-sm'
-                  : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-400 border-slate-200 dark:border-white/5 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              {agency.label}
-            </button>
-          ))}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="space-y-2">
+          <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase font-semibold block">
+            Space Agency
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {AGENCIES.map((agency) => (
+              <button
+                key={agency.id}
+                type="button"
+                onClick={() => onAgencyChange(agency.id)}
+                className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors ${
+                  selectedAgency === agency.id
+                    ? 'bg-sky-600 text-white border-sky-600 font-semibold'
+                    : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-sky-500/40'
+                }`}
+              >
+                {agency.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase font-semibold block">
+            Destination & Class
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {CATEGORIES.map((cat) => {
+              const Icon = cat.icon;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => onCategoryChange(cat.id)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors ${
+                    selectedCategory === cat.id
+                      ? 'bg-sky-600 text-white border-sky-600 font-semibold'
+                      : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-sky-500/40'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  <span>{cat.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
-
-      {/* Filter Ribbon: Destinations / Categories */}
-      <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-white/5">
-        <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold block">MISSION DESTINATION / TYPE</span>
-        <div className="flex flex-wrap gap-1.5">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => onCategoryChange(cat.id)}
-              className={`px-3 py-1.5 rounded-xl border transition-all cursor-pointer ${
-                selectedCategory === cat.id
-                  ? 'bg-purple-500/20 text-purple-900 dark:text-purple-200 border-purple-500/50 font-bold scale-105 shadow-sm'
-                  : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-400 border-slate-200 dark:border-white/5 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
     </div>
   );
 };

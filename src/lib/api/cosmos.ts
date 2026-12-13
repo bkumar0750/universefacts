@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { planetsData } from '../../data/planetsData';
+import { getPublicPlanet } from './publicApi';
 import { searchNASAImages, getNASA3DModelUrl } from '../nasaApi';
 import type { ScientificSource } from '../../types';
 
@@ -51,8 +51,8 @@ export async function getCosmosObject(
     return OBJECT_CACHE.get(cacheKey)!;
   }
 
-  // 1. Find planet/object baseline data
-  const planet = planetsData.find((p) => p.id.toLowerCase() === id.toLowerCase());
+  // 1. Find planet/object baseline data from backend (with static fallback)
+  const planet = category === 'planet' ? await getPublicPlanet(id) : null;
 
   const name = planet ? planet.name : id.charAt(0).toUpperCase() + id.slice(1);
   const subtitle = planet ? planet.subtitle : `Astronomical ${category}`;
@@ -162,12 +162,15 @@ export function useCosmosObject(category: 'planet' | 'star' | 'galaxy' | 'nebula
 
   useEffect(() => {
     let mounted = true;
-    setLoading(true);
-    setError(null);
 
-    getCosmosObject(category, id)
+    Promise.resolve().then(() => {
+      if (!mounted) return;
+      setLoading(true);
+      setError(null);
+      return getCosmosObject(category, id);
+    })
       .then((res) => {
-        if (mounted) {
+        if (mounted && res) {
           setData(res);
           setLoading(false);
         }

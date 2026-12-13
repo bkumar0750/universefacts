@@ -1,44 +1,61 @@
-# React + TypeScript + Vite
+# UniverseFacts — Interactive Cosmic Atlas & CMS Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+UniverseFacts is a full-stack astronomy education platform featuring an interactive public cosmic atlas and a separate, security-hardened administrator CMS dashboard.
 
-Currently, two official plugins are available:
+## Architecture
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Frontend**: React 19, TypeScript, Tailwind CSS, React Router v7, Three.js (`@react-three/fiber` / `@react-three/drei`), route-level code splitting via `React.lazy`.
+- **Backend**: Express 5 + TypeScript (`server/`), SQLite persistence (`sql.js`) with atomic disk writes and transactions, `helmet` CSP & security headers, `bcryptjs` password hashing, HttpOnly cookie sessions + `X-CSRF-Token` validation, sliding-window rate limiting, and magic-byte verified media uploads.
+- **NASA / Caltech Proxies**: Server-side proxies (`/api/nasa/apod`, `/api/nasa/neo`, `/api/nasa/images`, `/api/nasa/epic`, `/api/exoplanets`) with SQLite response caching (`external_api_cache`), 10s timeouts, and offline fallback baselines.
 
-## React Compiler
+## Environment Variables
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Copy `.env.example` to `.env` and configure private secrets before booting the server:
 
-## Expanding the Oxlint configuration
+```env
+PORT=3001
+NODE_ENV=development
+DATABASE_PATH=./data/universefacts.db
+UPLOAD_DIR=./uploads
+ALLOWED_ORIGINS=http://localhost:5173,http://localhost:3001
+TRUST_PROXY=false
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+# Server-side NASA Open API key (https://api.nasa.gov/)
+NASA_API_KEY=your_nasa_api_key
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+# Initial Admin Provisioning (only used when no admin exists yet)
+ADMIN_USERNAME=universefactcontrol
+ADMIN_EMAIL=imbhuvi@gmail.com
+ADMIN_INITIAL_PASSWORD=your_strong_private_password
+
+# Cryptographic secret (32+ random characters)
+SESSION_SECRET=your_long_random_hex_secret
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+> **Security note**: Never commit `.env` or expose `ADMIN_INITIAL_PASSWORD`, `SESSION_SECRET`, or `NASA_API_KEY` in frontend code.
 
-## Vercel Web Analytics
+## Local Development
 
-The app uses `@vercel/analytics` with React Router route tracking. Vercel's SPA rewrite also serves the app entry point for direct links to client-side routes. After deploying to Vercel, open the UniverseFacts project, select **Analytics**, and choose **Enable** for the **Production** environment. Deploy again if prompted. The dashboard provides visitors, page views, top pages and referrers, and visitor breakdowns; use its date-range selector to compare periods.
+```bash
+npm install
+npm run dev
+```
 
-Custom events record search submissions without query text, search result categories, navigation categories, contact form submission, space-content interactions, and external or social-link hostnames. No email addresses, names, message contents, or full external URLs are sent. The current site has no newsletter, bookmarks/favorites, share buttons, or download flow to track.
+- Public frontend: `http://localhost:5173/`
+- Backend API: `http://localhost:3001/api/health`
+- Separate Admin Portal: `http://localhost:5173/admin/login`
 
-See the [Vercel Web Analytics documentation](https://vercel.com/docs/analytics) for dashboard and data-export details.
+## Testing & Verification
 
+```bash
+npm run lint
+npm test
+npm run build
+```
 
+## Production Deployment
 
- 
+1. Set `NODE_ENV=production`, `TRUST_PROXY=true` (if behind Nginx/Render/Cloudflare/Railway), `ALLOWED_ORIGINS`, `SESSION_SECRET`, `NASA_API_KEY`, and `ADMIN_INITIAL_PASSWORD` in your hosting environment.
+2. Run `npm run build` to build both `dist/` (frontend) and `dist-server/index.mjs` (backend).
+3. Start the production server with `npm start` (serves both the `/api` & `/uploads` backend and the compiled `dist/` SPA from a single HTTPS origin).
+4. Persist `./data` and `./uploads` on a mounted volume so SQLite records and uploaded media survive container restarts.

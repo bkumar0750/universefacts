@@ -1,6 +1,8 @@
-import React, { useState, useMemo } from 'react';
-import { Sparkles, X, ExternalLink, ChevronLeft, ChevronRight, Copy, Check, Shuffle } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { BookOpen, Check, ChevronLeft, ChevronRight, Copy, ExternalLink, Shuffle, X } from 'lucide-react';
 import { randomFacts } from '../data/randomFacts';
+import { getPublicFacts, getRandomPublicFact, type PublicFact } from '../lib/api/publicApi';
 
 interface RandomFactDrawerProps {
   isOpen: boolean;
@@ -8,42 +10,89 @@ interface RandomFactDrawerProps {
 }
 
 export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onClose }) => {
+  const [facts, setFacts] = useState<PublicFact[]>(randomFacts);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [copied, setCopied] = useState(false);
+  const seenIdsRef = useRef<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (!isOpen) return;
+    getPublicFacts('All')
+      .then((list) => {
+        if (list.length > 0) setFacts(list);
+      })
+      .catch(() => {});
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
 
   const categories = useMemo(() => {
-    const cats = Array.from(new Set(randomFacts.map((f) => f.category)));
+    const cats = Array.from(new Set(facts.map((f) => f.category)));
     return ['All', ...cats.sort()];
-  }, []);
+  }, [facts]);
 
   const filteredFacts = useMemo(() => {
-    if (selectedCategory === 'All') return randomFacts;
-    return randomFacts.filter((f) => f.category === selectedCategory);
-  }, [selectedCategory]);
+    if (selectedCategory === 'All') return facts;
+    return facts.filter((f) => f.category === selectedCategory);
+  }, [facts, selectedCategory]);
 
   if (!isOpen) return null;
 
-  // Clamp current index if filtered array changes length
-  const safeIndex = currentIndex % filteredFacts.length;
+  const safeIndex = filteredFacts.length > 0 ? currentIndex % filteredFacts.length : 0;
   const currentFact = filteredFacts[safeIndex] || filteredFacts[0];
 
   const handleNext = () => {
+    if (filteredFacts.length === 0) return;
     setCurrentIndex((prev) => (prev + 1) % filteredFacts.length);
   };
 
   const handlePrev = () => {
+    if (filteredFacts.length === 0) return;
     setCurrentIndex((prev) => (prev - 1 + filteredFacts.length) % filteredFacts.length);
   };
 
-  const handleRandomize = () => {
-    const randomIndex = Math.floor(Math.random() * filteredFacts.length);
-    setCurrentIndex(randomIndex);
+  const handleRandomize = async () => {
+    if (filteredFacts.length <= 1) return;
+    if (currentFact) seenIdsRef.current.add(currentFact.id);
+
+    const unseen = filteredFacts.filter((f) => !seenIdsRef.current.has(f.id));
+    if (unseen.length === 0) {
+      seenIdsRef.current.clear();
+      if (currentFact) seenIdsRef.current.add(currentFact.id);
+    }
+
+    try {
+      const picked = await getRandomPublicFact(selectedCategory, Array.from(seenIdsRef.current));
+      const idx = filteredFacts.findIndex((f) => f.id === picked.id);
+      if (idx >= 0) {
+        seenIdsRef.current.add(picked.id);
+        setCurrentIndex(idx);
+        return;
+      }
+    } catch {
+      // fall through to local pick
+    }
+
+    const pool = filteredFacts.filter((f) => !seenIdsRef.current.has(f.id));
+    const candidates = pool.length > 0 ? pool : filteredFacts.filter((f) => f.id !== currentFact?.id);
+    const chosen = candidates[Math.floor(Math.random() * candidates.length)] || filteredFacts[0];
+    seenIdsRef.current.add(chosen.id);
+    const idx = filteredFacts.findIndex((f) => f.id === chosen.id);
+    setCurrentIndex(idx >= 0 ? idx : 0);
   };
 
   const handleCategoryChange = (cat: string) => {
     setSelectedCategory(cat);
     setCurrentIndex(0);
+    seenIdsRef.current.clear();
   };
 
   const handleCopy = () => {
@@ -55,17 +104,13 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
-      <div className="w-full max-w-xl glass-panel bg-white/95 dark:bg-[#07090f]/95 rounded-2xl border border-amber-500/30 p-6 shadow-2xl relative space-y-5">
-        
-        {/* Glow accent */}
-        <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-24 bg-amber-500/20 blur-3xl pointer-events-none" />
-
-        {/* Header Bar */}
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-4">
-          <div className="flex items-center gap-2">
-            <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-500">
-              <Sparkles className="w-5 h-5" />
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in" role="dialog" aria-modal="true" aria-label="Random Astronomy Fact Explorer">
+      <div className="w-full max-w-xl bg-white dark:bg-[#080e1d] rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-2xl relative space-y-5">
+        {/* Header */}
+        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-600 dark:text-amber-400">
+              <BookOpen className="w-5 h-5" strokeWidth={1.75} />
             </div>
             <div>
               <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
@@ -80,12 +125,13 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
           <button
             onClick={onClose}
             className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
+            aria-label="Close random fact drawer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Category Pills Slider */}
+        {/* Category Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs font-mono">
           {categories.map((cat) => (
             <button
@@ -102,10 +148,9 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
           ))}
         </div>
 
-        {/* Fact Card Container */}
-        {currentFact && (
+        {/* Fact Card */}
+        {currentFact ? (
           <div className="glass-card rounded-xl p-5 border border-amber-500/20 bg-amber-500/5 relative space-y-4">
-            
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold border border-amber-500/30">
                 {currentFact.category}
@@ -119,7 +164,6 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
               "{currentFact.fact}"
             </blockquote>
 
-            {/* Source & Copy row */}
             <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/10 text-xs font-mono">
               <div className="flex items-center gap-2">
                 <span className="text-slate-500 dark:text-slate-400">Source:</span>
@@ -144,15 +188,18 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
               </button>
             </div>
           </div>
+        ) : (
+          <p className="text-center text-xs text-slate-500 py-8">No published facts found in this category.</p>
         )}
 
-        {/* Action Controls Footer */}
+        {/* Controls */}
         <div className="flex items-center justify-between pt-2">
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrev}
               className="p-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/20 transition-all"
               title="Previous Fact"
+              aria-label="Previous fact"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -160,9 +207,17 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
               onClick={handleNext}
               className="p-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/20 transition-all"
               title="Next Fact"
+              aria-label="Next fact"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
+            <Link
+              to="/facts"
+              onClick={onClose}
+              className="text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline ml-2"
+            >
+              All Facts →
+            </Link>
           </div>
 
           <button
@@ -173,9 +228,7 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
             <span>Random Fact</span>
           </button>
         </div>
-
       </div>
     </div>
   );
 };
-

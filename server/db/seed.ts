@@ -1,0 +1,554 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import bcrypt from 'bcryptjs';
+import dotenv from 'dotenv';
+import { config } from '../config.js';
+import { execute, queryOne, syncDatabaseFromDiskIfNewer, transaction } from './database.js';
+import { randomFacts } from '../../src/data/randomFacts.js';
+import { planetsData } from '../../src/data/planetsData.js';
+import { galaxiesData } from '../../src/data/galaxiesData.js';
+import { starsData } from '../../src/data/starsData.js';
+import { EXTENDED_MISSIONS_DATA } from '../../src/data/missionsData.js';
+import { speciesData } from '../../src/data/speciesData.js';
+import { EVOLUTION_EPOCHS_DATA } from '../../src/data/evolutionData.js';
+import { moonsData } from '../../src/data/moonsData.js';
+import { nebulaeData } from '../../src/data/nebulaeData.js';
+import { blackHolesData } from '../../src/data/blackHolesData.js';
+import { timelineData } from '../../src/data/timelineData.js';
+
+function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || crypto.randomUUID().slice(0, 8);
+}
+
+export async function provisionInitialAdmin(): Promise<{ provisioned: boolean; message: string }> {
+  const existing = queryOne<{ id: string }>(
+    'SELECT id FROM admins WHERE username = ? OR email = ?',
+    [config.adminUsername, config.adminEmail],
+  );
+
+  if (existing) {
+    return { provisioned: false, message: 'Administrator account already provisioned.' };
+  }
+
+  const anyAdmin = queryOne<{ id: string }>('SELECT id FROM admins LIMIT 1');
+  if (anyAdmin) {
+    return { provisioned: false, message: 'Administrator account already exists.' };
+  }
+
+  const initialPassword = config.adminInitialPassword;
+  if (!initialPassword || initialPassword.startsWith('CHANGE_ME') || initialPassword.length < 10) {
+    const msg =
+      '[ADMIN PROVISIONING] No admin account exists yet. Set a strong ADMIN_INITIAL_PASSWORD (>= 10 chars) in your private environment variables and restart to provision the initial administrator.';
+    console.warn(msg);
+    return { provisioned: false, message: msg };
+  }
+
+  const now = new Date().toISOString();
+  const passwordHash = await bcrypt.hash(initialPassword, 12);
+
+  execute(
+    `INSERT INTO admins (id, username, email, display_name, role, password_hash, is_active, created_at, updated_at)
+     VALUES (?, ?, ?, ?, 'admin', ?, 1, ?, ?)`,
+    [
+      crypto.randomUUID(),
+      config.adminUsername,
+      config.adminEmail,
+      'UniverseFacts Control',
+      passwordHash,
+      now,
+      now,
+    ],
+  );
+
+  execute(
+    `INSERT INTO audit_logs (id, admin_id, admin_username, action, entity_type, entity_id, summary, ip_address, created_at)
+     VALUES (?, NULL, ?, 'PROVISION_ADMIN', 'admin', ?, ?, 'system', ?)`,
+    [
+      crypto.randomUUID(),
+      config.adminUsername,
+      config.adminUsername,
+      `Initial administrator account (${config.adminUsername}) provisioned from environment`,
+      now,
+    ],
+  );
+
+  console.info(`[ADMIN PROVISIONING] Initial administrator '${config.adminUsername}' provisioned successfully.`);
+  return { provisioned: true, message: 'Initial administrator provisioned.' };
+}
+
+export async function ensureAdminProvisionedFromEnv(): Promise<void> {
+  syncDatabaseFromDiskIfNewer();
+  const adminCount = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM admins')?.cnt ?? 0;
+  if (adminCount > 0 || config.nodeEnv === 'test') {
+    return;
+  }
+
+  const envPath = path.resolve(process.cwd(), '.env');
+  if (fs.existsSync(envPath)) {
+    try {
+      const parsed = dotenv.parse(fs.readFileSync(envPath, 'utf8'));
+      if (parsed.ADMIN_USERNAME?.trim()) {
+        config.adminUsername = parsed.ADMIN_USERNAME.trim().toLowerCase();
+      }
+      if (parsed.ADMIN_EMAIL?.trim()) {
+        config.adminEmail = parsed.ADMIN_EMAIL.trim().toLowerCase();
+      }
+      if (parsed.ADMIN_INITIAL_PASSWORD) {
+        config.adminInitialPassword = parsed.ADMIN_INITIAL_PASSWORD;
+      }
+    } catch {
+      // ignore .env parse failures during runtime refresh
+    }
+  }
+
+  await provisionInitialAdmin();
+}
+
+export async function seedDatabase(): Promise<void> {
+  await provisionInitialAdmin();
+
+  const now = new Date().toISOString();
+
+  transaction(() => {
+    // 1. Categories
+    const catCount = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM categories');
+    if (!catCount || catCount.cnt === 0) {
+      const defaultCategories = [
+        { name: 'Planets', entity_type: 'fact', color: '#06b6d4', description: 'Planetary science & solar system worlds' },
+        { name: 'Stars', entity_type: 'fact', color: '#f59e0b', description: 'Stellar astrophysics & evolution' },
+        { name: 'Galaxies', entity_type: 'fact', color: '#8b5cf6', description: 'Extragalactic astronomy & Milky Way' },
+        { name: 'ISRO & Missions', entity_type: 'mission', color: '#10b981', description: 'ISRO, NASA, ESA & JAXA spacecraft missions' },
+        { name: 'Earth & Moon', entity_type: 'fact', color: '#3b82f6', description: 'Earth system science & lunar exploration' },
+        { name: 'Universe', entity_type: 'fact', color: '#ec4899', description: 'Cosmology, Big Bang & dark universe' },
+        { name: 'Exoplanets & Giants', entity_type: 'fact', color: '#14b8a6', description: 'Worlds beyond our Solar System' },
+        { name: 'Black Holes', entity_type: 'fact', color: '#f43f5e', description: 'Relativistic singularities & EHT' },
+      ];
+
+      for (const cat of defaultCategories) {
+        execute(
+          `INSERT OR IGNORE INTO categories (id, slug, name, entity_type, description, color, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+          [crypto.randomUUID(), slugify(cat.name), cat.name, cat.entity_type, cat.description, cat.color, now, now],
+        );
+      }
+    }
+
+    // 2. Astronomy Facts
+    const factsCount = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM facts');
+    if (!factsCount || factsCount.cnt === 0) {
+      randomFacts.forEach((item, index) => {
+        execute(
+          `INSERT OR IGNORE INTO facts (id, slug, fact, category, source_name, source_url, article_title, status, featured, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, 'published', ?, ?, ?)`,
+          [
+            item.id || crypto.randomUUID(),
+            slugify(item.id || `fact-${index + 1}`),
+            item.fact,
+            item.category,
+            item.source.name,
+            item.source.url,
+            item.source.articleTitle || null,
+            index < 6 ? 1 : 0,
+            now,
+            now,
+          ],
+        );
+      });
+    }
+
+    // 3. Planets
+    const planetsCount = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM planets');
+    if (!planetsCount || planetsCount.cnt === 0) {
+      for (const p of planetsData) {
+        execute(
+          `INSERT OR IGNORE INTO planets (
+            id, slug, name, type, subtitle, summary, image, hero_image,
+            physical_json, orbit_json, atmosphere_json, surface_json,
+            composition_layers_json, moon_count, moons_json, notable_missions_json,
+            verified_facts_json, sources_json, status, last_updated, created_at, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?, ?)`,
+          [
+            p.id,
+            p.id,
+            p.name,
+            p.type,
+            p.subtitle,
+            p.summary,
+            p.image,
+            p.heroImage || p.image,
+            JSON.stringify(p.physical),
+            JSON.stringify(p.orbit),
+            JSON.stringify(p.atmosphere),
+            JSON.stringify(p.surface),
+            JSON.stringify(p.compositionLayers || []),
+            p.moonCount,
+            JSON.stringify(p.moons || []),
+            JSON.stringify(p.notableMissions || []),
+            JSON.stringify(p.verifiedFacts || []),
+            JSON.stringify(p.sources || []),
+            p.lastUpdated || now.slice(0, 10),
+            now,
+            now,
+          ],
+        );
+      }
+    }
+
+    // 4. Galaxies
+    const galaxiesCount = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM galaxies');
+    if (!galaxiesCount || galaxiesCount.cnt === 0) {
+      for (const g of galaxiesData) {
+        execute(
+          `INSERT OR IGNORE INTO galaxies (
+            id, slug, name, type, distance, diameter, star_count_estimate,
+            description, notable_features_json, image, sources_json, constellation,
+            central_black_hole, status, created_at, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)`,
+          [
+            g.id,
+            g.id,
+            g.name,
+            g.type,
+            g.distance,
+            g.diameter,
+            g.starCountEstimate,
+            g.description,
+            JSON.stringify(g.notableFeatures || []),
+            g.image,
+            JSON.stringify(g.sources || []),
+            g.id === 'milky-way' ? 'Sagittarius' : g.id === 'andromeda' ? 'Andromeda' : 'Deep Sky',
+            g.id === 'milky-way' ? 'Sagittarius A* (4.15M M☉)' : g.id === 'sombrero' ? '1 Billion M☉ SMBH' : null,
+            now,
+            now,
+          ],
+        );
+      }
+    }
+
+    // 5. Stars
+    const starsCount = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM stars');
+    if (!starsCount || starsCount.cnt === 0) {
+      for (const s of starsData) {
+        execute(
+          `INSERT OR IGNORE INTO stars (
+            id, slug, name, type, constellation, distance_from_earth,
+            mass, radius, temperature, luminosity, description, evolution_stage,
+            image, sources_json, status, created_at, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)`,
+          [
+            s.id,
+            s.id,
+            s.name,
+            s.type,
+            s.constellation,
+            s.distanceFromEarth,
+            s.mass,
+            s.radius,
+            s.temperature,
+            s.luminosity,
+            s.description,
+            s.evolutionStage,
+            s.image,
+            JSON.stringify(s.sources || []),
+            now,
+            now,
+          ],
+        );
+      }
+    }
+
+    // 6. Missions
+    const missionsCount = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM missions');
+    if (!missionsCount || missionsCount.cnt === 0) {
+      for (const m of EXTENDED_MISSIONS_DATA) {
+        execute(
+          `INSERT OR IGNORE INTO missions (
+            id, slug, name, agency, partner_agencies_json, launch_date,
+            destination, mission_status, mission_type, distance, duration,
+            rocket, description, major_discoveries_json, image, image_type,
+            image_credit, official_url, sources_json, dna_json, status,
+            last_verified, created_at, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?, ?)`,
+          [
+            m.id,
+            m.id,
+            m.name,
+            m.agency,
+            JSON.stringify(m.partnerAgencies || []),
+            m.launchDate,
+            m.destination,
+            m.status,
+            m.missionType,
+            m.distance,
+            m.duration,
+            m.rocket,
+            m.description,
+            JSON.stringify(m.majorDiscoveries || []),
+            m.image,
+            m.imageType,
+            m.imageCredit,
+            m.sourceUrl,
+            JSON.stringify([{ name: m.agency, url: m.sourceUrl }]),
+            JSON.stringify(m.dna),
+            m.lastVerified,
+            now,
+            now,
+          ],
+        );
+      }
+    }
+
+    // 7. Default Site Settings
+    const defaultSettings: Record<string, unknown> = {
+      siteName: 'UniverseFacts',
+      brandSubtitle: 'Interactive Cosmic Atlas',
+      heroHeadline: 'The Universe Is Infinite',
+      heroDescription:
+        'Explore worlds, stars, galaxies and the mysteries of existence through one interactive cosmic atlas — powered by real NASA, ESA, and ISRO data.',
+      contactEmail: 'imbhuvi91@gmail.com',
+      nasaApodEnabled: true,
+      nasaNeoEnabled: true,
+      exoplanetLiveEnabled: true,
+      announcementBanner: '',
+      analyticsEnabled: true,
+      evolutionInfographicUrl: '/images/diversity-of-life-evolution.jpg',
+    };
+
+    for (const [key, value] of Object.entries(defaultSettings)) {
+      execute(
+        `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
+         VALUES (?, ?, ?, 'system')`,
+        [key, JSON.stringify(value), now],
+      );
+    }
+
+    // 8. Register bundled evolution infographic in Media Library if file exists
+    const evoPublicPath = path.resolve(process.cwd(), 'public', 'images', 'diversity-of-life-evolution.jpg');
+    const evoUploadPath = path.resolve(config.uploadDir, 'diversity-of-life-evolution.jpg');
+    if (fs.existsSync(evoPublicPath)) {
+      if (!fs.existsSync(config.uploadDir)) {
+        fs.mkdirSync(config.uploadDir, { recursive: true });
+      }
+      if (!fs.existsSync(evoUploadPath)) {
+        fs.copyFileSync(evoPublicPath, evoUploadPath);
+      }
+      const evoStats = fs.statSync(evoUploadPath);
+      execute(
+        `INSERT OR IGNORE INTO media (
+          id, filename, original_name, mime_type, size_bytes, url,
+          alt_text, caption, credit, tags_json, uploaded_by, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'system', ?, ?)`,
+        [
+          'media-diversity-of-life-evolution',
+          'diversity-of-life-evolution.jpg',
+          'diversity-of-life-evolution.jpg',
+          'image/jpeg',
+          evoStats.size,
+          '/uploads/diversity-of-life-evolution.jpg',
+          'The Incredible Diversity of Life on Earth scale chart from quantum particles and DNA to whales, redwoods, Earth, and galaxies',
+          'Biological and cosmic scale spectrum (~8.7 million eukaryotic species estimate)',
+          'UniverseFacts Atlas',
+          JSON.stringify(['evolution', 'biodiversity', 'earth', 'scale']),
+          now,
+          now,
+        ],
+      );
+    }
+
+    // 9. Species Catalog
+    const speciesCount = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM species');
+    if (!speciesCount || speciesCount.cnt === 0) {
+      for (const s of speciesData) {
+        execute(
+          `INSERT OR IGNORE INTO species (
+            id, slug, common_name, scientific_name, alternative_names_json,
+            category, secondary_categories_json, tags_json, short_fact, description,
+            taxonomy_json, discovery_history, physical_json, senses_json,
+            special_abilities_json, habitat_json, diet_and_behavior_json,
+            conservation_json, amazing_facts_json, media_json, external_ids_json,
+            references_json, status, created_at, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)`,
+          [
+            s.slug,
+            s.slug,
+            s.commonName,
+            s.scientificName,
+            JSON.stringify(s.alternativeNames || []),
+            s.category,
+            JSON.stringify(s.secondaryCategories || []),
+            JSON.stringify(s.tags || []),
+            s.shortFact,
+            s.description,
+            JSON.stringify(s.taxonomy),
+            s.discoveryHistory,
+            JSON.stringify(s.physical),
+            JSON.stringify(s.senses),
+            JSON.stringify(s.specialAbilities),
+            JSON.stringify(s.habitat),
+            JSON.stringify(s.dietAndBehavior),
+            JSON.stringify(s.conservation),
+            JSON.stringify(s.amazingFacts || []),
+            JSON.stringify(s.media || []),
+            JSON.stringify(s.externalIds || {}),
+            JSON.stringify(s.references || []),
+            now,
+            now,
+          ],
+        );
+      }
+    }
+
+    // 10. Evolution Epochs
+    const evoCount = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM evolution_epochs');
+    if (!evoCount || evoCount.cnt === 0) {
+      for (let i = 0; i < EVOLUTION_EPOCHS_DATA.length; i++) {
+        const ep = EVOLUTION_EPOCHS_DATA[i];
+        execute(
+          `INSERT OR IGNORE INTO evolution_epochs (
+            id, slug, sort_order, era, time_ago, title, domain,
+            summary, milestone, key_evidence, atmosphere_state,
+            status, created_at, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)`,
+          [
+            ep.id,
+            ep.id,
+            ep.sortOrder ?? i + 1,
+            ep.era,
+            ep.timeAgo,
+            ep.title,
+            ep.domain,
+            ep.summary,
+            ep.milestone,
+            ep.keyEvidence,
+            ep.atmosphereState,
+            now,
+            now,
+          ],
+        );
+      }
+    }
+
+    // 11. Atlas Items (Moons, Nebulae, Black Holes, Timeline Events)
+    const atlasCount = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM atlas_items');
+    if (!atlasCount || atlasCount.cnt === 0) {
+      moonsData.forEach((m, idx) => {
+        execute(
+          `INSERT OR IGNORE INTO atlas_items (
+            id, slug, item_type, title, subtitle, category, description,
+            image, metadata_json, sources_json, sort_order, status, created_at, updated_at
+          ) VALUES (?, ?, 'moon', ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)`,
+          [
+            `moon-${m.id}`,
+            m.id,
+            m.name,
+            `Moon of ${m.parentPlanet}`,
+            m.parentPlanet,
+            m.description,
+            m.image,
+            JSON.stringify({
+              parentPlanet: m.parentPlanet,
+              diameter: m.diameter,
+              orbitalPeriod: m.orbitalPeriod,
+              distanceFromParent: m.distanceFromParent,
+              keyDiscovery: m.keyDiscovery,
+            }),
+            JSON.stringify(m.sources || []),
+            idx + 1,
+            now,
+            now,
+          ],
+        );
+      });
+
+      nebulaeData.forEach((n, idx) => {
+        execute(
+          `INSERT OR IGNORE INTO atlas_items (
+            id, slug, item_type, title, subtitle, category, description,
+            image, metadata_json, sources_json, sort_order, status, created_at, updated_at
+          ) VALUES (?, ?, 'nebula', ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)`,
+          [
+            `nebula-${n.id}`,
+            n.id,
+            n.name,
+            `${n.type} Nebula • ${n.constellation}`,
+            n.type,
+            n.description,
+            n.image,
+            JSON.stringify({
+              type: n.type,
+              constellation: n.constellation,
+              distance: n.distance,
+              size: n.size,
+            }),
+            JSON.stringify(n.sources || []),
+            idx + 1,
+            now,
+            now,
+          ],
+        );
+      });
+
+      blackHolesData.forEach((bh, idx) => {
+        execute(
+          `INSERT OR IGNORE INTO atlas_items (
+            id, slug, item_type, title, subtitle, category, description,
+            image, metadata_json, sources_json, sort_order, status, created_at, updated_at
+          ) VALUES (?, ?, 'black-hole', ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)`,
+          [
+            `bh-${bh.id}`,
+            bh.id,
+            bh.name,
+            `${bh.type} • ${bh.distanceFromEarth}`,
+            bh.type,
+            bh.description,
+            bh.image,
+            JSON.stringify({
+              type: bh.type,
+              mass: bh.mass,
+              location: bh.location,
+              distanceFromEarth: bh.distanceFromEarth,
+              eventHorizonRadius: bh.eventHorizonRadius,
+              isObserved: bh.isObserved,
+            }),
+            JSON.stringify(bh.sources || []),
+            idx + 1,
+            now,
+            now,
+          ],
+        );
+      });
+
+      timelineData.forEach((evt, idx) => {
+        execute(
+          `INSERT OR IGNORE INTO atlas_items (
+            id, slug, item_type, title, subtitle, category, description,
+            image, metadata_json, sources_json, sort_order, status, created_at, updated_at
+          ) VALUES (?, ?, 'timeline', ?, ?, ?, ?, '', ?, ?, ?, 'published', ?, ?)`,
+          [
+            `tl-${evt.id}`,
+            `tl-${evt.id}`,
+            evt.title,
+            evt.timeAgo,
+            evt.category,
+            evt.description,
+            JSON.stringify({
+              timeAgo: evt.timeAgo,
+              yearsAgoValue: evt.yearsAgoValue,
+              significance: evt.significance,
+              statusLabel: evt.status,
+            }),
+            JSON.stringify(evt.sources || []),
+            idx + 1,
+            now,
+            now,
+          ],
+        );
+      });
+    }
+  });
+}

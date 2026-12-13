@@ -1,68 +1,77 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { timelineData } from '../data/timelineData';
+import { getPublicTimeline } from '../lib/api/publicApi';
+import type { TimelineEvent } from '../types';
 import { Clock } from 'lucide-react';
 import { SourceBadge } from '../components/SourceBadge';
 
 export const TimelinePage: React.FC = () => {
+  const [events, setEvents] = useState<TimelineEvent[]>(timelineData);
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [selectedEventId, setSelectedEventId] = useState<string>(timelineData[0].id);
 
+  useEffect(() => {
+    getPublicTimeline().then((list) => {
+      setEvents(list);
+      if (list.length > 0) {
+        setSelectedEventId((curr) => (list.some((e) => e.id === curr) ? curr : list[0].id));
+      }
+    });
+  }, []);
+
   const categories = ['All', 'Cosmic', 'Stellar', 'Planetary', 'Biological', 'Human Spaceflight'];
 
-  const filteredEvents = timelineData.filter((e) =>
+  const filteredEvents = events.filter((e) =>
     activeCategory === 'All' ? true : e.category === activeCategory
   );
 
-  const selectedEvent = timelineData.find((e) => e.id === selectedEventId) || timelineData[0];
+  const selectedEvent = events.find((e) => e.id === selectedEventId) || events[0];
 
   return (
-    <div className="space-y-12 pb-12">
-      
+    <div className="space-y-8 pb-8">
       {/* Header */}
-      <div className="space-y-4 animate-fade-in-up">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300">
+      <div className="space-y-2">
+        <div className="eyebrow">
           <Clock className="w-3.5 h-3.5" />
           <span>CHRONOLOGY OF THE COSMOS</span>
         </div>
-        <h1 className="text-4xl sm:text-5xl font-display font-extrabold text-slate-900 dark:text-white leading-tight">
+        <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white leading-tight">
           The Cosmic Timeline
         </h1>
-        <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-sans max-w-3xl leading-relaxed">
-          Traverse 13.8 billion years of history—from the initial singularity of the Big Bang to stellar nucleosynthesis, Earth’s formation, abiogenesis, and humanity’s leap into space.
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans max-w-3xl leading-relaxed">
+          Traverse 13.8 billion years of history—from primordial nucleosynthesis and first stars to Earth’s biosphere and humanity’s space observatories.
         </p>
       </div>
 
       {/* Category Filters */}
-      <div className="flex flex-wrap gap-2 animate-fade-in-up delay-100">
+      <div className="flex flex-wrap gap-2">
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setActiveCategory(cat)}
-            className={`px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-colors ${
               activeCategory === cat
-                ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/50 shadow-md font-bold'
-                : 'glass-button text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-sky-600 text-white font-bold'
+                : 'glass-button text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            {cat} {cat === 'All' ? `(${timelineData.length})` : ''}
+            {cat} {cat === 'All' ? `(${events.length})` : ''}
           </button>
         ))}
       </div>
 
       {/* Interactive Timeline Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 animate-fade-in-up delay-200">
-        
-        {/* Timeline Events Scroll List */}
-        <div className="lg:col-span-5 space-y-3 max-h-[70vh] overflow-y-auto pr-2">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-5 space-y-2.5 max-h-[68vh] overflow-y-auto pr-1">
           {filteredEvents.map((evt) => {
             const isSelected = selectedEventId === evt.id;
             return (
               <button
                 key={evt.id}
                 onClick={() => setSelectedEventId(evt.id)}
-                className={`w-full p-4 rounded-2xl text-left border transition-all ${
+                className={`w-full p-3.5 rounded-xl text-left border transition-colors ${
                   isSelected
-                    ? 'glass-panel bg-amber-500/15 border-amber-500/50 shadow-lg'
+                    ? 'bg-amber-500/15 border-amber-500/50 text-slate-900 dark:text-white'
                     : 'glass-panel border-slate-200 dark:border-white/10 hover:border-amber-500/40'
                 }`}
               >
@@ -70,7 +79,7 @@ export const TimelinePage: React.FC = () => {
                   <span className="text-amber-700 dark:text-amber-400 font-bold">{evt.timeAgo}</span>
                   <span className="text-slate-500 dark:text-slate-400 font-semibold">{evt.category}</span>
                 </div>
-                <h3 className="font-display font-bold text-base text-slate-900 dark:text-white mt-1">
+                <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-1">
                   {evt.title}
                 </h3>
               </button>
@@ -80,7 +89,7 @@ export const TimelinePage: React.FC = () => {
 
         {/* Selected Event Detail View */}
         <div className="lg:col-span-7">
-          <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 space-y-5 sticky top-24 shadow-xl">
+          <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4 sticky top-24">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3">
               <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">
                 {selectedEvent.category} • Status: {selectedEvent.status}

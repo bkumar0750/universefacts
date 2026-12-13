@@ -1,14 +1,42 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { missionsData } from '../data/missionsData';
+import { EXTENDED_MISSIONS_DATA } from '../data/missionsData';
+import { getPublicMission } from '../lib/api/publicApi';
+import type { ExtendedMission } from '../types';
 import { ArrowLeft, Rocket, ExternalLink, CheckCircle2 } from 'lucide-react';
 import { SourceBadge } from '../components/SourceBadge';
+import { RelatedContentSection } from '../components/RelatedContentSection';
 
 export const MissionDetailPage: React.FC = () => {
   const { missionId } = useParams<{ missionId: string }>();
   const navigate = useNavigate();
 
-  const mission = missionsData.find((m) => m.id.toLowerCase() === (missionId || '').toLowerCase());
+  const id = missionId || '';
+  const baseline = EXTENDED_MISSIONS_DATA.find((m) => m.id.toLowerCase() === id.toLowerCase()) || null;
+  const [mission, setMission] = useState<ExtendedMission | null>(baseline);
+  const [loading, setLoading] = useState(!baseline);
+
+  useEffect(() => {
+    let active = true;
+    getPublicMission(id)
+      .then((res) => {
+        if (active && res) setMission(res);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [id]);
+
+  if (loading && !mission) {
+    return (
+      <div className="min-h-[50vh] flex items-center justify-center text-xs font-mono text-slate-500">
+        Loading mission telemetry…
+      </div>
+    );
+  }
 
   if (!mission) {
     return (
@@ -48,7 +76,7 @@ export const MissionDetailPage: React.FC = () => {
           </div>
 
           <a
-            href={mission.officialUrl}
+            href={mission.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition-all shadow-md"
@@ -93,7 +121,21 @@ export const MissionDetailPage: React.FC = () => {
         </div>
       </section>
 
-      <SourceBadge sources={mission.sources} />
+      <SourceBadge sources={[{ name: (['NASA', 'ISRO', 'ESA', 'JAXA'].includes(mission.agency) ? mission.agency : 'Scientific Institution') as any, url: mission.sourceUrl }]} />
+
+      {(() => {
+        const idx = EXTENDED_MISSIONS_DATA.findIndex((m) => m.id.toLowerCase() === id.toLowerCase());
+        const prevItem = idx > 0 ? EXTENDED_MISSIONS_DATA[idx - 1] : null;
+        const nextItem = idx >= 0 && idx < EXTENDED_MISSIONS_DATA.length - 1 ? EXTENDED_MISSIONS_DATA[idx + 1] : null;
+        return (
+          <RelatedContentSection
+            prev={prevItem ? { label: prevItem.name, sub: `${prevItem.agency} · ${prevItem.destination}`, path: `/missions/${prevItem.id}` } : null}
+            next={nextItem ? { label: nextItem.name, sub: `${nextItem.agency} · ${nextItem.destination}`, path: `/missions/${nextItem.id}` } : null}
+            relatedPaths={['/solar-system', '/exoplanets', '/earth']}
+            heading="Explore Connected Targets"
+          />
+        );
+      })()}
 
     </div>
   );

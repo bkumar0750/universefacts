@@ -1,33 +1,10 @@
 import React, { useState } from 'react';
-import { Scale, Camera } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Activity, Scale, Camera, ArrowRight } from 'lucide-react';
 import { SourceBadge } from '../SourceBadge';
+import type { ExtendedMission } from '../../types';
 
-export interface ExtendedMission {
-  id: string;
-  name: string;
-  agency: string;
-  partnerAgencies?: string[];
-  launchDate: string;
-  destination: string;
-  status: 'Active' | 'Completed' | 'Planned' | 'Extended Mission';
-  missionType: string;
-  distance: string;
-  duration: string;
-  rocket: string;
-  description: string;
-  majorDiscoveries: string[];
-  image: string;
-  imageType: 'REAL IMAGE' | 'SCIENTIFIC DATA VISUALIZATION' | 'SIMULATION' | 'ARTIST CONCEPT';
-  imageCredit: string;
-  sourceUrl: string;
-  lastVerified: string;
-  dna: {
-    riskLevel: string;
-    scienceScore: number;
-    discoveriesCount: number;
-    dataAvailable: boolean;
-  };
-}
+export type { ExtendedMission };
 
 interface Props {
   missions: ExtendedMission[];
@@ -54,11 +31,11 @@ export const MissionCards: React.FC<Props> = ({ missions }) => {
       {/* Top Header & Compare Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-4">
         <div>
-          <span className="text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider block">
-            AUTHENTIC MISSION DIRECTORY ({missions.length} RESULTS)
+          <span className="text-xs font-mono font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wider block">
+            Verified Mission Catalog ({missions.length} records)
           </span>
-          <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
-            EXPLORE HUMANITY'S SPACECRAFT FLEET WITH REAL IMAGERY
+          <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white mt-0.5">
+            Spacecraft Fleet & Mission Telemetry
           </h2>
         </div>
 
@@ -182,11 +159,14 @@ export const MissionCards: React.FC<Props> = ({ missions }) => {
                   </p>
                 </div>
 
-                {/* 🧬 SIGNATURE MISSION DNA TELEMETRY CARD */}
-                <div className="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-cyan-500/30 text-slate-900 dark:text-white font-mono text-[11px] space-y-2 shadow-inner transition-colors">
-                  <div className="flex items-center justify-between text-[10px] border-b border-slate-200 dark:border-white/10 pb-1">
-                    <span className="text-cyan-700 dark:text-cyan-400 font-bold uppercase tracking-wider">🧬 MISSION DNA</span>
-                    <span className="text-slate-600 dark:text-slate-400">TYPE: {mission.missionType}</span>
+                {/* Mission Telemetry Card */}
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-mono text-[11px] space-y-2">
+                  <div className="flex items-center justify-between text-[10px] border-b border-slate-200 dark:border-slate-800 pb-1.5">
+                    <span className="text-sky-700 dark:text-sky-400 font-semibold uppercase tracking-wider inline-flex items-center gap-1">
+                      <Activity className="w-3 h-3" strokeWidth={1.75} />
+                      Mission Profile
+                    </span>
+                    <span className="text-slate-600 dark:text-slate-400">{mission.missionType}</span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-[10px]">
@@ -222,7 +202,16 @@ export const MissionCards: React.FC<Props> = ({ missions }) => {
                     {isComparing ? '✓ COMPARING' : '+ COMPARE DNA'}
                   </button>
 
-                  <SourceBadge sources={[{ name: (['NASA', 'ISRO', 'ESA', 'JAXA'].includes(mission.agency) ? mission.agency : 'Scientific Institution') as any, url: mission.sourceUrl }]} />
+                  <div className="flex items-center gap-2">
+                    <Link
+                      to={`/missions/${mission.id}`}
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-700 dark:text-cyan-400 hover:underline"
+                    >
+                      <span>Briefing</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </Link>
+                    <SourceBadge sources={[{ name: (['NASA', 'ISRO', 'ESA', 'JAXA'].includes(mission.agency) ? mission.agency : 'Scientific Institution') as any, url: mission.sourceUrl }]} />
+                  </div>
                 </div>
 
               </div>

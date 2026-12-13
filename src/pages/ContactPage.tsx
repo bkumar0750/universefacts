@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { track } from '@vercel/analytics/react';
-import { Mail, Send, CheckCircle2, Copy, MessageSquare, Sparkles, HelpCircle, Globe, ShieldCheck, Clock } from 'lucide-react';
+import { Mail, Send, CheckCircle2, Copy, MessageSquare, Sparkles, HelpCircle, Globe, ShieldCheck, Clock, AlertCircle } from 'lucide-react';
+import { submitContactInquiry } from '../lib/api/publicApi';
 
 export const ContactPage: React.FC = () => {
   const contactEmail = 'imbhuvi91@gmail.com';
@@ -14,6 +15,8 @@ export const ContactPage: React.FC = () => {
 
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(contactEmail);
@@ -21,11 +24,23 @@ export const ContactPage: React.FC = () => {
     setTimeout(() => setCopied(false), 3000);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-    track('Contact Form Submission');
-    setSubmitted(true);
+    setSubmitError(null);
+    if (!formData.name.trim() || !formData.email.trim() || formData.message.trim().length < 10) {
+      setSubmitError('Please fill in your name, a valid email, and a message of at least 10 characters.');
+      return;
+    }
+    setSubmitting(true);
+    try {
+      await submitContactInquiry(formData);
+      track('Contact Form Submission');
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : 'Unable to submit inquiry right now.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const faqs = [
@@ -171,6 +186,12 @@ export const ContactPage: React.FC = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
+                {submitError && (
+                  <div className="flex items-start gap-2 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-600 dark:text-rose-300">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{submitError}</span>
+                  </div>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300">Your Name *</label>
@@ -225,10 +246,11 @@ export const ContactPage: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl text-xs font-mono font-bold text-white bg-cyan-600 hover:bg-cyan-500 transition-all shadow-lg active:scale-98"
+                  disabled={submitting}
+                  className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl text-xs font-mono font-bold text-white bg-cyan-600 hover:bg-cyan-500 transition-all shadow-lg active:scale-98 disabled:opacity-60"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Send Query to imbhuvi91@gmail.com</span>
+                  <span>{submitting ? 'Submitting Inquiry…' : 'Send Query to imbhuvi91@gmail.com'}</span>
                 </button>
               </form>
             )}

@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from 'react';
-import { Sparkles, Sun, Compass, Globe, Info } from 'lucide-react';
+import { ArrowRight, Compass, Info, Shuffle, Sun } from 'lucide-react';
+import { RingedPlanetIcon } from '../AstronomyIcons';
 
 interface SolarSystemHeroProps {
   onExploreClick: () => void;
@@ -127,55 +128,59 @@ export const SolarSystemHero: React.FC<SolarSystemHeroProps> = ({
       </div>
 
       {/* Notice Banner */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-white/10 pb-4">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold bg-cyan-500/10 dark:bg-cyan-500/20 border border-cyan-500/30 text-cyan-800 dark:text-cyan-300">
-          <Globe className="w-4 h-4 text-cyan-600 dark:text-cyan-400 animate-spin-slow" />
-          <span>UNIVERSEFACT · SOLAR SYSTEM EXPERIENCE 2.0</span>
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div className="eyebrow">
+          <RingedPlanetIcon className="w-3.5 h-3.5" />
+          <span>Solar System Orbital Atlas</span>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10">
-          <Info className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
-          <span>Logarithmic Orbit View · Distances compressed for visualization</span>
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+          <Info className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" strokeWidth={1.75} />
+          <span>Logarithmic orbital radii compressed for visual comparison</span>
         </div>
       </div>
 
       {/* Main Title & Hero Copy */}
-      <div className="relative z-10 space-y-4 max-w-4xl">
-        <h1 className="text-4xl sm:text-7xl font-display font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-          OUR SOLAR SYSTEM
+      <div className="relative z-10 space-y-4 max-w-3xl">
+        <h1 className="text-4xl sm:text-6xl font-display font-bold tracking-tight text-slate-900 dark:text-white leading-[1.06]">
+          Our Solar System
         </h1>
-        <p className="text-lg sm:text-2xl font-display text-cyan-700 dark:text-cyan-300 font-bold leading-snug">
-          "Eight worlds. Hundreds of moons. Countless smaller bodies. One star holding it all together."
+        <p className="text-lg font-medium text-sky-700 dark:text-sky-300 leading-snug">
+          Eight planets, over 290 confirmed moons, and millions of minor bodies bound to one G-type main-sequence star.
         </p>
-        <p className="text-xs sm:text-base text-slate-700 dark:text-slate-300 font-sans leading-relaxed max-w-3xl">
-          Travel from the blistering 15,000,000°C core of the Sun to the icy Kuiper Belt and distant spherical Oort Cloud. Explore 100% NASA/ESA-verified telemetry, 3D interactive models, real planetary scale comparisons, and astrobiological mysteries.
+        <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+          Examine physical metrics, orbital resonances, Lagrange points, and mission history from the solar corona out to the Kuiper Belt and heliopause.
         </p>
       </div>
 
       {/* Action CTA Buttons */}
-      <div className="relative z-10 flex flex-wrap gap-4 pt-2">
+      <div className="relative z-10 flex flex-wrap gap-3 pt-1">
         <button
+          type="button"
           onClick={onExploreClick}
-          className="px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-mono font-bold bg-cyan-600 dark:bg-cyan-500 text-white dark:text-slate-950 hover:bg-cyan-500 transition-all shadow-xl hover:scale-105 flex items-center gap-2"
+          className="px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors inline-flex items-center gap-2"
         >
-          <Compass className="w-4 h-4" />
-          <span>EXPLORE THE SOLAR SYSTEM →</span>
+          <Compass className="w-4 h-4" strokeWidth={1.75} />
+          <span>Explore Planets</span>
+          <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
         </button>
 
         <button
+          type="button"
           onClick={onSunClick}
-          className="px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-mono font-bold bg-amber-500/10 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 border border-amber-500/40 hover:bg-amber-500/20 transition-all shadow-md flex items-center gap-2"
+          className="px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/35 hover:bg-amber-500/15 transition-colors inline-flex items-center gap-2"
         >
-          <Sun className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-          <span>START WITH THE SUN →</span>
+          <Sun className="w-4 h-4" strokeWidth={1.75} />
+          <span>Inspect the Sun</span>
         </button>
 
         <button
+          type="button"
           onClick={onRandomWorldClick}
-          className="px-5 py-3.5 rounded-2xl text-xs sm:text-sm font-mono font-bold bg-purple-500/10 dark:bg-purple-500/20 text-purple-900 dark:text-purple-300 border border-purple-500/40 hover:bg-purple-500/20 transition-all flex items-center gap-2"
+          className="px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold glass-button text-slate-800 dark:text-slate-200 inline-flex items-center gap-2"
         >
-          <Sparkles className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-          <span>RANDOM WORLD ✦</span>
+          <Shuffle className="w-4 h-4 text-sky-600 dark:text-sky-400" strokeWidth={1.75} />
+          <span>Jump to Random Section</span>
         </button>
       </div>
 

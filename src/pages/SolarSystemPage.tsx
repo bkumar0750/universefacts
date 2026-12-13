@@ -78,7 +78,7 @@ export const SolarSystemPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-12 pb-16">
+    <div className="space-y-8 pb-8">
       
       {/* ☀️ 1. HERO SECTION WITH LOGARITHMIC ORBITS */}
       <SolarSystemHero
@@ -145,7 +145,7 @@ export const SolarSystemPage: React.FC = () => {
       <SolarSystemCalculators />
 
       {/* 3D SKETCHFAB INTERACTIVE MODEL EXPLORER */}
-      <section className="glass-panel p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-cyan-500/20 bg-white/90 dark:bg-slate-900/80 space-y-6 shadow-xl">
+      <section className="glass-panel p-5 sm:p-7 rounded-2xl border border-slate-200 dark:border-cyan-500/20 bg-white/90 dark:bg-slate-900/80 space-y-5 shadow-md">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 dark:border-white/10 pb-4">
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[10px] font-mono font-bold bg-violet-500/10 border border-violet-500/30 text-violet-700 dark:text-violet-300">

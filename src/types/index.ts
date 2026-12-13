@@ -152,6 +152,33 @@ export type Nebula = {
 
 export type SpaceAgency = 'NASA' | 'ISRO' | 'ESA' | 'JAXA' | 'CNSA' | 'Roscosmos';
 
+export interface ExtendedMission {
+  id: string;
+  name: string;
+  agency: string;
+  partnerAgencies?: string[];
+  launchDate: string;
+  destination: string;
+  status: 'Active' | 'Completed' | 'Planned' | 'Extended Mission';
+  missionType: string;
+  distance: string;
+  duration: string;
+  rocket: string;
+  description: string;
+  majorDiscoveries: string[];
+  image: string;
+  imageType: 'REAL IMAGE' | 'SCIENTIFIC DATA VISUALIZATION' | 'SIMULATION' | 'ARTIST CONCEPT';
+  imageCredit: string;
+  sourceUrl: string;
+  lastVerified: string;
+  dna: {
+    riskLevel: string;
+    scienceScore: number;
+    discoveriesCount: number;
+    dataAvailable: boolean;
+  };
+}
+
 export type SpaceMission = {
   id: string;
   name: string;
@@ -203,3 +230,5 @@ export type CosmicStat = {
   source: ScientificSource;
   description: string;
 };
+
+export * from './species';

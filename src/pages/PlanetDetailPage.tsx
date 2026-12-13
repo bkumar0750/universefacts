@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { planetsData } from '../data/planetsData';
+import { getPublicPlanet } from '../lib/api/publicApi';
+import type { Planet } from '../types';
 import { SourceBadge, ConfidenceBadge } from '../components/ImageWithAttribution';
 import { NASA3DViewer } from '../components/NASA3DViewer';
+import { RelatedContentSection } from '../components/RelatedContentSection';
 import { useCosmosObject } from '../lib/api/cosmos';
 import { ArrowLeft, Globe, ShieldCheck, Camera, ExternalLink } from 'lucide-react';
 
@@ -11,8 +14,32 @@ export const PlanetDetailPage: React.FC = () => {
   const navigate = useNavigate();
 
   const id = planetId || 'earth';
-  const planet = planetsData.find((p) => p.id.toLowerCase() === id.toLowerCase());
+  const baseline = planetsData.find((p) => p.id.toLowerCase() === id.toLowerCase()) || null;
+  const [planet, setPlanet] = useState<Planet | null>(baseline);
+  const [loading, setLoading] = useState(!baseline);
   const { data: cosmosData } = useCosmosObject('planet', id);
+
+  useEffect(() => {
+    let active = true;
+    getPublicPlanet(id)
+      .then((res) => {
+        if (active && res) setPlanet(res);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [id]);
+
+  if (loading && !planet) {
+    return (
+      <div className="min-h-[50vh] flex items-center justify-center text-xs font-mono text-slate-500">
+        Loading planetary telemetry…
+      </div>
+    );
+  }
 
   if (!planet) {
     return (
@@ -42,11 +69,14 @@ export const PlanetDetailPage: React.FC = () => {
       </button>
 
       {/* Hero Banner */}
-      <div className="relative rounded-3xl overflow-hidden glass-panel border border-white/10 p-8 min-h-[340px] flex flex-col justify-end">
+      <div className="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800 p-8 min-h-[300px] flex flex-col justify-end">
         <img
           src={planet.heroImage || planet.image}
           alt={planet.name}
-          className="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
+          className="absolute inset-0 w-full h-full object-cover opacity-40 pointer-events-none"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#020408] via-[#020408]/70 to-transparent pointer-events-none" />
 
@@ -299,6 +329,20 @@ export const PlanetDetailPage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {(() => {
+        const idx = planetsData.findIndex((p) => p.id.toLowerCase() === id.toLowerCase());
+        const prevItem = idx > 0 ? planetsData[idx - 1] : null;
+        const nextItem = idx >= 0 && idx < planetsData.length - 1 ? planetsData[idx + 1] : null;
+        return (
+          <RelatedContentSection
+            prev={prevItem ? { label: prevItem.name, sub: prevItem.type, path: prevItem.id === 'earth' ? '/earth' : `/planets/${prevItem.id}` } : null}
+            next={nextItem ? { label: nextItem.name, sub: nextItem.type, path: nextItem.id === 'earth' ? '/earth' : `/planets/${nextItem.id}` } : null}
+            relatedPaths={['/solar-system', '/moons', '/planet-compare']}
+            heading="Continue Exploring the Solar System"
+          />
+        );
+      })()}
 
     </div>
   );

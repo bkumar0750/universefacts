@@ -29,7 +29,7 @@ export const UniversePage: React.FC = () => {
   const [activeKnowledgeFilter, setActiveKnowledgeFilter] = useState<KnowledgeFilter>('ALL');
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#010410] text-slate-900 dark:text-slate-100 transition-colors duration-300 space-y-12 sm:space-y-16 pb-20">
+    <div className="text-slate-900 dark:text-slate-100 transition-colors duration-300 space-y-8 pb-8">
       
       {/* 1. Cinematic Fly-Through Hero */}
       <UniverseHero />

@@ -1,4 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { galaxiesData } from '../data/galaxiesData';
+import { getPublicGalaxies } from '../lib/api/publicApi';
+import type { Galaxy } from '../types';
 import { WhereAreWeNav } from '../components/galaxies/WhereAreWeNav';
 import { GalaxyHero } from '../components/galaxies/GalaxyHero';
 import { GalaxyResearchRadar } from '../components/galaxies/GalaxyResearchRadar';
@@ -22,18 +27,24 @@ import { GalaxySearchAndDatabase } from '../components/galaxies/GalaxySearchAndD
 import { CosmicZoomOutFooter } from '../components/galaxies/CosmicZoomOutFooter';
 
 export const GalaxiesPage: React.FC = () => {
+  const [publishedGalaxies, setPublishedGalaxies] = useState<Galaxy[]>(galaxiesData);
+
+  useEffect(() => {
+    getPublicGalaxies()
+      .then((list) => {
+        if (list.length > 0) setPublishedGalaxies(list);
+      })
+      .catch(() => {});
+  }, []);
+
   return (
-    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#010410] text-slate-900 dark:text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-800 dark:selection:text-cyan-200 transition-colors duration-300">
-      
-      {/* Sticky Top Cosmic Location Breadcrumb & Theme Bar */}
-      <div className="sticky top-0 z-40 bg-white/90 dark:bg-[#010410]/90 backdrop-blur-md border-b border-slate-200 dark:border-cyan-500/20 py-2 px-4 sm:px-8 transition-colors duration-300">
-        <div className="max-w-7xl mx-auto">
-          <WhereAreWeNav />
-        </div>
+    <div className="space-y-8 pb-8 text-slate-900 dark:text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-800 dark:selection:text-cyan-200 transition-colors duration-300">
+      {/* Top Cosmic Location Nav Bar */}
+      <div className="rounded-xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-cyan-500/20 py-2.5 px-4 transition-colors">
+        <WhereAreWeNav />
       </div>
 
-      {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-16">
+      <div className="space-y-8">
         
         {/* Cinematic Hero */}
         <GalaxyHero />
@@ -43,6 +54,51 @@ export const GalaxiesPage: React.FC = () => {
 
         {/* 1. Galaxy Explorer & GALAXY DNA */}
         <GalaxyExplorerWithDna />
+
+        {/* Live Published Galaxies Directory (Database-Backed) */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-widest">
+                GALAXY PROFILES
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white">
+                Explore Galaxy Detail Pages
+              </h2>
+            </div>
+            <span className="text-xs font-mono text-slate-500">{publishedGalaxies.length} Galaxies</span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {publishedGalaxies.map((g) => (
+              <Link
+                key={g.id}
+                to={`/galaxies/${g.id}`}
+                className="glass-panel group rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 hover:border-cyan-500/40 transition-all flex flex-col justify-between"
+              >
+                <div className="relative h-44 bg-slate-950 overflow-hidden">
+                  <img src={g.image} alt={g.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
+                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-950/80 text-cyan-300 border border-cyan-500/30">
+                    {g.type}
+                  </span>
+                </div>
+                <div className="p-5 space-y-2 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-300">
+                      {g.name}
+                    </h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mt-1">{g.description}</p>
+                  </div>
+                  <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-white/10 text-xs font-mono text-cyan-600 dark:text-cyan-400 font-bold">
+                    <span>{g.distance}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         {/* 2. Multi-Wavelength Galaxy Inspector */}
         <MultiWavelengthInteractive />
@@ -94,9 +150,7 @@ export const GalaxiesPage: React.FC = () => {
 
         {/* 18. Final Perspective Zoom-Out Footer */}
         <CosmicZoomOutFooter />
-
-      </main>
-
+      </div>
     </div>
   );
 };

@@ -53,7 +53,7 @@ export const ExoplanetsPage: React.FC = () => {
   });
 
   return (
-    <div className="space-y-10 pb-12">
+    <div className="space-y-8 pb-8">
       
       {/* Header */}
       <div className="space-y-4">
