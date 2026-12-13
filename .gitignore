@@ -11,8 +11,8 @@ node_modules
 dist
 dist-server
 dist-ssr
-data
-uploads
+/data/
+/uploads/
 *.local
 
 # Environment variables — NEVER commit these
