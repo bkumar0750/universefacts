@@ -33,6 +33,7 @@ interface SpeciesFiltersProps {
 const DISCOVERY_COLLECTIONS = [
   { id: 'All', label: 'All Curated' },
   { id: 'featured', label: 'Featured' },
+  { id: 'spice', label: 'Spices & Aromatic Plants' },
   { id: 'fascinating', label: 'Fascinating Biology' },
   { id: 'endangered', label: 'Endangered & Imperiled' },
   { id: 'rare', label: 'Rare & Endemic' },
@@ -81,7 +82,7 @@ export const SpeciesFilters: React.FC<SpeciesFiltersProps> = ({
             type="search"
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
-            placeholder="Search by common name, scientific name, family, or adaptation (e.g. Tiger, Panthera, echolocation)…"
+            placeholder="Search by common name, scientific name, spice, or family (e.g. Tiger, Piper nigrum, Vanilla)…"
             aria-label="Search curated species catalog"
             className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-500 outline-none focus:border-sky-500"
           />

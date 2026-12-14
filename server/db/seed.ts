@@ -360,9 +360,12 @@ export async function seedDatabase(): Promise<void> {
       );
     }
 
-    // 9. Species Catalog
+    // 9. Species Catalog (initial seed + one-time spices expansion for existing databases)
     const speciesCount = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM species');
-    if (!speciesCount || speciesCount.cnt === 0) {
+    const spicesSeeded = queryOne<{ key: string }>(
+      "SELECT key FROM site_settings WHERE key = 'seed_species_spices_v1'",
+    );
+    if (!speciesCount || speciesCount.cnt === 0 || !spicesSeeded) {
       for (const s of speciesData) {
         execute(
           `INSERT OR IGNORE INTO species (
@@ -401,6 +404,11 @@ export async function seedDatabase(): Promise<void> {
           ],
         );
       }
+      execute(
+        `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
+         VALUES ('seed_species_spices_v1', 'true', ?, 'system')`,
+        [now],
+      );
     }
 
     // 10. Evolution Epochs

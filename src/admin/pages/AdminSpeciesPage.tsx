@@ -4,9 +4,12 @@ import {
   Edit3,
   ExternalLink,
   Image as ImageIcon,
+  LayoutGrid,
+  Leaf,
   Plus,
   Search,
   ShieldAlert,
+  Table2,
   Trash2,
   X,
 } from 'lucide-react';
@@ -229,7 +232,9 @@ export const AdminSpeciesPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
+  const [collectionFilter, setCollectionFilter] = useState<'all' | 'spice'>('all');
   const [statusFilter, setStatusFilter] = useState('all');
+  const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTab, setModalTab] = useState<ModalTab>('core');
   const [mediaOpen, setMediaOpen] = useState(false);
@@ -253,20 +258,27 @@ export const AdminSpeciesPage: React.FC = () => {
     loadData();
   }, [loadData]);
 
+  const spiceCount = useMemo(
+    () => speciesList.filter((sp) => sp.tags?.includes('spice')).length,
+    [speciesList],
+  );
+
   const filteredSpecies = useMemo(() => {
     const q = search.trim().toLowerCase();
     return speciesList.filter((sp) => {
       if (categoryFilter !== 'all' && sp.category !== categoryFilter) return false;
+      if (collectionFilter === 'spice' && !sp.tags?.includes('spice')) return false;
       const st = sp.status || 'published';
       if (statusFilter !== 'all' && st !== statusFilter) return false;
       if (!q) return true;
       return (
         sp.commonName.toLowerCase().includes(q) ||
         sp.scientificName.toLowerCase().includes(q) ||
-        sp.category.toLowerCase().includes(q)
+        sp.category.toLowerCase().includes(q) ||
+        (sp.taxonomy?.family || '').toLowerCase().includes(q)
       );
     });
-  }, [speciesList, search, categoryFilter, statusFilter]);
+  }, [speciesList, search, categoryFilter, collectionFilter, statusFilter]);
 
   const openCreate = () => {
     setEditingId(null);
@@ -476,13 +488,53 @@ export const AdminSpeciesPage: React.FC = () => {
             Manage taxonomy, physical specs, sensory biology, habitat distribution, IUCN status, and verified facts shown on /species.
           </p>
         </div>
-        <button
-          onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add Species</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setCollectionFilter((prev) => (prev === 'spice' ? 'all' : 'spice'))}
+            className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
+              collectionFilter === 'spice'
+                ? 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-emerald-500/40'
+            }`}
+          >
+            <Leaf className="w-3.5 h-3.5 text-emerald-500" />
+            <span>Spices ({spiceCount})</span>
+          </button>
+
+          <div className="inline-flex rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 p-0.5">
+            <button
+              type="button"
+              onClick={() => setViewMode('cards')}
+              aria-label="Card grid view"
+              title="Card Grid View"
+              className={`p-2 rounded-lg text-xs transition-colors ${
+                viewMode === 'cards' ? 'bg-slate-900 text-white dark:bg-sky-600' : 'text-slate-500'
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('table')}
+              aria-label="Scientific table view"
+              title="Binomial Reference Table View"
+              className={`p-2 rounded-lg text-xs transition-colors ${
+                viewMode === 'table' ? 'bg-slate-900 text-white dark:bg-sky-600' : 'text-slate-500'
+              }`}
+            >
+              <Table2 className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <button
+            onClick={openCreate}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add Species</span>
+          </button>
+        </div>
       </div>
 
       {/* Filters */}
@@ -528,6 +580,73 @@ export const AdminSpeciesPage: React.FC = () => {
       ) : filteredSpecies.length === 0 ? (
         <div className="p-10 text-center rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-white/10 text-xs text-slate-500">
           No species records match the selected filters.
+        </div>
+      ) : viewMode === 'table' ? (
+        <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 overflow-hidden shadow-sm">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-white/10 font-mono text-[11px] uppercase text-slate-500">
+                <tr>
+                  <th className="px-4 py-3">Common Name</th>
+                  <th className="px-4 py-3">Scientific Name</th>
+                  <th className="px-4 py-3">Group / Family</th>
+                  <th className="px-4 py-3">IUCN</th>
+                  <th className="px-4 py-3">Status</th>
+                  <th className="px-4 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-white/5">
+                {filteredSpecies.map((sp) => {
+                  const recordId = sp.id || sp.slug;
+                  return (
+                    <tr key={recordId} className="hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+                      <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">{sp.commonName}</td>
+                      <td className="px-4 py-3 font-mono italic text-sky-700 dark:text-sky-300">{sp.scientificName}</td>
+                      <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
+                        <span>{sp.category}</span>
+                        {sp.taxonomy?.family && (
+                          <span className="ml-1.5 font-mono text-[11px] text-slate-400">· {sp.taxonomy.family}</span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 font-mono text-amber-700 dark:text-amber-300">
+                        {sp.conservation?.code || 'LC'}
+                      </td>
+                      <td className="px-4 py-3">
+                        <StatusBadge status={sp.status || 'published'} />
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <div className="inline-flex items-center gap-1">
+                          <a
+                            href={`/species/${sp.slug}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500"
+                            title="View public detail page"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                          <button
+                            onClick={() => openEdit(sp)}
+                            className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300"
+                            title="Edit species"
+                          >
+                            <Edit3 className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            onClick={() => setDeleteId(recordId)}
+                            className="p-1.5 rounded-lg hover:bg-rose-500/15 text-rose-500"
+                            title="Delete species"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -666,7 +785,7 @@ export const AdminSpeciesPage: React.FC = () => {
                   </div>
                   <div className="space-y-1">
                     <label className="text-xs font-semibold">Discovery Tags (comma-separated)</label>
-                    <input value={form.tagsText} onChange={(e) => setForm({ ...form, tagsText: e.target.value })} placeholder="featured, rare, endangered, fascinating" className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                    <input value={form.tagsText} onChange={(e) => setForm({ ...form, tagsText: e.target.value })} placeholder="featured, rare, endangered, fascinating, spice" className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
                   </div>
                   <div className="space-y-1">
                     <label className="text-xs font-semibold">Publish Status</label>

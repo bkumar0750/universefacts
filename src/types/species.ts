@@ -24,7 +24,7 @@ export type ConservationCode = 'LC' | 'NT' | 'VU' | 'EN' | 'CR' | 'DD' | 'NE';
 
 export type DataConfidence = 'Measured' | 'Observed' | 'Estimated' | 'Unknown' | 'Not well studied';
 
-export type DiscoveryTag = 'featured' | 'rare' | 'endangered' | 'fascinating' | 'recent-study';
+export type DiscoveryTag = 'featured' | 'rare' | 'endangered' | 'fascinating' | 'recent-study' | 'spice';
 
 export interface SpeciesTaxonomy {
   kingdom: string;
