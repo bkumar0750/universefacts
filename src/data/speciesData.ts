@@ -8,6 +8,7 @@ import { SPECIES_INSECTS } from './speciesInsects';
 import { SPECIES_MARINE } from './speciesMarine';
 import { SPECIES_MICROORGANISMS } from './speciesMicroorganisms';
 import { SPECIES_PISCES } from './speciesPisces';
+import { SPECIES_PLANTS } from './speciesPlants';
 import { SPECIES_REPTILIA } from './speciesReptilia';
 import { SPECIES_SPICES } from './speciesSpices';
 import { SPECIES_VERTEBRATES } from './speciesVertebrates';
@@ -142,6 +143,7 @@ export const speciesData: SpeciesRecord[] = [
   ...SPECIES_MARINE,
   ...SPECIES_INSECTS,
   ...SPECIES_ARACHNIDS,
+  ...SPECIES_PLANTS,
   ...SPECIES_DIVERSITY,
   ...SPECIES_SPICES,
   NOSTOC_CYANOBACTERIA,

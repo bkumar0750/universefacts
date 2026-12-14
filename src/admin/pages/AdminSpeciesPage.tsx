@@ -70,6 +70,18 @@ import {
   TOTAL_MICROORGANISM_TAXA,
   type MicroorganismTaxonEntry,
 } from '../../data/microorganismsTaxonomy';
+import {
+  PLANTS_AUSTRALIAN_NATIVES,
+  PLANTS_CORE_RESOURCES,
+  PLANTS_DISCLAIMER,
+  PLANTS_DISCREPANCY_NOTE,
+  PLANTS_FAO_TOP_CROPS,
+  PLANTS_STATS_TABLE,
+  PLANTS_TROPICAL_AFRICAN,
+  PLANTS_VEGETABLE_GRAIN_CROPS,
+  TOTAL_PLANT_NAMED_TAXA,
+  type PlantNamedTaxon,
+} from '../../data/plantsTaxonomy';
 import { REPTILIA_ORDERS, TOTAL_REPTILIA_FAMILIES } from '../../data/reptiliaTaxonomy';
 import { searchLiveGlobalSpecies } from '../../lib/api/speciesApi';
 import type { LiveTaxonSearchResult } from '../../types/species';
@@ -319,6 +331,10 @@ export const AdminSpeciesPage: React.FC = () => {
   const [showInsectConsole, setShowInsectConsole] = useState(false);
   const [showArachnidaConsole, setShowArachnidaConsole] = useState(false);
   const [copiedArachnidCode, setCopiedArachnidCode] = useState<string | null>(null);
+  const [showPlantsConsole, setShowPlantsConsole] = useState(false);
+  const [plantsConsoleTab, setPlantsConsoleTab] = useState<'all' | 'crops' | 'australian' | 'african'>('all');
+  const [plantsSearch, setPlantsSearch] = useState('');
+  const [copiedPlantCode, setCopiedPlantCode] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState('all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [modalOpen, setModalOpen] = useState(false);
@@ -679,6 +695,39 @@ export const AdminSpeciesPage: React.FC = () => {
     setModalOpen(true);
   };
 
+  const openCreatePlantFromTaxon = (item: PlantNamedTaxon) => {
+    setEditingId(null);
+    setModalTab('core');
+    const base = createEmptySpeciesForm();
+    const cleanBinomial = item.scientificName.replace(/\s+spp\./gi, '').trim();
+    setForm({
+      ...base,
+      commonName: item.commonName || item.scientificName,
+      scientificName: item.scientificName,
+      category: 'Plants',
+      tagsText: 'fascinating',
+      shortFact: `${item.commonName ? `${item.commonName} (${item.scientificName})` : item.scientificName} — ${item.familyOrNote}.`,
+      description: `${item.scientificName} (${item.familyOrNote}) archived across POWO / World Plants / Tropicos reference datasets.`,
+      taxonomy: {
+        kingdom: 'Plantae',
+        phylum: 'Tracheophyta',
+        class: 'Magnoliopsida',
+        order: '',
+        family: item.familyOrNote.split(' ')[0] || '',
+        genus: cleanBinomial.split(' ')[0] || '',
+        species: item.scientificName,
+      },
+      dietAndBehavior: {
+        ...base.dietAndBehavior,
+        feedingType: 'Photoautotroph',
+      },
+      referenceTitle: 'Plants of the World Online (POWO)',
+      referencePublisher: 'RBG Kew',
+      referenceUrl: 'https://powo.science.kew.org/',
+    });
+    setModalOpen(true);
+  };
+
   const openEdit = (sp: SpeciesAdminItem) => {
     setEditingId(sp.id || sp.slug);
     setModalTab('core');
@@ -883,6 +932,19 @@ export const AdminSpeciesPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={() => setShowPlantsConsole((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
+              showPlantsConsole
+                ? 'bg-green-600/15 text-green-700 dark:text-green-300 border-green-500/40'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-green-500/40'
+            }`}
+          >
+            <Leaf className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />
+            <span>Plants (360k+ / {TOTAL_PLANT_NAMED_TAXA} Ref)</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setShowArachnidaConsole((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
               showArachnidaConsole
@@ -1078,6 +1140,177 @@ export const AdminSpeciesPage: React.FC = () => {
           <option value="archived">Archived</option>
         </select>
       </div>
+
+      {showPlantsConsole && (
+        <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-green-500/30 p-5 space-y-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                <Leaf className="w-4 h-4 text-green-600 dark:text-green-400" />
+                <span>Kingdom Plantae — Global Diversity (POWO / World Plants / Tropicos) &amp; {TOTAL_PLANT_NAMED_TAXA} Binomials</span>
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{PLANTS_DISCLAIMER}</p>
+            </div>
+            <input
+              type="search"
+              value={plantsSearch}
+              onChange={(e) => setPlantsSearch(e.target.value)}
+              placeholder="Search crops, Australian or African flora..."
+              className="w-full sm:w-64 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
+            />
+          </div>
+
+          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-white/10 text-[10px] font-mono uppercase text-slate-500">
+                  <th className="py-2 px-3">Source</th>
+                  <th className="py-2 px-3">Count</th>
+                  <th className="py-2 px-3">Notes</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200/70 dark:divide-white/10">
+                {PLANTS_STATS_TABLE.map((row) => (
+                  <tr key={row.source}>
+                    <td className="py-1.5 px-3 font-semibold text-slate-900 dark:text-white whitespace-nowrap">{row.source}</td>
+                    <td className="py-1.5 px-3 font-mono text-green-700 dark:text-green-300">{row.count}</td>
+                    <td className="py-1.5 px-3 text-slate-500">{row.notes}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">{PLANTS_DISCREPANCY_NOTE}</p>
+
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: 'all', label: `All Binomial Groups (${TOTAL_PLANT_NAMED_TAXA})` },
+              { id: 'crops', label: `Crops (${PLANTS_VEGETABLE_GRAIN_CROPS.length})` },
+              { id: 'australian', label: `Australian Natives (${PLANTS_AUSTRALIAN_NATIVES.length})` },
+              { id: 'african', label: `Tropical African (${PLANTS_TROPICAL_AFRICAN.length})` },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setPlantsConsoleTab(tab.id as typeof plantsConsoleTab)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                  plantsConsoleTab === tab.id
+                    ? 'bg-green-600 text-white border-green-600'
+                    : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-4 max-h-[420px] overflow-y-auto pr-1">
+            {[
+              { id: 'crops', label: 'Vegetable & Grain Crops + FAOSTAT 47', items: PLANTS_VEGETABLE_GRAIN_CROPS },
+              { id: 'australian', label: 'Australian Native Flora (Nyctaginaceae & Lythraceae)', items: PLANTS_AUSTRALIAN_NATIVES },
+              { id: 'african', label: 'Tropical African Flora (Smithsonian / Tropicos)', items: PLANTS_TROPICAL_AFRICAN },
+            ]
+              .filter((grp) => plantsConsoleTab === 'all' || plantsConsoleTab === grp.id)
+              .map((grp) => {
+                const q = plantsSearch.trim().toLowerCase();
+                const visible = grp.items.filter(
+                  (e) =>
+                    !q ||
+                    (e.commonName || '').toLowerCase().includes(q) ||
+                    e.scientificName.toLowerCase().includes(q) ||
+                    e.familyOrNote.toLowerCase().includes(q),
+                );
+                if (visible.length === 0) return null;
+                return (
+                  <div key={grp.id} className="space-y-2">
+                    <div className="text-xs font-mono font-bold text-green-700 dark:text-green-300 uppercase">
+                      {grp.label} ({visible.length})
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                      {visible.map((item) => {
+                        const existing = speciesList.find(
+                          (sp) => sp.scientificName.toLowerCase() === item.scientificName.toLowerCase(),
+                        );
+                        return (
+                          <div
+                            key={`${item.commonName || ''}-${item.scientificName}`}
+                            className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 flex items-center justify-between gap-2"
+                          >
+                            <div className="min-w-0">
+                              <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">
+                                {item.commonName || item.scientificName}
+                              </p>
+                              <p className="text-[10px] font-mono italic text-slate-500 truncate">
+                                {item.commonName ? `${item.scientificName} · ` : ''}{item.familyOrNote}
+                              </p>
+                            </div>
+                            {existing ? (
+                              <button
+                                type="button"
+                                onClick={() => openEdit(existing)}
+                                className="shrink-0 px-2 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[10px] font-mono font-semibold hover:bg-sky-500/25"
+                              >
+                                Edit
+                              </button>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => openCreatePlantFromTaxon(item)}
+                                className="shrink-0 px-2 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono font-semibold hover:bg-emerald-600/25"
+                              >
+                                + Add
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+
+            {plantsConsoleTab === 'all' && (
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                <span className="font-mono font-semibold text-green-700 dark:text-green-400">FAOSTAT 2024 Top Crops ({PLANTS_FAO_TOP_CROPS.length}): </span>
+                {PLANTS_FAO_TOP_CROPS.join(', ')}
+              </div>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            {PLANTS_CORE_RESOURCES.map((res) => (
+              <div key={res.id} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{res.title}</p>
+                  <p className="text-[10px] font-mono text-slate-500 truncate">{res.url}</p>
+                </div>
+                <div className="shrink-0 flex items-center gap-1">
+                  <a
+                    href={res.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${res.title}`}
+                    className="p-1.5 rounded-lg bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-slate-300 hover:bg-sky-500/20"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(res.url);
+                      setCopiedPlantCode(res.id);
+                      setTimeout(() => setCopiedPlantCode(null), 1500);
+                    }}
+                    className="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-[10px] font-mono"
+                  >
+                    {copiedPlantCode === res.id ? 'Copied' : 'Copy'}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {showArachnidaConsole && (
         <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-orange-500/30 p-5 space-y-4 shadow-sm">

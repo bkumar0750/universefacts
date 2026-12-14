@@ -80,6 +80,18 @@ import {
   MICROORGANISM_GROUPS,
   TOTAL_MICROORGANISM_TAXA,
 } from '../data/microorganismsTaxonomy';
+import {
+  PLANTS_AUSTRALIAN_NATIVES,
+  PLANTS_CORE_RESOURCES,
+  PLANTS_DISCLAIMER,
+  PLANTS_DISCREPANCY_NOTE,
+  PLANTS_FAO_TOP_CROPS,
+  PLANTS_STATS_TABLE,
+  PLANTS_TROPICAL_AFRICAN,
+  PLANTS_VEGETABLE_GRAIN_CROPS,
+  TOTAL_PLANT_NAMED_TAXA,
+  type PlantNamedTaxon,
+} from '../data/plantsTaxonomy';
 import { REPTILIA_ORDERS, TOTAL_REPTILIA_FAMILIES } from '../data/reptiliaTaxonomy';
 import { SpeciesCard } from '../components/species/SpeciesCard';
 import { SpeciesFilters } from '../components/species/SpeciesFilters';
@@ -144,6 +156,11 @@ export const SpeciesPage: React.FC = () => {
   const [arachnidDirectory, setArachnidDirectory] = useState<SpeciesRecord[]>([]);
   const [showArachnidaHub, setShowArachnidaHub] = useState(false);
   const [copiedArachnidUrl, setCopiedArachnidUrl] = useState<string | null>(null);
+  const [plantDirectory, setPlantDirectory] = useState<SpeciesRecord[]>([]);
+  const [showPlantsHub, setShowPlantsHub] = useState(false);
+  const [plantSectionTab, setPlantSectionTab] = useState<'all' | 'faostat' | 'crops' | 'australian' | 'african'>('all');
+  const [plantSearch, setPlantSearch] = useState('');
+  const [copiedPlantUrl, setCopiedPlantUrl] = useState<string | null>(null);
   const [marineSearch, setMarineSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -268,6 +285,13 @@ export const SpeciesPage: React.FC = () => {
     getPublicSpeciesList({ category: 'Arachnids', sort: 'name-asc', page: 1, limit: 48 })
       .then((res) => {
         if (!cancelled) setArachnidDirectory(res.items || []);
+      })
+      .catch(() => {
+        // Ignore directory fetch error
+      });
+    getPublicSpeciesList({ category: 'Plants', sort: 'name-asc', page: 1, limit: 100 })
+      .then((res) => {
+        if (!cancelled) setPlantDirectory(res.items || []);
       })
       .catch(() => {
         // Ignore directory fetch error
@@ -2449,6 +2473,325 @@ export const SpeciesPage: React.FC = () => {
             </div>
           </div>
         )}
+      </section>
+
+      {/* ── KINGDOM PLANTAE — GLOBAL DIVERSITY, CROPS, AUSTRALIAN NATIVES & AFRICAN FLORA ── */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-green-700 dark:text-green-400 uppercase">
+              <Leaf className="w-4 h-4" strokeWidth={1.75} />
+              <span>Kingdom Plantae · World Plants (2026) · POWO · Tropicos · FAOSTAT</span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">
+              Global Plant Diversity (360,745+ Species) &amp; Flora Reference ({PLANTS_FAO_TOP_CROPS.length} FAOSTAT Crops + {TOTAL_PLANT_NAMED_TAXA} Named Taxa)
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400 max-w-3xl">
+              {PLANTS_DISCLAIMER}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setCategory('Plants');
+                setCollectionTag('All');
+                setPage(1);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-green-800 dark:text-green-300 bg-green-500/10 border border-green-500/25 hover:bg-green-500/15 transition-colors"
+            >
+              <Leaf className="w-3.5 h-3.5" />
+              <span>Filter Cards to Plants ({plantDirectory.length || 49})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowPlantsHub((prev) => !prev)}
+              aria-expanded={showPlantsHub || (category === 'Plants' && collectionTag !== 'spice')}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-slate-900 dark:bg-sky-600 hover:opacity-90 transition-opacity"
+            >
+              <span>
+                {showPlantsHub || (category === 'Plants' && collectionTag !== 'spice')
+                  ? 'Hide Plant Diversity & Flora'
+                  : 'Explore Global Flora & Data'}
+              </span>
+              {showPlantsHub || (category === 'Plants' && collectionTag !== 'spice') ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {(showPlantsHub || (category === 'Plants' && collectionTag !== 'spice')) && (() => {
+          const plantPool = [...plantDirectory, ...spiceDirectory, ...(catalog?.items || [])];
+          const needle = plantSearch.trim().toLowerCase();
+          const filterPlantTaxon = (item: PlantNamedTaxon) =>
+            !needle ||
+            (item.commonName || '').toLowerCase().includes(needle) ||
+            item.scientificName.toLowerCase().includes(needle) ||
+            item.familyOrNote.toLowerCase().includes(needle);
+
+          const renderPlantAction = (sci: string, common?: string) => {
+            const sciLow = sci.toLowerCase();
+            const match = plantPool.find((sp) => {
+              const s = sp.scientificName.toLowerCase();
+              return (
+                s === sciLow ||
+                (sciLow.startsWith('capsicum') && s.startsWith('capsicum')) ||
+                (sciLow === 'brassica oleracea var. italica' && s.startsWith('brassica'))
+              );
+            });
+            if (match) {
+              return (
+                <Link
+                  to={`/species/${match.slug}`}
+                  className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 text-[10px] font-mono font-semibold hover:bg-sky-500/20"
+                >
+                  <span>Inspect</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+              );
+            }
+            const lookupTarget = sci.replace(/\s+spp\.|\s+var\.\s+italica/gi, '');
+            return (
+              <button
+                type="button"
+                onClick={() => {
+                  document.getElementById('live-global-species-lookup')?.scrollIntoView({ behavior: 'smooth' });
+                  void runLiveLookup(lookupTarget || common || sci);
+                }}
+                className="shrink-0 px-2 py-1 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono font-semibold hover:bg-emerald-500/20"
+              >
+                Lookup Live
+              </button>
+            );
+          };
+
+          return (
+            <div className="space-y-5 pt-2 border-t border-slate-200 dark:border-slate-800">
+              {/* Authoritative Global Plant Diversity Table */}
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-3">
+                <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                  Global Plant Diversity Counts (2026)
+                </h3>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] font-mono uppercase text-slate-500">
+                        <th className="py-2 px-3">Source</th>
+                        <th className="py-2 px-3">Count</th>
+                        <th className="py-2 px-3">Notes</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+                      {PLANTS_STATS_TABLE.map((row) => (
+                        <tr key={row.source} className="hover:bg-white/60 dark:hover:bg-slate-900/60">
+                          <td className="py-2 px-3 font-semibold text-slate-900 dark:text-white whitespace-nowrap">{row.source}</td>
+                          <td className="py-2 px-3 font-mono text-green-700 dark:text-green-300">{row.count}</td>
+                          <td className="py-2 px-3 text-slate-600 dark:text-slate-400">{row.notes}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800">
+                  {PLANTS_DISCREPANCY_NOTE}
+                </p>
+              </div>
+
+              {/* Filter Tabs + Search */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    { id: 'all', label: 'All Plant Sets' },
+                    { id: 'faostat', label: `FAOSTAT 2024 Crops (${PLANTS_FAO_TOP_CROPS.length})` },
+                    { id: 'crops', label: `Vegetable/Grain Binomials (${PLANTS_VEGETABLE_GRAIN_CROPS.length})` },
+                    { id: 'australian', label: `Australian Natives (${PLANTS_AUSTRALIAN_NATIVES.length})` },
+                    { id: 'african', label: `Tropical African (${PLANTS_TROPICAL_AFRICAN.length})` },
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setPlantSectionTab(tab.id as typeof plantSectionTab)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                        plantSectionTab === tab.id
+                          ? 'bg-green-600 text-white border-green-600 font-semibold'
+                          : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="relative w-full sm:w-64">
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="search"
+                    value={plantSearch}
+                    onChange={(e) => setPlantSearch(e.target.value)}
+                    placeholder="Filter crops, Pisonia, Boerhavia…"
+                    aria-label="Filter plant species reference"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white outline-none focus:border-green-500"
+                  />
+                </div>
+              </div>
+
+              {(plantSectionTab === 'all' || plantSectionTab === 'faostat') && (() => {
+                const crops = PLANTS_FAO_TOP_CROPS.filter((c) => !needle || c.toLowerCase().includes(needle));
+                if (crops.length === 0) return null;
+                return (
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-2.5">
+                    <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                      Major Global Crops — FAOSTAT 2024 Production Ranking ({crops.length})
+                    </h3>
+                    <div className="flex flex-wrap gap-1.5">
+                      {crops.map((crop, idx) => (
+                        <button
+                          key={crop}
+                          type="button"
+                          onClick={() => {
+                            document.getElementById('live-global-species-lookup')?.scrollIntoView({ behavior: 'smooth' });
+                            void runLiveLookup(crop === 'Pepper (Piper)' ? 'Piper nigrum' : crop);
+                          }}
+                          className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 hover:border-green-500/40 transition-colors"
+                        >
+                          <span className="font-mono text-[10px] text-slate-400 mr-1">#{idx + 1}</span>
+                          {crop}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {(plantSectionTab === 'all' || plantSectionTab === 'crops') && (() => {
+                const items = PLANTS_VEGETABLE_GRAIN_CROPS.filter(filterPlantTaxon);
+                if (items.length === 0) return null;
+                return (
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-3">
+                    <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                      Vegetable &amp; Grain Crops with Botanical Binomials ({items.length})
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                      {items.map((item) => (
+                        <div
+                          key={`${item.commonName}-${item.scientificName}`}
+                          className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{item.commonName}</p>
+                            <p className="text-[11px] font-mono italic text-green-700 dark:text-green-400 truncate">{item.scientificName}</p>
+                            <p className="text-[10px] text-slate-500 truncate">{item.familyOrNote}</p>
+                          </div>
+                          {renderPlantAction(item.scientificName, item.commonName)}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {(plantSectionTab === 'all' || plantSectionTab === 'australian') && (() => {
+                const items = PLANTS_AUSTRALIAN_NATIVES.filter(filterPlantTaxon);
+                if (items.length === 0) return null;
+                return (
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-3">
+                    <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                      Australian Native &amp; Recorded Flora (Nyctaginaceae &amp; Lythraceae — {items.length})
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                      {items.map((item) => (
+                        <div
+                          key={item.scientificName}
+                          className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-mono italic font-semibold text-slate-900 dark:text-white truncate">{item.scientificName}</p>
+                            <p className="text-[10px] text-slate-500 truncate">{item.familyOrNote}</p>
+                          </div>
+                          {renderPlantAction(item.scientificName)}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {(plantSectionTab === 'all' || plantSectionTab === 'african') && (() => {
+                const items = PLANTS_TROPICAL_AFRICAN.filter(filterPlantTaxon);
+                if (items.length === 0) return null;
+                return (
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-3">
+                    <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                      Tropical African Flora (Smithsonian &amp; Tropicos Records — {items.length})
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                      {items.map((item) => (
+                        <div
+                          key={item.scientificName}
+                          className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-mono italic font-semibold text-slate-900 dark:text-white truncate">{item.scientificName}</p>
+                            <p className="text-[10px] text-slate-500 truncate">{item.familyOrNote}</p>
+                          </div>
+                          {renderPlantAction(item.scientificName)}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {/* Direct Core Botanical Portals */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {PLANTS_CORE_RESOURCES.map((res) => (
+                  <div
+                    key={res.id}
+                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 flex flex-col justify-between gap-3"
+                  >
+                    <div className="space-y-1">
+                      <span className="inline-block px-2 py-0.5 rounded bg-green-500/10 text-green-700 dark:text-green-300 text-[10px] font-mono font-semibold">
+                        {res.role}
+                      </span>
+                      <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white">{res.title}</h4>
+                      <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{res.description}</p>
+                      <p className="text-[10px] font-mono text-slate-500 break-all pt-1">{res.url}</p>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={res.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-sky-600 text-white text-[11px] font-semibold hover:opacity-90"
+                      >
+                        <span>Open Portal</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard?.writeText(res.url);
+                          setCopiedPlantUrl(res.id);
+                          setTimeout(() => setCopiedPlantUrl(null), 1600);
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-700 dark:text-slate-300 hover:border-green-500/40"
+                      >
+                        {copiedPlantUrl === res.id ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                        <span>{copiedPlantUrl === res.id ? 'Copied' : 'Copy'}</span>
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
       </section>
 
       {/* ── LIVE GLOBAL BIODIVERSITY REGISTRY (GBIF + iNATURALIST PROXY) ──── */}
