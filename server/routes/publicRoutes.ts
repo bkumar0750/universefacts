@@ -710,7 +710,7 @@ publicRouter.get('/public/species', (req, res) => {
   const q = typeof req.query.q === 'string' ? req.query.q.trim().toLowerCase() : '';
   const sort = typeof req.query.sort === 'string' ? req.query.sort.trim() : 'featured';
   const page = Math.max(1, Number(req.query.page || 1) || 1);
-  const limit = Math.min(100, Math.max(1, Number(req.query.limit || 12) || 12));
+  const limit = Math.min(250, Math.max(1, Number(req.query.limit || 20) || 20));
 
   const publishedRows = queryAll<SpeciesRow>("SELECT * FROM species WHERE status = 'published'").map(serializeSpecies);
 

@@ -85,7 +85,7 @@ function filterLocally(params: SpeciesQueryParams): SpeciesListResponse {
     return a.commonName.localeCompare(b.commonName);
   });
 
-  const safeLimit = Math.min(48, Math.max(1, limit));
+  const safeLimit = Math.min(250, Math.max(1, limit));
   const total = sorted.length;
   const totalPages = Math.max(1, Math.ceil(total / safeLimit));
   const safePage = Math.min(Math.max(1, page), totalPages);
