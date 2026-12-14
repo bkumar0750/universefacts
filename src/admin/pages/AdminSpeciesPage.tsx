@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Bird,
+  Bug,
   Check,
   Copy,
   Dna,
@@ -43,6 +44,10 @@ import {
   TOTAL_FUNGI_TAXA,
   type FungiTaxonEntry,
 } from '../../data/fungiTaxonomy';
+import {
+  INSECTS_GLOBAL_ESTIMATES,
+  INSECT_CONFIRMED_ORDERS,
+} from '../../data/insectsTaxonomy';
 import {
   MARINE_ANIMALS_DISCLAIMER,
   MARINE_FISH_AND_COASTAL_TAXA,
@@ -305,6 +310,7 @@ export const AdminSpeciesPage: React.FC = () => {
   const [showMarineConsole, setShowMarineConsole] = useState(false);
   const [marineConsoleTab, setMarineConsoleTab] = useState<'all' | 'mammals' | 'reptiles' | 'invertebrates' | 'fish'>('all');
   const [marineSearch, setMarineSearch] = useState('');
+  const [showInsectConsole, setShowInsectConsole] = useState(false);
   const [statusFilter, setStatusFilter] = useState('all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [modalOpen, setModalOpen] = useState(false);
@@ -611,6 +617,32 @@ export const AdminSpeciesPage: React.FC = () => {
     setModalOpen(true);
   };
 
+  const openCreateInsectFromTaxon = (orderName: 'Hymenoptera' | 'Diptera' | 'Coleoptera', sciName: string, roleNote: string) => {
+    setEditingId(null);
+    setModalTab('core');
+    const base = createEmptySpeciesForm();
+    const cleanBinomial = sciName.replace(/\s*\([^)]*\)/g, '').trim();
+    setForm({
+      ...base,
+      commonName: sciName,
+      scientificName: cleanBinomial,
+      category: 'Insects',
+      tagsText: 'fascinating',
+      shortFact: `${sciName}: ${roleNote}.`,
+      description: `Insecta taxon under Order ${orderName} referenced in GBIF/ITIS biodiversity frameworks (${roleNote}).`,
+      taxonomy: {
+        kingdom: 'Animalia',
+        phylum: 'Arthropoda',
+        class: 'Insecta',
+        order: orderName,
+        family: '',
+        genus: cleanBinomial.split(' ')[0] || '',
+        species: cleanBinomial,
+      },
+    });
+    setModalOpen(true);
+  };
+
   const openEdit = (sp: SpeciesAdminItem) => {
     setEditingId(sp.id || sp.slug);
     setModalTab('core');
@@ -815,6 +847,19 @@ export const AdminSpeciesPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={() => setShowInsectConsole((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
+              showInsectConsole
+                ? 'bg-lime-600/15 text-lime-700 dark:text-lime-300 border-lime-500/40'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-lime-500/40'
+            }`}
+          >
+            <Bug className="w-3.5 h-3.5 text-lime-600 dark:text-lime-400" />
+            <span>Insects (~20M Est.)</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setShowMarineConsole((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
               showMarineConsole
@@ -984,6 +1029,81 @@ export const AdminSpeciesPage: React.FC = () => {
           <option value="archived">Archived</option>
         </select>
       </div>
+
+      {showInsectConsole && (
+        <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-lime-500/30 p-5 space-y-4 shadow-sm">
+          <div>
+            <h2 className="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+              <Bug className="w-4 h-4 text-lime-600 dark:text-lime-400" />
+              <span>Class Insecta — 2026 PNAS / Nature Diversity Estimates &amp; Confirmed Orders</span>
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              {INSECTS_GLOBAL_ESTIMATES.gbifBackbone} · {INSECTS_GLOBAL_ESTIMATES.disclaimer}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+            <div className="p-3 rounded-xl bg-lime-50/70 dark:bg-lime-950/20 border border-lime-200/80 dark:border-lime-800/40">
+              <div className="font-mono font-bold text-lime-800 dark:text-lime-300">Described (~1 Million)</div>
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">{INSECTS_GLOBAL_ESTIMATES.describedShare}</p>
+            </div>
+            <div className="p-3 rounded-xl bg-lime-50/70 dark:bg-lime-950/20 border border-lime-200/80 dark:border-lime-800/40">
+              <div className="font-mono font-bold text-lime-800 dark:text-lime-300">PNAS 2026 ({INSECTS_GLOBAL_ESTIMATES.pnasMetrics.extrapolatedRange})</div>
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Median ~20.3M ({INSECTS_GLOBAL_ESTIMATES.pnasMetrics.barcodedSpecimens} Guanacaste barcoded specimens; bounds near ~30M)</p>
+            </div>
+            <div className="p-3 rounded-xl bg-lime-50/70 dark:bg-lime-950/20 border border-lime-200/80 dark:border-lime-800/40">
+              <div className="font-mono font-bold text-lime-800 dark:text-lime-300">Nature 2026 ({INSECTS_GLOBAL_ESTIMATES.natureMetrics.recentAverage})</div>
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">Overall range 6M–30M; recent 13M–25M interval</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {INSECT_CONFIRMED_ORDERS.map((ord) => (
+              <div key={ord.order} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 space-y-2">
+                <div>
+                  <div className="text-xs font-mono font-bold text-lime-700 dark:text-lime-400 uppercase">{ord.order}</div>
+                  <div className="text-[11px] text-slate-500">{ord.commonGroups}</div>
+                </div>
+                <div className="space-y-1.5">
+                  {ord.referenceTaxa.map((tax) => {
+                    const cleanKey = tax.name.replace(/\s*\([^)]*\)/g, '').toLowerCase();
+                    const existing = speciesList.find(
+                      (sp) =>
+                        (tax.curatedSlug && sp.slug === tax.curatedSlug) ||
+                        sp.scientificName.toLowerCase() === cleanKey,
+                    );
+                    return (
+                      <div key={tax.name} className="flex items-center justify-between gap-2 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10">
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-mono italic font-bold text-slate-900 dark:text-white truncate">{tax.name}</p>
+                          <p className="text-[10px] text-slate-500 truncate">{tax.roleOrSource}</p>
+                        </div>
+                        {existing ? (
+                          <button
+                            type="button"
+                            onClick={() => openEdit(existing)}
+                            className="shrink-0 px-2 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[10px] font-mono font-semibold hover:bg-sky-500/25"
+                          >
+                            Edit
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => openCreateInsectFromTaxon(ord.order, tax.name, tax.roleOrSource)}
+                            className="shrink-0 px-2 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono font-semibold hover:bg-emerald-600/25"
+                          >
+                            + Add
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {showMarineConsole && (
         <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-blue-500/30 p-5 space-y-4 shadow-sm">

@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Bird,
   BookOpen,
+  Bug,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -54,6 +55,10 @@ import {
   FUNGI_GROUPS,
   TOTAL_FUNGI_TAXA,
 } from '../data/fungiTaxonomy';
+import {
+  INSECTS_GLOBAL_ESTIMATES,
+  INSECT_CONFIRMED_ORDERS,
+} from '../data/insectsTaxonomy';
 import {
   MARINE_ANIMALS_DISCLAIMER,
   MARINE_FISH_AND_COASTAL_TAXA,
@@ -128,6 +133,8 @@ export const SpeciesPage: React.FC = () => {
   const [marineDirectory, setMarineDirectory] = useState<SpeciesRecord[]>([]);
   const [showMarineIndex, setShowMarineIndex] = useState(false);
   const [marineSectionTab, setMarineSectionTab] = useState<'all' | 'mammals' | 'reptiles' | 'invertebrates' | 'fish'>('all');
+  const [insectDirectory, setInsectDirectory] = useState<SpeciesRecord[]>([]);
+  const [showInsectFramework, setShowInsectFramework] = useState(false);
   const [marineSearch, setMarineSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -238,6 +245,13 @@ export const SpeciesPage: React.FC = () => {
     getPublicSpeciesList({ category: 'Marine Animals', sort: 'name-asc', page: 1, limit: 48 })
       .then((res) => {
         if (!cancelled) setMarineDirectory(res.items || []);
+      })
+      .catch(() => {
+        // Ignore directory fetch error
+      });
+    getPublicSpeciesList({ category: 'Insects', sort: 'name-asc', page: 1, limit: 48 })
+      .then((res) => {
+        if (!cancelled) setInsectDirectory(res.items || []);
       })
       .catch(() => {
         // Ignore directory fetch error
@@ -2109,6 +2123,145 @@ export const SpeciesPage: React.FC = () => {
             </div>
           );
         })()}
+      </section>
+
+      {/* ── CLASS INSECTA — 2026 PNAS/NATURE ESTIMATES & MAJOR ORDERS ──── */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-lime-700 dark:text-lime-400 uppercase">
+              <Bug className="w-4 h-4" strokeWidth={1.75} />
+              <span>{INSECTS_GLOBAL_ESTIMATES.gbifBackbone} · PNAS &amp; Nature 2026</span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">
+              Global Insect Diversity Estimates &amp; Major Confirmed Orders
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400 max-w-3xl">
+              {INSECTS_GLOBAL_ESTIMATES.disclaimer}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setCategory('Insects');
+                setCollectionTag('All');
+                setPage(1);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-lime-800 dark:text-lime-300 bg-lime-500/10 border border-lime-500/25 hover:bg-lime-500/15 transition-colors"
+            >
+              <Bug className="w-3.5 h-3.5" />
+              <span>Filter Cards to Insects ({insectDirectory.length || 7})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowInsectFramework((prev) => !prev)}
+              aria-expanded={showInsectFramework || category === 'Insects'}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-slate-900 dark:bg-sky-600 hover:opacity-90 transition-opacity"
+            >
+              <span>
+                {showInsectFramework || category === 'Insects'
+                  ? 'Hide Insects Data'
+                  : 'Explore Insects Estimates & Orders'}
+              </span>
+              {showInsectFramework || category === 'Insects' ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {(showInsectFramework || category === 'Insects') && (
+          <div className="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="p-3.5 rounded-xl bg-lime-50/70 dark:bg-lime-950/20 border border-lime-200/80 dark:border-lime-800/40 space-y-1">
+                <p className="text-[10px] font-mono uppercase text-lime-700 dark:text-lime-400 font-semibold">Described Species</p>
+                <p className="font-mono font-bold text-lg text-slate-900 dark:text-white">{INSECTS_GLOBAL_ESTIMATES.describedSpecies}</p>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400">{INSECTS_GLOBAL_ESTIMATES.describedShare}</p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-lime-50/70 dark:bg-lime-950/20 border border-lime-200/80 dark:border-lime-800/40 space-y-1">
+                <p className="text-[10px] font-mono uppercase text-lime-700 dark:text-lime-400 font-semibold">PNAS 2026 DNA Barcoding</p>
+                <p className="font-mono font-bold text-lg text-slate-900 dark:text-white">{INSECTS_GLOBAL_ESTIMATES.pnasMetrics.extrapolatedRange}</p>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                  Median {INSECTS_GLOBAL_ESTIMATES.pnasMetrics.medianEstimate} from {INSECTS_GLOBAL_ESTIMATES.pnasMetrics.barcodedSpecimens} Guanacaste specimens (up to {INSECTS_GLOBAL_ESTIMATES.pnasMetrics.upperStatisticalBound})
+                </p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-lime-50/70 dark:bg-lime-950/20 border border-lime-200/80 dark:border-lime-800/40 space-y-1">
+                <p className="text-[10px] font-mono uppercase text-lime-700 dark:text-lime-400 font-semibold">Nature 2026 Editorial</p>
+                <p className="font-mono font-bold text-lg text-slate-900 dark:text-white">{INSECTS_GLOBAL_ESTIMATES.natureMetrics.recentAverage}</p>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                  Range {INSECTS_GLOBAL_ESTIMATES.natureMetrics.broadRange} (recent interval {INSECTS_GLOBAL_ESTIMATES.natureMetrics.confidenceBounds})
+                </p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-lime-50/70 dark:bg-lime-950/20 border border-lime-200/80 dark:border-lime-800/40 space-y-1">
+                <p className="text-[10px] font-mono uppercase text-lime-700 dark:text-lime-400 font-semibold">Prior Consensus Baseline</p>
+                <p className="font-mono font-bold text-lg text-slate-900 dark:text-white">{INSECTS_GLOBAL_ESTIMATES.pnasMetrics.priorConsensus}</p>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400">Revised sharply upward by tropical parasitoid wasp diversity</p>
+              </div>
+            </div>
+
+            <div className="rounded-xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4 space-y-2 text-xs text-slate-700 dark:text-slate-300">
+              <p><strong>2026 PNAS Benchmark:</strong> {INSECTS_GLOBAL_ESTIMATES.pnasStudySummary}</p>
+              <p><strong>2026 Nature Consensus:</strong> {INSECTS_GLOBAL_ESTIMATES.natureEditorialSummary}</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {INSECT_CONFIRMED_ORDERS.map((ord) => (
+                <div
+                  key={ord.order}
+                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-3"
+                >
+                  <div>
+                    <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                      {ord.order} <span className="text-xs font-normal text-slate-500">({ord.commonGroups})</span>
+                    </h3>
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                      {ord.evidenceSummary}
+                    </p>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    {ord.referenceTaxa.map((tax) => (
+                      <div
+                        key={tax.name}
+                        className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-xs font-mono italic font-semibold text-slate-900 dark:text-white truncate">{tax.name}</p>
+                          <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">{tax.roleOrSource}</p>
+                        </div>
+                        {tax.curatedSlug ? (
+                          <Link
+                            to={`/species/${tax.curatedSlug}`}
+                            className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 text-[10px] font-mono font-semibold hover:bg-sky-500/20"
+                          >
+                            <span>Inspect</span>
+                            <ArrowRight className="w-3 h-3" />
+                          </Link>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              document.getElementById('live-global-species-lookup')?.scrollIntoView({ behavior: 'smooth' });
+                              void runLiveLookup(tax.liveLookupTerm || tax.name);
+                            }}
+                            className="shrink-0 px-2 py-1 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono font-semibold hover:bg-emerald-500/20"
+                          >
+                            Lookup Live
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* ── LIVE GLOBAL BIODIVERSITY REGISTRY (GBIF + iNATURALIST PROXY) ──── */}
