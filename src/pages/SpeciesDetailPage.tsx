@@ -17,6 +17,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { speciesData } from '../data/speciesData';
+import { getBirdLifeFactsheetUrl, getMacaulayLibrarySearchUrl } from '../data/avianResources';
 import { getPublicSpeciesBySlug, getSpeciesLiveEnrichment } from '../lib/api/speciesApi';
 import { CATEGORY_ICONS, getConfidenceBadgeStyle, getConservationBadgeStyle } from '../components/species/SpeciesBadgeHelpers';
 import { SpeciesDistributionMap } from '../components/species/SpeciesDistributionMap';
@@ -561,6 +562,28 @@ export const SpeciesDetailPage: React.FC = () => {
                 <ExternalLink className="w-3 h-3" strokeWidth={1.75} />
               </a>
             ))}
+            {species.category === 'Birds' && (
+              <>
+                <a
+                  href={getMacaulayLibrarySearchUrl(species.scientificName)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1"
+                >
+                  <span>Macaulay Library Archive</span>
+                  <ExternalLink className="w-3 h-3" strokeWidth={1.75} />
+                </a>
+                <a
+                  href={getBirdLifeFactsheetUrl(species.commonName, species.scientificName)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-amber-700 dark:text-amber-400 hover:underline inline-flex items-center gap-1"
+                >
+                  <span>BirdLife DataZone</span>
+                  <ExternalLink className="w-3 h-3" strokeWidth={1.75} />
+                </a>
+              </>
+            )}
           </div>
         </div>
       </section>

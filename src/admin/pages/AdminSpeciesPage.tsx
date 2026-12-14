@@ -1,12 +1,17 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  Bird,
+  Check,
+  Copy,
   Dna,
   Edit3,
   ExternalLink,
   Footprints,
+  Globe,
   Image as ImageIcon,
   LayoutGrid,
   Leaf,
+  Loader2,
   Plus,
   Search,
   ShieldAlert,
@@ -16,7 +21,16 @@ import {
   X,
 } from 'lucide-react';
 import { AMPHIBIA_ORDERS, AMPHIBIA_STATS } from '../../data/amphibiaTaxonomy';
+import {
+  AVIAN_CORE_RESOURCES,
+  AVIAN_GLOBAL_STATS,
+  INATPICK_R_SNIPPET,
+  getBirdLifeFactsheetUrl,
+  getMacaulayLibrarySearchUrl,
+} from '../../data/avianResources';
 import { REPTILIA_ORDERS, TOTAL_REPTILIA_FAMILIES } from '../../data/reptiliaTaxonomy';
+import { searchLiveGlobalSpecies } from '../../lib/api/speciesApi';
+import type { LiveTaxonSearchResult } from '../../types/species';
 import { adminApi, type AdminMediaItem } from '../api/adminClient';
 import { ConfirmDialog, MediaPickerModal, StatusBadge, useAdminToast } from '../components/AdminUI';
 import type {
@@ -241,6 +255,11 @@ export const AdminSpeciesPage: React.FC = () => {
   const [reptileOrderFilter, setReptileOrderFilter] = useState('all');
   const [reptileFamilySearch, setReptileFamilySearch] = useState('');
   const [showAmphibiaConsole, setShowAmphibiaConsole] = useState(false);
+  const [showAvesConsole, setShowAvesConsole] = useState(false);
+  const [birdLookupQuery, setBirdLookupQuery] = useState('Falco peregrinus');
+  const [birdLookupResults, setBirdLookupResults] = useState<LiveTaxonSearchResult[]>([]);
+  const [birdLookupLoading, setBirdLookupLoading] = useState(false);
+  const [copiedBirdCode, setCopiedBirdCode] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState('all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [modalOpen, setModalOpen] = useState(false);
@@ -335,6 +354,57 @@ export const AdminSpeciesPage: React.FC = () => {
         genus: '',
         species: '',
       },
+    });
+    setModalOpen(true);
+  };
+
+  const handleBirdLiveLookup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = birdLookupQuery.trim();
+    if (q.length < 2) return;
+    setBirdLookupLoading(true);
+    try {
+      const res = await searchLiveGlobalSpecies(q, 6);
+      setBirdLookupResults(res.results || []);
+    } catch (err: any) {
+      notify(err.message || 'Live iNaturalist / GBIF lookup unavailable', 'error');
+      setBirdLookupResults([]);
+    } finally {
+      setBirdLookupLoading(false);
+    }
+  };
+
+  const prefillBirdFromLive = (item: LiveTaxonSearchResult) => {
+    setEditingId(null);
+    setModalTab('core');
+    const base = createEmptySpeciesForm();
+    const birdLifeUrl = getBirdLifeFactsheetUrl(item.commonName, item.scientificName);
+    setForm({
+      ...base,
+      commonName: item.commonName,
+      scientificName: item.scientificName,
+      category: 'Birds',
+      tagsText: 'featured, fascinating',
+      shortFact: `${item.commonName} (${item.scientificName}) documented via ${item.source} taxonomy & global avian registries.`,
+      description: `${item.commonName} (${item.scientificName}) is an avian member of Class Aves cataloged on IOC World Bird List (${AVIAN_GLOBAL_STATS.iocVersion}). Use BirdLife DataZone and Macaulay Library links for full field metrics.`,
+      taxonomy: {
+        kingdom: 'Animalia',
+        phylum: 'Chordata',
+        class: 'Aves',
+        order: '',
+        family: '',
+        genus: item.scientificName.split(' ')[0] || '',
+        species: item.scientificName,
+      },
+      primaryImageUrl: item.imageUrl || '',
+      primaryImageCaption: `${item.commonName} (${item.scientificName})`,
+      primaryImageAttribution: item.attribution || `${item.source} contributor`,
+      primaryImageSourceUrl: item.sourceUrl || 'https://www.inaturalist.org/',
+      inatTaxonId: item.source === 'iNaturalist' ? item.taxonId : '',
+      gbifUsageKey: item.source === 'GBIF' ? item.taxonId : '',
+      referenceTitle: `${item.commonName} Factsheet — BirdLife DataZone`,
+      referencePublisher: 'BirdLife International / Cornell Lab',
+      referenceUrl: birdLifeUrl,
     });
     setModalOpen(true);
   };
@@ -543,6 +613,19 @@ export const AdminSpeciesPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={() => setShowAvesConsole((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
+              showAvesConsole
+                ? 'bg-sky-600/15 text-sky-700 dark:text-sky-300 border-sky-500/40'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-sky-500/40'
+            }`}
+          >
+            <Bird className="w-3.5 h-3.5 text-sky-500" />
+            <span>Aves ({AVIAN_GLOBAL_STATS.iocSpeciesCount} IOC)</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setShowAmphibiaConsole((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
               showAmphibiaConsole
@@ -647,6 +730,104 @@ export const AdminSpeciesPage: React.FC = () => {
           <option value="archived">Archived</option>
         </select>
       </div>
+
+      {showAvesConsole && (
+        <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-sky-500/30 p-5 space-y-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                <Bird className="w-4 h-4 text-sky-500" />
+                <span>Class Aves — Global Avian Checklists &amp; Rapid Acquisition ({AVIAN_GLOBAL_STATS.iocSpeciesCount} IOC {AVIAN_GLOBAL_STATS.iocVersion} Species)</span>
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Download authoritative IOC v15.2 / BirdNET+ checklists, query BirdLife DataZone &amp; Macaulay Library, or fetch live iNaturalist records to prefill new Birds into the CMS.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                navigator.clipboard?.writeText(INATPICK_R_SNIPPET);
+                setCopiedBirdCode('r');
+                setTimeout(() => setCopiedBirdCode(null), 1600);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-white dark:bg-slate-800 text-xs font-mono"
+            >
+              {copiedBirdCode === 'r' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copiedBirdCode === 'r' ? 'Copied inatpick R Script' : 'Copy R inatpick Batch Script'}</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            {AVIAN_CORE_RESOURCES.map((res) => (
+              <a
+                key={res.id}
+                href={res.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 hover:border-sky-500/40 space-y-1 transition-colors"
+              >
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-[10px] font-mono text-sky-600 dark:text-sky-400 font-bold">{res.badge}</span>
+                  <ExternalLink className="w-3 h-3 text-slate-400 shrink-0" />
+                </div>
+                <p className="font-display font-bold text-xs text-slate-900 dark:text-white">{res.title}</p>
+                <p className="text-[11px] text-slate-500 line-clamp-2">{res.description}</p>
+              </a>
+            ))}
+          </div>
+
+          {/* Live iNaturalist / GBIF Search -> Prefill New Bird Modal */}
+          <form onSubmit={handleBirdLiveLookup} className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-200 dark:border-white/10">
+            <input
+              type="text"
+              value={birdLookupQuery}
+              onChange={(e) => setBirdLookupQuery(e.target.value)}
+              placeholder="Search any of 11,227 birds (e.g. Falco peregrinus, Circus pygargus, Snowy Owl)..."
+              className="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
+            />
+            <button
+              type="submit"
+              disabled={birdLookupLoading}
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold disabled:opacity-60"
+            >
+              {birdLookupLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Globe className="w-3.5 h-3.5" />}
+              <span>Fetch Live &amp; Prefill</span>
+            </button>
+            <a
+              href={getMacaulayLibrarySearchUrl(birdLookupQuery)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-700 dark:text-slate-200"
+            >
+              <span>Macaulay</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </form>
+
+          {birdLookupResults.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {birdLookupResults.map((item) => (
+                <div
+                  key={`${item.source}-${item.taxonId}`}
+                  className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 flex items-center justify-between gap-2"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{item.commonName}</p>
+                    <p className="text-[11px] font-mono italic text-slate-500 truncate">{item.scientificName}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => prefillBirdFromLive(item)}
+                    className="shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-mono font-semibold hover:bg-emerald-600/25"
+                  >
+                    + Prefill Bird
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {showAmphibiaConsole && (
         <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-cyan-500/30 p-5 space-y-4 shadow-sm">

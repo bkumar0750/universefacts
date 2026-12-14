@@ -3,11 +3,15 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowRight,
+  Bird,
   BookOpen,
+  Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
+  Code2,
+  Copy,
   Database,
   Dna,
   ExternalLink,
@@ -28,6 +32,13 @@ import {
   AMPHIBIA_ORDERS,
   AMPHIBIA_STATS,
 } from '../data/amphibiaTaxonomy';
+import {
+  AVIAN_CORE_RESOURCES,
+  AVIAN_GLOBAL_STATS,
+  INATPICK_R_SNIPPET,
+  getBirdLifeFactsheetUrl,
+  getMacaulayLibrarySearchUrl,
+} from '../data/avianResources';
 import { REPTILIA_ORDERS, TOTAL_REPTILIA_FAMILIES } from '../data/reptiliaTaxonomy';
 import { SpeciesCard } from '../components/species/SpeciesCard';
 import { SpeciesFilters } from '../components/species/SpeciesFilters';
@@ -65,6 +76,12 @@ export const SpeciesPage: React.FC = () => {
   const [reptileFamilySearch, setReptileFamilySearch] = useState('');
   const [amphibianDirectory, setAmphibianDirectory] = useState<SpeciesRecord[]>([]);
   const [showAmphibiaIndex, setShowAmphibiaIndex] = useState(false);
+  const [birdDirectory, setBirdDirectory] = useState<SpeciesRecord[]>([]);
+  const [showBirdHub, setShowBirdHub] = useState(false);
+  const [birdBuilderCommon, setBirdBuilderCommon] = useState("Montagu's Harrier");
+  const [birdBuilderScientific, setBirdBuilderScientific] = useState('Circus pygargus');
+  const [showInatpickCode, setShowInatpickCode] = useState(false);
+  const [copiedBirdItem, setCopiedBirdItem] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -139,6 +156,13 @@ export const SpeciesPage: React.FC = () => {
     getPublicSpeciesList({ category: 'Amphibians', sort: 'name-asc', page: 1, limit: 48 })
       .then((res) => {
         if (!cancelled) setAmphibianDirectory(res.items || []);
+      })
+      .catch(() => {
+        // Ignore directory fetch error
+      });
+    getPublicSpeciesList({ category: 'Birds', sort: 'name-asc', page: 1, limit: 48 })
+      .then((res) => {
+        if (!cancelled) setBirdDirectory(res.items || []);
       })
       .catch(() => {
         // Ignore directory fetch error
@@ -871,6 +895,214 @@ export const SpeciesPage: React.FC = () => {
                   {AMPHIBIA_STATS.milestoneNote}
                 </p>
               </div>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* ── AVES — GLOBAL BIRDS (11,227 IOC v15.2) PORTALS & LOOKUP ─────── */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-sky-700 dark:text-sky-400 uppercase">
+              <Bird className="w-4 h-4" strokeWidth={1.75} />
+              <span>Global Ornithology Hub · IOC {AVIAN_GLOBAL_STATS.iocVersion}</span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">
+              Global Birds Portal — {AVIAN_GLOBAL_STATS.iocSpeciesCount} Species (Checklists, Media &amp; BirdLife Factsheets)
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400 max-w-3xl">
+              Because Earth hosts over {AVIAN_GLOBAL_STATS.iocSpeciesCount} bird species, explore curated dossiers alongside direct links to IOC World Bird List {AVIAN_GLOBAL_STATS.iocVersion}, Macaulay Library, BirdLife DataZone, BirdNET+ ({AVIAN_GLOBAL_STATS.birdNetSpeciesCount} taxa), and batch open-license iNaturalist tools.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setCategory('Birds');
+                setCollectionTag('All');
+                setPage(1);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-sky-800 dark:text-sky-300 bg-sky-500/10 border border-sky-500/25 hover:bg-sky-500/15 transition-colors"
+            >
+              <Bird className="w-3.5 h-3.5" />
+              <span>Filter Cards to Birds ({birdDirectory.length || 8})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowBirdHub((prev) => !prev)}
+              aria-expanded={showBirdHub || category === 'Birds'}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-slate-900 dark:bg-sky-600 hover:opacity-90 transition-opacity"
+            >
+              <span>{showBirdHub || category === 'Birds' ? 'Hide Global Bird Hub' : 'Explore Global Bird Hub'}</span>
+              {showBirdHub || category === 'Birds' ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {(showBirdHub || category === 'Birds') && (
+          <div className="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+            {/* 4 Core Authoritative Resource Portals */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {AVIAN_CORE_RESOURCES.map((res) => (
+                <div
+                  key={res.id}
+                  className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-2.5"
+                >
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-display font-bold text-sm text-slate-900 dark:text-white">
+                        {res.number}. {res.title}
+                      </span>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
+                        {res.badge}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{res.description}</p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono">
+                    <a
+                      href={res.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sky-600 dark:text-sky-400 font-semibold hover:underline"
+                    >
+                      <span>{res.actionLabel}</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(res.url);
+                        setCopiedBirdItem(res.id);
+                        setTimeout(() => setCopiedBirdItem(null), 1600);
+                      }}
+                      className="inline-flex items-center gap-1 text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                    >
+                      {copiedBirdItem === res.id ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                      <span>{copiedBirdItem === res.id ? 'Copied URL' : 'Copy Link'}</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Interactive BirdLife DataZone + Macaulay Direct Species Generator */}
+            <div className="p-4 rounded-xl bg-sky-500/5 border border-sky-500/20 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-mono font-bold uppercase text-sky-700 dark:text-sky-300">
+                  Direct BirdLife DataZone, Macaulay &amp; Live iNaturalist Lookup
+                </span>
+                <div className="flex flex-wrap gap-1.5 text-[11px] font-mono">
+                  {[
+                    { c: "Montagu's Harrier", s: 'Circus pygargus' },
+                    { c: 'Peregrine Falcon', s: 'Falco peregrinus' },
+                    { c: 'Kākāpō', s: 'Strigops habroptilus' },
+                    { c: 'Emperor Penguin', s: 'Aptenodytes forsteri' },
+                  ].map((ex) => (
+                    <button
+                      key={ex.s}
+                      type="button"
+                      onClick={() => {
+                        setBirdBuilderCommon(ex.c);
+                        setBirdBuilderScientific(ex.s);
+                      }}
+                      className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-sky-500/40"
+                    >
+                      {ex.s}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input
+                  type="text"
+                  value={birdBuilderCommon}
+                  onChange={(e) => setBirdBuilderCommon(e.target.value)}
+                  placeholder="Common name (e.g. Montagu's Harrier)"
+                  aria-label="Bird common name for lookup"
+                  className="px-3 py-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs"
+                />
+                <input
+                  type="text"
+                  value={birdBuilderScientific}
+                  onChange={(e) => setBirdBuilderScientific(e.target.value)}
+                  placeholder="Scientific binomial (e.g. Circus pygargus)"
+                  aria-label="Bird scientific name for lookup"
+                  className="px-3 py-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs italic font-mono"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+                <a
+                  href={getBirdLifeFactsheetUrl(birdBuilderCommon, birdBuilderScientific)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 font-semibold hover:bg-amber-600/25"
+                >
+                  <span>Open BirdLife Factsheet</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href={getMacaulayLibrarySearchUrl(birdBuilderScientific || birdBuilderCommon)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 font-semibold hover:bg-emerald-600/25"
+                >
+                  <span>Search Macaulay Media</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    document.getElementById('live-global-species-lookup')?.scrollIntoView({ behavior: 'smooth' });
+                    void runLiveLookup(birdBuilderScientific || birdBuilderCommon);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 text-white font-semibold hover:bg-sky-500"
+                >
+                  <Globe className="w-3.5 h-3.5" />
+                  <span>Query iNaturalist &amp; GBIF Live</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowInatpickCode((prev) => !prev)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                >
+                  <Code2 className="w-3.5 h-3.5" />
+                  <span>{showInatpickCode ? 'Hide R Batch Script' : 'Show R Batch Script (inatpick)'}</span>
+                </button>
+              </div>
+
+              {showInatpickCode && (
+                <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                    <span>Batch Open-License iNaturalist Acquisition (R / inatpick)</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(INATPICK_R_SNIPPET);
+                        setCopiedBirdItem('inatpick');
+                        setTimeout(() => setCopiedBirdItem(null), 1600);
+                      }}
+                      className="inline-flex items-center gap-1 text-sky-400 hover:underline"
+                    >
+                      {copiedBirdItem === 'inatpick' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                      <span>{copiedBirdItem === 'inatpick' ? 'Copied' : 'Copy Code'}</span>
+                    </button>
+                  </div>
+                  <pre className="text-[11px] font-mono text-slate-200 overflow-x-auto leading-relaxed">
+                    {INATPICK_R_SNIPPET}
+                  </pre>
+                </div>
+              )}
             </div>
           </div>
         )}
