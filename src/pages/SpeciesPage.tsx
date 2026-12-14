@@ -11,15 +11,23 @@ import {
   Database,
   Dna,
   ExternalLink,
+  Footprints,
   Globe,
   Leaf,
   Loader2,
   Search,
+  ShieldAlert,
   ShieldCheck,
   Shuffle,
   Turtle,
   X,
 } from 'lucide-react';
+import {
+  AMPHIBIA_BIOLOGY_NOTES,
+  AMPHIBIA_CONSERVATION_NOTE,
+  AMPHIBIA_ORDERS,
+  AMPHIBIA_STATS,
+} from '../data/amphibiaTaxonomy';
 import { REPTILIA_ORDERS, TOTAL_REPTILIA_FAMILIES } from '../data/reptiliaTaxonomy';
 import { SpeciesCard } from '../components/species/SpeciesCard';
 import { SpeciesFilters } from '../components/species/SpeciesFilters';
@@ -55,6 +63,8 @@ export const SpeciesPage: React.FC = () => {
   const [showReptiliaIndex, setShowReptiliaIndex] = useState(false);
   const [reptileOrderFilter, setReptileOrderFilter] = useState<string>('all');
   const [reptileFamilySearch, setReptileFamilySearch] = useState('');
+  const [amphibianDirectory, setAmphibianDirectory] = useState<SpeciesRecord[]>([]);
+  const [showAmphibiaIndex, setShowAmphibiaIndex] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -122,6 +132,13 @@ export const SpeciesPage: React.FC = () => {
     getPublicSpeciesList({ category: 'Reptiles', sort: 'name-asc', page: 1, limit: 48 })
       .then((res) => {
         if (!cancelled) setReptileDirectory(res.items || []);
+      })
+      .catch(() => {
+        // Ignore directory fetch error
+      });
+    getPublicSpeciesList({ category: 'Amphibians', sort: 'name-asc', page: 1, limit: 48 })
+      .then((res) => {
+        if (!cancelled) setAmphibianDirectory(res.items || []);
       })
       .catch(() => {
         // Ignore directory fetch error
@@ -722,6 +739,138 @@ export const SpeciesPage: React.FC = () => {
                   </div>
                 );
               })}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* ── AMPHIBIA — 3 LIVING ORDERS (~9,064 SPECIES) ATLAS ─────────── */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-cyan-700 dark:text-cyan-400 uppercase">
+              <Footprints className="w-4 h-4" strokeWidth={1.75} />
+              <span>Amphibia Biodiversity Overview</span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">
+              Class Amphibia — 3 Living Orders ({AMPHIBIA_STATS.approxTotal} Species)
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400 max-w-3xl">
+              AmphibiaWeb listed <strong className="text-slate-900 dark:text-white">{AMPHIBIA_STATS.amphibiaWebMid2026}</strong> species in mid-2026: {AMPHIBIA_STATS.anuraCount} frogs &amp; toads, {AMPHIBIA_STATS.caudataCount} salamanders &amp; newts, and {AMPHIBIA_STATS.gymnophionaCount} caecilians.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setCategory('Amphibians');
+                setCollectionTag('All');
+                setPage(1);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-cyan-800 dark:text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 hover:bg-cyan-500/15 transition-colors"
+            >
+              <Footprints className="w-3.5 h-3.5" />
+              <span>Filter Cards to Amphibians ({amphibianDirectory.length || 9})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowAmphibiaIndex((prev) => !prev)}
+              aria-expanded={showAmphibiaIndex || category === 'Amphibians'}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-slate-900 dark:bg-sky-600 hover:opacity-90 transition-opacity"
+            >
+              <span>{showAmphibiaIndex || category === 'Amphibians' ? 'Hide Amphibian Orders' : 'Explore 3 Amphibian Orders'}</span>
+              {showAmphibiaIndex || category === 'Amphibians' ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {(showAmphibiaIndex || category === 'Amphibians') && (
+          <div className="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table className="w-full text-left border-collapse data-table">
+                <thead className="bg-slate-50 dark:bg-slate-950">
+                  <tr>
+                    <th>Order</th>
+                    <th>Common Name</th>
+                    <th>Species</th>
+                    <th>Defining Traits</th>
+                    <th>Curated Representatives</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900/50">
+                  {AMPHIBIA_ORDERS.map((ord) => {
+                    const orderKey = ord.searchOrder.toLowerCase();
+                    const matches = amphibianDirectory.filter((sp) =>
+                      sp.taxonomy.order.toLowerCase().includes(orderKey),
+                    );
+                    return (
+                      <tr key={ord.id} className="align-top hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                        <td className="font-mono font-bold text-slate-900 dark:text-white whitespace-nowrap">
+                          {ord.order}
+                        </td>
+                        <td className="font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                          {ord.commonName}
+                        </td>
+                        <td className="font-mono text-cyan-700 dark:text-cyan-300 font-semibold whitespace-nowrap">
+                          {ord.speciesCount}
+                        </td>
+                        <td className="text-xs text-slate-600 dark:text-slate-300 min-w-[220px]">
+                          {ord.definingTraits}
+                          <p className="text-[11px] font-mono text-slate-500 mt-1">
+                            Examples: {ord.examples.join(', ')}
+                          </p>
+                        </td>
+                        <td className="min-w-[190px]">
+                          <div className="flex flex-wrap gap-1.5">
+                            {matches.map((sp) => (
+                              <Link
+                                key={sp.slug}
+                                to={`/species/${sp.slug}`}
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 text-[11px] font-mono font-semibold hover:bg-sky-500/20"
+                              >
+                                <span>{sp.commonName}</span>
+                                <ArrowRight className="w-3 h-3" />
+                              </Link>
+                            ))}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="rounded-xl p-4 bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-2">
+                <h3 className="text-xs font-mono font-bold uppercase text-cyan-700 dark:text-cyan-300">
+                  Amphibian Biology &amp; Ecology
+                </h3>
+                <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 list-disc pl-4">
+                  {AMPHIBIA_BIOLOGY_NOTES.map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-xl p-4 bg-rose-500/5 border border-rose-500/20 space-y-2">
+                <h3 className="text-xs font-mono font-bold uppercase text-rose-700 dark:text-rose-300 inline-flex items-center gap-1.5">
+                  <ShieldAlert className="w-3.5 h-3.5" />
+                  <span>Global Conservation Alert</span>
+                </h3>
+                <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                  {AMPHIBIA_CONSERVATION_NOTE}
+                </p>
+                <p className="text-xs font-mono text-slate-600 dark:text-slate-400">
+                  {AMPHIBIA_STATS.milestoneNote}
+                </p>
+              </div>
             </div>
           </div>
         )}
