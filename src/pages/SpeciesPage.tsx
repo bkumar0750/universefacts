@@ -189,7 +189,7 @@ export const SpeciesPage: React.FC = () => {
             {[
               { tag: 'All', label: 'Full Curated Catalog' },
               { tag: 'featured', label: 'Featured Flagships' },
-              { tag: 'spice', label: `Botanical Spices (${spiceDirectory.length || 34})` },
+              { tag: 'spice', label: `Botanical Spices (${spiceDirectory.length || 41})` },
               { tag: 'endangered', label: 'Imperiled Species' },
               { tag: 'fascinating', label: 'Extraordinary Senses' },
               { tag: 'rare', label: 'Rare & Endemic' },
@@ -470,7 +470,7 @@ export const SpeciesPage: React.FC = () => {
                 Common Spices &amp; Scientific Names ({spiceDirectory.length} Curated Taxa)
               </h2>
               <p className="text-xs text-slate-600 dark:text-slate-400">
-                Complete taxonomic cross-reference pairing everyday culinary spice names with scientific binomials, plant families, and full biological dossiers.
+                Complete taxonomic cross-reference pairing Spices Board of India &amp; FAO/WHO Codex Alimentarius major spices with scientific binomials, plant families, and biological dossiers.
               </p>
             </div>
 

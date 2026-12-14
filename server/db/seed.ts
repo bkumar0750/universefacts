@@ -360,10 +360,10 @@ export async function seedDatabase(): Promise<void> {
       );
     }
 
-    // 9. Species Catalog (initial seed + one-time spices expansion for existing databases)
+    // 9. Species Catalog (initial seed + idempotent spices expansion for existing databases)
     const speciesCount = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM species');
     const spicesSeeded = queryOne<{ key: string }>(
-      "SELECT key FROM site_settings WHERE key = 'seed_species_spices_v1'",
+      "SELECT key FROM site_settings WHERE key = 'seed_species_spices_v2'",
     );
     if (!speciesCount || speciesCount.cnt === 0 || !spicesSeeded) {
       for (const s of speciesData) {
@@ -405,8 +405,14 @@ export async function seedDatabase(): Promise<void> {
         );
       }
       execute(
+        `UPDATE species SET common_name = 'Nutmeg & Mace' WHERE slug = 'nutmeg' AND common_name = 'Nutmeg'`,
+      );
+      execute(
+        `UPDATE species SET common_name = 'Ajwain / Ajowan / Carom Seeds' WHERE slug = 'ajwain-carom-seeds' AND common_name = 'Ajwain / Carom Seeds'`,
+      );
+      execute(
         `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
-         VALUES ('seed_species_spices_v1', 'true', ?, 'system')`,
+         VALUES ('seed_species_spices_v2', 'true', ?, 'system')`,
         [now],
       );
     }
