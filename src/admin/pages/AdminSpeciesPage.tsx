@@ -26,6 +26,12 @@ import {
 } from 'lucide-react';
 import { AMPHIBIA_ORDERS, AMPHIBIA_STATS } from '../../data/amphibiaTaxonomy';
 import {
+  ARACHNIDA_CORE_RESOURCES,
+  ARACHNIDA_DISCLAIMER,
+  ARACHNIDA_ORDERS,
+  ARACHNIDA_STATS_TABLE,
+} from '../../data/arachnidaTaxonomy';
+import {
   AVIAN_CORE_RESOURCES,
   AVIAN_GLOBAL_STATS,
   INATPICK_R_SNIPPET,
@@ -311,6 +317,8 @@ export const AdminSpeciesPage: React.FC = () => {
   const [marineConsoleTab, setMarineConsoleTab] = useState<'all' | 'mammals' | 'reptiles' | 'invertebrates' | 'fish'>('all');
   const [marineSearch, setMarineSearch] = useState('');
   const [showInsectConsole, setShowInsectConsole] = useState(false);
+  const [showArachnidaConsole, setShowArachnidaConsole] = useState(false);
+  const [copiedArachnidCode, setCopiedArachnidCode] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState('all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [modalOpen, setModalOpen] = useState(false);
@@ -643,6 +651,34 @@ export const AdminSpeciesPage: React.FC = () => {
     setModalOpen(true);
   };
 
+  const openCreateArachnidFromOrder = (orderName: string, commonName: string, traits: string) => {
+    setEditingId(null);
+    setModalTab('core');
+    const base = createEmptySpeciesForm();
+    setForm({
+      ...base,
+      commonName: `${commonName} Taxon`,
+      scientificName: '',
+      category: 'Arachnids',
+      tagsText: 'fascinating',
+      shortFact: `${orderName} (${commonName}): ${traits}`,
+      description: `Order ${orderName} (${commonName}) documented under World Arachnid Catalog (WAC, 2026): ${traits}`,
+      taxonomy: {
+        kingdom: 'Animalia',
+        phylum: 'Arthropoda',
+        class: 'Arachnida',
+        order: orderName,
+        family: '',
+        genus: '',
+        species: '',
+      },
+      referenceTitle: 'World Arachnid Catalog (WAC)',
+      referencePublisher: 'NMBE',
+      referenceUrl: 'https://wac.nmbe.ch/',
+    });
+    setModalOpen(true);
+  };
+
   const openEdit = (sp: SpeciesAdminItem) => {
     setEditingId(sp.id || sp.slug);
     setModalTab('core');
@@ -847,6 +883,19 @@ export const AdminSpeciesPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={() => setShowArachnidaConsole((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
+              showArachnidaConsole
+                ? 'bg-orange-600/15 text-orange-700 dark:text-orange-300 border-orange-500/40'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-orange-500/40'
+            }`}
+          >
+            <ShieldAlert className="w-3.5 h-3.5 text-orange-500" />
+            <span>Arachnida (WAC 2026)</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setShowInsectConsole((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
               showInsectConsole
@@ -1029,6 +1078,110 @@ export const AdminSpeciesPage: React.FC = () => {
           <option value="archived">Archived</option>
         </select>
       </div>
+
+      {showArachnidaConsole && (
+        <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-orange-500/30 p-5 space-y-4 shadow-sm">
+          <div>
+            <h2 className="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+              <ShieldAlert className="w-4 h-4 text-orange-500" />
+              <span>Class Arachnida — World Arachnid Catalog (WAC 2026), 8 Orders &amp; Resource Portals</span>
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              {ARACHNIDA_DISCLAIMER}
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-white/10 text-[10px] font-mono uppercase text-slate-500">
+                  <th className="py-2 px-3">Source</th>
+                  <th className="py-2 px-3">Species Count</th>
+                  <th className="py-2 px-3">Notes</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200/70 dark:divide-white/10">
+                {ARACHNIDA_STATS_TABLE.map((row) => (
+                  <tr key={row.source}>
+                    <td className="py-1.5 px-3 font-semibold text-slate-900 dark:text-white whitespace-nowrap">{row.source}</td>
+                    <td className="py-1.5 px-3 font-mono text-orange-700 dark:text-orange-300">{row.countSummary}</td>
+                    <td className="py-1.5 px-3 text-slate-500">{row.notes}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            {ARACHNIDA_ORDERS.map((ord) => {
+              const existing = ord.curatedSlug
+                ? speciesList.find((sp) => sp.slug === ord.curatedSlug)
+                : speciesList.find((sp) => sp.taxonomy?.order?.toLowerCase() === ord.order.toLowerCase());
+              return (
+                <div key={ord.order} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 flex flex-col justify-between gap-2">
+                  <div>
+                    <div className="text-xs font-mono font-bold text-orange-700 dark:text-orange-400">
+                      {ord.order} <span className="font-sans font-semibold text-slate-600 dark:text-slate-300">({ord.commonName})</span>
+                    </div>
+                    <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">{ord.characteristics}</p>
+                  </div>
+                  <div className="flex items-center justify-end gap-1.5">
+                    {existing ? (
+                      <button
+                        type="button"
+                        onClick={() => openEdit(existing)}
+                        className="px-2 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[10px] font-mono font-semibold hover:bg-sky-500/25"
+                      >
+                        Edit Curated
+                      </button>
+                    ) : null}
+                    <button
+                      type="button"
+                      onClick={() => openCreateArachnidFromOrder(ord.order, ord.commonName, ord.characteristics)}
+                      className="px-2 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono font-semibold hover:bg-emerald-600/25"
+                    >
+                      + New {ord.order.split(' ')[0]}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            {ARACHNIDA_CORE_RESOURCES.map((res) => (
+              <div key={res.id} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{res.title}</p>
+                  <p className="text-[10px] font-mono text-slate-500 truncate">{res.url}</p>
+                </div>
+                <div className="shrink-0 flex items-center gap-1">
+                  <a
+                    href={res.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${res.title}`}
+                    className="p-1.5 rounded-lg bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-slate-300 hover:bg-sky-500/20"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(res.url);
+                      setCopiedArachnidCode(res.id);
+                      setTimeout(() => setCopiedArachnidCode(null), 1500);
+                    }}
+                    className="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-[10px] font-mono"
+                  >
+                    {copiedArachnidCode === res.id ? 'Copied' : 'Copy'}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {showInsectConsole && (
         <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-lime-500/30 p-5 space-y-4 shadow-sm">

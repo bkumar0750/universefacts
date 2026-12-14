@@ -1,5 +1,6 @@
 import type { ConservationStatus, SpeciesCategory, SpeciesRecord } from '../types/species';
 import { SPECIES_AMPHIBIA } from './speciesAmphibia';
+import { SPECIES_ARACHNIDS } from './speciesArachnids';
 import { SPECIES_AVES } from './speciesAves';
 import { SPECIES_DIVERSITY } from './speciesDiversity';
 import { SPECIES_FUNGI } from './speciesFungi';
@@ -140,6 +141,7 @@ export const speciesData: SpeciesRecord[] = [
   ...SPECIES_FUNGI,
   ...SPECIES_MARINE,
   ...SPECIES_INSECTS,
+  ...SPECIES_ARACHNIDS,
   ...SPECIES_DIVERSITY,
   ...SPECIES_SPICES,
   NOSTOC_CYANOBACTERIA,
