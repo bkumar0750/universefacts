@@ -3,6 +3,7 @@ import { SPECIES_AMPHIBIA } from './speciesAmphibia';
 import { SPECIES_AVES } from './speciesAves';
 import { SPECIES_DIVERSITY } from './speciesDiversity';
 import { SPECIES_FUNGI } from './speciesFungi';
+import { SPECIES_MARINE } from './speciesMarine';
 import { SPECIES_MICROORGANISMS } from './speciesMicroorganisms';
 import { SPECIES_PISCES } from './speciesPisces';
 import { SPECIES_REPTILIA } from './speciesReptilia';
@@ -136,6 +137,7 @@ export const speciesData: SpeciesRecord[] = [
   ...SPECIES_AMPHIBIA,
   ...SPECIES_MICROORGANISMS,
   ...SPECIES_FUNGI,
+  ...SPECIES_MARINE,
   ...SPECIES_DIVERSITY,
   ...SPECIES_SPICES,
   NOSTOC_CYANOBACTERIA,

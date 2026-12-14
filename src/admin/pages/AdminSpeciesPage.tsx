@@ -20,6 +20,7 @@ import {
   Table2,
   Trash2,
   Turtle,
+  Waves,
   X,
 } from 'lucide-react';
 import { AMPHIBIA_ORDERS, AMPHIBIA_STATS } from '../../data/amphibiaTaxonomy';
@@ -42,6 +43,16 @@ import {
   TOTAL_FUNGI_TAXA,
   type FungiTaxonEntry,
 } from '../../data/fungiTaxonomy';
+import {
+  MARINE_ANIMALS_DISCLAIMER,
+  MARINE_FISH_AND_COASTAL_TAXA,
+  MARINE_FISH_ATTRIBUTION_NOTE,
+  MARINE_INVERTEBRATE_PHYLA,
+  MARINE_MAMMALS_GROUPS,
+  MARINE_REPTILES_TAXA,
+  TOTAL_MARINE_REFERENCE_SPECIES,
+  type MarineNamedTaxon,
+} from '../../data/marineAnimalsTaxonomy';
 import {
   MICROORGANISM_DISCLAIMER,
   MICROORGANISM_GROUPS,
@@ -291,6 +302,9 @@ export const AdminSpeciesPage: React.FC = () => {
   const [showFungiConsole, setShowFungiConsole] = useState(false);
   const [fungiGroupFilter, setFungiGroupFilter] = useState('all');
   const [fungiSearch, setFungiSearch] = useState('');
+  const [showMarineConsole, setShowMarineConsole] = useState(false);
+  const [marineConsoleTab, setMarineConsoleTab] = useState<'all' | 'mammals' | 'reptiles' | 'invertebrates' | 'fish'>('all');
+  const [marineSearch, setMarineSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [modalOpen, setModalOpen] = useState(false);
@@ -561,6 +575,42 @@ export const AdminSpeciesPage: React.FC = () => {
     setModalOpen(true);
   };
 
+  const openCreateMarineFromEntry = (entry: MarineNamedTaxon) => {
+    setEditingId(null);
+    setModalTab('core');
+    const base = createEmptySpeciesForm();
+    const isMammal = ['Whales', 'Dolphins & Porpoises', 'Seals & Sea Lions'].includes(entry.subgroup);
+    const isReptile = ['Sea Turtles', 'Other Marine Reptiles'].includes(entry.subgroup);
+    const isFish = entry.subgroup === 'Marine Fish';
+    setForm({
+      ...base,
+      commonName: entry.commonName,
+      scientificName: entry.scientificName,
+      category: entry.cmsCategory,
+      tagsText: entry.note?.includes('Critically Endangered') ? 'endangered, rare, featured' : 'featured, fascinating',
+      shortFact: entry.note
+        ? `${entry.commonName} (${entry.scientificName}): ${entry.note}.`
+        : `${entry.commonName} (${entry.scientificName}) marine taxon documented in NOAA Fisheries / CITES / UN Atlas frameworks.`,
+      description: `${entry.commonName} (${entry.scientificName}) is classified under ${entry.subgroup}.`,
+      taxonomy: {
+        kingdom: 'Animalia',
+        phylum: entry.subgroup === 'Coastal Mollusks' ? 'Mollusca' : 'Chordata',
+        class: isMammal ? 'Mammalia' : isReptile ? 'Reptilia' : isFish ? 'Actinopterygii' : 'Unknown',
+        order: 'Unknown',
+        family: 'Unknown',
+        genus: entry.scientificName.split(' ')[0] || 'Unknown',
+        species: entry.scientificName,
+      },
+      habitat: {
+        ...base.habitat,
+        primaryHabitat: 'Marine / Pelagic & Coastal Waters',
+        habitatsText: 'Marine, Coastal, Open Ocean',
+        continentsText: 'Global Oceans',
+      },
+    });
+    setModalOpen(true);
+  };
+
   const openEdit = (sp: SpeciesAdminItem) => {
     setEditingId(sp.id || sp.slug);
     setModalTab('core');
@@ -765,6 +815,19 @@ export const AdminSpeciesPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={() => setShowMarineConsole((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
+              showMarineConsole
+                ? 'bg-blue-600/15 text-blue-700 dark:text-blue-300 border-blue-500/40'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-blue-500/40'
+            }`}
+          >
+            <Waves className="w-3.5 h-3.5 text-blue-500" />
+            <span>Marine ({TOTAL_MARINE_REFERENCE_SPECIES} + 9 Phyla)</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setShowFungiConsole((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
               showFungiConsole
@@ -921,6 +984,234 @@ export const AdminSpeciesPage: React.FC = () => {
           <option value="archived">Archived</option>
         </select>
       </div>
+
+      {showMarineConsole && (
+        <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-blue-500/30 p-5 space-y-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                <Waves className="w-4 h-4 text-blue-500" />
+                <span>Marine Animals Framework — {TOTAL_MARINE_REFERENCE_SPECIES} Taxa &amp; 9 Invertebrate Phyla</span>
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{MARINE_ANIMALS_DISCLAIMER}</p>
+            </div>
+            <input
+              type="search"
+              value={marineSearch}
+              onChange={(e) => setMarineSearch(e.target.value)}
+              placeholder="Search whales, turtles, phyla, fish..."
+              className="w-full sm:w-64 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
+            />
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: 'all', label: 'All Marine Sections' },
+              { id: 'mammals', label: 'Marine Mammals (24)' },
+              { id: 'reptiles', label: 'Marine Reptiles (10)' },
+              { id: 'invertebrates', label: 'Invertebrates (9 Phyla)' },
+              { id: 'fish', label: 'Marine Fish & Mollusks (10)' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setMarineConsoleTab(tab.id as typeof marineConsoleTab)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                  marineConsoleTab === tab.id
+                    ? 'bg-blue-600 text-white border-blue-600'
+                    : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-4 max-h-[460px] overflow-y-auto pr-1">
+            {(marineConsoleTab === 'all' || marineConsoleTab === 'mammals') &&
+              MARINE_MAMMALS_GROUPS.map((grp) => {
+                const q = marineSearch.trim().toLowerCase();
+                const visible = grp.entries.filter(
+                  (e) => !q || e.commonName.toLowerCase().includes(q) || e.scientificName.toLowerCase().includes(q),
+                );
+                if (visible.length === 0) return null;
+                return (
+                  <div key={grp.id} className="space-y-2">
+                    <div className="text-xs font-mono font-bold text-blue-700 dark:text-blue-300 uppercase">
+                      {grp.label} ({visible.length})
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                      {visible.map((entry) => {
+                        const existing = speciesList.find(
+                          (sp) => sp.scientificName.toLowerCase() === entry.scientificName.toLowerCase(),
+                        );
+                        return (
+                          <div
+                            key={entry.scientificName}
+                            className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 flex items-center justify-between gap-2"
+                          >
+                            <div className="min-w-0">
+                              <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{entry.commonName}</p>
+                              <p className="text-[10px] font-mono italic text-slate-500 truncate">{entry.scientificName}</p>
+                            </div>
+                            {existing ? (
+                              <button
+                                type="button"
+                                onClick={() => openEdit(existing)}
+                                className="shrink-0 px-2 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[10px] font-mono font-semibold hover:bg-sky-500/25"
+                              >
+                                Edit
+                              </button>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => openCreateMarineFromEntry(entry)}
+                                className="shrink-0 px-2 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono font-semibold hover:bg-emerald-600/25"
+                              >
+                                + Add
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+
+            {(marineConsoleTab === 'all' || marineConsoleTab === 'reptiles') && (() => {
+              const q = marineSearch.trim().toLowerCase();
+              const visible = MARINE_REPTILES_TAXA.filter(
+                (e) =>
+                  !q ||
+                  e.commonName.toLowerCase().includes(q) ||
+                  e.scientificName.toLowerCase().includes(q) ||
+                  (e.note || '').toLowerCase().includes(q),
+              );
+              if (visible.length === 0) return null;
+              return (
+                <div className="space-y-2">
+                  <div className="text-xs font-mono font-bold text-blue-700 dark:text-blue-300 uppercase">
+                    Marine Reptiles — 7 Sea Turtles + 3 Marine Reptiles ({visible.length})
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                    {visible.map((entry) => {
+                      const existing = speciesList.find(
+                        (sp) => sp.scientificName.toLowerCase() === entry.scientificName.toLowerCase(),
+                      );
+                      return (
+                        <div
+                          key={entry.scientificName}
+                          className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 flex items-center justify-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{entry.commonName}</p>
+                            <p className="text-[10px] font-mono italic text-slate-500 truncate">{entry.scientificName}</p>
+                          </div>
+                          {existing ? (
+                            <button
+                              type="button"
+                              onClick={() => openEdit(existing)}
+                              className="shrink-0 px-2 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[10px] font-mono font-semibold hover:bg-sky-500/25"
+                            >
+                              Edit
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => openCreateMarineFromEntry(entry)}
+                              className="shrink-0 px-2 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono font-semibold hover:bg-emerald-600/25"
+                            >
+                              + Add
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })()}
+
+            {(marineConsoleTab === 'all' || marineConsoleTab === 'invertebrates') && (() => {
+              const q = marineSearch.trim().toLowerCase();
+              const visible = MARINE_INVERTEBRATE_PHYLA.filter(
+                (p) => !q || p.phylum.toLowerCase().includes(q) || p.representativeTaxa.toLowerCase().includes(q),
+              );
+              if (visible.length === 0) return null;
+              return (
+                <div className="space-y-2">
+                  <div className="text-xs font-mono font-bold text-blue-700 dark:text-blue-300 uppercase">
+                    Marine Invertebrate Phyla — Branch (2001) &amp; NOAA ({visible.length})
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                    {visible.map((row) => (
+                      <div
+                        key={row.phylum}
+                        className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 space-y-0.5"
+                      >
+                        <p className="text-xs font-mono font-bold text-slate-900 dark:text-white">{row.phylum}</p>
+                        <p className="text-[11px] text-slate-600 dark:text-slate-300">{row.representativeTaxa}</p>
+                        <p className="text-[10px] text-slate-500">{row.notes}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+
+            {(marineConsoleTab === 'all' || marineConsoleTab === 'fish') && (() => {
+              const q = marineSearch.trim().toLowerCase();
+              const visible = MARINE_FISH_AND_COASTAL_TAXA.filter(
+                (e) => !q || e.commonName.toLowerCase().includes(q) || e.scientificName.toLowerCase().includes(q),
+              );
+              if (visible.length === 0) return null;
+              return (
+                <div className="space-y-2">
+                  <div className="text-xs font-mono font-bold text-blue-700 dark:text-blue-300 uppercase">
+                    Marine Fish &amp; Mollusks Sample ({visible.length}) — {MARINE_FISH_ATTRIBUTION_NOTE}
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                    {visible.map((entry) => {
+                      const existing = speciesList.find(
+                        (sp) => sp.scientificName.toLowerCase() === entry.scientificName.toLowerCase(),
+                      );
+                      return (
+                        <div
+                          key={entry.scientificName}
+                          className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 flex items-center justify-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{entry.commonName}</p>
+                            <p className="text-[10px] font-mono italic text-slate-500 truncate">{entry.scientificName}</p>
+                          </div>
+                          {existing ? (
+                            <button
+                              type="button"
+                              onClick={() => openEdit(existing)}
+                              className="shrink-0 px-2 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[10px] font-mono font-semibold hover:bg-sky-500/25"
+                            >
+                              Edit
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => openCreateMarineFromEntry(entry)}
+                              className="shrink-0 px-2 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono font-semibold hover:bg-emerald-600/25"
+                            >
+                              + Add
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+        </div>
+      )}
 
       {showFungiConsole && (
         <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-amber-500/30 p-5 space-y-4 shadow-sm">

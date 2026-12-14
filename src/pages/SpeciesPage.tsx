@@ -26,6 +26,7 @@ import {
   ShieldCheck,
   Shuffle,
   Turtle,
+  Waves,
   X,
 } from 'lucide-react';
 import {
@@ -53,6 +54,16 @@ import {
   FUNGI_GROUPS,
   TOTAL_FUNGI_TAXA,
 } from '../data/fungiTaxonomy';
+import {
+  MARINE_ANIMALS_DISCLAIMER,
+  MARINE_FISH_AND_COASTAL_TAXA,
+  MARINE_FISH_ATTRIBUTION_NOTE,
+  MARINE_INVERTEBRATE_PHYLA,
+  MARINE_MAMMALS_GROUPS,
+  MARINE_REPTILES_TAXA,
+  TOTAL_MARINE_REFERENCE_SPECIES,
+  type MarineNamedTaxon,
+} from '../data/marineAnimalsTaxonomy';
 import {
   MICROORGANISM_DISCLAIMER,
   MICROORGANISM_GROUPS,
@@ -114,6 +125,10 @@ export const SpeciesPage: React.FC = () => {
   const [showFungiIndex, setShowFungiIndex] = useState(false);
   const [fungiGroupFilter, setFungiGroupFilter] = useState<string>('all');
   const [fungiSearch, setFungiSearch] = useState('');
+  const [marineDirectory, setMarineDirectory] = useState<SpeciesRecord[]>([]);
+  const [showMarineIndex, setShowMarineIndex] = useState(false);
+  const [marineSectionTab, setMarineSectionTab] = useState<'all' | 'mammals' | 'reptiles' | 'invertebrates' | 'fish'>('all');
+  const [marineSearch, setMarineSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -216,6 +231,13 @@ export const SpeciesPage: React.FC = () => {
     getPublicSpeciesList({ category: 'Fungi', sort: 'name-asc', page: 1, limit: 48 })
       .then((res) => {
         if (!cancelled) setFungiDirectory(res.items || []);
+      })
+      .catch(() => {
+        // Ignore directory fetch error
+      });
+    getPublicSpeciesList({ category: 'Marine Animals', sort: 'name-asc', page: 1, limit: 48 })
+      .then((res) => {
+        if (!cancelled) setMarineDirectory(res.items || []);
       })
       .catch(() => {
         // Ignore directory fetch error
@@ -1787,6 +1809,306 @@ export const SpeciesPage: React.FC = () => {
             </div>
           </div>
         )}
+      </section>
+
+      {/* ── MARINE ANIMALS — NOAA, UN ATLAS, CITES & INVERTEBRATE PHYLA FRAMEWORK ── */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-blue-700 dark:text-blue-400 uppercase">
+              <Waves className="w-4 h-4" strokeWidth={1.75} />
+              <span>Ocean Biodiversity · NOAA · CITES · UN Atlas · Branch (2001)</span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">
+              Marine Animals Taxonomic Framework ({TOTAL_MARINE_REFERENCE_SPECIES} Named Taxa + 9 Invertebrate Phyla)
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400 max-w-3xl">
+              {MARINE_ANIMALS_DISCLAIMER}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setCategory('Marine Animals');
+                setCollectionTag('All');
+                setPage(1);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-blue-800 dark:text-blue-300 bg-blue-500/10 border border-blue-500/25 hover:bg-blue-500/15 transition-colors"
+            >
+              <Waves className="w-3.5 h-3.5" />
+              <span>Filter Cards to Marine Animals ({marineDirectory.length || 9})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowMarineIndex((prev) => !prev)}
+              aria-expanded={showMarineIndex || category === 'Marine Animals'}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-slate-900 dark:bg-sky-600 hover:opacity-90 transition-opacity"
+            >
+              <span>
+                {showMarineIndex || category === 'Marine Animals'
+                  ? 'Hide Marine Framework'
+                  : 'Explore Marine Framework'}
+              </span>
+              {showMarineIndex || category === 'Marine Animals' ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {(showMarineIndex || category === 'Marine Animals') && (() => {
+          const CURATED_MARINE_SLUG_FALLBACKS: Record<string, string> = {
+            'balaenoptera musculus': 'blue-whale',
+            'chelonia mydas': 'green-sea-turtle',
+            'crocodylus porosus': 'saltwater-crocodile',
+            'dermochelys coriacea': 'leatherback-sea-turtle',
+            'octopus vulgaris': 'common-octopus',
+          };
+          const marinePool = [...marineDirectory, ...reptileDirectory, ...fishDirectory, ...(catalog?.items || [])];
+          const needle = marineSearch.trim().toLowerCase();
+          const filterTaxon = (t: MarineNamedTaxon) =>
+            !needle ||
+            t.commonName.toLowerCase().includes(needle) ||
+            t.scientificName.toLowerCase().includes(needle) ||
+            t.subgroup.toLowerCase().includes(needle) ||
+            (t.note || '').toLowerCase().includes(needle);
+
+          const renderTaxonAction = (sci: string) => {
+            const match = marinePool.find((sp) => sp.scientificName.toLowerCase() === sci.toLowerCase());
+            const slug = match?.slug || CURATED_MARINE_SLUG_FALLBACKS[sci.toLowerCase()];
+            if (slug) {
+              return (
+                <Link
+                  to={`/species/${slug}`}
+                  className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 text-[11px] font-mono font-semibold hover:bg-sky-500/20"
+                >
+                  <span>Inspect</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+              );
+            }
+            return (
+              <button
+                type="button"
+                onClick={() => {
+                  document.getElementById('live-global-species-lookup')?.scrollIntoView({ behavior: 'smooth' });
+                  void runLiveLookup(sci);
+                }}
+                className="shrink-0 px-2 py-1 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[11px] font-mono font-semibold hover:bg-emerald-500/20"
+              >
+                Lookup Live
+              </button>
+            );
+          };
+
+          return (
+            <div className="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    { id: 'all', label: 'All Marine Sections' },
+                    { id: 'mammals', label: 'Marine Mammals (24)' },
+                    { id: 'reptiles', label: 'Marine Reptiles (10)' },
+                    { id: 'invertebrates', label: 'Invertebrates (9 Phyla)' },
+                    { id: 'fish', label: 'Marine Fish & Mollusks (10)' },
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setMarineSectionTab(tab.id as typeof marineSectionTab)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                        marineSectionTab === tab.id
+                          ? 'bg-blue-600 text-white border-blue-600 font-semibold'
+                          : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="relative w-full sm:w-64">
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="search"
+                    value={marineSearch}
+                    onChange={(e) => setMarineSearch(e.target.value)}
+                    placeholder="Filter whales, sea turtles, phyla…"
+                    aria-label="Filter marine animals framework"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white outline-none focus:border-blue-500"
+                  />
+                </div>
+              </div>
+
+              {(marineSectionTab === 'all' || marineSectionTab === 'mammals') && (
+                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-3">
+                  <div>
+                    <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                      Marine Mammals (Cetaceans &amp; Pinnipeds — NOAA Fisheries &amp; CITES)
+                    </h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-400">
+                      Whales, dolphins, porpoises, fur seals, sea lions, and true seals tracked across ocean basins.
+                    </p>
+                  </div>
+                  <div className="space-y-3">
+                    {MARINE_MAMMALS_GROUPS.map((grp) => {
+                      const items = grp.entries.filter(filterTaxon);
+                      if (items.length === 0) return null;
+                      return (
+                        <div key={grp.id} className="space-y-2">
+                          <h4 className="text-xs font-mono font-bold uppercase text-blue-700 dark:text-blue-400">
+                            {grp.label} ({items.length})
+                          </h4>
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                            {items.map((item) => (
+                              <div
+                                key={item.scientificName}
+                                className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2"
+                              >
+                                <div className="min-w-0">
+                                  <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{item.commonName}</p>
+                                  <p className="text-[11px] font-mono italic text-slate-500 dark:text-slate-400 truncate">{item.scientificName}</p>
+                                </div>
+                                {renderTaxonAction(item.scientificName)}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {(marineSectionTab === 'all' || marineSectionTab === 'reptiles') && (() => {
+                const items = MARINE_REPTILES_TAXA.filter(filterTaxon);
+                if (items.length === 0) return null;
+                return (
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-3">
+                    <div>
+                      <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                        Marine Reptiles — All 7 Global Sea Turtles (UN Atlas of the Oceans) + Marine Iguana, Saltwater Crocodile &amp; ~55 Sea Snakes
+                      </h3>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                      {items.map((item) => (
+                        <div
+                          key={item.scientificName}
+                          className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-2"
+                        >
+                          <div className="min-w-0 space-y-0.5">
+                            <p className="text-xs font-semibold text-slate-900 dark:text-white">
+                              {item.commonName}{' '}
+                              <span className="font-mono italic font-normal text-slate-500 dark:text-slate-400">
+                                ({item.scientificName})
+                              </span>
+                            </p>
+                            {item.note && (
+                              <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">{item.note}</p>
+                            )}
+                          </div>
+                          {renderTaxonAction(item.scientificName)}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {(marineSectionTab === 'all' || marineSectionTab === 'invertebrates') && (() => {
+                const phyla = MARINE_INVERTEBRATE_PHYLA.filter(
+                  (p) =>
+                    !needle ||
+                    p.phylum.toLowerCase().includes(needle) ||
+                    p.representativeTaxa.toLowerCase().includes(needle) ||
+                    p.notes.toLowerCase().includes(needle),
+                );
+                if (phyla.length === 0) return null;
+                return (
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-3">
+                    <div>
+                      <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                        Marine Invertebrates — 9 Major Phyla (Branch, 2001 &amp; NOAA)
+                      </h3>
+                    </div>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left border-collapse text-xs">
+                        <thead>
+                          <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] font-mono uppercase text-slate-500">
+                            <th className="py-2 px-3">Phylum</th>
+                            <th className="py-2 px-3">Representative Taxa</th>
+                            <th className="py-2 px-3">Notes</th>
+                            <th className="py-2 px-3 text-right">Lookup</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+                          {phyla.map((row) => (
+                            <tr key={row.phylum} className="hover:bg-white/60 dark:hover:bg-slate-900/60">
+                              <td className="py-2 px-3 font-mono font-bold text-slate-900 dark:text-white whitespace-nowrap">{row.phylum}</td>
+                              <td className="py-2 px-3 text-slate-700 dark:text-slate-300">{row.representativeTaxa}</td>
+                              <td className="py-2 px-3 text-slate-600 dark:text-slate-400">{row.notes}</td>
+                              <td className="py-2 px-3 text-right">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    document.getElementById('live-global-species-lookup')?.scrollIntoView({ behavior: 'smooth' });
+                                    void runLiveLookup(row.phylum.split(' ')[0]);
+                                  }}
+                                  className="px-2 py-1 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[11px] font-mono font-semibold hover:bg-emerald-500/20"
+                                >
+                                  Lookup Live
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {(marineSectionTab === 'all' || marineSectionTab === 'fish') && (() => {
+                const items = MARINE_FISH_AND_COASTAL_TAXA.filter(filterTaxon);
+                if (items.length === 0) return null;
+                return (
+                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-3">
+                    <div>
+                      <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                        Marine Fish &amp; Coastal Mollusks (Regional NOAA &amp; Turkish Marine Checklist Sample)
+                      </h3>
+                      <p className="text-xs text-slate-600 dark:text-slate-400">
+                        {MARINE_FISH_ATTRIBUTION_NOTE}
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                      {items.map((item) => (
+                        <div
+                          key={item.scientificName}
+                          className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{item.commonName}</p>
+                            <p className="text-[11px] font-mono italic text-slate-500 dark:text-slate-400 truncate">
+                              {item.scientificName}
+                              {item.note ? ` · ${item.note}` : ''}
+                            </p>
+                          </div>
+                          {renderTaxonAction(item.scientificName)}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
+          );
+        })()}
       </section>
 
       {/* ── LIVE GLOBAL BIODIVERSITY REGISTRY (GBIF + iNATURALIST PROXY) ──── */}
