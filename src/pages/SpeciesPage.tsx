@@ -49,6 +49,11 @@ import {
   getIucnRedListSearchUrl,
 } from '../data/fishResources';
 import {
+  FUNGI_GLOBAL_STATS,
+  FUNGI_GROUPS,
+  TOTAL_FUNGI_TAXA,
+} from '../data/fungiTaxonomy';
+import {
   MICROORGANISM_DISCLAIMER,
   MICROORGANISM_GROUPS,
   TOTAL_MICROORGANISM_TAXA,
@@ -105,6 +110,10 @@ export const SpeciesPage: React.FC = () => {
   const [showMicrobeIndex, setShowMicrobeIndex] = useState(false);
   const [microbeGroupFilter, setMicrobeGroupFilter] = useState<string>('all');
   const [microbeSearch, setMicrobeSearch] = useState('');
+  const [fungiDirectory, setFungiDirectory] = useState<SpeciesRecord[]>([]);
+  const [showFungiIndex, setShowFungiIndex] = useState(false);
+  const [fungiGroupFilter, setFungiGroupFilter] = useState<string>('all');
+  const [fungiSearch, setFungiSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -200,6 +209,13 @@ export const SpeciesPage: React.FC = () => {
     getPublicSpeciesList({ category: 'Microorganisms', sort: 'name-asc', page: 1, limit: 48 })
       .then((res) => {
         if (!cancelled) setMicrobeDirectory(res.items || []);
+      })
+      .catch(() => {
+        // Ignore directory fetch error
+      });
+    getPublicSpeciesList({ category: 'Fungi', sort: 'name-asc', page: 1, limit: 48 })
+      .then((res) => {
+        if (!cancelled) setFungiDirectory(res.items || []);
       })
       .catch(() => {
         // Ignore directory fetch error
@@ -1534,6 +1550,227 @@ export const SpeciesPage: React.FC = () => {
                                 onClick={() => {
                                   document.getElementById('live-global-species-lookup')?.scrollIntoView({ behavior: 'smooth' });
                                   void runLiveLookup(item.scientificName.replace(/\s+subsp\..*|\s+f\. sp\..*|Candidatus\s+/gi, ''));
+                                }}
+                                className="shrink-0 px-2 py-1 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[11px] font-mono font-semibold hover:bg-emerald-500/20"
+                              >
+                                Lookup Live
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* ── KINGDOM FUNGI — 2024 OUTLINE & CATEGORIZED TAXA ──────────── */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-amber-700 dark:text-amber-400 uppercase">
+              <Leaf className="w-4 h-4" strokeWidth={1.75} />
+              <span>Kingdom Fungi · {FUNGI_GLOBAL_STATS.outlineTitle}</span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">
+              Fungi Diversity &amp; Reference Index — {TOTAL_FUNGI_TAXA} Categorized Taxa
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400 max-w-3xl">
+              Includes {FUNGI_GLOBAL_STATS.phyla} phyla, {FUNGI_GLOBAL_STATS.classes} classes, {FUNGI_GLOBAL_STATS.families} families, {FUNGI_GLOBAL_STATS.genera} genera, and {FUNGI_GLOBAL_STATS.speciesEstimateA}–{FUNGI_GLOBAL_STATS.speciesEstimateB} described species ({FUNGI_GLOBAL_STATS.topTwoShare} in Ascomycota {FUNGI_GLOBAL_STATS.ascomycotaCount} + Basidiomycota {FUNGI_GLOBAL_STATS.basidiomycotaCount}). {FUNGI_GLOBAL_STATS.disclaimer}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setCategory('Fungi');
+                setCollectionTag('All');
+                setPage(1);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/25 hover:bg-amber-500/15 transition-colors"
+            >
+              <Leaf className="w-3.5 h-3.5" />
+              <span>Filter Cards to Fungi ({fungiDirectory.length || 9})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowFungiIndex((prev) => !prev)}
+              aria-expanded={showFungiIndex || category === 'Fungi'}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-slate-900 dark:bg-sky-600 hover:opacity-90 transition-opacity"
+            >
+              <span>
+                {showFungiIndex || category === 'Fungi'
+                  ? 'Hide Fungi Index'
+                  : 'Explore Fungi Index'}
+              </span>
+              {showFungiIndex || category === 'Fungi' ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {(showFungiIndex || category === 'Fungi') && (
+          <div className="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+              <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40">
+                <p className="text-[10px] font-mono uppercase text-amber-700 dark:text-amber-400">Phyla</p>
+                <p className="font-mono font-bold text-base text-slate-900 dark:text-white">{FUNGI_GLOBAL_STATS.phyla}</p>
+              </div>
+              <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40">
+                <p className="text-[10px] font-mono uppercase text-amber-700 dark:text-amber-400">Classes</p>
+                <p className="font-mono font-bold text-base text-slate-900 dark:text-white">{FUNGI_GLOBAL_STATS.classes}</p>
+              </div>
+              <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40">
+                <p className="text-[10px] font-mono uppercase text-amber-700 dark:text-amber-400">Families</p>
+                <p className="font-mono font-bold text-base text-slate-900 dark:text-white">{FUNGI_GLOBAL_STATS.families}</p>
+              </div>
+              <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40">
+                <p className="text-[10px] font-mono uppercase text-amber-700 dark:text-amber-400">Genera</p>
+                <p className="font-mono font-bold text-base text-slate-900 dark:text-white">{FUNGI_GLOBAL_STATS.genera}</p>
+              </div>
+              <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40">
+                <p className="text-[10px] font-mono uppercase text-amber-700 dark:text-amber-400">Ascomycota</p>
+                <p className="font-mono font-bold text-base text-slate-900 dark:text-white">{FUNGI_GLOBAL_STATS.ascomycotaCount}</p>
+              </div>
+              <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40">
+                <p className="text-[10px] font-mono uppercase text-amber-700 dark:text-amber-400">Basidiomycota</p>
+                <p className="font-mono font-bold text-base text-slate-900 dark:text-white">{FUNGI_GLOBAL_STATS.basidiomycotaCount}</p>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setFungiGroupFilter('all')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                    fungiGroupFilter === 'all'
+                      ? 'bg-amber-600 text-white border-amber-600 font-semibold'
+                      : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                  }`}
+                >
+                  All 3 Groups ({TOTAL_FUNGI_TAXA})
+                </button>
+                {FUNGI_GROUPS.map((grp) => (
+                  <button
+                    key={grp.id}
+                    type="button"
+                    onClick={() => setFungiGroupFilter(grp.id)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                      fungiGroupFilter === grp.id
+                        ? 'bg-amber-600 text-white border-amber-600 font-semibold'
+                        : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                    }`}
+                  >
+                    {grp.label.split(' (')[0]} ({grp.entries.length})
+                  </button>
+                ))}
+              </div>
+
+              <div className="relative w-full sm:w-64">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="search"
+                  value={fungiSearch}
+                  onChange={(e) => setFungiSearch(e.target.value)}
+                  placeholder="Filter mushrooms, lichens, rusts…"
+                  aria-label="Filter fungi index"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white outline-none focus:border-amber-500"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              {FUNGI_GROUPS.filter((g) => fungiGroupFilter === 'all' || g.id === fungiGroupFilter).map((grp) => {
+                const needle = fungiSearch.trim().toLowerCase();
+                const visibleEntries = grp.entries.filter(
+                  (item) =>
+                    !needle ||
+                    item.scientificName.toLowerCase().includes(needle) ||
+                    item.commonOrNote.toLowerCase().includes(needle) ||
+                    item.phylumHint.toLowerCase().includes(needle),
+                );
+                if (visibleEntries.length === 0) return null;
+
+                return (
+                  <div
+                    key={grp.id}
+                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-3"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div>
+                        <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                          {grp.label}
+                        </h3>
+                        <p className="text-xs text-slate-600 dark:text-slate-400">{grp.summary}</p>
+                      </div>
+                      <span className="text-[11px] font-mono text-amber-700 dark:text-amber-300 font-semibold">
+                        {visibleEntries.length} taxa
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                      {visibleEntries.map((item) => {
+                        const sciLower = item.scientificName.toLowerCase();
+                        const genusPrefix = sciLower.endsWith(' (genus)')
+                          ? sciLower.replace(' (genus)', ' ')
+                          : null;
+                        const pool = [...fungiDirectory, ...(catalog?.items || [])];
+                        const curatedMatch = pool.find((sp) => {
+                          const spSci = sp.scientificName.toLowerCase();
+                          return spSci === sciLower || (genusPrefix ? spSci.startsWith(genusPrefix) : false);
+                        });
+
+                        return (
+                          <div
+                            key={item.scientificName}
+                            className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-2"
+                          >
+                            <div className="min-w-0 space-y-0.5">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="font-mono italic text-xs font-bold text-slate-900 dark:text-white">
+                                  {item.scientificName}
+                                </span>
+                                {item.endangered && (
+                                  <span className="px-1.5 py-0.5 rounded bg-red-500/10 text-red-700 dark:text-red-300 text-[9px] font-mono font-semibold border border-red-500/20">
+                                    Critically Endangered
+                                  </span>
+                                )}
+                                {item.pathogen && (
+                                  <span className="px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-700 dark:text-rose-300 text-[9px] font-mono font-semibold border border-rose-500/20">
+                                    Plant Pathogen
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                                {item.commonOrNote !== '—' ? item.commonOrNote : `${item.phylumHint} taxon`} ·{' '}
+                                <span className="font-mono text-amber-700 dark:text-amber-400">{item.phylumHint}</span>
+                              </p>
+                            </div>
+
+                            {curatedMatch ? (
+                              <Link
+                                to={`/species/${curatedMatch.slug}`}
+                                className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 text-[11px] font-mono font-semibold hover:bg-sky-500/20"
+                              >
+                                <span>Inspect</span>
+                                <ArrowRight className="w-3 h-3" />
+                              </Link>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  document.getElementById('live-global-species-lookup')?.scrollIntoView({ behavior: 'smooth' });
+                                  void runLiveLookup(item.scientificName.replace(/\s*\(genus\)|\s+sp\./gi, ''));
                                 }}
                                 className="shrink-0 px-2 py-1 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[11px] font-mono font-semibold hover:bg-emerald-500/20"
                               >

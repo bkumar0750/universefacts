@@ -37,6 +37,12 @@ import {
   getFishBaseSummaryUrl,
 } from '../../data/fishResources';
 import {
+  FUNGI_GLOBAL_STATS,
+  FUNGI_GROUPS,
+  TOTAL_FUNGI_TAXA,
+  type FungiTaxonEntry,
+} from '../../data/fungiTaxonomy';
+import {
   MICROORGANISM_DISCLAIMER,
   MICROORGANISM_GROUPS,
   TOTAL_MICROORGANISM_TAXA,
@@ -282,6 +288,9 @@ export const AdminSpeciesPage: React.FC = () => {
   const [showMicrobeConsole, setShowMicrobeConsole] = useState(false);
   const [microbeGroupFilter, setMicrobeGroupFilter] = useState('all');
   const [microbeSearch, setMicrobeSearch] = useState('');
+  const [showFungiConsole, setShowFungiConsole] = useState(false);
+  const [fungiGroupFilter, setFungiGroupFilter] = useState('all');
+  const [fungiSearch, setFungiSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [modalOpen, setModalOpen] = useState(false);
@@ -517,6 +526,41 @@ export const AdminSpeciesPage: React.FC = () => {
     setModalOpen(true);
   };
 
+  const openCreateFungusFromEntry = (entry: FungiTaxonEntry) => {
+    setEditingId(null);
+    setModalTab('core');
+    const base = createEmptySpeciesForm();
+    const cleanGenus = entry.scientificName.replace(/\s*\(genus\)|\s+sp\./gi, '').split(' ')[0] || 'Unknown';
+    setForm({
+      ...base,
+      commonName: entry.commonOrNote !== '—' ? entry.commonOrNote : entry.scientificName,
+      scientificName: entry.scientificName,
+      category: 'Fungi',
+      tagsText: entry.endangered ? 'endangered, rare, fascinating' : 'fascinating',
+      shortFact: `${entry.scientificName}${entry.commonOrNote !== '—' ? ` (${entry.commonOrNote})` : ''} classified under ${entry.phylumHint} in the 2024 Fungal Taxonomy Outline.`,
+      description: `${entry.scientificName} (${entry.commonOrNote}) belongs to phylum ${entry.phylumHint}, Kingdom Fungi.`,
+      taxonomy: {
+        kingdom: 'Fungi',
+        phylum: entry.phylumHint,
+        class: 'Unknown',
+        order: 'Unknown',
+        family: 'Unknown',
+        genus: cleanGenus,
+        species: entry.scientificName,
+      },
+      dietAndBehavior: {
+        ...base.dietAndBehavior,
+        feedingType: 'Saprotroph / Parasite',
+      },
+      conservation: {
+        ...base.conservation,
+        status: entry.endangered ? 'Critically Endangered' : 'Not Evaluated',
+        code: entry.endangered ? 'CR' : 'NE',
+      },
+    });
+    setModalOpen(true);
+  };
+
   const openEdit = (sp: SpeciesAdminItem) => {
     setEditingId(sp.id || sp.slug);
     setModalTab('core');
@@ -721,6 +765,19 @@ export const AdminSpeciesPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={() => setShowFungiConsole((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
+              showFungiConsole
+                ? 'bg-amber-600/15 text-amber-700 dark:text-amber-300 border-amber-500/40'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-amber-500/40'
+            }`}
+          >
+            <Leaf className="w-3.5 h-3.5 text-amber-500" />
+            <span>Fungi ({TOTAL_FUNGI_TAXA})</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setShowMicrobeConsole((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
               showMicrobeConsole
@@ -864,6 +921,124 @@ export const AdminSpeciesPage: React.FC = () => {
           <option value="archived">Archived</option>
         </select>
       </div>
+
+      {showFungiConsole && (
+        <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-amber-500/30 p-5 space-y-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                <Leaf className="w-4 h-4 text-amber-500" />
+                <span>Kingdom Fungi — {TOTAL_FUNGI_TAXA} Reference Taxa ({FUNGI_GLOBAL_STATS.outlineTitle})</span>
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {FUNGI_GLOBAL_STATS.phyla} phyla, {FUNGI_GLOBAL_STATS.classes} classes, {FUNGI_GLOBAL_STATS.families} families, {FUNGI_GLOBAL_STATS.genera} genera, {FUNGI_GLOBAL_STATS.speciesEstimateA}–{FUNGI_GLOBAL_STATS.speciesEstimateB} species ({FUNGI_GLOBAL_STATS.topTwoShare} in Ascomycota &amp; Basidiomycota). {FUNGI_GLOBAL_STATS.disclaimer}
+              </p>
+            </div>
+            <input
+              type="search"
+              value={fungiSearch}
+              onChange={(e) => setFungiSearch(e.target.value)}
+              placeholder="Search fungus, lichen, or rust..."
+              className="w-full sm:w-64 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
+            />
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setFungiGroupFilter('all')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                fungiGroupFilter === 'all'
+                  ? 'bg-amber-600 text-white border-amber-600'
+                  : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300'
+              }`}
+            >
+              All 3 Groups ({TOTAL_FUNGI_TAXA})
+            </button>
+            {FUNGI_GROUPS.map((grp) => (
+              <button
+                key={grp.id}
+                type="button"
+                onClick={() => setFungiGroupFilter(grp.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                  fungiGroupFilter === grp.id
+                    ? 'bg-amber-600 text-white border-amber-600'
+                    : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                {grp.label.split(' (')[0]} ({grp.entries.length})
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1">
+            {FUNGI_GROUPS.filter((g) => fungiGroupFilter === 'all' || g.id === fungiGroupFilter).map((grp) => {
+              const q = fungiSearch.trim().toLowerCase();
+              const visible = grp.entries.filter(
+                (e) =>
+                  !q ||
+                  e.scientificName.toLowerCase().includes(q) ||
+                  e.commonOrNote.toLowerCase().includes(q) ||
+                  e.phylumHint.toLowerCase().includes(q),
+              );
+              if (visible.length === 0) return null;
+              return (
+                <div key={grp.id} className="space-y-2">
+                  <div className="text-xs font-mono font-bold text-amber-700 dark:text-amber-300 uppercase">
+                    {grp.label} ({visible.length})
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                    {visible.map((entry) => {
+                      const sciLower = entry.scientificName.toLowerCase();
+                      const genusPrefix = sciLower.endsWith(' (genus)')
+                        ? sciLower.replace(' (genus)', ' ')
+                        : null;
+                      const existing = speciesList.find((sp) => {
+                        const spSci = sp.scientificName.toLowerCase();
+                        return spSci === sciLower || (genusPrefix ? spSci.startsWith(genusPrefix) : false);
+                      });
+                      return (
+                        <div
+                          key={entry.scientificName}
+                          className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 flex items-start justify-between gap-2"
+                        >
+                          <div className="min-w-0 space-y-0.5">
+                            <p className="text-xs font-mono italic font-bold text-slate-900 dark:text-white truncate">
+                              {entry.scientificName}
+                            </p>
+                            <p className="text-[10px] text-amber-600 dark:text-amber-400 font-mono truncate">
+                              {entry.commonOrNote !== '—' ? entry.commonOrNote : entry.phylumHint}
+                            </p>
+                          </div>
+                          <div className="shrink-0 flex items-center gap-1">
+                            {existing ? (
+                              <button
+                                type="button"
+                                onClick={() => openEdit(existing)}
+                                className="px-2 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[10px] font-mono font-semibold hover:bg-sky-500/25"
+                              >
+                                Edit
+                              </button>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => openCreateFungusFromEntry(entry)}
+                                className="px-2 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono font-semibold hover:bg-emerald-600/25"
+                              >
+                                + Add
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {showMicrobeConsole && (
         <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-indigo-500/30 p-5 space-y-4 shadow-sm">
