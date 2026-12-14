@@ -11,8 +11,10 @@ import {
   ShieldAlert,
   Table2,
   Trash2,
+  Turtle,
   X,
 } from 'lucide-react';
+import { REPTILIA_ORDERS, TOTAL_REPTILIA_FAMILIES } from '../../data/reptiliaTaxonomy';
 import { adminApi, type AdminMediaItem } from '../api/adminClient';
 import { ConfirmDialog, MediaPickerModal, StatusBadge, useAdminToast } from '../components/AdminUI';
 import type {
@@ -233,6 +235,9 @@ export const AdminSpeciesPage: React.FC = () => {
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [collectionFilter, setCollectionFilter] = useState<'all' | 'spice'>('all');
+  const [showReptiliaConsole, setShowReptiliaConsole] = useState(false);
+  const [reptileOrderFilter, setReptileOrderFilter] = useState('all');
+  const [reptileFamilySearch, setReptileFamilySearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [modalOpen, setModalOpen] = useState(false);
@@ -284,6 +289,28 @@ export const AdminSpeciesPage: React.FC = () => {
     setEditingId(null);
     setModalTab('core');
     setForm(createEmptySpeciesForm());
+    setModalOpen(true);
+  };
+
+  const openCreateReptileInFamily = (orderName: string, familyName: string, commonGroup: string) => {
+    setEditingId(null);
+    setModalTab('core');
+    const base = createEmptySpeciesForm();
+    setForm({
+      ...base,
+      category: 'Reptiles',
+      tagsText: 'fascinating',
+      shortFact: `Representative member of Reptilia order ${orderName}, family ${familyName} (${commonGroup}).`,
+      taxonomy: {
+        kingdom: 'Animalia',
+        phylum: 'Chordata',
+        class: 'Reptilia',
+        order: orderName,
+        family: familyName,
+        genus: '',
+        species: '',
+      },
+    });
     setModalOpen(true);
   };
 
@@ -491,6 +518,19 @@ export const AdminSpeciesPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={() => setShowReptiliaConsole((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
+              showReptiliaConsole
+                ? 'bg-amber-600/15 text-amber-700 dark:text-amber-300 border-amber-500/40'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-amber-500/40'
+            }`}
+          >
+            <Turtle className="w-3.5 h-3.5 text-amber-500" />
+            <span>Reptilia ({TOTAL_REPTILIA_FAMILIES} Families)</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setCollectionFilter((prev) => (prev === 'spice' ? 'all' : 'spice'))}
             className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
               collectionFilter === 'spice'
@@ -569,6 +609,114 @@ export const AdminSpeciesPage: React.FC = () => {
           <option value="archived">Archived</option>
         </select>
       </div>
+
+      {showReptiliaConsole && (
+        <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-amber-500/30 p-5 space-y-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                <Turtle className="w-4 h-4 text-amber-500" />
+                <span>Reptilia — 4 Living Orders &amp; {TOTAL_REPTILIA_FAMILIES} Extant Families</span>
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Browse Testudines, Crocodilia, Squamata, and Rhynchocephalia families and add or edit species directly inside each taxonomic family.
+              </p>
+            </div>
+            <input
+              type="search"
+              value={reptileFamilySearch}
+              onChange={(e) => setReptileFamilySearch(e.target.value)}
+              placeholder="Search reptile family or group..."
+              className="w-full sm:w-64 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
+            />
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setReptileOrderFilter('all')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                reptileOrderFilter === 'all'
+                  ? 'bg-amber-600 text-white border-amber-600'
+                  : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300'
+              }`}
+            >
+              All 4 Orders ({TOTAL_REPTILIA_FAMILIES})
+            </button>
+            {REPTILIA_ORDERS.map((ord) => (
+              <button
+                key={ord.id}
+                type="button"
+                onClick={() => setReptileOrderFilter(ord.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                  reptileOrderFilter === ord.id
+                    ? 'bg-amber-600 text-white border-amber-600'
+                    : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                {ord.number}. {ord.order} ({ord.families.length})
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1">
+            {REPTILIA_ORDERS.filter((o) => reptileOrderFilter === 'all' || o.id === reptileOrderFilter).map((ord) => {
+              const q = reptileFamilySearch.trim().toLowerCase();
+              const fams = ord.families.filter(
+                (f) => !q || f.family.toLowerCase().includes(q) || f.commonGroup.toLowerCase().includes(q),
+              );
+              if (fams.length === 0) return null;
+              return (
+                <div key={ord.id} className="space-y-2">
+                  <div className="text-xs font-mono font-bold text-amber-700 dark:text-amber-300 uppercase">
+                    {ord.number}. {ord.label} — {ord.commonName} ({fams.length})
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                    {fams.map((fam) => {
+                      const matches = speciesList.filter(
+                        (sp) => sp.taxonomy?.family?.toLowerCase() === fam.family.toLowerCase(),
+                      );
+                      return (
+                        <div
+                          key={fam.family}
+                          className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 flex items-center justify-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-mono font-bold text-slate-900 dark:text-white truncate">
+                              {fam.family}
+                            </p>
+                            <p className="text-[11px] text-slate-500 truncate">{fam.commonGroup}</p>
+                          </div>
+                          <div className="flex items-center gap-1 shrink-0">
+                            {matches.length > 0 && (
+                              <button
+                                type="button"
+                                onClick={() => openEdit(matches[0])}
+                                className="px-2 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[10px] font-mono font-semibold hover:bg-sky-500/25"
+                                title={`Edit ${matches[0].commonName}`}
+                              >
+                                Edit ({matches.length})
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => openCreateReptileInFamily(ord.order, fam.family, fam.commonGroup)}
+                              className="px-2 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono font-semibold hover:bg-emerald-600/25"
+                              title={`Add new Reptile species in family ${fam.family}`}
+                            >
+                              + Add
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* List */}
       {loading ? (
