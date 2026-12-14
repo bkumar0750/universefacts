@@ -6,7 +6,6 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { SearchModal } from './components/SearchModal';
 import { RandomFactDrawer } from './components/RandomFactDrawer';
-import { CosmicPosition } from './components/CosmicPosition';
 import { BackToTopButton } from './components/BackToTopButton';
 import { Breadcrumbs } from './components/Breadcrumbs';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -199,7 +198,6 @@ function PublicAppShell() {
 
       <Footer />
 
-      <CosmicPosition />
       <BackToTopButton />
 
       <SearchModal

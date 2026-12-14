@@ -330,17 +330,6 @@ html.light .badge-unknown   { background: rgba(71,85,105,0.10); color: #334155; 
 .hud-value { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); }
 .hud-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
 
-/* ─── COSMIC POSITION WIDGET ─────────────────────────────────── */
-.cosmic-position {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  background: var(--hud-bg);
-  border: 1px solid var(--border-dim);
-  padding: 12px 14px;
-  border-radius: 12px;
-  line-height: 1.7;
-}
-
 /* ─── COMPARISON BARS ────────────────────────────────────────── */
 .compare-bar-track {
   height: 6px;
