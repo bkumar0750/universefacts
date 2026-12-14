@@ -66,7 +66,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative z-10 border-t border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-[#040814] mt-10 pt-10 pb-24 md:pb-8 px-4 sm:px-6 lg:px-8 transition-colors">
+    <footer className="relative z-10 border-t border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-[#040814] mt-10 pt-10 pb-8 px-4 sm:px-6 lg:px-8 transition-colors">
       <div className="max-w-7xl mx-auto space-y-10">
         {/* Telemetry Attribution Strip */}
         <div className="rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
