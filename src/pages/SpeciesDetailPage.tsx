@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { speciesData } from '../data/speciesData';
 import { getBirdLifeFactsheetUrl, getMacaulayLibrarySearchUrl } from '../data/avianResources';
+import { getFishBaseSummaryUrl, getIucnRedListSearchUrl } from '../data/fishResources';
 import { getPublicSpeciesBySlug, getSpeciesLiveEnrichment } from '../lib/api/speciesApi';
 import { CATEGORY_ICONS, getConfidenceBadgeStyle, getConservationBadgeStyle } from '../components/species/SpeciesBadgeHelpers';
 import { SpeciesDistributionMap } from '../components/species/SpeciesDistributionMap';
@@ -580,6 +581,28 @@ export const SpeciesDetailPage: React.FC = () => {
                   className="text-amber-700 dark:text-amber-400 hover:underline inline-flex items-center gap-1"
                 >
                   <span>BirdLife DataZone</span>
+                  <ExternalLink className="w-3 h-3" strokeWidth={1.75} />
+                </a>
+              </>
+            )}
+            {species.category === 'Fish' && (
+              <>
+                <a
+                  href={getFishBaseSummaryUrl(species.scientificName)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sky-700 dark:text-sky-400 hover:underline inline-flex items-center gap-1"
+                >
+                  <span>FishBase Portal</span>
+                  <ExternalLink className="w-3 h-3" strokeWidth={1.75} />
+                </a>
+                <a
+                  href={getIucnRedListSearchUrl(species.scientificName)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-rose-700 dark:text-rose-400 hover:underline inline-flex items-center gap-1"
+                >
+                  <span>IUCN Red List</span>
                   <ExternalLink className="w-3 h-3" strokeWidth={1.75} />
                 </a>
               </>

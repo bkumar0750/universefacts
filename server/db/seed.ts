@@ -360,7 +360,7 @@ export async function seedDatabase(): Promise<void> {
       );
     }
 
-    // 9. Species Catalog (initial seed + idempotent spices, reptilia, amphibia & aves expansions for existing databases)
+    // 9. Species Catalog (initial seed + idempotent spices, reptilia, amphibia, aves & pisces expansions for existing databases)
     const speciesCount = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM species');
     const spicesSeeded = queryOne<{ key: string }>(
       "SELECT key FROM site_settings WHERE key = 'seed_species_spices_v2'",
@@ -374,7 +374,10 @@ export async function seedDatabase(): Promise<void> {
     const avesSeeded = queryOne<{ key: string }>(
       "SELECT key FROM site_settings WHERE key = 'seed_species_aves_v1'",
     );
-    if (!speciesCount || speciesCount.cnt === 0 || !spicesSeeded || !reptiliaSeeded || !amphibiaSeeded || !avesSeeded) {
+    const piscesSeeded = queryOne<{ key: string }>(
+      "SELECT key FROM site_settings WHERE key = 'seed_species_pisces_v1'",
+    );
+    if (!speciesCount || speciesCount.cnt === 0 || !spicesSeeded || !reptiliaSeeded || !amphibiaSeeded || !avesSeeded || !piscesSeeded) {
       for (const s of speciesData) {
         execute(
           `INSERT OR IGNORE INTO species (
@@ -437,6 +440,11 @@ export async function seedDatabase(): Promise<void> {
       execute(
         `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
          VALUES ('seed_species_aves_v1', 'true', ?, 'system')`,
+        [now],
+      );
+      execute(
+        `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
+         VALUES ('seed_species_pisces_v1', 'true', ?, 'system')`,
         [now],
       );
     }

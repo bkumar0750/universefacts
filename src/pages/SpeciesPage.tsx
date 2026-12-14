@@ -15,6 +15,7 @@ import {
   Database,
   Dna,
   ExternalLink,
+  Fish,
   Footprints,
   Globe,
   Leaf,
@@ -39,6 +40,13 @@ import {
   getBirdLifeFactsheetUrl,
   getMacaulayLibrarySearchUrl,
 } from '../data/avianResources';
+import {
+  BIODUMPY_PYTHON_SNIPPET,
+  FISHBASE_GLOBAL_STATS,
+  FISH_CORE_RESOURCES,
+  getFishBaseSummaryUrl,
+  getIucnRedListSearchUrl,
+} from '../data/fishResources';
 import { REPTILIA_ORDERS, TOTAL_REPTILIA_FAMILIES } from '../data/reptiliaTaxonomy';
 import { SpeciesCard } from '../components/species/SpeciesCard';
 import { SpeciesFilters } from '../components/species/SpeciesFilters';
@@ -82,6 +90,11 @@ export const SpeciesPage: React.FC = () => {
   const [birdBuilderScientific, setBirdBuilderScientific] = useState('Circus pygargus');
   const [showInatpickCode, setShowInatpickCode] = useState(false);
   const [copiedBirdItem, setCopiedBirdItem] = useState<string | null>(null);
+  const [fishDirectory, setFishDirectory] = useState<SpeciesRecord[]>([]);
+  const [showFishHub, setShowFishHub] = useState(false);
+  const [fishLookupSci, setFishLookupSci] = useState('Thunnus albacares');
+  const [showBiodumpyCode, setShowBiodumpyCode] = useState(false);
+  const [copiedFishItem, setCopiedFishItem] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -163,6 +176,13 @@ export const SpeciesPage: React.FC = () => {
     getPublicSpeciesList({ category: 'Birds', sort: 'name-asc', page: 1, limit: 48 })
       .then((res) => {
         if (!cancelled) setBirdDirectory(res.items || []);
+      })
+      .catch(() => {
+        // Ignore directory fetch error
+      });
+    getPublicSpeciesList({ category: 'Fish', sort: 'name-asc', page: 1, limit: 48 })
+      .then((res) => {
+        if (!cancelled) setFishDirectory(res.items || []);
       })
       .catch(() => {
         // Ignore directory fetch error
@@ -1100,6 +1120,224 @@ export const SpeciesPage: React.FC = () => {
                   </div>
                   <pre className="text-[11px] font-mono text-slate-200 overflow-x-auto leading-relaxed">
                     {INATPICK_R_SNIPPET}
+                  </pre>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* ── FISH — GLOBAL FISHBASE PORTAL (36,761 SPECIES) ──────────────── */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-teal-700 dark:text-teal-400 uppercase">
+              <Fish className="w-4 h-4" strokeWidth={1.75} />
+              <span>Global Ichthyology Hub · {FISHBASE_GLOBAL_STATS.asOf}</span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">
+              Global Fish Portal — {FISHBASE_GLOBAL_STATS.speciesCount} Species (FishBase, GBIF &amp; IUCN)
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400 max-w-3xl">
+              FishBase catalogs <strong className="text-slate-900 dark:text-white">{FISHBASE_GLOBAL_STATS.speciesCount}</strong> described fish species ({FISHBASE_GLOBAL_STATS.generaCount} genera, {FISHBASE_GLOBAL_STATS.familiesCount} families, {FISHBASE_GLOBAL_STATS.ordersCount} orders, {FISHBASE_GLOBAL_STATS.classesCount} classes), {FISHBASE_GLOBAL_STATS.imagesCount} images, and {FISHBASE_GLOBAL_STATS.commonNamesCount} common names across {FISHBASE_GLOBAL_STATS.languagesCount} languages.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setCategory('Fish');
+                setCollectionTag('All');
+                setPage(1);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-teal-800 dark:text-teal-300 bg-teal-500/10 border border-teal-500/25 hover:bg-teal-500/15 transition-colors"
+            >
+              <Fish className="w-3.5 h-3.5" />
+              <span>Filter Cards to Fish ({fishDirectory.length || 8})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowFishHub((prev) => !prev)}
+              aria-expanded={showFishHub || category === 'Fish'}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-slate-900 dark:bg-sky-600 hover:opacity-90 transition-opacity"
+            >
+              <span>{showFishHub || category === 'Fish' ? 'Hide Global Fish Hub' : 'Explore Global Fish Hub'}</span>
+              {showFishHub || category === 'Fish' ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {(showFishHub || category === 'Fish') && (
+          <div className="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+            {/* UN World Ocean Assessment & FishBase Statistics */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-center font-mono">
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <span className="text-base font-bold text-teal-700 dark:text-teal-300 block">
+                  {FISHBASE_GLOBAL_STATS.speciesCount}
+                </span>
+                <span className="text-[10px] text-slate-500">FishBase Species (2026)</span>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <span className="text-base font-bold text-sky-700 dark:text-sky-300 block">
+                  {FISHBASE_GLOBAL_STATS.marineTeleostPct} ({FISHBASE_GLOBAL_STATS.marineTeleostCount})
+                </span>
+                <span className="text-[10px] text-slate-500">Marine Teleosts (UN 2024)</span>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <span className="text-base font-bold text-amber-700 dark:text-amber-300 block">
+                  {FISHBASE_GLOBAL_STATS.marineElasmobranchPct} ({FISHBASE_GLOBAL_STATS.marineElasmobranchCount})
+                </span>
+                <span className="text-[10px] text-slate-500">Sharks &amp; Rays (Elasmobranchii)</span>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <span className="text-base font-bold text-emerald-700 dark:text-emerald-300 block">
+                  {FISHBASE_GLOBAL_STATS.imagesCount}
+                </span>
+                <span className="text-[10px] text-slate-500">Images · 360 Languages</span>
+              </div>
+            </div>
+
+            {/* 4 Copyable Acquisition Portals */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {FISH_CORE_RESOURCES.map((res) => (
+                <div
+                  key={res.id}
+                  className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-2.5"
+                >
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-display font-bold text-sm text-slate-900 dark:text-white">
+                        {res.number}. {res.title}
+                      </span>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20">
+                        {res.badge}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{res.description}</p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] font-mono">
+                    <a
+                      href={res.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-teal-600 dark:text-teal-400 font-semibold hover:underline"
+                    >
+                      <span>{res.actionLabel}</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(res.url);
+                        setCopiedFishItem(res.id);
+                        setTimeout(() => setCopiedFishItem(null), 1600);
+                      }}
+                      className="inline-flex items-center gap-1 text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                    >
+                      {copiedFishItem === res.id ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                      <span>{copiedFishItem === res.id ? 'Copied URL' : 'Copy Link'}</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Interactive FishBase + IUCN + GBIF Lookup */}
+            <div className="p-4 rounded-xl bg-teal-500/5 border border-teal-500/20 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-mono font-bold uppercase text-teal-700 dark:text-teal-300">
+                  Direct FishBase, IUCN Red List &amp; Live GBIF Lookup
+                </span>
+                <div className="flex flex-wrap gap-1.5 text-[11px] font-mono">
+                  {['Thunnus albacares', 'Sardinops sagax', 'Gadus morhua', 'Latimeria chalumnae'].map((sci) => (
+                    <button
+                      key={sci}
+                      type="button"
+                      onClick={() => setFishLookupSci(sci)}
+                      className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-teal-500/40"
+                    >
+                      {sci}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <input
+                type="text"
+                value={fishLookupSci}
+                onChange={(e) => setFishLookupSci(e.target.value)}
+                placeholder="Enter fish scientific name (e.g. Thunnus albacares)"
+                aria-label="Fish scientific name for FishBase and IUCN lookup"
+                className="w-full sm:max-w-md px-3 py-2 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs italic font-mono"
+              />
+
+              <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+                <a
+                  href={getFishBaseSummaryUrl(fishLookupSci)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600/15 text-teal-800 dark:text-teal-300 border border-teal-500/30 font-semibold hover:bg-teal-600/25"
+                >
+                  <span>Open FishBase Summary</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href={getIucnRedListSearchUrl(fishLookupSci)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600/15 text-rose-800 dark:text-rose-300 border border-rose-500/30 font-semibold hover:bg-rose-600/25"
+                >
+                  <span>Check IUCN Red List</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    document.getElementById('live-global-species-lookup')?.scrollIntoView({ behavior: 'smooth' });
+                    void runLiveLookup(fishLookupSci);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 text-white font-semibold hover:bg-sky-500"
+                >
+                  <Globe className="w-3.5 h-3.5" />
+                  <span>Query GBIF &amp; iNaturalist Live</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowBiodumpyCode((prev) => !prev)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                >
+                  <Code2 className="w-3.5 h-3.5" />
+                  <span>{showBiodumpyCode ? 'Hide Python Script' : 'Show Python Batch Script (biodumpy)'}</span>
+                </button>
+              </div>
+
+              {showBiodumpyCode && (
+                <div className="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                    <span>Batch GBIF Fish Distribution Download (Python / biodumpy)</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(BIODUMPY_PYTHON_SNIPPET);
+                        setCopiedFishItem('biodumpy');
+                        setTimeout(() => setCopiedFishItem(null), 1600);
+                      }}
+                      className="inline-flex items-center gap-1 text-teal-400 hover:underline"
+                    >
+                      {copiedFishItem === 'biodumpy' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                      <span>{copiedFishItem === 'biodumpy' ? 'Copied' : 'Copy Code'}</span>
+                    </button>
+                  </div>
+                  <pre className="text-[11px] font-mono text-slate-200 overflow-x-auto leading-relaxed">
+                    {BIODUMPY_PYTHON_SNIPPET}
                   </pre>
                 </div>
               )}

@@ -2,6 +2,7 @@ import type { ConservationStatus, SpeciesCategory, SpeciesRecord } from '../type
 import { SPECIES_AMPHIBIA } from './speciesAmphibia';
 import { SPECIES_AVES } from './speciesAves';
 import { SPECIES_DIVERSITY } from './speciesDiversity';
+import { SPECIES_PISCES } from './speciesPisces';
 import { SPECIES_REPTILIA } from './speciesReptilia';
 import { SPECIES_SPICES } from './speciesSpices';
 import { SPECIES_VERTEBRATES } from './speciesVertebrates';
@@ -128,6 +129,7 @@ const NOSTOC_CYANOBACTERIA: SpeciesRecord = {
 export const speciesData: SpeciesRecord[] = [
   ...SPECIES_VERTEBRATES,
   ...SPECIES_AVES,
+  ...SPECIES_PISCES,
   ...SPECIES_REPTILIA,
   ...SPECIES_AMPHIBIA,
   ...SPECIES_DIVERSITY,
