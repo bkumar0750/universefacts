@@ -13,6 +13,7 @@ import {
   LayoutGrid,
   Leaf,
   Loader2,
+  Microscope,
   Plus,
   Search,
   ShieldAlert,
@@ -35,6 +36,12 @@ import {
   FISH_CORE_RESOURCES,
   getFishBaseSummaryUrl,
 } from '../../data/fishResources';
+import {
+  MICROORGANISM_DISCLAIMER,
+  MICROORGANISM_GROUPS,
+  TOTAL_MICROORGANISM_TAXA,
+  type MicroorganismTaxonEntry,
+} from '../../data/microorganismsTaxonomy';
 import { REPTILIA_ORDERS, TOTAL_REPTILIA_FAMILIES } from '../../data/reptiliaTaxonomy';
 import { searchLiveGlobalSpecies } from '../../lib/api/speciesApi';
 import type { LiveTaxonSearchResult } from '../../types/species';
@@ -272,6 +279,9 @@ export const AdminSpeciesPage: React.FC = () => {
   const [fishLookupResults, setFishLookupResults] = useState<LiveTaxonSearchResult[]>([]);
   const [fishLookupLoading, setFishLookupLoading] = useState(false);
   const [copiedFishCode, setCopiedFishCode] = useState<string | null>(null);
+  const [showMicrobeConsole, setShowMicrobeConsole] = useState(false);
+  const [microbeGroupFilter, setMicrobeGroupFilter] = useState('all');
+  const [microbeSearch, setMicrobeSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [modalOpen, setModalOpen] = useState(false);
@@ -468,6 +478,41 @@ export const AdminSpeciesPage: React.FC = () => {
       referenceTitle: `${item.scientificName} — FishBase Summary`,
       referencePublisher: 'FishBase / GBIF',
       referenceUrl: fbUrl,
+    });
+    setModalOpen(true);
+  };
+
+  const openCreateMicrobeFromEntry = (entry: MicroorganismTaxonEntry) => {
+    setEditingId(null);
+    setModalTab('core');
+    const base = createEmptySpeciesForm();
+    const cleanBinomial = entry.scientificName.replace(/^Candidatus\s+/i, '');
+    setForm({
+      ...base,
+      commonName: entry.scientificName,
+      scientificName: entry.scientificName,
+      category: entry.cmsCategory,
+      tagsText: 'fascinating',
+      shortFact: entry.note || `${entry.scientificName} (${entry.subgroup}) micro-organism entry.`,
+      description: `${entry.scientificName} categorized under ${entry.subgroup}${entry.note ? `: ${entry.note}` : ''}.`,
+      taxonomy: {
+        kingdom: entry.kingdomHint,
+        phylum: 'Unknown',
+        class: 'Unknown',
+        order: 'Unknown',
+        family: 'Unknown',
+        genus: cleanBinomial.split(' ')[0] || 'Unknown',
+        species: entry.scientificName,
+      },
+      dietAndBehavior: {
+        ...base.dietAndBehavior,
+        feedingType: entry.kingdomHint === 'Fungi' || entry.pathogenic ? 'Saprotroph / Parasite' : 'Mixotroph',
+      },
+      conservation: {
+        ...base.conservation,
+        status: 'Not Evaluated',
+        code: 'NE',
+      },
     });
     setModalOpen(true);
   };
@@ -676,6 +721,19 @@ export const AdminSpeciesPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={() => setShowMicrobeConsole((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
+              showMicrobeConsole
+                ? 'bg-indigo-600/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/40'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-indigo-500/40'
+            }`}
+          >
+            <Microscope className="w-3.5 h-3.5 text-indigo-500" />
+            <span>Microbes ({TOTAL_MICROORGANISM_TAXA})</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setShowFishConsole((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
               showFishConsole
@@ -806,6 +864,118 @@ export const AdminSpeciesPage: React.FC = () => {
           <option value="archived">Archived</option>
         </select>
       </div>
+
+      {showMicrobeConsole && (
+        <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-indigo-500/30 p-5 space-y-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                <Microscope className="w-4 h-4 text-indigo-500" />
+                <span>Microorganisms Index — {TOTAL_MICROORGANISM_TAXA} Taxa (Bacteria, Archaea, Protozoa, Fungi &amp; Algae)</span>
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{MICROORGANISM_DISCLAIMER}</p>
+            </div>
+            <input
+              type="search"
+              value={microbeSearch}
+              onChange={(e) => setMicrobeSearch(e.target.value)}
+              placeholder="Search microbe, subgroup, or trait..."
+              className="w-full sm:w-64 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
+            />
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setMicrobeGroupFilter('all')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                microbeGroupFilter === 'all'
+                  ? 'bg-indigo-600 text-white border-indigo-600'
+                  : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300'
+              }`}
+            >
+              All 4 Groups ({TOTAL_MICROORGANISM_TAXA})
+            </button>
+            {MICROORGANISM_GROUPS.map((grp) => (
+              <button
+                key={grp.id}
+                type="button"
+                onClick={() => setMicrobeGroupFilter(grp.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                  microbeGroupFilter === grp.id
+                    ? 'bg-indigo-600 text-white border-indigo-600'
+                    : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                {grp.label} ({grp.entries.length})
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1">
+            {MICROORGANISM_GROUPS.filter((g) => microbeGroupFilter === 'all' || g.id === microbeGroupFilter).map((grp) => {
+              const q = microbeSearch.trim().toLowerCase();
+              const visible = grp.entries.filter(
+                (e) =>
+                  !q ||
+                  e.scientificName.toLowerCase().includes(q) ||
+                  e.subgroup.toLowerCase().includes(q) ||
+                  (e.note || '').toLowerCase().includes(q),
+              );
+              if (visible.length === 0) return null;
+              return (
+                <div key={grp.id} className="space-y-2">
+                  <div className="text-xs font-mono font-bold text-indigo-700 dark:text-indigo-300 uppercase">
+                    {grp.label} ({visible.length})
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                    {visible.map((entry) => {
+                      const existing = speciesList.find(
+                        (sp) => sp.scientificName.toLowerCase() === entry.scientificName.toLowerCase(),
+                      );
+                      return (
+                        <div
+                          key={entry.scientificName}
+                          className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 flex items-start justify-between gap-2"
+                        >
+                          <div className="min-w-0 space-y-0.5">
+                            <p className="text-xs font-mono italic font-bold text-slate-900 dark:text-white truncate">
+                              {entry.scientificName}
+                            </p>
+                            <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-mono truncate">
+                              {entry.subgroup}
+                            </p>
+                            {entry.note && <p className="text-[11px] text-slate-500 line-clamp-1">{entry.note}</p>}
+                          </div>
+                          <div className="shrink-0 flex items-center gap-1">
+                            {existing ? (
+                              <button
+                                type="button"
+                                onClick={() => openEdit(existing)}
+                                className="px-2 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[10px] font-mono font-semibold hover:bg-sky-500/25"
+                              >
+                                Edit
+                              </button>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => openCreateMicrobeFromEntry(entry)}
+                                className="px-2 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono font-semibold hover:bg-emerald-600/25"
+                              >
+                                + Add
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {showFishConsole && (
         <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-teal-500/30 p-5 space-y-4 shadow-sm">

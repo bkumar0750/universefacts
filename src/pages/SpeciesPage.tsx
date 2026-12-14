@@ -20,6 +20,7 @@ import {
   Globe,
   Leaf,
   Loader2,
+  Microscope,
   Search,
   ShieldAlert,
   ShieldCheck,
@@ -47,6 +48,11 @@ import {
   getFishBaseSummaryUrl,
   getIucnRedListSearchUrl,
 } from '../data/fishResources';
+import {
+  MICROORGANISM_DISCLAIMER,
+  MICROORGANISM_GROUPS,
+  TOTAL_MICROORGANISM_TAXA,
+} from '../data/microorganismsTaxonomy';
 import { REPTILIA_ORDERS, TOTAL_REPTILIA_FAMILIES } from '../data/reptiliaTaxonomy';
 import { SpeciesCard } from '../components/species/SpeciesCard';
 import { SpeciesFilters } from '../components/species/SpeciesFilters';
@@ -95,6 +101,10 @@ export const SpeciesPage: React.FC = () => {
   const [fishLookupSci, setFishLookupSci] = useState('Thunnus albacares');
   const [showBiodumpyCode, setShowBiodumpyCode] = useState(false);
   const [copiedFishItem, setCopiedFishItem] = useState<string | null>(null);
+  const [microbeDirectory, setMicrobeDirectory] = useState<SpeciesRecord[]>([]);
+  const [showMicrobeIndex, setShowMicrobeIndex] = useState(false);
+  const [microbeGroupFilter, setMicrobeGroupFilter] = useState<string>('all');
+  const [microbeSearch, setMicrobeSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -183,6 +193,13 @@ export const SpeciesPage: React.FC = () => {
     getPublicSpeciesList({ category: 'Fish', sort: 'name-asc', page: 1, limit: 48 })
       .then((res) => {
         if (!cancelled) setFishDirectory(res.items || []);
+      })
+      .catch(() => {
+        // Ignore directory fetch error
+      });
+    getPublicSpeciesList({ category: 'Microorganisms', sort: 'name-asc', page: 1, limit: 48 })
+      .then((res) => {
+        if (!cancelled) setMicrobeDirectory(res.items || []);
       })
       .catch(() => {
         // Ignore directory fetch error
@@ -1341,6 +1358,195 @@ export const SpeciesPage: React.FC = () => {
                   </pre>
                 </div>
               )}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* ── MICROORGANISMS — BACTERIA, ARCHAEA, PROTOZOA, FUNGI & ALGAE ── */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-indigo-700 dark:text-indigo-400 uppercase">
+              <Microscope className="w-4 h-4" strokeWidth={1.75} />
+              <span>Microbial Diversity · Categorized Taxa</span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">
+              Microorganisms Index — {TOTAL_MICROORGANISM_TAXA} Reference Taxa (Bacteria, Archaea, Protozoa, Fungi &amp; Algae)
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400 max-w-3xl">
+              {MICROORGANISM_DISCLAIMER}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setCategory('Microorganisms');
+                setCollectionTag('All');
+                setPage(1);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-indigo-800 dark:text-indigo-300 bg-indigo-500/10 border border-indigo-500/25 hover:bg-indigo-500/15 transition-colors"
+            >
+              <Microscope className="w-3.5 h-3.5" />
+              <span>Filter Cards to Microorganisms ({microbeDirectory.length || 10})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowMicrobeIndex((prev) => !prev)}
+              aria-expanded={showMicrobeIndex || category === 'Microorganisms'}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-slate-900 dark:bg-sky-600 hover:opacity-90 transition-opacity"
+            >
+              <span>
+                {showMicrobeIndex || category === 'Microorganisms'
+                  ? 'Hide Microorganisms Index'
+                  : 'Explore Microorganisms Index'}
+              </span>
+              {showMicrobeIndex || category === 'Microorganisms' ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {(showMicrobeIndex || category === 'Microorganisms') && (
+          <div className="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setMicrobeGroupFilter('all')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                    microbeGroupFilter === 'all'
+                      ? 'bg-indigo-600 text-white border-indigo-600 font-semibold'
+                      : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                  }`}
+                >
+                  All 4 Groups ({TOTAL_MICROORGANISM_TAXA})
+                </button>
+                {MICROORGANISM_GROUPS.map((grp) => (
+                  <button
+                    key={grp.id}
+                    type="button"
+                    onClick={() => setMicrobeGroupFilter(grp.id)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                      microbeGroupFilter === grp.id
+                        ? 'bg-indigo-600 text-white border-indigo-600 font-semibold'
+                        : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                    }`}
+                  >
+                    {grp.label} ({grp.entries.length})
+                  </button>
+                ))}
+              </div>
+
+              <div className="relative w-full sm:w-64">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="search"
+                  value={microbeSearch}
+                  onChange={(e) => setMicrobeSearch(e.target.value)}
+                  placeholder="Filter Bacteria, Archaea, Protozoa…"
+                  aria-label="Filter microorganisms index"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              {MICROORGANISM_GROUPS.filter((g) => microbeGroupFilter === 'all' || g.id === microbeGroupFilter).map((grp) => {
+                const needle = microbeSearch.trim().toLowerCase();
+                const visibleEntries = grp.entries.filter(
+                  (item) =>
+                    !needle ||
+                    item.scientificName.toLowerCase().includes(needle) ||
+                    item.subgroup.toLowerCase().includes(needle) ||
+                    (item.note || '').toLowerCase().includes(needle),
+                );
+                if (visibleEntries.length === 0) return null;
+
+                return (
+                  <div
+                    key={grp.id}
+                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-3"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div>
+                        <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                          {grp.label}
+                        </h3>
+                        <p className="text-xs text-slate-600 dark:text-slate-400">{grp.summary}</p>
+                      </div>
+                      <span className="text-[11px] font-mono text-indigo-700 dark:text-indigo-300 font-semibold">
+                        {visibleEntries.length} taxa
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                      {visibleEntries.map((item) => {
+                        const curatedMatch = [...microbeDirectory, ...spiceDirectory].find(
+                          (sp) => sp.scientificName.toLowerCase() === item.scientificName.toLowerCase(),
+                        ) || (catalog?.items || []).find(
+                          (sp) => sp.scientificName.toLowerCase() === item.scientificName.toLowerCase(),
+                        );
+
+                        return (
+                          <div
+                            key={item.scientificName}
+                            className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-2"
+                          >
+                            <div className="min-w-0 space-y-0.5">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="font-mono italic text-xs font-bold text-slate-900 dark:text-white">
+                                  {item.scientificName}
+                                </span>
+                                {item.pathogenic && (
+                                  <span className="px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-700 dark:text-rose-300 text-[9px] font-mono font-semibold border border-rose-500/20">
+                                    Pathogen
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-[10px] font-mono text-indigo-700 dark:text-indigo-400">
+                                {item.subgroup}
+                              </p>
+                              {item.note && (
+                                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+                                  {item.note}
+                                </p>
+                              )}
+                            </div>
+
+                            {curatedMatch ? (
+                              <Link
+                                to={`/species/${curatedMatch.slug}`}
+                                className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 text-[11px] font-mono font-semibold hover:bg-sky-500/20"
+                              >
+                                <span>Inspect</span>
+                                <ArrowRight className="w-3 h-3" />
+                              </Link>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  document.getElementById('live-global-species-lookup')?.scrollIntoView({ behavior: 'smooth' });
+                                  void runLiveLookup(item.scientificName.replace(/\s+subsp\..*|\s+f\. sp\..*|Candidatus\s+/gi, ''));
+                                }}
+                                className="shrink-0 px-2 py-1 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[11px] font-mono font-semibold hover:bg-emerald-500/20"
+                              >
+                                Lookup Live
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
