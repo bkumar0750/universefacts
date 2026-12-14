@@ -66,6 +66,7 @@ import {
   INSECT_CONFIRMED_ORDERS,
 } from '../data/insectsTaxonomy';
 import {
+  DAILY_LIFE_ANIMALS_CLASSIFICATION,
   MAMMALS_CORE_RESOURCES,
   MAMMALS_GLOBAL_STATS,
   MAMMAL_GROUPS,
@@ -172,6 +173,9 @@ export const SpeciesPage: React.FC = () => {
   const [mammalGroupFilter, setMammalGroupFilter] = useState<string>('all');
   const [mammalSearch, setMammalSearch] = useState('');
   const [copiedMammalUrl, setCopiedMammalUrl] = useState<string | null>(null);
+  const [showDailyAnimalsGuide, setShowDailyAnimalsGuide] = useState(true);
+  const [dailyAnimalsSearch, setDailyAnimalsSearch] = useState('');
+  const [dailyClassFilter, setDailyClassFilter] = useState('All');
   const [marineSearch, setMarineSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -2839,7 +2843,7 @@ export const SpeciesPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-800 dark:text-rose-300 bg-rose-500/10 border border-rose-500/25 hover:bg-rose-500/15 transition-colors"
             >
               <Globe className="w-3.5 h-3.5" />
-              <span>Filter Cards to Mammals ({mammalDirectory.length || 14})</span>
+              <span>Filter Cards to Mammals ({mammalDirectory.length || 21})</span>
             </button>
 
             <button
@@ -3044,6 +3048,152 @@ export const SpeciesPage: React.FC = () => {
                     </div>
                   </div>
                 ))}
+              </div>
+            </div>
+          );
+        })()}
+      </section>
+
+      {/* ── DAILY COMMON ANIMALS & THEIR SCIENTIFIC BIOLOGICAL CLASSES ────── */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-sky-700 dark:text-sky-400 uppercase">
+              <BookOpen className="w-4 h-4" strokeWidth={1.75} />
+              <span>Everyday Animal Taxonomy Guide · {DAILY_LIFE_ANIMALS_CLASSIFICATION.length} Familiar Animals</span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">
+              Daily Common Animals &amp; Their Correct Biological Classes
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400 max-w-3xl">
+              Quick scientific mapping of everyday species you encounter in daily life—from Humans, Lions, Dogs, Cows, Horses, Cats, and Kangaroos (Mammalia) to Reptiles, Amphibians, Fishes, Birds, Arachnids, Insects, Crustaceans, Mollusks, Echinoderms, and Annelids. Click any class pill to filter Species Explorer cards or inspect full dossiers.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowDailyAnimalsGuide((prev) => !prev)}
+            aria-expanded={showDailyAnimalsGuide}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-slate-900 dark:bg-sky-600 hover:opacity-90 transition-opacity"
+          >
+            <span>{showDailyAnimalsGuide ? 'Hide Daily Animals Table' : 'Show Daily Animals Table'}</span>
+            {showDailyAnimalsGuide ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+          </button>
+        </div>
+
+        {showDailyAnimalsGuide && (() => {
+          const uniqueCategories = Array.from(new Set(DAILY_LIFE_ANIMALS_CLASSIFICATION.map((r) => r.speciesCategory)));
+          const q = dailyAnimalsSearch.trim().toLowerCase();
+          const filteredRows = DAILY_LIFE_ANIMALS_CLASSIFICATION.filter((row) => {
+            const catOk = dailyClassFilter === 'All' || row.speciesCategory === dailyClassFilter;
+            const searchOk =
+              !q ||
+              row.dailyName.toLowerCase().includes(q) ||
+              row.belongsToClass.toLowerCase().includes(q) ||
+              row.notes.toLowerCase().includes(q);
+            return catOk && searchOk;
+          });
+
+          return (
+            <div className="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setDailyClassFilter('All')}
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                      dailyClassFilter === 'All'
+                        ? 'bg-sky-600 text-white border-sky-600 font-semibold'
+                        : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                    }`}
+                  >
+                    All Classes ({DAILY_LIFE_ANIMALS_CLASSIFICATION.length})
+                  </button>
+                  {uniqueCategories.map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setDailyClassFilter(cat)}
+                      className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                        dailyClassFilter === cat
+                          ? 'bg-sky-600 text-white border-sky-600 font-semibold'
+                          : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="relative w-full sm:w-64">
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="search"
+                    value={dailyAnimalsSearch}
+                    onChange={(e) => setDailyAnimalsSearch(e.target.value)}
+                    placeholder="Find Human, Lion, Cow, Spider…"
+                    aria-label="Search daily animals table"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white outline-none focus:border-sky-500"
+                  />
+                </div>
+              </div>
+
+              <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] font-mono uppercase text-slate-500 bg-white/70 dark:bg-slate-900/70">
+                      <th className="py-2.5 px-3">Common Daily Animal</th>
+                      <th className="py-2.5 px-3">Belongs to Biological Class</th>
+                      <th className="py-2.5 px-3">Scientific Classification &amp; Key Traits</th>
+                      <th className="py-2.5 px-3 text-right">Explore</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+                    {filteredRows.map((row) => (
+                      <tr key={row.dailyName} className="hover:bg-white/70 dark:hover:bg-slate-900/70">
+                        <td className="py-2.5 px-3 font-semibold text-slate-900 dark:text-white whitespace-nowrap">{row.dailyName}</td>
+                        <td className="py-2.5 px-3 whitespace-nowrap">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCategory(row.speciesCategory);
+                              setCollectionTag('All');
+                              setPage(1);
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                            title={`Filter Species Explorer cards to ${row.speciesCategory}`}
+                            className="px-2 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20 font-mono text-[11px] font-semibold hover:bg-sky-500/20"
+                          >
+                            {row.belongsToClass}
+                          </button>
+                        </td>
+                        <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">{row.notes}</td>
+                        <td className="py-2.5 px-3 text-right whitespace-nowrap">
+                          {row.curatedSlug ? (
+                            <Link
+                              to={`/species/${row.curatedSlug}`}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 text-[11px] font-mono font-semibold hover:bg-sky-500/20"
+                            >
+                              <span>Inspect</span>
+                              <ArrowRight className="w-3 h-3" />
+                            </Link>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                document.getElementById('live-global-species-lookup')?.scrollIntoView({ behavior: 'smooth' });
+                                void runLiveLookup(row.liveLookupTerm || row.dailyName);
+                              }}
+                              className="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[11px] font-mono font-semibold hover:bg-emerald-500/20"
+                            >
+                              Lookup Live
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
           );

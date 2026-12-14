@@ -398,6 +398,9 @@ export async function seedDatabase(): Promise<void> {
     const mammalsSeeded = queryOne<{ key: string }>(
       "SELECT key FROM site_settings WHERE key = 'seed_species_mammals_v1'",
     );
+    const dailyMammalsSeeded = queryOne<{ key: string }>(
+      "SELECT key FROM site_settings WHERE key = 'seed_species_daily_mammals_v1'",
+    );
     if (
       !speciesCount ||
       speciesCount.cnt === 0 ||
@@ -412,7 +415,8 @@ export async function seedDatabase(): Promise<void> {
       !insectsSeeded ||
       !arachnidsSeeded ||
       !plantsSeeded ||
-      !mammalsSeeded
+      !mammalsSeeded ||
+      !dailyMammalsSeeded
     ) {
       for (const s of speciesData) {
         execute(
@@ -516,6 +520,11 @@ export async function seedDatabase(): Promise<void> {
       execute(
         `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
          VALUES ('seed_species_mammals_v1', 'true', ?, 'system')`,
+        [now],
+      );
+      execute(
+        `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
+         VALUES ('seed_species_daily_mammals_v1', 'true', ?, 'system')`,
         [now],
       );
     }

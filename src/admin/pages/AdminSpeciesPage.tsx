@@ -55,10 +55,12 @@ import {
   INSECT_CONFIRMED_ORDERS,
 } from '../../data/insectsTaxonomy';
 import {
+  DAILY_LIFE_ANIMALS_CLASSIFICATION,
   MAMMALS_CORE_RESOURCES,
   MAMMALS_GLOBAL_STATS,
   MAMMAL_GROUPS,
   TOTAL_MAMMAL_EXTRACTED_TAXA,
+  type DailyAnimalClassificationRow,
   type MammalTaxonEntry,
 } from '../../data/mammalsTaxonomy';
 import {
@@ -346,6 +348,8 @@ export const AdminSpeciesPage: React.FC = () => {
   const [mammalGroupFilter, setMammalGroupFilter] = useState('all');
   const [mammalSearch, setMammalSearch] = useState('');
   const [copiedMammalCode, setCopiedMammalCode] = useState<string | null>(null);
+  const [showDailyAnimalsConsole, setShowDailyAnimalsConsole] = useState(false);
+  const [dailyAdminSearch, setDailyAdminSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [modalOpen, setModalOpen] = useState(false);
@@ -774,6 +778,32 @@ export const AdminSpeciesPage: React.FC = () => {
     setModalOpen(true);
   };
 
+  const openCreateFromDailyAnimalRow = (row: DailyAnimalClassificationRow) => {
+    setEditingId(null);
+    setModalTab('core');
+    const base = createEmptySpeciesForm();
+    const classClean = row.belongsToClass.replace(/^.*\(([^)]+)\)$/, '$1');
+    setForm({
+      ...base,
+      commonName: row.dailyName,
+      scientificName: row.liveLookupTerm || '',
+      category: row.speciesCategory,
+      tagsText: 'featured, fascinating',
+      shortFact: `${row.dailyName} (${row.belongsToClass}): ${row.notes}.`,
+      description: `${row.dailyName} belongs to ${row.belongsToClass} (${row.notes}).`,
+      taxonomy: {
+        kingdom: 'Animalia',
+        phylum: ['Arachnids', 'Insects'].includes(row.speciesCategory) ? 'Arthropoda' : 'Chordata',
+        class: classClean,
+        order: '',
+        family: '',
+        genus: '',
+        species: row.liveLookupTerm || '',
+      },
+    });
+    setModalOpen(true);
+  };
+
   const openEdit = (sp: SpeciesAdminItem) => {
     setEditingId(sp.id || sp.slug);
     setModalTab('core');
@@ -976,6 +1006,19 @@ export const AdminSpeciesPage: React.FC = () => {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowDailyAnimalsConsole((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
+              showDailyAnimalsConsole
+                ? 'bg-sky-600/15 text-sky-700 dark:text-sky-300 border-sky-500/40'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-sky-500/40'
+            }`}
+          >
+            <Dna className="w-3.5 h-3.5 text-sky-500" />
+            <span>Daily Animals ({DAILY_LIFE_ANIMALS_CLASSIFICATION.length})</span>
+          </button>
+
           <button
             type="button"
             onClick={() => setShowMammalsConsole((prev) => !prev)}
@@ -1199,6 +1242,83 @@ export const AdminSpeciesPage: React.FC = () => {
           <option value="archived">Archived</option>
         </select>
       </div>
+
+      {showDailyAnimalsConsole && (
+        <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-sky-500/30 p-5 space-y-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                <Dna className="w-4 h-4 text-sky-500" />
+                <span>Everyday Common Animals &amp; Biological Class Mapping ({DAILY_LIFE_ANIMALS_CLASSIFICATION.length} Taxa)</span>
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Verifies daily animals (Human, Lion, Dog, Cow, Horse, Cat, Kangaroo, Reptilia, Amphibia, Fish, Aves, Arachnida, Insecta, Marine invertebrates) mapped cleanly to scientific Class &amp; CMS Category.
+              </p>
+            </div>
+            <input
+              type="search"
+              value={dailyAdminSearch}
+              onChange={(e) => setDailyAdminSearch(e.target.value)}
+              placeholder="Search Human, Cow, Kangaroo, Parrot..."
+              className="w-full sm:w-64 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
+            />
+          </div>
+
+          <div className="overflow-x-auto max-h-[420px] rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-white/10 text-[10px] font-mono uppercase text-slate-500">
+                  <th className="py-2 px-3">Daily Animal</th>
+                  <th className="py-2 px-3">Biological Class</th>
+                  <th className="py-2 px-3">CMS Category</th>
+                  <th className="py-2 px-3">Scientific Notes</th>
+                  <th className="py-2 px-3 text-right">CMS Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200/70 dark:divide-white/10">
+                {DAILY_LIFE_ANIMALS_CLASSIFICATION.filter((row) => {
+                  const q = dailyAdminSearch.trim().toLowerCase();
+                  return (
+                    !q ||
+                    row.dailyName.toLowerCase().includes(q) ||
+                    row.belongsToClass.toLowerCase().includes(q) ||
+                    row.notes.toLowerCase().includes(q)
+                  );
+                }).map((row) => {
+                  const existing = row.curatedSlug ? speciesList.find((sp) => sp.slug === row.curatedSlug) : undefined;
+                  return (
+                    <tr key={row.dailyName}>
+                      <td className="py-2 px-3 font-semibold text-slate-900 dark:text-white whitespace-nowrap">{row.dailyName}</td>
+                      <td className="py-2 px-3 font-mono text-sky-700 dark:text-sky-300 whitespace-nowrap">{row.belongsToClass}</td>
+                      <td className="py-2 px-3 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">{row.speciesCategory}</td>
+                      <td className="py-2 px-3 text-slate-500">{row.notes}</td>
+                      <td className="py-2 px-3 text-right whitespace-nowrap">
+                        {existing ? (
+                          <button
+                            type="button"
+                            onClick={() => openEdit(existing)}
+                            className="px-2 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[10px] font-mono font-semibold hover:bg-sky-500/25"
+                          >
+                            Edit
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => openCreateFromDailyAnimalRow(row)}
+                            className="px-2 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono font-semibold hover:bg-emerald-600/25"
+                          >
+                            + Add
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       {showMammalsConsole && (
         <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-rose-500/30 p-5 space-y-4 shadow-sm">

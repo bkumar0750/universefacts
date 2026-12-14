@@ -2,6 +2,7 @@ import type { ConservationStatus, SpeciesCategory, SpeciesRecord } from '../type
 import { SPECIES_AMPHIBIA } from './speciesAmphibia';
 import { SPECIES_ARACHNIDS } from './speciesArachnids';
 import { SPECIES_AVES } from './speciesAves';
+import { SPECIES_DAILY_MAMMALS } from './speciesDailyMammals';
 import { SPECIES_DIVERSITY } from './speciesDiversity';
 import { SPECIES_FUNGI } from './speciesFungi';
 import { SPECIES_INSECTS } from './speciesInsects';
@@ -146,6 +147,7 @@ export const speciesData: SpeciesRecord[] = [
   ...SPECIES_ARACHNIDS,
   ...SPECIES_PLANTS,
   ...SPECIES_MAMMALS,
+  ...SPECIES_DAILY_MAMMALS,
   ...SPECIES_DIVERSITY,
   ...SPECIES_SPICES,
   NOSTOC_CYANOBACTERIA,

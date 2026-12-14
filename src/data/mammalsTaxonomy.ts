@@ -12,6 +12,15 @@ export interface MammalCoreResource {
   url: string;
 }
 
+export interface DailyAnimalClassificationRow {
+  dailyName: string;
+  belongsToClass: string;
+  speciesCategory: 'Mammals' | 'Reptiles' | 'Amphibians' | 'Fish' | 'Birds' | 'Arachnids' | 'Insects' | 'Marine Animals';
+  notes: string;
+  curatedSlug?: string;
+  liveLookupTerm?: string;
+}
+
 export const MAMMALS_GLOBAL_STATS = {
   source: 'Mammal Diversity Database (MDD) — American Society of Mammalogists',
   snapshotDate: 'September 2025',
@@ -20,7 +29,7 @@ export const MAMMALS_GLOBAL_STATS = {
   extantSpecies: '6,723',
   wildExtantSpecies: '6,705',
   disclaimer:
-    'Search summaries cannot compile a complete list of all 6,836 mammal species with full individual dossiers. Authoritative totals are anchored by the American Society of Mammalogists Mammal Diversity Database (MDD, September 2025), paired with the 52 scientific names verified below and live iNaturalist / EOL portals.',
+    'Summary records identify only a small sample out of 6,800+ living and recently extinct mammal species. For authoritative taxonomy, search scientific binomials first on the Mammal Diversity Database (mammaldiversity.org), then pull verified photography and geographic occurrence maps from iNaturalist (inaturalist.org).',
 };
 
 export const MAMMAL_GROUPS: {
@@ -146,3 +155,37 @@ export const MAMMALS_CORE_RESOURCES: MammalCoreResource[] = [
 ];
 
 export const TOTAL_MAMMAL_EXTRACTED_TAXA = MAMMAL_GROUPS.reduce((sum, g) => sum + g.entries.length, 0);
+
+export const DAILY_LIFE_ANIMALS_CLASSIFICATION: DailyAnimalClassificationRow[] = [
+  { dailyName: 'Human', belongsToClass: 'Mammal (Mammalia)', speciesCategory: 'Mammals', notes: 'Homo sapiens, Primates', curatedSlug: 'human-homo-sapiens' },
+  { dailyName: 'Lion', belongsToClass: 'Mammal (Mammalia)', speciesCategory: 'Mammals', notes: 'Panthera leo · Carnivora, Felidae', curatedSlug: 'african-lion' },
+  { dailyName: 'Monkey / Primate', belongsToClass: 'Mammal (Mammalia)', speciesCategory: 'Mammals', notes: 'Primates — includes monkeys and apes', curatedSlug: 'western-gorilla' },
+  { dailyName: 'Dog', belongsToClass: 'Mammal (Mammalia)', speciesCategory: 'Mammals', notes: 'Canis familiaris · Carnivora, Canidae', curatedSlug: 'domestic-dog' },
+  { dailyName: 'Cow (Cattle)', belongsToClass: 'Mammal (Mammalia)', speciesCategory: 'Mammals', notes: 'Bos taurus · Artiodactyla, Bovidae', curatedSlug: 'domestic-cattle-cow' },
+  { dailyName: 'Horse', belongsToClass: 'Mammal (Mammalia)', speciesCategory: 'Mammals', notes: 'Equus caballus · Perissodactyla, Equidae', curatedSlug: 'domestic-horse' },
+  { dailyName: 'Cat', belongsToClass: 'Mammal (Mammalia)', speciesCategory: 'Mammals', notes: 'Felis catus · Carnivora, Felidae', curatedSlug: 'domestic-cat' },
+  { dailyName: 'Whale', belongsToClass: 'Mammal (Mammalia)', speciesCategory: 'Mammals', notes: 'Cetacea — lives in water, breathes with lungs & nurses young', curatedSlug: 'blue-whale' },
+  { dailyName: 'Bat', belongsToClass: 'Mammal (Mammalia)', speciesCategory: 'Mammals', notes: 'Chiroptera — the only true powered flying mammal', curatedSlug: 'big-brown-bat' },
+  { dailyName: 'Kangaroo', belongsToClass: 'Mammal (Mammalia)', speciesCategory: 'Mammals', notes: 'Marsupial — Diprotodontia, young develop inside pouch', curatedSlug: 'red-kangaroo' },
+  { dailyName: 'Snake', belongsToClass: 'Reptile (Reptilia)', speciesCategory: 'Reptiles', notes: 'Squamata — scaly skin, breathes with lungs', curatedSlug: 'king-cobra' },
+  { dailyName: 'Lizard', belongsToClass: 'Reptile (Reptilia)', speciesCategory: 'Reptiles', notes: 'Squamata — scaly reptiles across land and coast', curatedSlug: 'komodo-dragon' },
+  { dailyName: 'Turtle / Tortoise', belongsToClass: 'Reptile (Reptilia)', speciesCategory: 'Reptiles', notes: 'Testudines — protective bony carapace shell', curatedSlug: 'green-sea-turtle' },
+  { dailyName: 'Crocodile', belongsToClass: 'Reptile (Reptilia)', speciesCategory: 'Reptiles', notes: 'Crocodilia — semi-aquatic armored archosaur', curatedSlug: 'saltwater-crocodile' },
+  { dailyName: 'Frog', belongsToClass: 'Amphibian (Amphibia)', speciesCategory: 'Amphibians', notes: 'Anura — tadpole aquatic larvae metamorphosing onto land', curatedSlug: 'red-eyed-tree-frog' },
+  { dailyName: 'Toad', belongsToClass: 'Amphibian (Amphibia)', speciesCategory: 'Amphibians', notes: 'Anura — drier, bumpier skin than frogs', curatedSlug: 'cane-toad' },
+  { dailyName: 'Salamander / Newt', belongsToClass: 'Amphibian (Amphibia)', speciesCategory: 'Amphibians', notes: 'Caudata — retains adult tail & limbs', curatedSlug: 'axolotl' },
+  { dailyName: 'Various Fish', belongsToClass: 'Fish (Pisces)', speciesCategory: 'Fish', notes: 'Actinopterygii — breathe with gills & steer via fins', curatedSlug: 'yellowfin-tuna' },
+  { dailyName: 'Shark', belongsToClass: 'Fish (Pisces)', speciesCategory: 'Fish', notes: 'Cartilaginous fish (Chondrichthyes)', curatedSlug: 'great-white-shark' },
+  { dailyName: 'Eagle / Hawk / Falcon', belongsToClass: 'Bird (Aves)', speciesCategory: 'Birds', notes: 'Raptors — feathers, hooked beak & grasping talons', curatedSlug: 'golden-eagle' },
+  { dailyName: 'Ostrich', belongsToClass: 'Bird (Aves)', speciesCategory: 'Birds', notes: 'Ratite — flightless fast bipedal runner (Struthio camelus)', liveLookupTerm: 'Struthio camelus' },
+  { dailyName: 'Penguin', belongsToClass: 'Bird (Aves)', speciesCategory: 'Birds', notes: 'Flightless diving seabird with waterproof feathers', curatedSlug: 'emperor-penguin' },
+  { dailyName: 'Parrot', belongsToClass: 'Bird (Aves)', speciesCategory: 'Birds', notes: 'Psittaciformes — curved hooked beak & zygodactyl claws', curatedSlug: 'kakapo' },
+  { dailyName: 'Spider', belongsToClass: 'Arachnid (Arachnida)', speciesCategory: 'Arachnids', notes: 'Araneae — eight legs, silk glands, no antennae', curatedSlug: 'bold-jumping-spider' },
+  { dailyName: 'Scorpion', belongsToClass: 'Arachnid (Arachnida)', speciesCategory: 'Arachnids', notes: 'Scorpiones — eight legs, pincers & venomous stinger tail', curatedSlug: 'emperor-scorpion' },
+  { dailyName: 'Ant / Bee / Butterfly', belongsToClass: 'Insect (Insecta)', speciesCategory: 'Insects', notes: 'Hexapoda — six legs & three distinct body segments', curatedSlug: 'western-honeybee' },
+  { dailyName: 'Crab / Shrimp', belongsToClass: 'Crustacean (Crustacea)', speciesCategory: 'Marine Animals', notes: 'Five+ pairs of legs & two pairs of antennae', curatedSlug: 'peacock-mantis-shrimp' },
+  { dailyName: 'Snail / Slug', belongsToClass: 'Mollusk (Mollusca)', speciesCategory: 'Marine Animals', notes: 'Gastropoda — soft muscular foot, often coiled shell', liveLookupTerm: 'Helix pomatia' },
+  { dailyName: 'Octopus / Squid', belongsToClass: 'Mollusk (Mollusca)', speciesCategory: 'Marine Animals', notes: 'Cephalopoda — jet propulsion & muscular tentacles', curatedSlug: 'common-octopus' },
+  { dailyName: 'Starfish / Sea Urchin', belongsToClass: 'Echinoderm (Echinodermata)', speciesCategory: 'Marine Animals', notes: 'Five-ray pentaradial marine symmetry', liveLookupTerm: 'Asterias rubens' },
+  { dailyName: 'Earthworm', belongsToClass: 'Annelid (Annelida)', speciesCategory: 'Marine Animals', notes: 'Segmented burrowing soil oligochaete (Lumbricus terrestris)', liveLookupTerm: 'Lumbricus terrestris' },
+];
