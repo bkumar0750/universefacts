@@ -244,7 +244,7 @@ export const PlanetDetailPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {cosmosData.nasaLibraryImages.map((img) => (
-              <div key={img.id} className="glass-card rounded-xl overflow-hidden flex flex-col group border border-white/8">
+              <div key={img.id} className="glass-card rounded-xl overflow-hidden flex flex-col group border border-slate-200 dark:border-white/10">
                 <div className="aspect-video relative overflow-hidden bg-slate-950">
                   <img
                     src={img.imageUrl}
@@ -259,7 +259,7 @@ export const PlanetDetailPage: React.FC = () => {
                 <div className="p-3 space-y-2 flex-1 flex flex-col justify-between">
                   <h4 className="font-display font-semibold text-xs text-slate-900 dark:text-white line-clamp-1">{img.title}</h4>
                   
-                  <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 dark:text-slate-400 pt-2 border-t border-white/6">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-white/10">
                     <span>Credit: {img.sourceName}</span>
                     <a
                       href={img.sourceUrl}

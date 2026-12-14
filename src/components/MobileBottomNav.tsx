@@ -21,7 +21,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onOpenSearch, 
           className={`flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition-colors ${
             location.pathname === '/'
               ? 'text-sky-600 dark:text-sky-400 font-semibold'
-              : 'text-slate-600 dark:text-slate-400'
+              : 'text-slate-700 dark:text-slate-300'
           }`}
         >
           <Home className="w-4 h-4 mb-0.5" strokeWidth={1.75} />
@@ -33,7 +33,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onOpenSearch, 
           className={`flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition-colors ${
             location.pathname === '/solar-system' || location.pathname === '/facts'
               ? 'text-sky-600 dark:text-sky-400 font-semibold'
-              : 'text-slate-600 dark:text-slate-400'
+              : 'text-slate-700 dark:text-slate-300'
           }`}
         >
           <Compass className="w-4 h-4 mb-0.5" strokeWidth={1.75} />
@@ -55,7 +55,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onOpenSearch, 
           className={`flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium transition-colors ${
             location.pathname.startsWith('/missions')
               ? 'text-sky-600 dark:text-sky-400 font-semibold'
-              : 'text-slate-600 dark:text-slate-400'
+              : 'text-slate-700 dark:text-slate-300'
           }`}
         >
           <Rocket className="w-4 h-4 mb-0.5" strokeWidth={1.75} />
@@ -65,7 +65,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onOpenSearch, 
         <button
           type="button"
           onClick={onOpenMore}
-          className="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium text-slate-600 dark:text-slate-400"
+          className="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium text-slate-700 dark:text-slate-300"
           aria-label="Open full navigation menu"
         >
           <Menu className="w-4 h-4 mb-0.5" strokeWidth={1.75} />

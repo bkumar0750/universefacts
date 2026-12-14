@@ -89,7 +89,7 @@ export const SourceBadge: React.FC<SourceBadgeProps> = ({ name, url, label }) =>
     href={url}
     target="_blank"
     rel="noopener noreferrer"
-    className="inline-flex items-center gap-1 text-[9px] font-mono px-2 py-0.5 rounded-full border border-cyan-500/25 bg-cyan-500/8 text-cyan-400 hover:text-cyan-300 hover:border-cyan-400/40 transition-all"
+    className="inline-flex items-center gap-1 text-[9px] font-mono px-2 py-0.5 rounded-full border border-cyan-500/25 bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 hover:text-cyan-600 dark:hover:text-cyan-300 hover:border-cyan-400/40 transition-all"
     title={`Source: ${name}`}
   >
     {label ?? name}
@@ -182,7 +182,7 @@ export const SourcesPanel: React.FC<SourcesPanelProps> = ({
   lastUpdated,
 }) => (
   <div className="glass-panel rounded-2xl p-5 space-y-4">
-    <div className="flex items-center gap-2 border-b border-white/8 pb-3">
+    <div className="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 pb-3">
       <span className="text-xs font-mono font-semibold text-slate-400 uppercase tracking-wider">
         Data & Sources
       </span>

@@ -49,7 +49,7 @@ export const SketchfabViewer: React.FC<SketchfabViewerProps> = ({
     <div className={`glass-panel rounded-3xl overflow-hidden border border-cyan-500/20 dark:border-cyan-500/20 border-slate-200 shadow-2xl ${className}`}>
       
       {/* Header Bar */}
-      <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-white/8 bg-white/50 dark:bg-slate-900/50">
+      <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-white/10 bg-white/50 dark:bg-slate-900/50">
         <div className="flex items-center gap-2.5 min-w-0">
           {/* Animated 3D indicator */}
           <div className="relative flex items-center justify-center w-7 h-7 rounded-lg bg-cyan-500/15 dark:bg-cyan-500/15 border border-cyan-500/30 shrink-0">
@@ -148,7 +148,7 @@ export const SketchfabViewer: React.FC<SketchfabViewerProps> = ({
 
       {/* Footer Attribution */}
       {showAttribution && (
-        <div className="flex items-center justify-between px-5 py-2.5 border-t border-slate-200 dark:border-white/8 bg-white/30 dark:bg-slate-900/30 text-[10px] font-mono">
+        <div className="flex items-center justify-between px-5 py-2.5 border-t border-slate-200 dark:border-white/10 bg-white/30 dark:bg-slate-900/30 text-[10px] font-mono">
           <span className="text-slate-500 dark:text-slate-500 flex items-center gap-1.5">
             <RotateCcw className="w-3 h-3" />
             Drag to rotate · Scroll to zoom · Right-drag to pan

@@ -111,7 +111,7 @@ export const PlanetsPage: React.FC = () => {
                 {planet.summary}
               </p>
 
-              <div className="grid grid-cols-2 gap-2 text-xs font-mono p-3 rounded-xl bg-slate-50 dark:bg-slate-900/75 border border-slate-200 dark:border-white/8 text-slate-600 dark:text-slate-400">
+              <div className="grid grid-cols-2 gap-2 text-xs font-mono p-3 rounded-xl bg-slate-50 dark:bg-slate-900/75 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400">
                 <div>
                   <span className="block text-[10px] text-slate-500 uppercase">Diameter</span>
                   <strong className="text-slate-900 dark:text-white">{planet.physical.diameter}</strong>
