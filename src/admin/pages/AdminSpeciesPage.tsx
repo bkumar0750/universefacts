@@ -55,6 +55,13 @@ import {
   INSECT_CONFIRMED_ORDERS,
 } from '../../data/insectsTaxonomy';
 import {
+  MAMMALS_CORE_RESOURCES,
+  MAMMALS_GLOBAL_STATS,
+  MAMMAL_GROUPS,
+  TOTAL_MAMMAL_EXTRACTED_TAXA,
+  type MammalTaxonEntry,
+} from '../../data/mammalsTaxonomy';
+import {
   MARINE_ANIMALS_DISCLAIMER,
   MARINE_FISH_AND_COASTAL_TAXA,
   MARINE_FISH_ATTRIBUTION_NOTE,
@@ -335,6 +342,10 @@ export const AdminSpeciesPage: React.FC = () => {
   const [plantsConsoleTab, setPlantsConsoleTab] = useState<'all' | 'crops' | 'australian' | 'african'>('all');
   const [plantsSearch, setPlantsSearch] = useState('');
   const [copiedPlantCode, setCopiedPlantCode] = useState<string | null>(null);
+  const [showMammalsConsole, setShowMammalsConsole] = useState(false);
+  const [mammalGroupFilter, setMammalGroupFilter] = useState('all');
+  const [mammalSearch, setMammalSearch] = useState('');
+  const [copiedMammalCode, setCopiedMammalCode] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState('all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [modalOpen, setModalOpen] = useState(false);
@@ -728,6 +739,41 @@ export const AdminSpeciesPage: React.FC = () => {
     setModalOpen(true);
   };
 
+  const openCreateMammalFromTaxon = (entry: MammalTaxonEntry) => {
+    setEditingId(null);
+    setModalTab('core');
+    const base = createEmptySpeciesForm();
+    const orderMap: Record<MammalTaxonEntry['group'], string> = {
+      Primates: 'Primates',
+      Rodents: 'Rodentia',
+      Carnivora: 'Carnivora',
+      'Cetaceans & Artiodactyls': 'Artiodactyla',
+      Others: '',
+    };
+    setForm({
+      ...base,
+      commonName: entry.commonName,
+      scientificName: entry.scientificName,
+      category: 'Mammals',
+      tagsText: 'featured, fascinating',
+      shortFact: `${entry.commonName} (${entry.scientificName}) classified under ${entry.group} in the Mammal Diversity Database (MDD).`,
+      description: `${entry.commonName} (${entry.scientificName}) tracked across American Society of Mammalogists (MDD 2025), iNaturalist, and EOL datasets.`,
+      taxonomy: {
+        kingdom: 'Animalia',
+        phylum: 'Chordata',
+        class: 'Mammalia',
+        order: orderMap[entry.group],
+        family: '',
+        genus: entry.scientificName.split(' ')[0] || '',
+        species: entry.scientificName,
+      },
+      referenceTitle: 'Mammal Diversity Database (MDD)',
+      referencePublisher: 'American Society of Mammalogists',
+      referenceUrl: 'https://mammaldiversity.org/',
+    });
+    setModalOpen(true);
+  };
+
   const openEdit = (sp: SpeciesAdminItem) => {
     setEditingId(sp.id || sp.slug);
     setModalTab('core');
@@ -930,6 +976,19 @@ export const AdminSpeciesPage: React.FC = () => {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowMammalsConsole((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors ${
+              showMammalsConsole
+                ? 'bg-rose-600/15 text-rose-700 dark:text-rose-300 border-rose-500/40'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-rose-500/40'
+            }`}
+          >
+            <Globe className="w-3.5 h-3.5 text-rose-500" />
+            <span>Mammals ({MAMMALS_GLOBAL_STATS.totalSpecies} MDD)</span>
+          </button>
+
           <button
             type="button"
             onClick={() => setShowPlantsConsole((prev) => !prev)}
@@ -1140,6 +1199,163 @@ export const AdminSpeciesPage: React.FC = () => {
           <option value="archived">Archived</option>
         </select>
       </div>
+
+      {showMammalsConsole && (
+        <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-rose-500/30 p-5 space-y-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                <Globe className="w-4 h-4 text-rose-500" />
+                <span>Class Mammalia — {MAMMALS_GLOBAL_STATS.totalSpecies} Species ({MAMMALS_GLOBAL_STATS.source}, {MAMMALS_GLOBAL_STATS.snapshotDate})</span>
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{MAMMALS_GLOBAL_STATS.disclaimer}</p>
+            </div>
+            <input
+              type="search"
+              value={mammalSearch}
+              onChange={(e) => setMammalSearch(e.target.value)}
+              placeholder="Search primates, rodents, carnivores..."
+              className="w-full sm:w-64 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div className="p-2.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-800/40">
+              <div className="text-[10px] font-mono uppercase text-rose-700 dark:text-rose-400">MDD Total</div>
+              <div className="font-mono font-bold text-base text-slate-900 dark:text-white">{MAMMALS_GLOBAL_STATS.totalSpecies}</div>
+            </div>
+            <div className="p-2.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-800/40">
+              <div className="text-[10px] font-mono uppercase text-rose-700 dark:text-rose-400">Extant</div>
+              <div className="font-mono font-bold text-base text-slate-900 dark:text-white">{MAMMALS_GLOBAL_STATS.extantSpecies}</div>
+            </div>
+            <div className="p-2.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-800/40">
+              <div className="text-[10px] font-mono uppercase text-rose-700 dark:text-rose-400">Wild Extant</div>
+              <div className="font-mono font-bold text-base text-slate-900 dark:text-white">{MAMMALS_GLOBAL_STATS.wildExtantSpecies}</div>
+            </div>
+            <div className="p-2.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-800/40">
+              <div className="text-[10px] font-mono uppercase text-rose-700 dark:text-rose-400">Recently Extinct</div>
+              <div className="font-mono font-bold text-base text-slate-900 dark:text-white">{MAMMALS_GLOBAL_STATS.recentlyExtinct}</div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setMammalGroupFilter('all')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                mammalGroupFilter === 'all'
+                  ? 'bg-rose-600 text-white border-rose-600'
+                  : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300'
+              }`}
+            >
+              All 5 Groups ({TOTAL_MAMMAL_EXTRACTED_TAXA})
+            </button>
+            {MAMMAL_GROUPS.map((grp) => (
+              <button
+                key={grp.id}
+                type="button"
+                onClick={() => setMammalGroupFilter(grp.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                  mammalGroupFilter === grp.id
+                    ? 'bg-rose-600 text-white border-rose-600'
+                    : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                {grp.label.split(' (')[0]} ({grp.entries.length})
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1">
+            {MAMMAL_GROUPS.filter((g) => mammalGroupFilter === 'all' || g.id === mammalGroupFilter).map((grp) => {
+              const q = mammalSearch.trim().toLowerCase();
+              const visible = grp.entries.filter(
+                (e) =>
+                  !q ||
+                  e.commonName.toLowerCase().includes(q) ||
+                  e.scientificName.toLowerCase().includes(q) ||
+                  e.group.toLowerCase().includes(q),
+              );
+              if (visible.length === 0) return null;
+              return (
+                <div key={grp.id} className="space-y-2">
+                  <div className="text-xs font-mono font-bold text-rose-700 dark:text-rose-300 uppercase">
+                    {grp.label} ({visible.length})
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                    {visible.map((entry) => {
+                      const existing = speciesList.find(
+                        (sp) => sp.scientificName.toLowerCase() === entry.scientificName.toLowerCase(),
+                      );
+                      return (
+                        <div
+                          key={entry.scientificName}
+                          className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 flex items-center justify-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{entry.commonName}</p>
+                            <p className="text-[10px] font-mono italic text-slate-500 truncate">{entry.scientificName}</p>
+                          </div>
+                          {existing ? (
+                            <button
+                              type="button"
+                              onClick={() => openEdit(existing)}
+                              className="shrink-0 px-2 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[10px] font-mono font-semibold hover:bg-sky-500/25"
+                            >
+                              Edit
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => openCreateMammalFromTaxon(entry)}
+                              className="shrink-0 px-2 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono font-semibold hover:bg-emerald-600/25"
+                            >
+                              + Add
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            {MAMMALS_CORE_RESOURCES.map((res) => (
+              <div key={res.id} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{res.title}</p>
+                  <p className="text-[10px] font-mono text-slate-500 truncate">{res.url}</p>
+                </div>
+                <div className="shrink-0 flex items-center gap-1">
+                  <a
+                    href={res.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${res.title}`}
+                    className="p-1.5 rounded-lg bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-slate-300 hover:bg-sky-500/20"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(res.url);
+                      setCopiedMammalCode(res.id);
+                      setTimeout(() => setCopiedMammalCode(null), 1500);
+                    }}
+                    className="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-[10px] font-mono"
+                  >
+                    {copiedMammalCode === res.id ? 'Copied' : 'Copy'}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {showPlantsConsole && (
         <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-green-500/30 p-5 space-y-4 shadow-sm">

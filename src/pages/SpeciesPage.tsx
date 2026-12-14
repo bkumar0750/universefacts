@@ -66,6 +66,12 @@ import {
   INSECT_CONFIRMED_ORDERS,
 } from '../data/insectsTaxonomy';
 import {
+  MAMMALS_CORE_RESOURCES,
+  MAMMALS_GLOBAL_STATS,
+  MAMMAL_GROUPS,
+  TOTAL_MAMMAL_EXTRACTED_TAXA,
+} from '../data/mammalsTaxonomy';
+import {
   MARINE_ANIMALS_DISCLAIMER,
   MARINE_FISH_AND_COASTAL_TAXA,
   MARINE_FISH_ATTRIBUTION_NOTE,
@@ -161,6 +167,11 @@ export const SpeciesPage: React.FC = () => {
   const [plantSectionTab, setPlantSectionTab] = useState<'all' | 'faostat' | 'crops' | 'australian' | 'african'>('all');
   const [plantSearch, setPlantSearch] = useState('');
   const [copiedPlantUrl, setCopiedPlantUrl] = useState<string | null>(null);
+  const [mammalDirectory, setMammalDirectory] = useState<SpeciesRecord[]>([]);
+  const [showMammalsHub, setShowMammalsHub] = useState(false);
+  const [mammalGroupFilter, setMammalGroupFilter] = useState<string>('all');
+  const [mammalSearch, setMammalSearch] = useState('');
+  const [copiedMammalUrl, setCopiedMammalUrl] = useState<string | null>(null);
   const [marineSearch, setMarineSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -292,6 +303,13 @@ export const SpeciesPage: React.FC = () => {
     getPublicSpeciesList({ category: 'Plants', sort: 'name-asc', page: 1, limit: 100 })
       .then((res) => {
         if (!cancelled) setPlantDirectory(res.items || []);
+      })
+      .catch(() => {
+        // Ignore directory fetch error
+      });
+    getPublicSpeciesList({ category: 'Mammals', sort: 'name-asc', page: 1, limit: 48 })
+      .then((res) => {
+        if (!cancelled) setMammalDirectory(res.items || []);
       })
       .catch(() => {
         // Ignore directory fetch error
@@ -2784,6 +2802,244 @@ export const SpeciesPage: React.FC = () => {
                       >
                         {copiedPlantUrl === res.id ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
                         <span>{copiedPlantUrl === res.id ? 'Copied' : 'Copy'}</span>
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
+      </section>
+
+      {/* ── CLASS MAMMALIA — MAMMAL DIVERSITY DATABASE (6,836 SPECIES) ── */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-rose-700 dark:text-rose-400 uppercase">
+              <Globe className="w-4 h-4" strokeWidth={1.75} />
+              <span>Class Mammalia · Mammal Diversity Database (MDD, {MAMMALS_GLOBAL_STATS.snapshotDate})</span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">
+              Global Mammal Census ({MAMMALS_GLOBAL_STATS.totalSpecies} Species) &amp; {TOTAL_MAMMAL_EXTRACTED_TAXA} Reference Taxa
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400 max-w-3xl">
+              {MAMMALS_GLOBAL_STATS.disclaimer}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setCategory('Mammals');
+                setCollectionTag('All');
+                setPage(1);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-800 dark:text-rose-300 bg-rose-500/10 border border-rose-500/25 hover:bg-rose-500/15 transition-colors"
+            >
+              <Globe className="w-3.5 h-3.5" />
+              <span>Filter Cards to Mammals ({mammalDirectory.length || 14})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowMammalsHub((prev) => !prev)}
+              aria-expanded={showMammalsHub || category === 'Mammals'}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-slate-900 dark:bg-sky-600 hover:opacity-90 transition-opacity"
+            >
+              <span>
+                {showMammalsHub || category === 'Mammals'
+                  ? 'Hide Mammals Census & MDD'
+                  : 'Explore MDD Census & Taxa'}
+              </span>
+              {showMammalsHub || category === 'Mammals' ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {(showMammalsHub || category === 'Mammals') && (() => {
+          const mammalPool = [...mammalDirectory, ...marineDirectory, ...(catalog?.items || [])];
+          const needle = mammalSearch.trim().toLowerCase();
+
+          return (
+            <div className="space-y-5 pt-2 border-t border-slate-200 dark:border-slate-800">
+              {/* Sept 2025 ASM MDD Stats */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-800/40">
+                  <p className="text-[10px] font-mono uppercase text-rose-700 dark:text-rose-400">MDD Total (Sept 2025)</p>
+                  <p className="font-mono font-bold text-lg text-slate-900 dark:text-white">{MAMMALS_GLOBAL_STATS.totalSpecies}</p>
+                </div>
+                <div className="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-800/40">
+                  <p className="text-[10px] font-mono uppercase text-rose-700 dark:text-rose-400">Extant Species</p>
+                  <p className="font-mono font-bold text-lg text-slate-900 dark:text-white">{MAMMALS_GLOBAL_STATS.extantSpecies}</p>
+                </div>
+                <div className="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-800/40">
+                  <p className="text-[10px] font-mono uppercase text-rose-700 dark:text-rose-400">Wild Extant Species</p>
+                  <p className="font-mono font-bold text-lg text-slate-900 dark:text-white">{MAMMALS_GLOBAL_STATS.wildExtantSpecies}</p>
+                </div>
+                <div className="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-800/40">
+                  <p className="text-[10px] font-mono uppercase text-rose-700 dark:text-rose-400">Recently Extinct</p>
+                  <p className="font-mono font-bold text-lg text-slate-900 dark:text-white">{MAMMALS_GLOBAL_STATS.recentlyExtinct}</p>
+                </div>
+              </div>
+
+              {/* Filter Tabs & Search */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setMammalGroupFilter('all')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                      mammalGroupFilter === 'all'
+                        ? 'bg-rose-600 text-white border-rose-600 font-semibold'
+                        : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                    }`}
+                  >
+                    All 5 Groups ({TOTAL_MAMMAL_EXTRACTED_TAXA})
+                  </button>
+                  {MAMMAL_GROUPS.map((grp) => (
+                    <button
+                      key={grp.id}
+                      type="button"
+                      onClick={() => setMammalGroupFilter(grp.id)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                        mammalGroupFilter === grp.id
+                          ? 'bg-rose-600 text-white border-rose-600 font-semibold'
+                          : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                      }`}
+                    >
+                      {grp.label.split(' (')[0]} ({grp.entries.length})
+                    </button>
+                  ))}
+                </div>
+
+                <div className="relative w-full sm:w-64">
+                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="search"
+                    value={mammalSearch}
+                    onChange={(e) => setMammalSearch(e.target.value)}
+                    placeholder="Filter primates, rodents, bears…"
+                    aria-label="Filter mammal taxonomy reference"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white outline-none focus:border-rose-500"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                {MAMMAL_GROUPS.filter((g) => mammalGroupFilter === 'all' || g.id === mammalGroupFilter).map((grp) => {
+                  const visible = grp.entries.filter(
+                    (e) =>
+                      !needle ||
+                      e.commonName.toLowerCase().includes(needle) ||
+                      e.scientificName.toLowerCase().includes(needle) ||
+                      e.group.toLowerCase().includes(needle),
+                  );
+                  if (visible.length === 0) return null;
+                  return (
+                    <div
+                      key={grp.id}
+                      className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-3"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <div>
+                          <h3 className="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                            {grp.label}
+                          </h3>
+                          <p className="text-xs text-slate-600 dark:text-slate-400">{grp.summary}</p>
+                        </div>
+                        <span className="text-[11px] font-mono text-rose-700 dark:text-rose-300 font-semibold">
+                          {visible.length} taxa
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                        {visible.map((item) => {
+                          const match = mammalPool.find(
+                            (sp) => sp.scientificName.toLowerCase() === item.scientificName.toLowerCase(),
+                          );
+                          return (
+                            <div
+                              key={item.scientificName}
+                              className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2"
+                            >
+                              <div className="min-w-0">
+                                <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{item.commonName}</p>
+                                <p className="text-[11px] font-mono italic text-slate-500 dark:text-slate-400 truncate">
+                                  {item.scientificName}
+                                </p>
+                              </div>
+                              {match ? (
+                                <Link
+                                  to={`/species/${match.slug}`}
+                                  className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 text-[10px] font-mono font-semibold hover:bg-sky-500/20"
+                                >
+                                  <span>Inspect</span>
+                                  <ArrowRight className="w-3 h-3" />
+                                </Link>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    document.getElementById('live-global-species-lookup')?.scrollIntoView({ behavior: 'smooth' });
+                                    void runLiveLookup(item.scientificName);
+                                  }}
+                                  className="shrink-0 px-2 py-1 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono font-semibold hover:bg-emerald-500/20"
+                                >
+                                  Lookup Live
+                                </button>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Copyable MDD, iNaturalist & EOL Portals */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {MAMMALS_CORE_RESOURCES.map((res) => (
+                  <div
+                    key={res.id}
+                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 flex flex-col justify-between gap-3"
+                  >
+                    <div className="space-y-1">
+                      <span className="inline-block px-2 py-0.5 rounded bg-rose-500/10 text-rose-700 dark:text-rose-300 text-[10px] font-mono font-semibold">
+                        {res.role}
+                      </span>
+                      <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white">{res.title}</h4>
+                      <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{res.description}</p>
+                      <p className="text-[10px] font-mono text-slate-500 break-all pt-1">{res.url}</p>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={res.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-sky-600 text-white text-[11px] font-semibold hover:opacity-90"
+                      >
+                        <span>Open Portal</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard?.writeText(res.url);
+                          setCopiedMammalUrl(res.id);
+                          setTimeout(() => setCopiedMammalUrl(null), 1600);
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-700 dark:text-slate-300 hover:border-rose-500/40"
+                      >
+                        {copiedMammalUrl === res.id ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                        <span>{copiedMammalUrl === res.id ? 'Copied' : 'Copy'}</span>
                       </button>
                     </div>
                   </div>
