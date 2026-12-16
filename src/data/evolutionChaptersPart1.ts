@@ -2128,9 +2128,9 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     chapterNumber: 7,
     sortOrder: 7,
     title: 'The Cosmic Dark Ages',
-    subtitle: 'Millions of silent starless years illuminated only by fading infrared glow and radio spin-flips',
+    subtitle: 'While the cosmos stayed dark for ~100 million years, invisible dark matter built galaxies’ hidden cradles',
     shortDescription:
-      'Enter the starless darkness between recombination and the first stellar ignition, explored by modern 21-cm radio cosmology.',
+      'Explore dark matter minihalos (~10⁶ M☉), Compton decoupling (z ≈ 136), the H₂ cooling and streaming-velocity bottlenecks, and the lunar 21-cm signal.',
     timePeriod: '380,000 – ~100 Million Years After Big Bang',
     heroImage: '/images/evolution/ch07-dark-ages.jpg',
     heroImageAlt: 'Educational illustration of starless neutral hydrogen filaments emitting 21-cm radio waves in the Cosmic Dark Ages',
@@ -2139,49 +2139,260 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     heroImageLicense: 'UniverseFacts Educational Plate',
     heroImageType: 'educational-illustration',
     introduction:
-      'After the Cosmic Microwave Background shifted past deep red into invisible infrared light, there was no starlight anywhere in the universe. For tens of millions of years, cold clouds of neutral hydrogen and helium drifted quietly inside dark-matter gravitational wells, awaiting the first nuclear spark.',
-    estimatedReadMinutes: 4,
+      'Core Conclusion: After recombination, the universe became transparent—but it also became dark. For roughly 100 million years, there were no stars, no galaxies, and no visible light sources of any kind—only a cooling, expanding sea of neutral hydrogen and helium threaded by an invisible skeleton of dark matter. Yet this "dark" era was never empty: dark matter halos were collapsing, merging, and pulling ordinary gas into deep gravitational wells until the first stars finally switched on the lights.',
+    estimatedReadMinutes: 8,
     blocks: [
       {
         id: 'b-07-h1',
         type: 'heading',
         sortOrder: 1,
-        heading: 'Listening to Neutral Hydrogen’s 21-Centimeter Whisper',
+        heading: '7.1 The Darkness After the Light',
         headingLevel: 2,
       },
       {
         id: 'b-07-p1',
         type: 'paragraph',
         sortOrder: 2,
-        text: 'Though optical telescopes see pitch black in the Cosmic Dark Ages, neutral hydrogen atoms occasionally flip the spin alignment of their single electron relative to their proton—emitting an ultra-faint radio photon at 21 centimeters wavelength. Future lunar far-side radio arrays aim to map that signal directly, shielded from Earth’s FM radio chatter.',
+        text: 'Once the CMB stretched past red into infrared light, space contained zero stars, galaxies, or planets—only neutral hydrogen, helium, trace lithium, and tiny amounts of primordial molecules (H₂, HD, LiH) drifting inside cooling ~3,000 K-down-to-tens-of-kelvin microwave radiation. An observer inside the Dark Ages would see complete optical blackness without a single star.',
       },
       {
-        id: 'b-07-fact',
+        id: 'b-07-f1',
         type: 'fact',
         sortOrder: 3,
-        factTitle: 'A Warm Early Window?',
+        factTitle: 'Dark Does Not Mean Empty',
         factDetail:
-          'When cosmic age was ~10–17 million years, background CMB radiation still hovered around ~273–373 Kelvin (0–100 °C). Unfortunately, heavy elements like carbon and oxygen didn’t exist yet—so no rocky planets or water molecules could form during that brief warm spell.',
+          'The Dark Ages are called "dark" because no new starlight existed, not because space was empty. Even during a ~10–17 Myr window when CMB warmth briefly matched 273–373 K, zero rocky planets could form because heavy elements like carbon and oxygen did not yet exist.',
+      },
+      {
+        id: 'b-07-h2',
+        type: 'heading',
+        sortOrder: 4,
+        heading: '7.2 Dark Matter: The Invisible Architect',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-07-p2',
+        type: 'paragraph',
+        sortOrder: 5,
+        text: 'Collisionless dark matter ignored photons and decoupled long before recombination, already collapsing into ~10⁶ solar-mass minihalos—cosmic gravity wells assembled completely in the dark. Ordinary gas needed that dark scaffold desperately: without dark matter, baryonic fluctuations could have grown at most ~1,000× since recombination, leaving the universe nearly smooth and barren without galaxies or stars.',
+      },
+      {
+        id: 'b-07-f2',
+        type: 'fact',
+        sortOrder: 6,
+        factTitle: 'Every Galaxy Sits Inside a Dark-Ages Skeleton',
+        factDetail:
+          'Every galaxy visible across today’s cosmos sits inside a dark matter halo whose gravitational architecture began assembling in complete darkness before the very first star shone.',
+      },
+      {
+        id: 'b-07-h3',
+        type: 'heading',
+        sortOrder: 7,
+        heading: '7.3 The Cooling Gas: Why Stars Had to Wait',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-07-p3',
+        type: 'paragraph',
+        sortOrder: 8,
+        text: 'Even inside growing dark matter wells, gas could not ignite right away. Residual Compton scattering locked gas temperature to CMB photons until redshift z ≈ 136 (~374 K CMB), when adiabatic cooling finally began. Yet neutral atomic hydrogen cools poorly below ~1,000 K and the cosmos had zero heavy metals—forcing gas to wait on trace molecular hydrogen (H₂, HD, LiH) built slowly via free electrons and H⁻ ions to cool down toward ~200–300 K: the H₂ bottleneck.',
+      },
+      {
+        id: 'b-07-f3',
+        type: 'fact',
+        sortOrder: 9,
+        factTitle: 'Waiting for Molecular Hydrogen Coolants',
+        factDetail:
+          'The Dark Ages stretched across ~100+ million years largely because metal-free gas lacked efficient coolants: the first stars had to wait for slow H₂ chemistry and massive halos deep enough to retain warm gas.',
+      },
+      {
+        id: 'b-07-h4',
+        type: 'heading',
+        sortOrder: 10,
+        heading: '7.4 The Streaming Velocity: A Hidden Obstacle',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-07-p4',
+        type: 'paragraph',
+        sortOrder: 11,
+        text: 'Before recombination, baryons rode photon acoustic waves while dark matter moved purely under gravity—leaving the two fluids with supersonic ~Mpc-scale bulk "streaming velocities" at decoupling. Although cosmic expansion damped streaming velocities over time, extra bulk kinetic energy let gas skim past shallow dark matter minihalos, delaying star formation in small halos.',
+      },
+      {
+        id: 'b-07-f4',
+        type: 'fact',
+        sortOrder: 12,
+        factTitle: 'Smaller Minihalos Stayed Empty of Stars',
+        factDetail:
+          'The first stars ignited preferentially inside rarer, deeper dark matter halos strong enough to capture supersonic streaming baryons—leaving the smallest Dark Ages minihalos dark and starless.',
+      },
+      {
+        id: 'b-07-h5',
+        type: 'heading',
+        sortOrder: 13,
+        heading: '7.5 The 21-cm Signal: The Only Way to See the Dark',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-07-img',
+        type: 'image',
+        sortOrder: 14,
+        imageUrl: '/images/evolution/ch07-dark-ages.jpg',
+        imageAlt: 'Educational illustration of starless neutral hydrogen filaments emitting 21-cm radio waves in the Cosmic Dark Ages',
+        imageCaption:
+          'Educational reconstruction of neutral hydrogen clouds inside dark matter filaments during the Dark Ages, glowing faintly only in redshifted 21-cm hyperfine radio emission.',
+        imageCredit: 'UniverseFacts Scientific Illustration',
+        imageSourceUrl: 'https://science.nasa.gov/mission/webb/',
+        imageLicense: 'UniverseFacts Educational Plate',
+        mediaType: 'educational-illustration',
+      },
+      {
+        id: 'b-07-p5',
+        type: 'paragraph',
+        sortOrder: 15,
+        text: 'Though pitch black in starlight, neutral hydrogen emits a 21-cm (1,420 MHz) radio photon when electron and proton spins flip from aligned to anti-aligned—taking ~10 million years per atom on average, yet glowing across vast hydrogen clouds. Detecting that redshifted Dark Ages signal is daunting: Milky Way and terrestrial radio foregrounds shine four orders of magnitude brighter, and Earth’s ionosphere blocks <40 MHz frequencies where Dark Ages waves arrive. While tentative EDGES claims remain disputed and unverified, lunar far-side radio observatories (FarView, LuSEE-Night) aim to observe cleanly from behind the Moon.',
+      },
+      {
+        id: 'b-07-diag-21cm',
+        type: 'diagram',
+        sortOrder: 16,
+        diagram: {
+          diagramKind: 'custom-nodes',
+          title: 'Dark Ages Cooling Physics & the 21-cm Lunar Radio Frontier',
+          caption: 'Step through thermal decoupling, H₂ bottlenecks, 21-cm spin-flip physics, and far-side lunar receivers.',
+          nodes: [
+            { label: 'Compton Decoupling', metric: 'z ≈ 136 · T_CMB ~ 374 K', note: 'Gas decouples thermally from CMB radiation and begins adiabatic cooling.' },
+            { label: 'H₂ & Streaming Bottleneck', metric: '~200–300 K Floor', note: 'Slow H₂ formation + supersonic streaming keep gas from collapsing inside tiny halos.' },
+            { label: '21-cm Spin-Flip Line', metric: '1,420 MHz → <40 MHz', note: 'Ionosphere blocks <40 MHz sky signals; foregrounds are ~10⁴× stronger.' },
+            { label: 'Lunar Far-Side Arrays', metric: 'FarView & LuSEE-Night', note: 'Radio-quiet far side of the Moon offers direct shield from terrestrial radio interference.' },
+          ],
+        },
+      },
+      {
+        id: 'b-07-f5',
+        type: 'fact',
+        sortOrder: 17,
+        factTitle: 'The Last Unobserved Epoch of Cosmic History',
+        factDetail:
+          'The Cosmic Dark Ages remain the only epoch of cosmic history not yet verified by direct astronomical observation—making the 21-cm hydrogen signal our sole known window into them.',
+      },
+      {
+        id: 'b-07-h6',
+        type: 'heading',
+        sortOrder: 18,
+        heading: '7.6 The End of the Dark Ages: The First Stars Ignite',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-07-p6',
+        type: 'paragraph',
+        sortOrder: 19,
+        text: 'Roughly 150–200 million years after the Big Bang (redshift z ≈ 20–60), H₂ cooling inside 10⁵–10⁷ solar-mass dark matter minihalos finally triggered runaway gravitational collapse. Metal-free Population III giants—tens to hundreds of solar masses—ignited, blazing fiercely for just 3–10 million years before exploding as supernovae and carving ionized bubbles that launched Cosmic Dawn and Reionization.',
+      },
+      {
+        id: 'b-07-f6',
+        type: 'fact',
+        sortOrder: 20,
+        factTitle: 'Illuminating & Chemically Transforming the Cosmos',
+        factDetail:
+          'The first Population III stars did not merely turn on the universe’s lights—their ultraviolet radiation and core-collapse supernovae transformed space chemically, thermally, and structurally forever.',
+      },
+      {
+        id: 'b-07-cmp',
+        type: 'comparison',
+        sortOrder: 21,
+        comparisonTitle: 'Hidden Dark Ages Dynamics vs. Observational Frontier',
+        comparisonLeft: {
+          label: 'Why Stars Waited (~100–200 Myr)',
+          subtitle: 'Minihalos, Coolants & Streaming Gas',
+          metrics: [
+            { key: 'Dark Matter Minihalos', value: '~10⁵–10⁷ M☉ halos built gravitational wells before any star formed' },
+            { key: 'H₂ & Streaming Velocity', value: 'Gas decoupled at z ≈ 136 (~374 K); slow H₂ cooling + supersonic drift stalled collapse' },
+          ],
+        },
+        comparisonRight: {
+          label: '21-cm Radio Hunt Today',
+          subtitle: 'Disputed Foreground vs. Lunar Horizon',
+          metrics: [
+            { key: 'Signal vs. Obstacles', value: '1,420 MHz line redshifted <40 MHz; 10⁴× brighter foregrounds & ionospheric block' },
+            { key: 'Status & Missions', value: 'No verified detection yet (EDGES disputed); FarView & LuSEE-Night target lunar far side' },
+          ],
+        },
+      },
+      {
+        id: 'b-07-sci',
+        type: 'science',
+        sortOrder: 22,
+        scienceTitle: 'Validated Structure Physics vs. Unobserved 21-cm Epoch',
+        evidenceLevel: 'mixed',
+        scienceBody:
+          'Planck CMB initial conditions, dark-matter N-body halo clustering, Compton decoupling (z ≈ 136), and atomic 21-cm physics rest on firm theory and laboratory spectra, while direct observational detection of the redshifted Dark Ages 21-cm signal remains an open frontier awaiting lunar far-side experiments.',
+      },
+      {
+        id: 'b-07-summary',
+        type: 'fact',
+        sortOrder: 23,
+        factTitle: 'One-Sentence Summary',
+        factDetail:
+          'For roughly 100 million years after recombination, the universe was dark but not empty—dark matter built the gravitational skeleton, gas cooled slowly in the invisible wells, and the first stars waited for molecular hydrogen to unlock the collapse that would finally end the darkness.',
+      },
+      {
+        id: 'b-07-quote',
+        type: 'quote',
+        sortOrder: 24,
+        quoteText:
+          'Across a hundred million silent, starless years, gravity quietly built the invisible cradles waiting to ignite the first suns.',
+        quoteAttribution: 'Dark Ages & 21-cm Cosmology Synthesis',
       },
     ],
     timeline: [
-      { timeLabel: '~3 – 20 Million yrs', title: 'Infrared Cosmic Darkness', detail: 'CMB redshifts completely beyond human vision; gravity quietly concentrates pristine gas.' },
-      { timeLabel: '~100 Million yrs', title: 'First Halos Reach Collapse Threshold', detail: 'Dense primordial hydrogen pools compress toward star-forming temperatures.' },
+      {
+        timeLabel: '380,000 yr',
+        title: 'Recombination Ends',
+        detail: 'Universe becomes transparent as neutral atoms form, yet enters optical darkness with no stars.',
+      },
+      {
+        timeLabel: '380,000 – ~100 Myr',
+        title: 'Cosmic Dark Ages & Minihalos',
+        detail: 'Collisionless dark matter grows ~10⁶ M☉ minihalo scaffolds while CMB cools from ~3,000 K toward tens of Kelvin.',
+      },
+      {
+        timeLabel: 'z ≈ 136 (~374 K CMB)',
+        title: 'Gas Decouples From CMB',
+        detail: 'Compton scattering fades and neutral hydrogen/helium gas cools adiabatically inside dark matter wells.',
+      },
+      {
+        timeLabel: 'Throughout Dark Ages',
+        title: 'H₂ Cooling & Streaming Velocity Bottlenecks',
+        detail: 'Metal-free gas awaits slow H₂ molecule formation (~200–300 K) while supersonic baryon-DM drift shields tiny halos.',
+      },
+      {
+        timeLabel: '~150–200 Myr (z ≈ 20–60)',
+        title: 'First Stars Ignite — Cosmic Dawn',
+        detail: 'Massive metal-free Population III stars (10⁵–10⁷ M☉ halos) switch on ultraviolet light, ending the Dark Ages.',
+      },
     ],
     discoveries: [
       {
-        title: 'LuSEE-Night Lunar Dark Ages Concept',
+        title: 'LuSEE-Night & FarView Lunar Dark Ages Programs',
         dateOrYear: '2020s–Ongoing',
-        detail: 'NASA and DOE developed radio pathfinders for the radio-quiet far side of the Moon to probe the Cosmic Dark Ages.',
-        locationOrMission: 'NASA Commercial Lunar Payload Services',
+        detail: 'NASA, DOE, and academic radio teams developed far-side lunar radio receivers designed to observe redshifted <40 MHz Dark Ages 21-cm signals free of terrestrial interference.',
+        locationOrMission: 'NASA Commercial Lunar Payload Services & BNL',
+      },
+      {
+        title: 'Supersonic Baryon–Dark Matter Streaming Velocities',
+        dateOrYear: '2010–Present',
+        detail: 'Tseliakhovich and Hirata demonstrated that relative streaming motion between baryons and dark matter suppressed star formation in low-mass Dark Ages halos.',
+        locationOrMission: 'Caltech / Astrophysics Cosmology Theory',
       },
     ],
     interestingFacts: [
       'A single isolated hydrogen atom takes roughly 10 million years on average to emit a 21-cm spin-flip photon—yet cosmic hydrogen clouds are so vast they still glow faintly in radio waves.',
       'Space temperature cooled smoothly from ~3,000 K down to ~60 K before the first stars reignited ultraviolet light.',
+      'Although Earth’s ionosphere shields the <40 MHz Dark Ages radio window from ground telescopes, the radio-quiet far side of the Moon faces clean intergalactic space.',
     ],
     scientificEvidence:
-      '21-cm hydrogen hyperfine physics and cosmological dark-halo N-body simulations constrained by Planck initial conditions.',
+      '21-cm hydrogen hyperfine physics, Planck CMB initial conditions, streaming-velocity halo N-body models, and upcoming lunar far-side experiments (FarView, LuSEE-Night) tackling bright foregrounds and disputed EDGES hints.',
     evidenceCategory: 'mixed',
     references: [
       {
@@ -2189,6 +2400,13 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
         title: 'NASA / BNL: Probing the Cosmic Dark Ages from the Lunar Far Side',
         source: 'NASA / Brookhaven National Lab',
         url: 'https://www.nasa.gov/',
+        evidenceType: 'synthesis',
+      },
+      {
+        id: 'ref-07-jwst-dawn',
+        title: 'NASA Science: Cosmic Dawn & The First Stars',
+        source: 'NASA Astrophysics',
+        url: 'https://science.nasa.gov/mission/webb/',
         evidenceType: 'synthesis',
       },
     ],
@@ -2210,7 +2428,7 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
         question: 'What signal do radio astronomers use to study neutral hydrogen in the Dark Ages?',
         options: ['The 21-cm spin-flip transition line', 'Visible blue lasers', 'Gamma-ray bursts', 'Sound waves from moons'],
         correctIndex: 0,
-        explanation: 'Neutral hydrogen emits a characteristic 21-centimeter wavelength radio signal when electron and proton spins flip.',
+        explanation: 'Neutral hydrogen emits a characteristic 21-centimeter wavelength (1,420 MHz) radio signal when electron and proton spins flip.',
       },
       {
         id: 'q-07-3',
@@ -2225,7 +2443,7 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
       'In total darkness, an invisible gravitational scaffold of dark matter pulled drifting gas into glowing filaments.',
     visualTheme: 'dark-ages',
     seoTitle: 'Chapter 7: The Cosmic Dark Ages | Evolution of Everything',
-    seoDescription: 'Inside the silent starless epoch after recombination and the 21-cm hydrogen signal astronomers hunt today.',
+    seoDescription: 'Explore dark matter minihalos, z ≈ 136 cooling, H₂ and streaming-velocity bottlenecks, the 21-cm lunar radio hunt, and Population III ignition.',
     viewCount: 0,
     completionCount: 0,
     status: 'published',

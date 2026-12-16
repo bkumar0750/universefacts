@@ -867,6 +867,7 @@ export async function seedDatabase(): Promise<void> {
       { flag: 'seed_evolution_ch04_upgrade_v1', chapterId: 'ch-04-big-bang-nucleosynthesis' },
       { flag: 'seed_evolution_ch05_upgrade_v1', chapterId: 'ch-05-the-opaque-plasma-era' },
       { flag: 'seed_evolution_ch06_upgrade_v1', chapterId: 'ch-06-first-light-cmb-recombination' },
+      { flag: 'seed_evolution_ch07_upgrade_v1', chapterId: 'ch-07-cosmic-dark-ages' },
     ];
     for (const upgrade of chapterUpgrades) {
       const upgraded = queryOne<{ key: string }>(
