@@ -909,6 +909,7 @@ export async function seedDatabase(): Promise<void> {
       { flag: 'seed_evolution_ch14_upgrade_v1', chapterId: 'ch-14-supernovae-heavy-elements' },
       { flag: 'seed_evolution_ch15_upgrade_v1', chapterId: 'ch-15-stellar-nurseries-new-stars' },
       { flag: 'seed_evolution_ch16_upgrade_v1', chapterId: 'ch-16-birth-of-supermassive-black-holes' },
+      { flag: 'seed_evolution_ch17_upgrade_v2', chapterId: 'ch-17-cosmic-reionization' },
     ];
     for (const upgrade of chapterUpgrades) {
       const upgraded = queryOne<{ key: string }>(

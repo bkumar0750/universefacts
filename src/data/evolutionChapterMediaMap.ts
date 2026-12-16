@@ -39,11 +39,11 @@ export const EVOLUTION_CHAPTER_MEDIA_BY_NUM: Record<number, MediaAssetPreset> = 
   },
   17: {
     url: "/images/evolution/ch17-cosmic-reionization.jpg",
-    alt: "Deep-space infrared view illuminating galaxies formed during Cosmic Reionization",
-    credit: "NASA, ESA, CSA, L. Hustak (STScI), S Finkelstein (UT Austin) (Active supermassive black holes across cosmic time (CEERS6))",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Active_supermassive_black_holes_across_cosmic_time_(CEERS6).jpg",
-    license: "CC BY 4.0",
-    mediaType: "scientific-photo",
+    alt: "Patchy cosmic reionization visualization showing electric-cyan ionized hydrogen bubbles carving through rusty neutral hydrogen fog",
+    credit: "UniverseFacts Scientific Illustration",
+    sourceUrl: "https://esawebb.org/images/weic2505a/",
+    license: "UniverseFacts Educational Plate",
+    mediaType: "educational-illustration",
   },
   19: {
     url: "/images/evolution/ch19-local-group-galactic-neighbours.jpg",
