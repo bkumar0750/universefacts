@@ -905,6 +905,7 @@ export async function seedDatabase(): Promise<void> {
       { flag: 'seed_evolution_ch10_upgrade_v1', chapterId: 'ch-10-cosmic-expansion-acceleration' },
       { flag: 'seed_evolution_ch11_upgrade_v1', chapterId: 'ch-11-population-iii-stars' },
       { flag: 'seed_evolution_ch12_upgrade_v1', chapterId: 'ch-12-first-galaxies-cosmic-structure' },
+      { flag: 'seed_evolution_ch13_upgrade_v1', chapterId: 'ch-13-lives-and-deaths-of-first-stars' },
     ];
     for (const upgrade of chapterUpgrades) {
       const upgraded = queryOne<{ key: string }>(
