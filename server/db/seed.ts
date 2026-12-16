@@ -871,6 +871,7 @@ export async function seedDatabase(): Promise<void> {
       { flag: 'seed_evolution_ch08_upgrade_v1', chapterId: 'ch-08-dark-matter-cosmic-web' },
       { flag: 'seed_evolution_ch09_upgrade_v1', chapterId: 'ch-09-hydrogen-chemistry-he-h-plus' },
       { flag: 'seed_evolution_ch10_upgrade_v1', chapterId: 'ch-10-cosmic-expansion-acceleration' },
+      { flag: 'seed_evolution_ch11_upgrade_v1', chapterId: 'ch-11-population-iii-stars' },
     ];
     for (const upgrade of chapterUpgrades) {
       const upgraded = queryOne<{ key: string }>(

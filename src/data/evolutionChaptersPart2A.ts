@@ -8,9 +8,9 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     chapterNumber: 11,
     sortOrder: 11,
     title: 'Population III Stars & Cosmic Dawn',
-    subtitle: 'Short-lived pristine hydrogen giants that ended cosmic darkness and reionized the universe',
+    subtitle: 'Massive, short-lived metal-free giants that forged the first heavy elements and lit the epoch of reionization',
     shortDescription:
-      'Explore Cosmic Dawn (~150–250 million years after the Big Bang), when giant metal-free stars re-lit space and JWST pushed back to the first galaxies.',
+      'Discover why ~150 K H₂ cooling birthed 50–300+ M☉ Population III giants, how reionization finished ~1.1 Gyr post-Big Bang, and why CR7, Capotauro, and 2026 JWST findings narrow their window.',
     timePeriod: '~150 – 500 Million Years After Big Bang',
     heroImage: '/images/evolution/ch11-pop3-cosmic-dawn.jpg',
     heroImageAlt: 'Educational illustration of massive blue-white first Population III stars ionizing dark hydrogen pillars',
@@ -19,52 +19,268 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     heroImageLicense: 'UniverseFacts Educational Plate',
     heroImageType: 'educational-illustration',
     introduction:
-      'Roughly 150 to 250 million years after the Big Bang, dense hydrogen knots deep inside dark matter halos ignited nuclear fusion. Built purely from primordial hydrogen and helium, these Population III stars flooded the dark universe with harsh ultraviolet photons and stripped electrons back off surrounding intergalactic gas.',
-    estimatedReadMinutes: 5,
+      'Core Conclusion: The first stars were unlike the stars shining today. Formed from pristine hydrogen and helium with zero heavy elements to cool clouds efficiently, gravity assembled colossal masses—forging giant stars 50 to hundreds of solar masses wide that burned fiercely and died in a few million years. Their ultraviolet light initiated Cosmic Dawn and cosmic reionization. Yet no individual Population III star has ever been directly confirmed, and JWST findings show galaxies already dispersing heavy metals just 500 million years after the Big Bang—suggesting truly pristine gas vanished quickly.',
+    estimatedReadMinutes: 9,
     blocks: [
       {
         id: 'b-11-h1',
         type: 'heading',
         sortOrder: 1,
-        heading: 'Why the First Stars Burned Bright and Fast',
+        heading: '11.1 Why the First Stars Were Giants',
         headingLevel: 2,
       },
       {
         id: 'b-11-p1',
         type: 'paragraph',
         sortOrder: 2,
-        text: 'Without heavy elements like carbon or oxygen to radiate away thermal energy efficiently during collapse, primordial gas clouds stayed warmer and resisted fragmenting into small Sun-like stars. Theoretical models indicate Population III stars routinely reached tens to over a hundred solar masses—blazing intensely blue-white before exploding within just a few million years.',
+        text: 'To collapse into a star, gas must radiate heat faster than compression builds pressure. Today, carbon, oxygen, and silicate dust cool clouds down to ~10 K so small stars like our Sun condense easily. With zero heavy elements, primordial clouds relied solely on molecular hydrogen (H₂), stalling cooling near ~150 K—forcing gravity to gather huge Jeans masses and birthing simulated giants of 50 to 300 solar masses (or even hundreds to ~1,000 M☉).',
+      },
+      {
+        id: 'b-11-f1',
+        type: 'fact',
+        sortOrder: 3,
+        factTitle: 'Lacked the Chemistry to Make Small Stars',
+        factDetail:
+          'Population III stars became cosmic giants not because nature preferred giant stars, but because pristine hydrogen and helium lacked the heavy-element chemistry needed to fragment down into tiny Sun-like stars.',
+      },
+      {
+        id: 'b-11-h2',
+        type: 'heading',
+        sortOrder: 4,
+        heading: '11.2 Life and Death of the First Stars',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-11-p2',
+        type: 'paragraph',
+        sortOrder: 5,
+        text: 'Consuming nuclear fuel at extraordinary luminosity, Population III giants lived only a few million years (versus our Sun’s 4.6 billion years burned and ~5 billion ahead). Massive stars ended either as core-collapse supernovae leaving early black holes or—for ultra-massive giants—as pair-instability supernovae so violent they leave zero remnant behind, scattering freshly fused carbon, oxygen, and iron across space.',
+      },
+      {
+        id: 'b-11-f2',
+        type: 'fact',
+        sortOrder: 6,
+        factTitle: 'Forged the First Batch of Heavy Elements',
+        factDetail:
+          'Every atom heavier than helium in your body was fused inside stars—and Population III giants forged and scattered the universe’s very first batch.',
+      },
+      {
+        id: 'b-11-h3',
+        type: 'heading',
+        sortOrder: 7,
+        heading: '11.3 Cosmic Dawn: The Universe Lights Up',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-11-p3',
+        type: 'paragraph',
+        sortOrder: 8,
+        text: 'Roughly 100–200 million years after the Big Bang, Population III ignition ended the Dark Ages and inaugurated Cosmic Dawn. Harsh ultraviolet light carved expanding ionized bubbles out of surrounding neutral hydrogen; those patchy bubbles gradually overlapped as galaxies grew—with recent measurements using 67 high-redshift quasars indicating cosmic reionization finished ~1.1 billion years post-Big Bang (~200 Myr later than older estimates).',
+      },
+      {
+        id: 'b-11-f3',
+        type: 'fact',
+        sortOrder: 9,
+        factTitle: 'A Patchy Transformation Lasting Hundreds of Millions of Years',
+        factDetail:
+          'Cosmic Dawn was no single instant: ionizing ultraviolet bubbles around clustered sources expanded and merged across hundreds of millions of years until reionization finished around ~1.1 billion years after the Big Bang.',
+      },
+      {
+        id: 'b-11-h4',
+        type: 'heading',
+        sortOrder: 10,
+        heading: '11.4 The Search for Population III Stars: No Direct Detection',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-11-img',
+        type: 'image',
+        sortOrder: 11,
+        imageUrl: '/images/evolution/ch11-pop3-cosmic-dawn.jpg',
+        imageAlt: 'Educational illustration of massive blue-white first Population III stars ionizing dark hydrogen pillars',
+        imageCaption:
+          'Educational reconstruction of pristine blue-white Population III giants blasting ionized ultraviolet cavities into surrounding Dark Ages hydrogen.',
+        imageCredit: 'UniverseFacts Scientific Illustration',
+        imageSourceUrl: 'https://webbtelescope.org/contents/articles/cosmic-dawn',
+        imageLicense: 'UniverseFacts Educational Plate',
+        mediaType: 'educational-illustration',
+      },
+      {
+        id: 'b-11-p4',
+        type: 'paragraph',
+        sortOrder: 12,
+        text: 'Individual Population III stars sit too faint and distant to observe directly, with UV light stretched deep into the infrared (JWST already detects luminous galaxies like JADES-GS-z14-0 at z ≈ 14.32). The famous candidate galaxy CR7 (Cosmos Redshift 7, ~800 Myr post-Big Bang, reported in 2021) displayed strong helium lines without metals, yet follow-ups revealed mixed normal/candidate sub-regions. Meanwhile, 2026 JWST findings show early galaxies dispersing carbon and oxygen into intergalactic space just 500 Myr after the Big Bang—showing how fast pristine gas vanished.',
+      },
+      {
+        id: 'b-11-f4',
+        type: 'fact',
+        sortOrder: 13,
+        factTitle: 'So Fast at Self-Enrichment Their Cradle Vanished',
+        factDetail:
+          'The first stars may prove extraordinarily difficult to catch cleanly because they polluted surrounding gas with carbon and oxygen within ~500 million years—eliminating the pristine conditions needed to make more.',
+      },
+      {
+        id: 'b-11-h5',
+        type: 'heading',
+        sortOrder: 14,
+        heading: '11.5 The Pair-Instability Supernova Candidate: Capotauro',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-11-p5',
+        type: 'paragraph',
+        sortOrder: 15,
+        text: 'In 2025, JWST spotted an extreme faint red outlier dubbed Capotauro, initially flagged as potentially a galaxy <100 Myr after the Big Bang. A team led by Andrea Ferrara proposed an intriguing alternative: a pair-instability supernova from a primordial ≥250 M☉ Population III star exploding <300 Myr post-Big Bang—matching theoretical light-curve brightness profiles across two available epochs while awaiting a decisive third observation predicted to plunge steeply.',
+      },
+      {
+        id: 'b-11-f5',
+        type: 'fact',
+        sortOrder: 16,
+        factTitle: 'Record-Early Galaxy or First Glimpse of a Dying Pop III Titan?',
+        factDetail:
+          'Capotauro stands at the frontier of infrared astronomy: either a surprisingly early galaxy or direct supernova light from a ≥250-solar-mass primordial star—with a third JWST epoch set to test the steep pair-instability decline.',
+      },
+      {
+        id: 'b-11-h6',
+        type: 'heading',
+        sortOrder: 17,
+        heading: '11.6 What Population III Stars Mean for Cosmic Evolution',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-11-diag-legacy',
+        type: 'diagram',
+        sortOrder: 18,
+        diagram: {
+          diagramKind: 'custom-nodes',
+          title: 'Four Cosmic Legacies of Population III Stars',
+          caption: 'Select each legacy to trace how metal-free giants transformed a dark hydrogen cosmos into a planet-building universe.',
+          nodes: [
+            { label: 'Chemical Enrichment', metric: 'First C, O & Fe Batch', note: 'Supernovae dispersed the first heavy elements—enabling rocky dust grains and future planets.' },
+            { label: 'Reionization', metric: 'Completed ~1.1 Gyr (67 Quasars)', note: 'Hard UV photons stripped neutral hydrogen atoms across space, making intergalactic gas transparent to UV.' },
+            { label: 'Radiative & Supernova Feedback', metric: 'Sculpted Next Star Generations', note: 'Shockwaves heated and compressed halos, suppressing minihalos while triggering enriched Pop II starbirth.' },
+            { label: 'Black Hole Seeds', metric: 'Early Accretion Cores', note: 'Massive core-collapse remnants seeded rapid black hole growth toward supermassive galactic centers.' },
+          ],
+        },
+      },
+      {
+        id: 'b-11-f6',
+        type: 'fact',
+        sortOrder: 19,
+        factTitle: 'A One-Time Cosmic Phenomenon',
+        factDetail:
+          'Population III stars were a one-time generation: once heavy elements polluted pristine gas clouds, later stars cooled efficiently toward ~10 K and formed smaller, long-lived stars like our Sun.',
+      },
+      {
+        id: 'b-11-cmp',
+        type: 'comparison',
+        sortOrder: 20,
+        comparisonTitle: 'Population III Pristine Giants vs. Later Enriched Stars',
+        comparisonLeft: {
+          label: 'Population III (~150–500 Myr)',
+          subtitle: 'Pristine H/He (~150 K H₂ Cooling)',
+          metrics: [
+            { key: 'Typical Mass & Lifespan', value: '~50–300+ M☉ giants burning fiercely for just a few million years' },
+            { key: 'Deaths & Legacy', value: 'Pair-instability (no remnant) or core-collapse BH seeds; seeded first metals' },
+          ],
+        },
+        comparisonRight: {
+          label: 'Population II & I (Like Our Sun)',
+          subtitle: 'Enriched C/O/Dust (~10 K Cooling)',
+          metrics: [
+            { key: 'Typical Mass & Lifespan', value: 'Sub-solar to low-mass fragments (~0.1–2 M☉) shining up to ~10 billion+ years' },
+            { key: 'Planetary Potential', value: 'Heavy elements build rocky worlds, oceans, and biological chemistry' },
+          ],
+        },
       },
       {
         id: 'b-11-sci',
         type: 'science',
-        sortOrder: 3,
-        scienceTitle: 'JWST High-Redshift Galaxies & Reionization Frontier',
+        sortOrder: 21,
+        scienceTitle: 'JWST Cosmic Dawn, 67-Quasar Reionization & Pop III Candidates',
         evidenceLevel: 'mixed',
         scienceBody:
-          'NASA’s James Webb Space Telescope has spectroscopically confirmed bright galaxies existing under ~300 million years post-Big Bang (such as JADES-GS-z14-0 at z ≈ 14.32). While individual metal-free Population III stars are still actively searched for, their ionizing UV output and chemical enrichment are supported by high-redshift quasar spectra and metal-poor halo stars.',
+          'JWST confirms mature galaxies within ~290 Myr (JADES-GS-z14-0 at z ≈ 14.32) and early intergalactic carbon/oxygen enrichment by ~500 Myr, while 67-quasar spectra pinpoint reionization finishing around ~1.1 Gyr. Individual Population III stars remain unconfirmed, with CR7 and Andrea Ferrara’s pair-instability Capotauro hypothesis marking active tests.',
+      },
+      {
+        id: 'b-11-f-metal',
+        type: 'fact',
+        sortOrder: 22,
+        factTitle: 'Why Astronomers Call Oxygen & Carbon "Metals"',
+        factDetail:
+          'Unlike chemistry, astrophysicists call every element heavier than helium a "metal"—and JWST’s huge gold-coated segmented infrared mirror detects redshifted UV starlight stretched >14× by cosmic expansion.',
+      },
+      {
+        id: 'b-11-summary',
+        type: 'fact',
+        sortOrder: 23,
+        factTitle: 'One-Sentence Summary',
+        factDetail:
+          'The first stars were giant, short-lived, metal-free furnaces that ignited in the dark, ionized the universe, and forged the first heavy elements—but they enriched their surroundings so quickly that the pristine conditions of their birth vanished, leaving only indirect traces and a few tantalizing candidates.',
+      },
+      {
+        id: 'b-11-quote',
+        type: 'quote',
+        sortOrder: 24,
+        quoteText:
+          'They burned out in a cosmic blink of a few million years—yet those vanished giants broke open the Periodic Table and flooded the dark universe with its first dawn.',
+        quoteAttribution: 'Population III & JWST Cosmic Dawn Synthesis',
       },
     ],
     timeline: [
-      { timeLabel: '~150–250 MYA post-BB', title: 'Cosmic Dawn Ignites', detail: 'First luminous stellar nurseries carve ionized bubbles through dark hydrogen clouds.' },
-      { timeLabel: '~300 MYA post-BB', title: 'Earliest Known Galaxies (JWST)', detail: 'JADES-GS-z14-0 observed as light traveled over 13.5 billion years to Earth.' },
-      { timeLabel: '~900 MYA post-BB', title: 'Reionization Completes', detail: 'Intergalactic hydrogen transitions largely back to ionized transparent state.' },
+      {
+        timeLabel: '~100–200 Myr',
+        title: 'First Stars Ignite (Pop III)',
+        detail: 'Massive metal-free stars (50–300+ M☉) ignite inside H₂-cooled halos, ending the Dark Ages.',
+      },
+      {
+        timeLabel: '~150–500 Myr',
+        title: 'Cosmic Dawn & Early Enrichment',
+        detail: 'UV radiation carves ionized hydrogen bubbles; JADES-GS-z14-0 shines by ~290 Myr and 2026 JWST sees metals dispersed by ~500 Myr.',
+      },
+      {
+        timeLabel: '~1.1 Gyr',
+        title: 'Reionization Completes (67-Quasar Measure)',
+        detail: 'Ionized bubbles merge across space—~200 million years later than older estimates.',
+      },
+      {
+        timeLabel: '2021 CE',
+        title: 'CR7 Candidate (~800 Myr)',
+        detail: 'Strong helium emission with no heavy-element lines spotted in sub-regions, suggestive yet inconclusive.',
+      },
+      {
+        timeLabel: '2025–2026 CE',
+        title: 'Capotauro & Rapid Metal Dispersal',
+        detail: 'Ferrara et al. propose Capotauro as a ≥250 M☉ pair-instability supernova candidate; JWST tracks ~500 Myr metal pollution.',
+      },
+      {
+        timeLabel: 'Present',
+        title: 'No Direct Pop III Detection Yet',
+        detail: 'Individual metal-free stars remain unobserved directly as JWST searches deeper gravitational lensing fields.',
+      },
     ],
     discoveries: [
       {
-        title: 'Spectroscopic Distance Record: JADES-GS-z14-0',
-        dateOrYear: '2024',
-        detail: 'JWST NIRSpec confirmed a surprisingly bright, mature galaxy just ~290 million years after the Big Bang.',
-        locationOrMission: 'James Webb Space Telescope',
+        title: 'Spectroscopic Distance Record: JADES-GS-z14-0 & 2026 Early Metals',
+        dateOrYear: '2024–2026',
+        detail: 'JWST confirmed luminous galaxies ~290 Myr post-Big Bang and carbon/oxygen dispersal into intergalactic space by ~500 Myr.',
+        locationOrMission: 'James Webb Space Telescope (NIRSpec)',
+      },
+      {
+        title: 'Capotauro Pair-Instability Supernova Proposal & 67-Quasar Reionization',
+        dateOrYear: '2025',
+        detail: 'Andrea Ferrara proposed Capotauro as a ≥250 M☉ Population III pair-instability explosion while 67-quasar spectra timed reionization completion at ~1.1 Gyr.',
+        locationOrMission: 'JWST / SNS Pisa / Ground Quasar Surveys',
       },
     ],
     interestingFacts: [
       'Astronomy uses terminology backwards from chemistry: astrophysicists refer to every element heavier than helium—including carbon, nitrogen, and oxygen—as a "metal."',
       'JWST needs giant segmented gold-coated beryllium mirrors sensitive to infrared wavelengths because cosmic expansion has stretched ancient blue UV starlight by over 14-fold.',
+      'A pair-instability supernova obliterates a ≥250 M☉ star so completely that not even a neutron star or black hole core survives—scattering every newly fused atom into surrounding gas.',
     ],
     scientificEvidence:
-      'JWST NIRSpec deep-field spectroscopy and quasar Gunn–Peterson trough reionization observations.',
-    evidenceCategory: 'established',
+      'JWST NIRSpec deep-field spectra (JADES-GS-z14-0, 2026 early-metal enrichment, Capotauro), CR7 observations, and 67-quasar Gunn–Peterson reionization timing (~1.1 Gyr).',
+    evidenceCategory: 'mixed',
     references: [
       {
         id: 'ref-11-jwst',
@@ -74,19 +290,26 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
         year: '2024',
         evidenceType: 'observation',
       },
+      {
+        id: 'ref-11-webb-dawn',
+        title: 'STScI / Webb: Reionization & the First Stars of Cosmic Dawn',
+        source: 'Space Telescope Science Institute',
+        url: 'https://webbtelescope.org/contents/articles/cosmic-dawn',
+        evidenceType: 'synthesis',
+      },
     ],
     quiz: [
       {
         id: 'q-11-1',
         question: 'Why were first-generation Population III stars likely far more massive than our Sun on average?',
         options: [
-          'Lack of carbon/oxygen coolants kept primordial clouds warmer, needing higher mass to trigger gravitational collapse',
+          'Lack of carbon/oxygen coolants kept primordial clouds warmer (~150 K H₂ limit), needing higher mass to trigger gravitational collapse',
           'Gravity was ten times stronger back then',
           'Planets collided with them constantly',
           'Dark energy pushed them together',
         ],
         correctIndex: 0,
-        explanation: 'Pure H/He gas relies on inefficient H₂ cooling, causing larger cloud clumps to collapse together.',
+        explanation: 'Pure H/He gas relies on inefficient H₂ cooling (~150 K floor vs. ~10 K with metals), causing larger cloud clumps (50–300+ M☉) to collapse together.',
       },
       {
         id: 'q-11-2',
@@ -108,7 +331,7 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
       'When those brief giant stars ran out of nuclear fuel, their violent deaths scattered the very elements needed for rocks, water, and living cells.',
     visualTheme: 'cosmic-dawn',
     seoTitle: 'Chapter 11: Population III Stars & Cosmic Dawn | Evolution of Everything',
-    seoDescription: 'How first-generation stars ended the Cosmic Dark Ages and began galactic reionization.',
+    seoDescription: 'How 50–300+ solar-mass metal-free Population III stars launched Cosmic Dawn and reionization—featuring CR7, Capotauro, and JWST metal-dispersal findings.',
     viewCount: 0,
     completionCount: 0,
     status: 'published',
