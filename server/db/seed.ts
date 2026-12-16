@@ -859,12 +859,19 @@ export async function seedDatabase(): Promise<void> {
       );
     }
 
-    // One-time upgrade: sync expanded 6-section Chapter 1 content onto existing DB row
-    const ch01UpgradeFlag = queryOne<{ key: string }>(
-      "SELECT key FROM site_settings WHERE key = 'seed_evolution_ch01_upgrade_v1'",
-    );
-    const ch01Source = EVOLUTION_CHAPTERS_DATA.find((c) => c.id === 'ch-01-cosmic-inflation-space-time');
-    if (!ch01UpgradeFlag && ch01Source) {
+    // One-time upgrades: sync expanded chapter dossiers onto existing DB rows
+    const chapterUpgrades = [
+      { flag: 'seed_evolution_ch01_upgrade_v1', chapterId: 'ch-01-cosmic-inflation-space-time' },
+      { flag: 'seed_evolution_ch02_upgrade_v1', chapterId: 'ch-02-fundamental-forces-symmetry' },
+    ];
+    for (const upgrade of chapterUpgrades) {
+      const upgraded = queryOne<{ key: string }>(
+        'SELECT key FROM site_settings WHERE key = ?',
+        [upgrade.flag],
+      );
+      const sourceChapter = EVOLUTION_CHAPTERS_DATA.find((c) => c.id === upgrade.chapterId);
+      if (upgraded || !sourceChapter) continue;
+
       execute(
         `UPDATE evolution_chapters
          SET title = ?, subtitle = ?, short_description = ?, time_period = ?,
@@ -873,37 +880,43 @@ export async function seedDatabase(): Promise<void> {
              evidence_category = ?, updated_at = ?
          WHERE id = ?`,
         [
-          ch01Source.title,
-          ch01Source.subtitle,
-          ch01Source.shortDescription,
-          ch01Source.timePeriod,
-          ch01Source.introduction,
-          ch01Source.estimatedReadMinutes,
-          JSON.stringify(ch01Source.timeline || []),
-          JSON.stringify(ch01Source.discoveries || []),
-          JSON.stringify(ch01Source.interestingFacts || []),
-          ch01Source.scientificEvidence,
-          ch01Source.evidenceCategory,
+          sourceChapter.title,
+          sourceChapter.subtitle,
+          sourceChapter.shortDescription,
+          sourceChapter.timePeriod,
+          sourceChapter.introduction,
+          sourceChapter.estimatedReadMinutes,
+          JSON.stringify(sourceChapter.timeline || []),
+          JSON.stringify(sourceChapter.discoveries || []),
+          JSON.stringify(sourceChapter.interestingFacts || []),
+          sourceChapter.scientificEvidence,
+          sourceChapter.evidenceCategory,
           now,
-          ch01Source.id,
+          sourceChapter.id,
         ],
       );
 
-      execute('DELETE FROM chapter_content_blocks WHERE chapter_id = ?', [ch01Source.id]);
-      for (let bi = 0; bi < (ch01Source.blocks || []).length; bi++) {
-        const blk = ch01Source.blocks[bi];
+      execute('DELETE FROM chapter_content_blocks WHERE chapter_id = ?', [sourceChapter.id]);
+      for (let bi = 0; bi < (sourceChapter.blocks || []).length; bi++) {
+        const blk = sourceChapter.blocks[bi];
         const { id: blkId, type: blkType, sortOrder: blkSort, ...restPayload } = blk;
         execute(
           `INSERT INTO chapter_content_blocks (id, chapter_id, block_type, sort_order, payload_json)
            VALUES (?, ?, ?, ?, ?)`,
-          [blkId || `${ch01Source.id}-blk-${bi + 1}`, ch01Source.id, blkType, blkSort ?? bi + 1, JSON.stringify(restPayload)],
+          [
+            blkId || `${sourceChapter.id}-blk-${bi + 1}`,
+            sourceChapter.id,
+            blkType,
+            blkSort ?? bi + 1,
+            JSON.stringify(restPayload),
+          ],
         );
       }
 
       execute(
         `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
-         VALUES ('seed_evolution_ch01_upgrade_v1', 'true', ?, 'system')`,
-        [now],
+         VALUES (?, 'true', ?, 'system')`,
+        [upgrade.flag, now],
       );
     }
   });
