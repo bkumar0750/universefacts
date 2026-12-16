@@ -8,10 +8,10 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     chapterNumber: 1,
     sortOrder: 1,
     title: 'Cosmic Inflation & the Birth of Space-Time',
-    subtitle: 'How a microscopic quantum volume stretched into the geometry of an expanding universe',
+    subtitle: 'An extremely brief exponential expansion before the hot Big Bang that planted the quantum seeds of all structure',
     shortDescription:
-      'Explore the earliest measured history of our cosmos ~13.787 billion years ago, separating observed Big Bang expansion from leading inflation hypotheses.',
-    timePeriod: '~13.8 Billion Years Ago (10⁻³⁶ – 10⁻³² s)',
+      'Inflation is not the Big Bang itself, but a 10⁻³⁶ to 10⁻³² s exponential expansion solving the horizon, flatness, and monopole problems—yet the inflaton field itself remains unidentified.',
+    timePeriod: '0 – 10⁻³² s (~13.787 Billion Years Ago)',
     heroImage: '/images/evolution/ch01-cosmic-inflation.jpg',
     heroImageAlt: 'Educational illustration of exponential space-time stretching and primordial quantum ripples',
     heroImageCredit: 'UniverseFacts Scientific Illustration (Generated Educational Reconstruction)',
@@ -19,90 +19,305 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     heroImageLicense: 'UniverseFacts Educational Plate',
     heroImageType: 'educational-illustration',
     introduction:
-      'Roughly 13.787 billion years ago, our observable universe emerged from an extraordinarily hot, dense initial state. Within a tiny fraction of the very first second, space-time expanded faster than any subsequent cosmic epoch—imprinting microscopic quantum ripples onto the grand architecture of everything to come.',
-    estimatedReadMinutes: 5,
+      'Core Conclusion: Inflation is not "the Big Bang itself," but an extremely brief exponential expansion before the hot Big Bang. It solved three fatal problems of the standard Big Bang model (horizon, flatness, monopoles), while also planting the "seeds" for all future structures. However, inflation itself still lacks a complete physical explanation, and its driving mechanism—the inflaton field—remains unidentified to this day.',
+    estimatedReadMinutes: 7,
     blocks: [
       {
         id: 'b-01-h1',
         type: 'heading',
         sortOrder: 1,
-        heading: 'Not an Explosion in Space, But an Expansion of Space',
+        heading: '1.1 The Starting Point: The Planck Epoch and the Limits of Physics',
         headingLevel: 2,
       },
       {
         id: 'b-01-p1',
         type: 'paragraph',
         sortOrder: 2,
-        text: 'Popular illustrations often picture the Big Bang as a bomb detonating inside an empty black void. In general relativity, that picture is backwards: there was no pre-existing empty room waiting around an explosion. Space-time itself expanded—carrying energy and matter evenly throughout every cubic millimeter simultaneously.',
+        text: 'The story begins at 10⁻⁴³ seconds, the Planck epoch. At this point, temperature reaches approximately 10³² K, and all currently known laws of physics (general relativity and quantum field theory) break down. We cannot make quantitative predictions about this epoch because we lack a tested theory of quantum gravity.',
       },
       {
-        id: 'b-01-sci1',
-        type: 'science',
+        id: 'b-01-p1b',
+        type: 'paragraph',
         sortOrder: 3,
-        scienceTitle: 'Established Evidence vs. Inflationary Hypothesis',
-        evidenceLevel: 'mixed',
-        scienceBody:
-          'The expansion of the universe from a hot, dense early state is rigorously established by cosmic redshift, the Cosmic Microwave Background (CMB), and light-element abundances. Cosmic inflation—a brief exponential growth spurt around ~10⁻³⁶ seconds—is a leading theoretical framework explaining cosmic flatness and horizon uniformity, though direct proof via primordial gravitational-wave B-mode polarization remains an active observational frontier (BICEP/Keck, Simons Observatory, LiteBIRD).',
+        text: 'What physicists can infer is that gravity "freezes out" at approximately 10⁻⁴³ seconds, becoming a force distinct from the other three. Meanwhile, the remaining three interactions (strong nuclear, weak nuclear, and electromagnetic) stay unified in a theoretical state called Grand Unification.',
       },
       {
-        id: 'b-01-diag',
-        type: 'diagram',
+        id: 'b-01-f1',
+        type: 'fact',
         sortOrder: 4,
-        diagram: {
-          diagramKind: 'cosmic-expansion',
-          title: 'Metric Expansion & Quantum Ripples → Galaxies',
-          caption: 'Tiny quantum fluctuations stretched during inflation later acted as gravitational seeds for cosmic structure.',
-          nodes: [
-            { label: 'Quantum State', metric: 't ≲ 10⁻³⁶ s', note: 'Microscopic vacuum energy fluctuations' },
-            { label: 'Inflationary Hypothesis', metric: 'e⁶⁰+ scale factor', note: 'Geometry flattened; ripples stretched macroscopically' },
-            { label: 'Reheating', metric: '~10²⁷ K plasma', note: 'Scalar field decays into hot particle soup' },
-            { label: 'Seeded Density Wells', metric: 'ΔT/T ~ 10⁻⁵', note: 'Measured in CMB maps; future galaxy clusters' },
+        factTitle: 'Limit of Description, Not Necessarily Time Zero',
+        factDetail:
+          'The Planck epoch is not necessarily "the absolute beginning of the universe," but rather the current horizon of our ability to describe physics mathematically. Anything earlier than ~10⁻⁴³ seconds remains physically inaccessible without quantum gravity.',
+      },
+      {
+        id: 'b-01-h2',
+        type: 'heading',
+        sortOrder: 5,
+        heading: '1.2 The Inflationary Moment: 10⁻³⁶ to 10⁻³² Seconds',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-01-p2',
+        type: 'paragraph',
+        sortOrder: 6,
+        text: 'At approximately 10⁻³⁶ seconds, the universe undergoes a symmetry-breaking phase transition as the strong nuclear force separates from the electroweak force. In inflationary models, enormous vacuum energy triggers a brief burst of accelerated, exponential expansion—stretching linear dimensions by a factor of roughly 10²⁰ to 10²⁶ (or more) within just 10⁻³² seconds.',
+      },
+      {
+        id: 'b-01-p2b',
+        type: 'paragraph',
+        sortOrder: 7,
+        text: 'Its hypothesized driver is a scalar field called the inflaton field. When trapped in a high-energy vacuum state, its uniform vacuum energy exerts negative pressure, producing effective repulsive gravity under general relativity and driving runaway expansion.',
+      },
+      {
+        id: 'b-01-f2',
+        type: 'fact',
+        sortOrder: 8,
+        factTitle: 'Reheating Sparks the Hot Big Bang',
+        factDetail:
+          'Inflation ends at approximately 10⁻³² seconds when the inflaton field decays and dumps its latent vacuum energy into ordinary radiation and elementary particles—a phase called reheating. Only after reheating does the traditional thermal "hot Big Bang" begin.',
+      },
+      {
+        id: 'b-01-h3',
+        type: 'heading',
+        sortOrder: 9,
+        heading: '1.3 Three Problems Inflation Solved',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-01-p3',
+        type: 'paragraph',
+        sortOrder: 10,
+        text: 'The standard un-inflated hot Big Bang model struggled with three acute initial-condition puzzles that inflation resolves simultaneously:',
+      },
+      {
+        id: 'b-01-cmp-problems',
+        type: 'comparison',
+        sortOrder: 11,
+        comparisonTitle: 'Standard Big Bang Puzzles vs. Inflationary Resolution',
+        comparisonLeft: {
+          label: 'Three Standard Big Bang Puzzles',
+          subtitle: 'Required extreme fine-tuning without inflation',
+          metrics: [
+            {
+              key: 'Horizon Problem',
+              value:
+                'Opposite sky directions share ~2.725 K CMB temperature to 1 part in 100,000 despite never having had time for light to connect them later.',
+            },
+            {
+              key: 'Flatness Problem (Ω ≈ 1)',
+              value:
+                'Even tiny early spatial curvature grows rapidly over billions of years, yet space looks flat to ~0.2% today.',
+            },
+            {
+              key: 'Monopole Problem',
+              value:
+                'Grand unified phase transitions predict abundant heavy magnetic monopoles, yet zero have ever been observed.',
+            },
+          ],
+        },
+        comparisonRight: {
+          label: 'How Exponential Expansion Solves Them',
+          subtitle: '10²⁰ – 10²⁶× stretching (~10⁻³⁶ to 10⁻³² s)',
+          metrics: [
+            {
+              key: 'Pre-Inflation Causal Contact',
+              value:
+                'All of our observable universe began inside one tiny equilibrated patch before inflation catapulted regions out of contact.',
+            },
+            {
+              key: 'Geometric Flattening',
+              value:
+                'Just as inflating a balloon makes a small patch appear nearly flat, exponential stretching drives curvature near zero.',
+            },
+            {
+              key: 'Dilution of Relics',
+              value:
+                'Monopole density is diluted by ~10⁶⁰–10⁷⁸×—leaving virtually zero monopoles anywhere inside our observable horizon.',
+            },
           ],
         },
       },
       {
+        id: 'b-01-f3',
+        type: 'fact',
+        sortOrder: 12,
+        factTitle: 'Dilution Rather Than Absolute Explanation',
+        factDetail:
+          'Strictly speaking, the "solution" inflation provides is geometric dilution: rather than explaining why fundamental constants or initial states existed in the first place, inflation expands space so vastly that local curvature and relics are stretched nearly to zero.',
+      },
+      {
+        id: 'b-01-h4',
+        type: 'heading',
+        sortOrder: 13,
+        heading: '1.4 Quantum Fluctuations: The Seeds of All Structure',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-01-p4',
+        type: 'paragraph',
+        sortOrder: 14,
+        text: 'Inflation did not merely smooth out space—it also magnified subatomic uncertainty into cosmic architecture. During inflation, microscopic quantum fluctuations in the inflaton field jittered constantly and were stretched exponentially before they could vanish back into vacuum.',
+      },
+      {
+        id: 'b-01-p4b',
+        type: 'paragraph',
+        sortOrder: 15,
+        text: 'When inflation ended, these frozen quantum wrinkles became slight curvature perturbations—regions just one part in ~100,000 denser or sparser than average. Over billions of years, gravity amplified those subtle density seeds into stars, spiral galaxies, superclusters, and filaments of the cosmic web.',
+      },
+      {
+        id: 'b-01-f4',
+        type: 'fact',
+        sortOrder: 16,
+        factTitle: 'ESA Planck Matches Primordial Perturbation Predictions',
+        factDetail:
+          'Temperature ripples in the Cosmic Microwave Background are direct snapshots of these primordial density perturbations. ESA’s Planck satellite verified they are adiabatic, nearly scale-invariant (nₛ ≈ 0.965), and Gaussian—precisely matching simple inflationary predictions.',
+      },
+      {
+        id: 'b-01-diag',
+        type: 'diagram',
+        sortOrder: 17,
+        diagram: {
+          diagramKind: 'cosmic-expansion',
+          title: 'Planck Epoch → Inflation → Reheating → Cosmic Structure',
+          caption: 'Key epochs from 10⁻⁴³ seconds to reheating and CMB imprint.',
+          nodes: [
+            { label: 'Planck Epoch', metric: '0 – 10⁻⁴³ s', note: 'T ~ 10³² K; gravity freezes out while quantum gravity remains unknown' },
+            { label: 'GUT Break & Inflation', metric: '10⁻³⁶ – 10⁻³² s', note: '10²⁰–10²⁶× stretching flattens geometry & stretches quantum noise' },
+            { label: 'Reheating', metric: '~10⁻³² s', note: 'Inflaton vacuum energy decays into hot particles; hot Big Bang begins' },
+            { label: 'CMB Seeds Imprinted', metric: 'ΔT/T ~ 10⁻⁵', note: 'Adiabatic, Gaussian, near-scale-invariant ripples grow into galaxies' },
+          ],
+        },
+      },
+      {
+        id: 'b-01-h5',
+        type: 'heading',
+        sortOrder: 18,
+        heading: '1.5 Observational Evidence: What We Know and What We Don’t',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-01-cmp-obs',
+        type: 'comparison',
+        sortOrder: 19,
+        comparisonTitle: 'Confirmed Evidence vs. Unconfirmed Physics',
+        comparisonLeft: {
+          label: 'Confirmed by Precision Observations',
+          subtitle: 'COBE, WMAP & ESA Planck',
+          metrics: [
+            { key: 'Blackbody Spectrum & Isotropy', value: 'Near-perfect ~2.725 K blackbody with ~10⁻⁵ temperature anisotropies' },
+            { key: 'Perturbation Statistics', value: 'Adiabatic, Gaussian, slightly red-tilted scale-invariant spectrum (nₛ ≈ 0.965)' },
+            { key: 'Spatial Flatness', value: 'Cosmic spatial curvature constrained tightly to Ωₖ ≈ 0 (flat geometry)' },
+          ],
+        },
+        comparisonRight: {
+          label: 'Unconfirmed & Open Questions',
+          subtitle: 'Frontier cosmology experiments',
+          metrics: [
+            { key: 'Primordial Gravitational Waves', value: 'Predicted tensor B-mode CMB swirl has not yet been detected' },
+            { key: 'Identity of the Inflaton Field', value: 'Unknown scalar particle physics; single-field vs multi-field remains open' },
+            { key: 'Reheating & Matter Asymmetry', value: 'How inflaton decay produced dark matter & baryon asymmetry remains unresolved' },
+          ],
+        },
+      },
+      {
+        id: 'b-01-sci1',
+        type: 'science',
+        sortOrder: 20,
+        scienceTitle: 'Successful Phenomenological Framework vs. Complete Physical Theory',
+        evidenceLevel: 'mixed',
+        scienceBody:
+          'Key Insight: Cosmic inflation is an extraordinarily successful phenomenological framework rather than a finished microphysical theory. Observations strongly confirm what happened (scale-invariant, flat, adiabatic initial conditions), while fundamental particle-physics explanations of why and how the inflaton behaved this way await next-generation CMB B-mode observatories (Simons Observatory, CMB-S4, LiteBIRD) and high-energy theory.',
+      },
+      {
+        id: 'b-01-h6',
+        type: 'heading',
+        sortOrder: 21,
+        heading: '1.6 A Forgotten Fact: Inflation Presupposes Homogeneity',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-01-p6',
+        type: 'paragraph',
+        sortOrder: 22,
+        text: 'There is a profound logical subtlety often overlooked in popular accounts: for slow-roll inflation to ignite smoothly, a tiny pre-inflationary patch must already have been relatively uniform and calm across several causal lengths.',
+      },
+      {
+        id: 'b-01-p6b',
+        type: 'paragraph',
+        sortOrder: 23,
+        text: 'Inflation excels at stretching a smooth local domain to astronomical proportions, yet if the earliest pre-inflationary state were violently chaotic on sub-horizon scales, inflation might fail to ignite or amplify inhomogeneity instead. Thus, standard inflation does not explain ultimate cosmic smoothness from arbitrary chaos—it presupposes a sufficiently smooth initial patch.',
+      },
+      {
+        id: 'b-01-summary',
+        type: 'fact',
+        sortOrder: 24,
+        factTitle: 'One-Sentence Chapter 1 Takeaway',
+        factDetail:
+          'Inflation stretched a tiny, possibly already homogeneous region by 10²⁰–10²⁶× prior to reheating, planting quantum density seeds for every future galaxy while diluting curvature and monopoles—even as its driving inflaton physics awaits full discovery.',
+      },
+      {
         id: 'b-01-quote',
         type: 'quote',
-        sortOrder: 5,
+        sortOrder: 25,
         quoteText:
           'Space-time tells matter how to move; matter tells space-time how to curve.',
         quoteAttribution: 'John Archibald Wheeler (summarizing Einstein’s General Relativity)',
       },
-      {
-        id: 'b-01-fact',
-        type: 'fact',
-        sortOrder: 6,
-        factTitle: 'Why Does Every Direction Look the Same Temperature?',
-        factDetail:
-          'Opposite sides of the sky share an identical ~2.725 K Cosmic Microwave Background temperature to better than 1 part in 100,000, even though light has never had time to cross between them since recombination—unless those regions were once microscopically close before inflation stretched them apart.',
-      },
     ],
     timeline: [
-      { timeLabel: 't ~ 10⁻⁴³ s', title: 'Planck Scale Frontier', detail: 'Quantum gravity effects prevent classical general relativity from extrapolating back further.' },
-      { timeLabel: '~10⁻³⁶ s (Hypothesized)', title: 'Cosmic Inflation', detail: 'Exponential stretching smooths curvature and freezes quantum density perturbations.' },
-      { timeLabel: '13.787 ± 0.020 BYA', title: 'Planck 2018 Cosmic Age Reference', detail: 'Precision CMB power spectrum measurement anchors the age of our ΛCDM universe.' },
+      {
+        timeLabel: '0 – 10⁻⁴³ s',
+        title: 'Planck Epoch',
+        detail: 'Temperature ~10³² K; known general relativity and quantum field theory break down. Gravity freezes out while strong, weak, and EM forces remain unified.',
+      },
+      {
+        timeLabel: '~10⁻³⁶ s',
+        title: 'Grand Unification Breaks',
+        detail: 'Strong nuclear force separates from the electroweak interaction, releasing vacuum energy that triggers cosmic inflation.',
+      },
+      {
+        timeLabel: '10⁻³⁶ – 10⁻³² s',
+        title: 'Cosmic Inflation',
+        detail: 'Exponential expansion scales distances by 10²⁰–10²⁶×, solving the horizon, flatness, and monopole problems while stretching Planck-scale quantum fluctuations.',
+      },
+      {
+        timeLabel: '~10⁻³² s',
+        title: 'Reheating & Hot Big Bang Begins',
+        detail: 'The unidentified inflaton field decays into radiation and elementary particles, launching the hot thermal Big Bang.',
+      },
+      {
+        timeLabel: '13.787 ± 0.020 BYA',
+        title: 'Planck 2018 Precision Cosmic Age Anchor',
+        detail: 'Modern full-sky CMB measurements verify flatness (Ω ≈ 1) and nearly scale-invariant Gaussian perturbations.',
+      },
     ],
     discoveries: [
       {
-        title: 'Discovery of Cosmic Expansion',
+        title: 'Cosmic Expansion & Hubble–Lemaître Law',
         dateOrYear: '1927–1929',
         detail: 'Georges Lemaître derived expanding-universe equations and Edwin Hubble measured galaxy velocity–distance correlation.',
         locationOrMission: 'Mount Wilson Observatory',
       },
       {
-        title: 'ESA Planck Full-Sky Cosmology',
+        title: 'Inflationary Cosmology Formulation',
+        dateOrYear: '1980–1982',
+        detail: 'Alan Guth, Andrei Linde, Andreas Albrecht, and Paul Steinhardt showed exponential vacuum expansion solves horizon, flatness, and monopole puzzles while Mukhanov & Chibisov linked it to quantum structure seeds.',
+        locationOrMission: 'SLAC / Lebedev / Penn Theory Groups',
+      },
+      {
+        title: 'ESA Planck Adiabatic & Flatness Precision',
         dateOrYear: '2013–2018',
-        detail: 'Pinned down spatial flatness to within ~0.2% and cosmic age at 13.787 billion years.',
+        detail: 'Confirmed spatial flatness (~0.2% precision), Gaussianity, and scalar spectral tilt nₛ ≈ 0.965 consistent with simple inflation—while keeping primordial B-modes unconstrained.',
         locationOrMission: 'ESA Planck Space Observatory',
       },
     ],
     interestingFacts: [
-      'The Big Bang happened everywhere at once; there is no single central point in 3D space where expansion started.',
-      'Even today, tiny ~10 microkelvin temperature differences across the ancient sky trace the quantum seeds from which the Milky Way eventually formed.',
-      'General relativity breaks down at the Planck time (~10⁻⁴³ s), making "what preceded the Big Bang" an open question in quantum gravity.',
+      'Inflation precedes the traditional hot Big Bang: only after the inflaton field decays during reheating (~10⁻³² s) does space fill with hot thermal quarks, electrons, and photons.',
+      'Gravity is usually strictly attractive, yet vacuum energy of a scalar inflaton field produces negative pressure—behaving as repulsive gravity in Einstein’s field equations.',
+      'Even after measuring the CMB to microkelvin accuracy, the particle identity of the inflaton field and the primordial gravitational wave B-mode signal remain unconfirmed frontiers.',
     ],
     scientificEvidence:
-      'NASA WMAP & ESA Planck CMB anisotropy measurements, baryon acoustic oscillation surveys, and Hubble–Lemaître redshift observations.',
+      'ESA Planck & NASA WMAP CMB temperature/polarization maps confirming flatness (Ω ≈ 1), Gaussianity, and near-scale-invariant adiabatic fluctuations (nₛ ≈ 0.965), balanced honestly against missing primordial B-mode gravitational waves and unidentified inflaton physics.',
     evidenceCategory: 'mixed',
     references: [
       {
