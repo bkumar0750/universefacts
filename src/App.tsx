@@ -67,6 +67,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/timeline': '13.8 Billion Year Cosmic Timeline | UniverseFacts',
   '/evolution': 'Cosmic & Biological Evolution on Earth | UniverseFacts',
   '/evolution-of-everything': 'Evolution of Everything | 13.8B Year Documentary | UniverseFacts',
+  '/evolution-of-everything/all': 'All 100 Chapters — Evolution of Everything | UniverseFacts',
   '/species': 'Species Explorer — Discover Life on Earth | UniverseFacts',
   '/multiverse': 'Multiverse Hypotheses | UniverseFacts',
   '/about': 'About UniverseFacts | Interactive Cosmic Atlas',
@@ -188,6 +189,7 @@ function PublicAppShell() {
               <Route path="/timeline" element={<TimelinePage />} />
               <Route path="/evolution" element={<EvolutionPage />} />
               <Route path="/evolution-of-everything" element={<EvolutionOfEverythingPage />} />
+              <Route path="/evolution-of-everything/all" element={<EvolutionOfEverythingPage />} />
               <Route path="/evolution-of-everything/:chapterSlug" element={<EvolutionChapterPage />} />
               <Route path="/species" element={<SpeciesPage />} />
               <Route path="/species/:slug" element={<SpeciesDetailPage />} />

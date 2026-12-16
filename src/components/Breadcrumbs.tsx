@@ -40,7 +40,7 @@ export const Breadcrumbs: React.FC = () => {
     const slug = path.replace('/evolution-of-everything/', '');
     crumbs.push({ label: 'Evolution & Biodiversity', path: '/evolution' });
     crumbs.push({ label: 'Evolution of Everything', path: '/evolution-of-everything' });
-    crumbs.push({ label: toReadableSlug(slug) });
+    crumbs.push({ label: slug === 'all' ? 'All 100 Chapters' : toReadableSlug(slug) });
   } else if (ROUTE_BREADCRUMB_MAP[path]) {
     const meta = ROUTE_BREADCRUMB_MAP[path];
     if (meta.section.path && meta.section.path !== '/' && meta.section.path !== path) {
@@ -52,7 +52,7 @@ export const Breadcrumbs: React.FC = () => {
   }
 
   return (
-    <nav aria-label="Breadcrumb" className="mb-6 flex items-center flex-wrap gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400">
+    <nav aria-label="Breadcrumb" className="mb-4 sm:mb-5 flex items-center flex-wrap gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400">
       {crumbs.map((c, idx) => {
         const isLast = idx === crumbs.length - 1;
         return (
