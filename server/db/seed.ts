@@ -863,6 +863,7 @@ export async function seedDatabase(): Promise<void> {
     const chapterUpgrades = [
       { flag: 'seed_evolution_ch01_upgrade_v1', chapterId: 'ch-01-cosmic-inflation-space-time' },
       { flag: 'seed_evolution_ch02_upgrade_v1', chapterId: 'ch-02-fundamental-forces-symmetry' },
+      { flag: 'seed_evolution_ch03_upgrade_v1', chapterId: 'ch-03-quarks-hadrons-antimatter' },
     ];
     for (const upgrade of chapterUpgrades) {
       const upgraded = queryOne<{ key: string }>(
