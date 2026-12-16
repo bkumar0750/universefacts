@@ -2,6 +2,7 @@ import React from 'react';
 
 interface IconProps {
   className?: string;
+  strokeWidth?: number | string;
 }
 
 /** Custom UniverseFacts orbital brand mark */
@@ -16,12 +17,15 @@ export const UniverseBrandMark: React.FC<IconProps> = ({ className = 'w-5 h-5' }
 );
 
 /** Custom spiral galaxy symbol */
-export const GalaxySpiralIcon: React.FC<IconProps> = ({ className = 'w-4 h-4' }) => (
+export const GalaxySpiralIcon: React.FC<IconProps> = ({
+  className = 'w-4 h-4',
+  strokeWidth = 1.75,
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.75"
+    strokeWidth={strokeWidth}
     strokeLinecap="round"
     strokeLinejoin="round"
     className={className}
@@ -36,12 +40,15 @@ export const GalaxySpiralIcon: React.FC<IconProps> = ({ className = 'w-4 h-4' })
 );
 
 /** Custom ringed planet / solar system symbol */
-export const RingedPlanetIcon: React.FC<IconProps> = ({ className = 'w-4 h-4' }) => (
+export const RingedPlanetIcon: React.FC<IconProps> = ({
+  className = 'w-4 h-4',
+  strokeWidth = 1.75,
+}) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.75"
+    strokeWidth={strokeWidth}
     strokeLinecap="round"
     strokeLinejoin="round"
     className={className}
