@@ -12,8 +12,7 @@ export const EVOLUTION_ERAS_DATA: EvolutionEra[] = [
     chapterRange: 'Chapters 1–10',
     summary:
       'From the earliest fractions of a second after the Big Bang through cosmic inflation, Big Bang nucleosynthesis, the Cosmic Microwave Background, and the gravitational web of dark matter.',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Ilc_9yr_moll4096.png/1280px-Ilc_9yr_moll4096.png',
+    heroImage: '/images/evolution/ch06-wmap-cmb.png',
     heroImageCredit: 'NASA / WMAP Science Team',
     heroImageType: 'scientific-photo',
     heroImageLicense: 'Public Domain (NASA)',
@@ -32,11 +31,10 @@ export const EVOLUTION_ERAS_DATA: EvolutionEra[] = [
     chapterRange: 'Chapters 11–20',
     summary:
       'Gravity collapses pristine hydrogen and helium clouds into the first giant stars, forging carbon, oxygen, and iron across generations of supernovae and neutron-star mergers while assembling spiral galaxies.',
-    heroImage:
-      'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
-    heroImageCredit: 'Deep Sky Nebulosity & Star-Forming Cloud Plate (NASA / Public Astronomical Survey Archive)',
+    heroImage: '/images/evolution/era02-carina-cliffs.jpg',
+    heroImageCredit: 'NASA, ESA, CSA, STScI — JWST Carina Nebula Cosmic Cliffs',
     heroImageType: 'scientific-photo',
-    heroImageLicense: 'Public Domain / Open Astronomical Commons',
+    heroImageLicense: 'Public Domain (NASA/ESA/CSA)',
     heroImageSourceUrl: 'https://webbtelescope.org/',
     accentColor: '#38bdf8',
     status: 'published',
@@ -52,9 +50,8 @@ export const EVOLUTION_ERAS_DATA: EvolutionEra[] = [
     chapterRange: 'Chapters 21–30',
     summary:
       'A collapsing molecular cloud spins into a protoplanetary disk around the young Sun, assembling four rocky inner worlds, four outer giants, a stabilizing Moon, and Earth’s Hadean liquid oceans.',
-    heroImage:
-      'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=1200&auto=format&fit=crop',
-    heroImageCredit: 'NASA Earth & Planetary Observation Archive',
+    heroImage: '/images/evolution/era03-sun-sdo.jpg',
+    heroImageCredit: 'NASA / Solar Dynamics Observatory (AIA Extreme UV)',
     heroImageType: 'scientific-photo',
     heroImageLicense: 'Public Domain (NASA)',
     heroImageSourceUrl: 'https://science.nasa.gov/solar-system/',
@@ -72,8 +69,7 @@ export const EVOLUTION_ERAS_DATA: EvolutionEra[] = [
     chapterRange: 'Chapters 31–40',
     summary:
       'Organic building blocks assemble near alkaline vents and tidal mineral surfaces, giving rise to cellular membranes, the universal genetic code, and cyanobacteria that fill Earth’s sky with breathable oxygen.',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Stromatolites_in_Sharkbay.jpg/1280px-Stromatolites_in_Sharkbay.jpg',
+    heroImage: '/images/evolution/ch35-stromatolites.jpg',
     heroImageCredit: 'Paul Harrison / Wikimedia Commons (Hamelin Pool Stromatolites)',
     heroImageType: 'scientific-photo',
     heroImageLicense: 'CC BY-SA 3.0',
@@ -111,8 +107,7 @@ export const EVOLUTION_ERAS_DATA: EvolutionEra[] = [
     chapterRange: 'Chapters 51–60',
     summary:
       'Across the Triassic, Jurassic, and Cretaceous periods, dinosaurs dominate terrestrial food webs while flowering plants, feathered avians, and nocturnal mammals diversify prior to the K-Pg asteroid impact.',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Tyrannosaurus_Rex_Holotype.jpg/1280px-Tyrannosaurus_Rex_Holotype.jpg',
+    heroImage: '/images/evolution/ch51-trex-holotype.jpg',
     heroImageCredit: 'Scott Robert Anselmo / Carnegie Museum of Natural History (Wikimedia Commons)',
     heroImageType: 'scientific-photo',
     heroImageLicense: 'CC BY-SA 3.0',
@@ -131,11 +126,10 @@ export const EVOLUTION_ERAS_DATA: EvolutionEra[] = [
     chapterRange: 'Chapters 61–70',
     summary:
       'Not a straight ladder, but a rich African branching family tree of bipedal hominins culminating in Homo sapiens ~315,000 years ago—alongside interbreeding with Neanderthals and Denisovans across Eurasia.',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Homo_sapiens_lineage.svg/1280px-Homo_sapiens_lineage.svg.png',
-    heroImageCredit: 'Smithsonian / Open Evolutionary Chronology Diagram (Wikimedia Commons)',
+    heroImage: '/images/evolution/ch67-homo-sapiens-emergence.jpg',
+    heroImageCredit: 'UniverseFacts Scientific Illustration (Archaeological Paleolithic Reconstruction)',
     heroImageType: 'educational-illustration',
-    heroImageLicense: 'CC BY-SA 4.0',
+    heroImageLicense: 'UniverseFacts Educational Plate',
     heroImageSourceUrl: 'https://humanorigins.si.edu/',
     accentColor: '#d97706',
     status: 'published',
@@ -151,12 +145,11 @@ export const EVOLUTION_ERAS_DATA: EvolutionEra[] = [
     chapterRange: 'Chapters 71–80',
     summary:
       'Domesticated crops reshape human societies into cities linked by trade routes, producing cuneiform writing, phonetic alphabets, classical mathematics, planetary calendars, and empirical inquiry.',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/1280px-All_Gizah_Pyramids.jpg',
-    heroImageCredit: 'Ricardo Liberato / Wikimedia Commons',
+    heroImage: '/images/evolution/era08-giza-pyramids.jpg',
+    heroImageCredit: 'NASA Expedition 7 ISS Orbital Observation (Giza, Egypt)',
     heroImageType: 'scientific-photo',
-    heroImageLicense: 'CC BY-SA 2.0',
-    heroImageSourceUrl: 'https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg',
+    heroImageLicense: 'Public Domain (NASA)',
+    heroImageSourceUrl: 'https://earthobservatory.nasa.gov/',
     accentColor: '#eab308',
     status: 'published',
   },
@@ -171,12 +164,11 @@ export const EVOLUTION_ERAS_DATA: EvolutionEra[] = [
     chapterRange: 'Chapters 81–90',
     summary:
       'From Gutenberg’s printing press and Galileo’s telescope to electromagnetism, antibiotics, DNA crystallography, quantum mechanics, and global fiber-optic computation.',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Albert_Einstein_Head.jpg/1024px-Albert_Einstein_Head.jpg',
-    heroImageCredit: 'Oren Jack Turner / Library of Congress (Public Domain Archive)',
+    heroImage: '/images/evolution/ch81-watt-steam-engine.jpg',
+    heroImageCredit: 'Science Museum London / Wikimedia Commons (1777 Boulton & Watt Beam Engine)',
     heroImageType: 'scientific-photo',
-    heroImageLicense: 'Public Domain',
-    heroImageSourceUrl: 'https://www.loc.gov/pictures/',
+    heroImageLicense: 'CC BY-SA 4.0',
+    heroImageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Old_bess_steam_engine_1777.jpg',
     accentColor: '#6366f1',
     status: 'published',
   },
@@ -191,11 +183,10 @@ export const EVOLUTION_ERAS_DATA: EvolutionEra[] = [
     chapterRange: 'Chapters 91–100',
     summary:
       'Humanity steps off Earth with robotic orbiters and deep-space observatories, maps 5,600+ exoplanets, sequences whole genomes, and faces planetary climate stewardship alongside frontier physics.',
-    heroImage:
-      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop',
-    heroImageCredit: 'NASA Orbital Night Earth Observation / Open Space Imagery',
+    heroImage: '/images/evolution/ch100-earth-horizon.jpg',
+    heroImageCredit: 'NASA Expedition 26 ISS Observation (ISS026E021530)',
     heroImageType: 'scientific-photo',
-    heroImageLicense: 'Public Domain (NASA Earth Observatory)',
+    heroImageLicense: 'Public Domain (NASA)',
     heroImageSourceUrl: 'https://earthobservatory.nasa.gov/',
     accentColor: '#06b6d4',
     status: 'published',

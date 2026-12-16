@@ -12,8 +12,7 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     shortDescription:
       'Discover how dinosaurs evolved upright posture and feathers across the Mesozoic while ancestral mammals innovated warm fur, milk, and sensitive ears.',
     timePeriod: '~252 – 100 Million Years Ago (Mesozoic Era)',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Tyrannosaurus_Rex_Holotype.jpg/1280px-Tyrannosaurus_Rex_Holotype.jpg',
+    heroImage: '/images/evolution/ch51-trex-holotype.jpg',
     heroImageAlt: 'Mounted theropod dinosaur fossil specimen illustrating upright bipedal archosaur anatomy',
     heroImageCredit: 'Scott Robert Anselmo / Carnegie Museum of Natural History (Wikimedia Commons)',
     heroImageSourceUrl: 'https://naturalhistory.si.edu/',
@@ -124,10 +123,9 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     shortDescription:
       'Trace the asteroid impact crater off Yucatán, the global iridium clay boundary, and why small burrowing mammals and beaked birds survived.',
     timePeriod: '~66 Million Years Ago (K–Pg Boundary)',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Ilc_9yr_moll4096.png/1280px-Ilc_9yr_moll4096.png',
-    heroImageAlt: 'Global planetary energy map representing the Chicxulub impact atmospheric shockwave',
-    heroImageCredit: 'NASA / USGS K–Pg Extinction Impact Reference',
+    heroImage: '/images/evolution/ch58-chicxulub-crater.jpg',
+    heroImageAlt: 'NASA SRTM radar elevation and Landsat satellite map revealing the Chicxulub impact ring across Yucatán Peninsula',
+    heroImageCredit: 'NASA / JPL-Caltech / SRTM & Landsat (PIA03381)',
     heroImageSourceUrl: 'https://science.nasa.gov/solar-system/asteroids/',
     heroImageLicense: 'Public Domain (NASA)',
     heroImageType: 'scientific-photo',
@@ -235,13 +233,12 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     shortDescription:
       'Trace upright walking from ~7–6 MYA African hominins and Laetoli footprints through Australopithecus and early stone tools.',
     timePeriod: '~7.0 – 2.0 Million Years Ago',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Homo_sapiens_lineage.svg/1280px-Homo_sapiens_lineage.svg.png',
-    heroImageAlt: 'Evolutionary branching timeline of hominin genera across the last 7 million years',
-    heroImageCredit: 'Smithsonian Human Origins Reference / Wikimedia Commons',
+    heroImage: '/images/evolution/ch62-australopithecus-lucy.jpg',
+    heroImageAlt: 'Reconstructed fossil skeleton cast of Australopithecus afarensis ("Lucy") showing bipedal pelvis and femur alignment',
+    heroImageCredit: 'Australopithecus afarensis ("Lucy") Fossil Cast / Wikimedia Commons (CC BY 2.5)',
     heroImageSourceUrl: 'https://humanorigins.si.edu/',
-    heroImageLicense: 'CC BY-SA 4.0',
-    heroImageType: 'educational-illustration',
+    heroImageLicense: 'CC BY 2.5',
+    heroImageType: 'scientific-photo',
     introduction:
       'One of the biggest myths in popular science is the "March of Progress" diagram showing a hunched ape marching neatly into a modern human. The fossil and genomic records prove the opposite: human evolution grew as a densely branching bush where multiple bipedal hominins lived side-by-side in Africa’s shifting woodlands and grasslands.',
     estimatedReadMinutes: 5,
@@ -348,12 +345,11 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     shortDescription:
       'Trace our species from ~315,000-year-old Jebel Irhoud and East African fossils through interbreeding with Neanderthals and Denisovans.',
     timePeriod: '~315,000 Years Ago – ~12,000 Years Ago',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Homo_sapiens_lineage.svg/1280px-Homo_sapiens_lineage.svg.png',
-    heroImageAlt: 'Scientific phylogeny illustrating Homo sapiens pan-African emergence and admixture with archaic cousins',
-    heroImageCredit: 'Smithsonian Human Origins / Evolutionary Phylogeny Reference',
+    heroImage: '/images/evolution/ch67-homo-sapiens-emergence.jpg',
+    heroImageAlt: 'Educational archaeological reconstruction of early Homo sapiens shaping stone tools and grinding red ochre in an African rock shelter',
+    heroImageCredit: 'UniverseFacts Scientific Illustration (Archaeological Reconstruction)',
     heroImageSourceUrl: 'https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens',
-    heroImageLicense: 'CC BY-SA 4.0',
+    heroImageLicense: 'UniverseFacts Educational Plate',
     heroImageType: 'educational-illustration',
     introduction:
       'Roughly ~315,000 years ago, no single "Garden of Eden" birthplace produced modern humanity overnight. Instead, fossils and ancient genomes reveal a pan-African mosaic: interconnected populations across Morocco, Ethiopia, and southern Africa exchanged genes and stone-tool innovations while gradually assembling modern Homo sapiens anatomy and cumulative culture.',
@@ -519,13 +515,12 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     shortDescription:
       'See how stable Holocene climates fostered farming independently across Southwest Asia, East Asia, Mesoamerica, the Andes, and Africa.',
     timePeriod: '~12,000 – 5,000 Years Ago (Holocene Transition)',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/1280px-All_Gizah_Pyramids.jpg',
-    heroImageAlt: 'Ancient stone monuments of Giza built by grain-supported Nile civilization',
-    heroImageCredit: 'Ricardo Liberato / Wikimedia Commons',
-    heroImageSourceUrl: 'https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg',
-    heroImageLicense: 'CC BY-SA 2.0',
-    heroImageType: 'scientific-photo',
+    heroImage: '/images/evolution/ch71-neolithic-agriculture.jpg',
+    heroImageAlt: 'Educational historical reconstruction of early Holocene terraced einkorn wheat farming and clay-stone granary village',
+    heroImageCredit: 'UniverseFacts Scientific Illustration (Neolithic Archaeology Reconstruction)',
+    heroImageSourceUrl: 'https://naturalhistory.si.edu/',
+    heroImageLicense: 'UniverseFacts Educational Plate',
+    heroImageType: 'educational-illustration',
     introduction:
       'For over 95% of Homo sapiens existence, everyone lived by foraging, hunting, fishing, and seasonal gathering. Roughly 11,700 years ago—just as erratic Ice Age winters gave way to the mild Holocene—communities in half a dozen separated regions began selecting non-shattering wild grains and herding animals, sparking villages, surplus granaries, and cities.',
     estimatedReadMinutes: 5,
@@ -630,12 +625,11 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     shortDescription:
       'Follow Sumerian cuneiform accounting, base-60 astronomy, Indian/Mayan zero breakthroughs, and Eratosthenes measuring Earth’s circumference.',
     timePeriod: '~3200 BCE – 1450 CE',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/1280px-All_Gizah_Pyramids.jpg',
-    heroImageAlt: 'Ancient celestial-aligned pyramids and monumental geometry',
-    heroImageCredit: 'Ricardo Liberato / Wikimedia Commons',
-    heroImageSourceUrl: 'https://commons.wikimedia.org/',
-    heroImageLicense: 'CC BY-SA 2.0',
+    heroImage: '/images/evolution/ch75-cuneiform-tablet.jpg',
+    heroImageAlt: 'Early Sumerian administrative clay tablet AO 29562 housed at Musée du Louvre showing proto-cuneiform pictographs and numerals',
+    heroImageCredit: 'Musée du Louvre / Wikimedia Commons (AO 29562)',
+    heroImageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Clay_Tablet_-_Louvre_-_AO29562.jpg',
+    heroImageLicense: 'Public Domain',
     heroImageType: 'scientific-photo',
     introduction:
       'No human brain—no matter how brilliant—can pass exact eclipse tables or architectural proofs intact across ten generations by spoken word alone. When Mesopotamia (~3200 BCE), Egypt, the Indus Valley, China, and Mesoamerica invented writing and positional arithmetic, human knowledge became immortal outside any single skull.',
@@ -742,12 +736,11 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     shortDescription:
       'Connect Gutenberg’s press, Galileo’s Jupiter moons, Newton’s universal gravity, and Watt–Carnot heat engines powering modern industry.',
     timePeriod: '1450 – 1840 CE',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Albert_Einstein_Head.jpg/1024px-Albert_Einstein_Head.jpg',
-    heroImageAlt: 'Archival portrait symbolizing theoretical and experimental physics revolutions',
-    heroImageCredit: 'Oren Jack Turner / Library of Congress (Public Domain)',
-    heroImageSourceUrl: 'https://www.loc.gov/pictures/',
-    heroImageLicense: 'Public Domain',
+    heroImage: '/images/evolution/ch81-watt-steam-engine.jpg',
+    heroImageAlt: 'Historic 1777 Boulton & Watt "Old Bess" beam steam engine exhibited at the Science Museum, London',
+    heroImageCredit: 'Science Museum London / Wikimedia Commons (CC BY-SA 4.0)',
+    heroImageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Old_bess_steam_engine_1777.jpg',
+    heroImageLicense: 'CC BY-SA 4.0',
     heroImageType: 'scientific-photo',
     introduction:
       'Two twin engines catapulted humanity out of slow organic agrarian energy budgets: the Scientific Method (insisting claims survive public experiment and shared printing presses) and the Industrial Revolution (converting fossil chemical energy into mechanical work via thermodynamics).',
@@ -870,11 +863,10 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     shortDescription:
       'Witness how Pasteur, antibiotics, Einstein, Rosalind Franklin’s X-ray DNA helix, transistors, and the Web reshaped modern civilization.',
     timePeriod: '1860 – 1995 CE',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Albert_Einstein_Head.jpg/1024px-Albert_Einstein_Head.jpg',
-    heroImageAlt: 'Portrait of Albert Einstein representing twentieth-century relativity and quantum physics',
-    heroImageCredit: 'Oren Jack Turner / Library of Congress',
-    heroImageSourceUrl: 'https://www.loc.gov/pictures/',
+    heroImage: '/images/evolution/ch88-first-transistor.jpg',
+    heroImageAlt: 'Replica of the 1947 Bell Labs first point-contact semiconductor transistor that launched modern digital electronics',
+    heroImageCredit: 'Bell Labs / Wikimedia Commons (Public Domain Archive)',
+    heroImageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Replica-of-first-transistor.jpg',
     heroImageLicense: 'Public Domain',
     heroImageType: 'scientific-photo',
     introduction:
@@ -982,10 +974,9 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     shortDescription:
       'Journey through humanity’s first off-world decades: Apollo lunar geology, Voyager, Hubble, JWST atmospheric spectra, and Chandrayaan/Aditya.',
     timePeriod: '1957 – Present',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Hubble_ultra_deep_field.jpg/1280px-Hubble_ultra_deep_field.jpg',
-    heroImageAlt: 'Deep optical cosmos revealed by space telescopes peering billions of years backward in time',
-    heroImageCredit: 'NASA / ESA / STScI Hubble & JWST Legacy Archive',
+    heroImage: '/images/evolution/ch91-apollo-earthrise.jpg',
+    heroImageAlt: 'Apollo 8 Earthrise photograph showing sunlit crescent Earth rising above the cratered lunar horizon (AS08-14-2383)',
+    heroImageCredit: 'NASA Apollo 8 Crew (Bill Anders — AS08-14-2383)',
     heroImageSourceUrl: 'https://science.nasa.gov/exoplanets/',
     heroImageLicense: 'Public Domain (NASA)',
     heroImageType: 'scientific-photo',
@@ -1089,10 +1080,9 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     shortDescription:
       'Reflect on 13.8 billion years culminating in protein-folding AI, gene therapy, climate energy transitions, and deep-time stellar futures.',
     timePeriod: 'Present Century – Trillions of Years Ahead',
-    heroImage:
-      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop',
-    heroImageAlt: 'Nighttime illuminated Earth from orbit highlighting human civilization’s planetary footprint',
-    heroImageCredit: 'NASA Earth Observatory',
+    heroImage: '/images/evolution/ch100-earth-horizon.jpg',
+    heroImageAlt: 'International Space Station Expedition 26 photograph of Earth’s luminous blue atmosphere beside solar array wings (ISS026E021530)',
+    heroImageCredit: 'NASA Expedition 26 Crew (ISS026E021530)',
     heroImageSourceUrl: 'https://earthobservatory.nasa.gov/',
     heroImageLicense: 'Public Domain (NASA)',
     heroImageType: 'scientific-photo',

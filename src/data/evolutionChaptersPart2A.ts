@@ -12,13 +12,12 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     shortDescription:
       'Explore Cosmic Dawn (~150–250 million years after the Big Bang), when giant metal-free stars re-lit space and JWST pushed back to the first galaxies.',
     timePeriod: '~150 – 500 Million Years After Big Bang',
-    heroImage:
-      'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1200&auto=format&fit=crop',
-    heroImageAlt: 'Ultraviolet star-forming gas representing the Epoch of Reionization',
-    heroImageCredit: 'NASA / ESA / JWST Reference Archive',
+    heroImage: '/images/evolution/ch11-pop3-cosmic-dawn.jpg',
+    heroImageAlt: 'Educational illustration of massive blue-white first Population III stars ionizing dark hydrogen pillars',
+    heroImageCredit: 'UniverseFacts Scientific Illustration (Generated Educational Reconstruction)',
     heroImageSourceUrl: 'https://webbtelescope.org/contents/articles/cosmic-dawn',
-    heroImageLicense: 'Public Domain (NASA)',
-    heroImageType: 'scientific-photo',
+    heroImageLicense: 'UniverseFacts Educational Plate',
+    heroImageType: 'educational-illustration',
     introduction:
       'Roughly 150 to 250 million years after the Big Bang, dense hydrogen knots deep inside dark matter halos ignited nuclear fusion. Built purely from primordial hydrogen and helium, these Population III stars flooded the dark universe with harsh ultraviolet photons and stripped electrons back off surrounding intergalactic gas.',
     estimatedReadMinutes: 5,
@@ -126,8 +125,7 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     shortDescription:
       'Trace how dying stars and neutron-star kilonovae enriched cosmic clouds with carbon, oxygen, iron, gold, and iodine.',
     timePeriod: '~200 Million Years Post-Big Bang – Ongoing',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/1280px-Crab_Nebula.jpg',
+    heroImage: '/images/evolution/ch14-crab-nebula.jpg',
     heroImageAlt: 'The Crab Nebula supernova remnant expanding into interstellar space',
     heroImageCredit: 'NASA / ESA / J. Hester & A. Loll (Arizona State University)',
     heroImageSourceUrl: 'https://hubblesite.org/',
@@ -234,8 +232,7 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     shortDescription:
       'Follow how small dwarf galaxies merged repeatedly inside a massive dark halo to construct our barred spiral Milky Way.',
     timePeriod: '~13.2 Billion Years Ago – Present',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Milky_Way_IR_Spitzer.jpg/1280px-Milky_Way_IR_Spitzer.jpg',
+    heroImage: '/images/evolution/ch18-milky-way-spitzer.jpg',
     heroImageAlt: 'Infrared panorama along the dusty star-forming plane of the Milky Way captured by Spitzer',
     heroImageCredit: 'NASA / JPL-Caltech / GLIMPSE Team',
     heroImageSourceUrl: 'https://science.nasa.gov/galaxies/milky-way/',
@@ -342,13 +339,12 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     shortDescription:
       'Witness the solar nebula ignite our Sun ~4.57 billion years ago while sorting refractory rock close in and ices past the frost line.',
     timePeriod: '~4.57 – 4.50 Billion Years Ago',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg/1280px-The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg',
-    heroImageAlt: 'Extreme ultraviolet view of our Sun captured by NASA Solar Dynamics Observatory',
-    heroImageCredit: 'NASA / SDO (Atmospheric Imaging Assembly)',
+    heroImage: '/images/evolution/ch21-protoplanetary-disk.jpg',
+    heroImageAlt: 'Educational illustration of our young proto-Sun surrounded by a protoplanetary disk divided by the frost line',
+    heroImageCredit: 'UniverseFacts Scientific Illustration (Generated Educational Reconstruction)',
     heroImageSourceUrl: 'https://science.nasa.gov/sun/',
-    heroImageLicense: 'Public Domain (NASA)',
-    heroImageType: 'scientific-photo',
+    heroImageLicense: 'UniverseFacts Educational Plate',
+    heroImageType: 'educational-illustration',
     introduction:
       'Around 4.57 billion years ago—pinpointed precisely by radioactive isotopes inside the oldest meteorite inclusions—a dense molecular cloud core collapsed. Conservation of angular momentum flattened most of the leftover gas and stardust into a spinning protoplanetary disk around our newly ignited Sun.',
     estimatedReadMinutes: 5,
@@ -461,8 +457,7 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     shortDescription:
       'Examine the Giant Impact (Theia) model, core differentiation, magnetic shielding, and how the Moon stabilizes Earth’s seasonal tilt.',
     timePeriod: '~4.51 – 4.46 Billion Years Ago',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/1280px-FullMoon2010.jpg',
+    heroImage: '/images/evolution/ch24-moon-giant-impact.jpg',
     heroImageAlt: 'High-resolution full view of Earth’s Moon showing bright highlands and basaltic maria',
     heroImageCredit: 'Gregory H. Revera / Wikimedia Commons (Earth–Moon Reference)',
     heroImageSourceUrl: 'https://science.nasa.gov/moon/formation/',
@@ -578,13 +573,12 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     shortDescription:
       'Read the geochemical diary locked inside Western Australia’s Jack Hills zircons, proving liquid surface water existed by ~4.4 BYA.',
     timePeriod: '~4.4 – 4.0 Billion Years Ago (Hadean Eon)',
-    heroImage:
-      'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=1200&auto=format&fit=crop',
-    heroImageAlt: 'Orbital view of liquid ocean water covering Earth’s dynamic crust',
-    heroImageCredit: 'NASA Earth Observatory',
+    heroImage: '/images/evolution/ch28-hadean-oceans.jpg',
+    heroImageAlt: 'Educational illustration of steaming Hadean basalt shorelines, early oceans, volcanoes, and giant rising Moon',
+    heroImageCredit: 'UniverseFacts Scientific Illustration (Generated Educational Reconstruction)',
     heroImageSourceUrl: 'https://earthobservatory.nasa.gov/',
-    heroImageLicense: 'Public Domain (NASA)',
-    heroImageType: 'scientific-photo',
+    heroImageLicense: 'UniverseFacts Educational Plate',
+    heroImageType: 'educational-illustration',
     introduction:
       'Geologists once assumed Earth stayed a sterile cauldron of molten lava throughout its first 500 million years—the Hadean Eon, named for Hades. Microscopic sand grains of durable zircon preserved in Western Australia shattered that assumption: liquid oceans and continental crust had already condensed by ~4.4 billion years ago.',
     estimatedReadMinutes: 4,
@@ -684,13 +678,12 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     shortDescription:
       'Explore deep alkaline vents, warm wet–dry mineral ponds, meteoritic organics, and the RNA World hypothesis honestly.',
     timePeriod: '~4.2 – 3.9 Billion Years Ago',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Black_smoker_in_Atlantic_Ocean.jpg/1280px-Black_smoker_in_Atlantic_Ocean.jpg',
-    heroImageAlt: 'Deep ocean hydrothermal vent mineral chimney releasing superheated mineral-rich fluids',
-    heroImageCredit: 'NOAA Ocean Explorer / Woods Hole Oceanographic Institution',
+    heroImage: '/images/evolution/ch31-hydrothermal-origin.jpg',
+    heroImageAlt: 'Educational illustration of deep alkaline hydrothermal vent plumes hosting early prebiotic lipid vesicles',
+    heroImageCredit: 'UniverseFacts Scientific Illustration (Generated Educational Reconstruction)',
     heroImageSourceUrl: 'https://oceanexplorer.noaa.gov/',
-    heroImageLicense: 'Public Domain (NOAA)',
-    heroImageType: 'scientific-photo',
+    heroImageLicense: 'UniverseFacts Educational Plate',
+    heroImageType: 'educational-illustration',
     introduction:
       'How non-living carbon, hydrogen, nitrogen, oxygen, and phosphorus chemistry bridged into self-sustaining living cells—abiogenesis—remains one of science’s deepest open frontiers. Multiple complementary chemical pathways likely converged across primordial oceans, volcanic shorelines, and asteroid deliveries.',
     estimatedReadMinutes: 5,
@@ -817,8 +810,7 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     shortDescription:
       'Discover the Last Universal Common Ancestor (~4.0–3.8 BYA) and fossilized stromatolites anchoring early microbial life.',
     timePeriod: '~4.0 – 3.5 Billion Years Ago (Archean Eon)',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Stromatolites_in_Sharkbay.jpg/1280px-Stromatolites_in_Sharkbay.jpg',
+    heroImage: '/images/evolution/ch35-stromatolites.jpg',
     heroImageAlt: 'Living microbial stromatolites in Shark Bay resembling 3.48-billion-year-old fossil structures',
     heroImageCredit: 'Paul Harrison / Wikimedia Commons',
     heroImageSourceUrl: 'https://commons.wikimedia.org/wiki/File:Stromatolites_in_Sharkbay.jpg',
@@ -928,8 +920,7 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     shortDescription:
       'Witness the Great Oxidation Event (~2.4 BYA), when splitting water with sunlight poisoned anaerobic life, rusted oceans, and raised our ozone shield.',
     timePeriod: '~2.7 – 2.1 Billion Years Ago',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Banded_iron_formation_Dales_Gorge.jpg/1280px-Banded_iron_formation_Dales_Gorge.jpg',
+    heroImage: '/images/evolution/ch38-banded-iron.jpg',
     heroImageAlt: 'Striped Banded Iron Formation rock layers oxidized during ancient ocean oxygenation',
     heroImageCredit: 'Graeme Churchard / Wikimedia Commons (Western Australia BIF)',
     heroImageSourceUrl: 'https://commons.wikimedia.org/',
@@ -1034,12 +1025,11 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     shortDescription:
       'Learn how archaeal and bacterial symbiosis forged mitochondria and eukaryotes, culminating in the ~538 MYA Cambrian animal radiation.',
     timePeriod: '~1.8 Billion – 485 Million Years Ago',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Marrella_splendens_Burgess_Shale.jpg/1280px-Marrella_splendens_Burgess_Shale.jpg',
+    heroImage: '/images/evolution/ch42-burgess-shale.jpg',
     heroImageAlt: 'Marrella splendens Cambrian arthropod fossil preserved in the Burgess Shale',
-    heroImageCredit: 'Smithsonian Institution / Wikimedia Commons',
+    heroImageCredit: 'Burgess Shale Fossil Specimen / Smith609 (Wikimedia Commons)',
     heroImageSourceUrl: 'https://naturalhistory.si.edu/',
-    heroImageLicense: 'Public Domain / CC',
+    heroImageLicense: 'CC BY 2.5',
     heroImageType: 'scientific-photo',
     introduction:
       'For over a billion years, life remained microscopic and unicellular. Then two ancient cells entered a permanent partnership—a bacterium living inside an archaeal host—supplying the internal power plants needed to construct brains, muscles, shells, eyes, and complex Cambrian ecosystems.',
@@ -1148,13 +1138,12 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     shortDescription:
       'Follow mycorrhizal symbiosis, soaring Carboniferous forests, early insects, and transitional tetrapods like Tiktaalik.',
     timePeriod: '~470 – 360 Million Years Ago',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tiktaalik_Chicago.jpg/1280px-Tiktaalik_Chicago.jpg',
-    heroImageAlt: 'Fossil cast of Devonian transitional fish-tetrapod Tiktaalik roseae',
-    heroImageCredit: 'Courtesy University of Chicago / Wikimedia Commons',
+    heroImage: '/images/evolution/ch47-devonian-tetrapods.jpg',
+    heroImageAlt: 'Educational paleontological illustration of Tiktaalik hauling onto a Devonian fern delta bank',
+    heroImageCredit: 'UniverseFacts Scientific Illustration (Paleontological Reconstruction)',
     heroImageSourceUrl: 'https://tiktaalik.uchicago.edu/',
-    heroImageLicense: 'CC BY-SA 3.0',
-    heroImageType: 'scientific-photo',
+    heroImageLicense: 'UniverseFacts Educational Plate',
+    heroImageType: 'educational-illustration',
     introduction:
       'Stepping out of buoyant water onto dry land demanded radical engineering: plants had to stand against gravity without drying out, arthropods adapted waterproof cuticles and wings, and shallow-water lobe-finned fish gradually repurposed fin bones into weight-bearing wrists.',
     estimatedReadMinutes: 5,

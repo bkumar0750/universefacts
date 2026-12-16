@@ -12,13 +12,12 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     shortDescription:
       'Explore the earliest measured history of our cosmos ~13.787 billion years ago, separating observed Big Bang expansion from leading inflation hypotheses.',
     timePeriod: '~13.8 Billion Years Ago (10⁻³⁶ – 10⁻³² s)',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Ilc_9yr_moll4096.png/1280px-Ilc_9yr_moll4096.png',
-    heroImageAlt: 'Full-sky microwave temperature map captured by NASA WMAP showing ancient temperature fluctuations',
-    heroImageCredit: 'NASA / WMAP Science Team',
+    heroImage: '/images/evolution/ch01-cosmic-inflation.jpg',
+    heroImageAlt: 'Educational illustration of exponential space-time stretching and primordial quantum ripples',
+    heroImageCredit: 'UniverseFacts Scientific Illustration (Generated Educational Reconstruction)',
     heroImageSourceUrl: 'https://map.gsfc.nasa.gov/',
-    heroImageLicense: 'Public Domain (NASA)',
-    heroImageType: 'scientific-photo',
+    heroImageLicense: 'UniverseFacts Educational Plate',
+    heroImageType: 'educational-illustration',
     introduction:
       'Roughly 13.787 billion years ago, our observable universe emerged from an extraordinarily hot, dense initial state. Within a tiny fraction of the very first second, space-time expanded faster than any subsequent cosmic epoch—imprinting microscopic quantum ripples onto the grand architecture of everything to come.',
     estimatedReadMinutes: 5,
@@ -172,13 +171,12 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     shortDescription:
       'Watch gravity, the strong nuclear force, the weak force, and electromagnetism freeze out as distinct laws during the first trillionth of a second.',
     timePeriod: '10⁻⁴³ s – 10⁻¹¹ s After Big Bang',
-    heroImage:
-      'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1200&auto=format&fit=crop',
-    heroImageAlt: 'Deep cosmic energy field visualization representing early high-energy particle symmetries',
-    heroImageCredit: 'NASA / Public Deep Space Survey Imagery',
+    heroImage: '/images/evolution/ch02-fundamental-forces.jpg',
+    heroImageAlt: 'Educational illustration of unified primordial physics branching into nature’s four fundamental forces',
+    heroImageCredit: 'UniverseFacts Scientific Illustration (Generated Educational Reconstruction)',
     heroImageSourceUrl: 'https://home.cern/science/physics/early-universe',
-    heroImageLicense: 'Public Domain / Open Commons',
-    heroImageType: 'scientific-photo',
+    heroImageLicense: 'UniverseFacts Educational Plate',
+    heroImageType: 'educational-illustration',
     introduction:
       'At extreme energy densities above trillions of degrees, familiar distinctions dissolve. Just as liquid water crystallizes into intricate snowflake patterns when cooled below 0 °C, the cooling early universe underwent rapid phase transitions—breaking symmetries and separating the four fundamental forces.',
     estimatedReadMinutes: 5,
@@ -304,13 +302,12 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     shortDescription:
       'Journey through the quark–gluon plasma, hadron confinement into protons and neutrons, and the lingering mystery of matter’s survival over antimatter.',
     timePeriod: '10⁻⁶ s – 1 Second After Big Bang',
-    heroImage:
-      'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=1200&auto=format&fit=crop',
-    heroImageAlt: 'Luminous cosmic cloud symbolizing the transition from primordial quark-gluon plasma to baryons',
-    heroImageCredit: 'Open Astronomical Visual Archive / ESO',
+    heroImage: '/images/evolution/ch03-quarks-antimatter.jpg',
+    heroImageAlt: 'Educational illustration of quark–gluon confinement into protons and matter–antimatter photon bursts',
+    heroImageCredit: 'UniverseFacts Scientific Illustration (Generated Educational Reconstruction)',
     heroImageSourceUrl: 'https://home.cern/science/physics/matter-antimatter-asymmetry-problem',
-    heroImageLicense: 'Public Domain',
-    heroImageType: 'scientific-photo',
+    heroImageLicense: 'UniverseFacts Educational Plate',
+    heroImageType: 'educational-illustration',
     introduction:
       'For every microsecond after the electroweak transition, the cosmos boiled as an ultra-dense fluid of free quarks and gluons. Around one millionth of a second later, cooling forced quarks to lock into triplets—forging every proton and neutron in your body—just before matter and antimatter nearly erased each other into pure radiation.',
     estimatedReadMinutes: 5,
@@ -419,12 +416,11 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     shortDescription:
       'Follow the 3-to-20 minute cosmic fusion window that left the universe ~75% hydrogen and ~25% helium by mass.',
     timePeriod: '3 – 20 Minutes After Big Bang',
-    heroImage:
-      'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?q=80&w=1200&auto=format&fit=crop',
-    heroImageAlt: 'Spectral glow evoking light-element nuclear synthesis in the primordial cosmos',
-    heroImageCredit: 'NASA Astrophysics Data Reference',
+    heroImage: '/images/evolution/ch04-orion-hydrogen-helium.jpg',
+    heroImageAlt: 'Hubble Space Telescope mosaic of hydrogen and helium gas inside the Orion Nebula',
+    heroImageCredit: 'NASA, ESA, M. Robberto (STScI/ESA) & Hubble Orion Treasury Project Team',
     heroImageSourceUrl: 'https://science.nasa.gov/astrophysics/focus-areas/what-powered-the-big-bang/',
-    heroImageLicense: 'Public Domain (NASA)',
+    heroImageLicense: 'Public Domain (NASA/ESA)',
     heroImageType: 'scientific-photo',
     introduction:
       'Between three and twenty minutes after the Big Bang, the entire universe acted as one vast thermonuclear reactor. Protons and neutrons collided fast enough to build deuterium, helium-3, helium-4, and traces of lithium-7—then expansion chilled the furnace before heavier elements like carbon or oxygen could form.',
@@ -548,12 +544,11 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     shortDescription:
       'Discover the 380,000-year photon–baryon plasma epoch when space glowed opaque white and acoustic waves sculpted cosmic clustering.',
     timePeriod: '20 Minutes – 380,000 Years After Big Bang',
-    heroImage:
-      'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop',
-    heroImageAlt: 'Radiant deep plasma luminosity symbolizing Thomson photon scattering in the early ionized cosmos',
-    heroImageCredit: 'Open Astronomical Visual Archive',
-    heroImageSourceUrl: 'https://science.nasa.gov/universe/overview/',
-    heroImageLicense: 'Public Domain',
+    heroImage: '/images/evolution/ch05-bao-plasma-waves.jpg',
+    heroImageAlt: 'ESA Planck observatory over full-sky primordial acoustic temperature fluctuations (PIA17449)',
+    heroImageCredit: 'ESA / NASA JPL-Caltech (PIA17449)',
+    heroImageSourceUrl: 'https://www.cosmos.esa.int/web/planck',
+    heroImageLicense: 'Public Domain (NASA/ESA)',
     heroImageType: 'scientific-photo',
     introduction:
       'For the first 380,000 years, no telescope—even if an observer could survive the heat—would see distant stars or walls. Free electrons ricocheted every photon endlessly like sunlight inside a dense cloud, turning the entire cosmos into an opaque glowing plasma humming with acoustic sound waves.',
@@ -654,8 +649,7 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     shortDescription:
       'Discover how the release of the Cosmic Microwave Background gave astronomers the oldest baby photograph of our universe.',
     timePeriod: '~380,000 Years After Big Bang (~3,000 K)',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Ilc_9yr_moll4096.png/1280px-Ilc_9yr_moll4096.png',
+    heroImage: '/images/evolution/ch06-wmap-cmb.png',
     heroImageAlt: 'Cosmic Microwave Background full-sky temperature map measured by NASA WMAP',
     heroImageCredit: 'NASA / WMAP Science Team',
     heroImageSourceUrl: 'https://map.gsfc.nasa.gov/',
@@ -761,13 +755,12 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     shortDescription:
       'Enter the starless darkness between recombination and the first stellar ignition, explored by modern 21-cm radio cosmology.',
     timePeriod: '380,000 – ~100 Million Years After Big Bang',
-    heroImage:
-      'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
-    heroImageAlt: 'Deep dark cosmic gas clouds representing the silent hydrogen-filled Cosmic Dark Ages',
-    heroImageCredit: 'Open Astronomical Survey Imagery',
+    heroImage: '/images/evolution/ch07-dark-ages.jpg',
+    heroImageAlt: 'Educational illustration of starless neutral hydrogen filaments emitting 21-cm radio waves in the Cosmic Dark Ages',
+    heroImageCredit: 'UniverseFacts Scientific Illustration (Generated Educational Reconstruction)',
     heroImageSourceUrl: 'https://science.nasa.gov/mission/webb/',
-    heroImageLicense: 'Public Domain',
-    heroImageType: 'scientific-photo',
+    heroImageLicense: 'UniverseFacts Educational Plate',
+    heroImageType: 'educational-illustration',
     introduction:
       'After the Cosmic Microwave Background shifted past deep red into invisible infrared light, there was no starlight anywhere in the universe. For tens of millions of years, cold clouds of neutral hydrogen and helium drifted quietly inside dark-matter gravitational wells, awaiting the first nuclear spark.',
     estimatedReadMinutes: 4,
@@ -872,10 +865,9 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     shortDescription:
       'See how cold dark matter halos built the colossal spiderweb scaffolding along which galaxies and gas condensed.',
     timePeriod: '~50 Million – 200 Million Years (Ongoing)',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Bullet_cluster_chandra_hubble_magellan.jpg/1280px-Bullet_cluster_chandra_hubble_magellan.jpg',
-    heroImageAlt: 'The Bullet Cluster showing separated hot glowing gas in pink and gravitational-lensing mass in blue',
-    heroImageCredit: 'NASA/CXC/CfA/STScI (Chandra, Hubble, Magellan)',
+    heroImage: '/images/evolution/ch08-bullet-cluster.jpg',
+    heroImageAlt: 'Chandra and Hubble composite of dark matter gravitational lensing core in colliding cluster Abell 520',
+    heroImageCredit: 'NASA/CXC/STScI (Chandra & Hubble Dark Matter Lensing Survey)',
     heroImageSourceUrl: 'https://chandra.harvard.edu/photo/2006/1e0657/',
     heroImageLicense: 'Public Domain (NASA)',
     heroImageType: 'scientific-photo',
@@ -984,13 +976,12 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     shortDescription:
       'Trace the universe’s earliest chemistry—molecular ions that radiated heat away so pristine clouds could collapse into stars.',
     timePeriod: '~100,000 Years – ~150 Million Years After Big Bang',
-    heroImage:
-      'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1200&auto=format&fit=crop',
-    heroImageAlt: 'Glowing nebular ionization shell where astronomers confirmed helium hydride molecules in nature',
-    heroImageCredit: 'NASA / SOFIA / STScI Reference Visual',
+    heroImage: '/images/evolution/ch09-first-molecules.jpg',
+    heroImageAlt: 'Educational illustration of cold primordial gas cloud cooling via early HeH+ and H2 molecules',
+    heroImageCredit: 'UniverseFacts Scientific Illustration (Generated Educational Reconstruction)',
     heroImageSourceUrl: 'https://www.nasa.gov/universe/nasa-flying-telescope-detects-elusive-first-type-of-molecule-to-form-in-universe/',
-    heroImageLicense: 'Public Domain (NASA)',
-    heroImageType: 'scientific-photo',
+    heroImageLicense: 'UniverseFacts Educational Plate',
+    heroImageType: 'educational-illustration',
     introduction:
       'Gravity alone cannot easily build a star: compressing warm hydrogen makes pressure bounce right back outward unless the gas radiates heat away. Without dust grains or heavy elements, primordial clouds depended on the universe’s very first molecules—especially helium hydride (HeH⁺) and molecular hydrogen (H₂)—to cool and collapse.',
     estimatedReadMinutes: 4,
@@ -1096,8 +1087,7 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     shortDescription:
       'Complete Era 1 by examining Hubble–Lemaître expansion, the ~93-billion-light-year observable horizon, and dark energy.',
     timePeriod: '13.8 Billion Years Ago – Present',
-    heroImage:
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Hubble_ultra_deep_field.jpg/1280px-Hubble_ultra_deep_field.jpg',
+    heroImage: '/images/evolution/ch10-hubble-deep-field.jpg',
     heroImageAlt: 'Hubble Ultra Deep Field showing thousands of galaxies stretching back across cosmic expansion',
     heroImageCredit: 'NASA / ESA / S. Beckwith (STScI) / HUDF Team',
     heroImageSourceUrl: 'https://hubblesite.org/',

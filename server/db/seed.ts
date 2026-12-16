@@ -811,5 +811,52 @@ export async function seedDatabase(): Promise<void> {
         }
       }
     }
+
+    // One-time upgrade: sync verified unique local hero imagery onto seeded Evolution eras & chapters
+    const evoMediaFlag = queryOne<{ key: string }>(
+      "SELECT key FROM site_settings WHERE key = 'seed_evolution_media_v1'",
+    );
+    if (!evoMediaFlag) {
+      for (const era of EVOLUTION_ERAS_DATA) {
+        execute(
+          `UPDATE evolution_eras
+           SET hero_image = ?, hero_image_credit = ?, hero_image_type = ?,
+               hero_image_license = ?, hero_image_source_url = ?, updated_at = ?
+           WHERE id = ?`,
+          [
+            era.heroImage,
+            era.heroImageCredit,
+            era.heroImageType,
+            era.heroImageLicense,
+            era.heroImageSourceUrl,
+            now,
+            era.id,
+          ],
+        );
+      }
+      for (const ch of EVOLUTION_CHAPTERS_DATA) {
+        execute(
+          `UPDATE evolution_chapters
+           SET hero_image = ?, hero_image_alt = ?, hero_image_credit = ?,
+               hero_image_source_url = ?, hero_image_license = ?, hero_image_type = ?, updated_at = ?
+           WHERE id = ?`,
+          [
+            ch.heroImage,
+            ch.heroImageAlt,
+            ch.heroImageCredit,
+            ch.heroImageSourceUrl,
+            ch.heroImageLicense,
+            ch.heroImageType,
+            now,
+            ch.id,
+          ],
+        );
+      }
+      execute(
+        `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
+         VALUES ('seed_evolution_media_v1', 'true', ?, 'system')`,
+        [now],
+      );
+    }
   });
 }
