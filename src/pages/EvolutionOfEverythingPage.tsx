@@ -116,27 +116,26 @@ export const EvolutionOfEverythingPage: React.FC = () => {
 
   return (
     <div className="space-y-8 pb-16">
-      {/* ── CINEMATIC DOCUMENTARY HERO ─────────────────────────────────────── */}
-      <section className="rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 text-white relative">
+      {/* ── LUMINOUS DOCUMENTARY HERO ──────────────────────────────────────── */}
+      <section className="rounded-2xl overflow-hidden bg-gradient-to-br from-white via-sky-50/95 to-indigo-50/90 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900 border border-sky-200/80 dark:border-slate-800 shadow-sm text-slate-900 dark:text-white relative">
         <div
-          className="absolute inset-0 opacity-30 bg-cover bg-center"
+          className="absolute inset-0 opacity-[0.06] dark:opacity-30 bg-cover bg-center pointer-events-none"
           style={{
-            backgroundImage:
-              "url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Hubble_ultra_deep_field.jpg/1280px-Hubble_ultra_deep_field.jpg')",
+            backgroundImage: "url('/images/evolution/ch10-hubble-deep-field.jpg')",
           }}
         />
-        <div className="relative z-10 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/75 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="relative z-10 bg-gradient-to-r from-white/90 via-sky-50/85 to-indigo-50/80 dark:from-slate-950 dark:via-slate-950/90 dark:to-slate-950/75 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-8 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-[11px] font-mono font-semibold text-sky-300 uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100/90 dark:bg-sky-500/15 border border-sky-300/80 dark:border-sky-400/30 text-[11px] font-mono font-semibold text-sky-800 dark:text-sky-300 uppercase tracking-wider">
               <BookOpen className="w-3.5 h-3.5" />
               <span>Interactive Science Documentary · 10 Eras</span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.08]">
+            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
               Evolution of Everything
             </h1>
 
-            <p className="text-sm sm:text-lg text-slate-200 max-w-3xl leading-relaxed">
+            <p className="text-sm sm:text-lg text-slate-700 dark:text-slate-200 max-w-3xl leading-relaxed">
               From the birth of the universe to the world we live in today. Explore 13.8 billion years of cosmic, geological, biological, human, and scientific history chapter by chapter.
             </p>
 
@@ -144,7 +143,7 @@ export const EvolutionOfEverythingPage: React.FC = () => {
               {chapters[0] && (
                 <Link
                   to={`/evolution-of-everything/${continueChapter?.slug || chapters[0].slug}`}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold shadow-lg transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-sky-600/20 transition-colors"
                 >
                   <span>
                     {continueChapter
@@ -159,61 +158,61 @@ export const EvolutionOfEverythingPage: React.FC = () => {
                 type="button"
                 onClick={handleRandomChapter}
                 disabled={randomLoading}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-semibold text-white transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/95 hover:bg-sky-50 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-200 dark:border-white/15 text-xs sm:text-sm font-semibold text-slate-800 dark:text-white shadow-xs transition-colors"
               >
-                <Shuffle className="w-4 h-4 text-amber-400" />
+                <Shuffle className="w-4 h-4 text-amber-500 dark:text-amber-400" />
                 <span>{randomLoading ? 'Picking…' : 'Random Discovery'}</span>
               </button>
 
               <Link
                 to="/evolution"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-white/10 text-xs font-mono text-slate-300 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/90 hover:bg-emerald-50/70 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white shadow-xs transition-colors"
               >
-                <Dna className="w-3.5 h-3.5 text-emerald-400" />
+                <Dna className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>Back to Evolution Overview</span>
               </Link>
             </div>
           </div>
 
           {/* Reader Progress Dashboard Card */}
-          <aside className="lg:col-span-4 rounded-2xl bg-slate-900/90 border border-white/10 p-5 space-y-4">
+          <aside className="lg:col-span-4 rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-sky-200/80 dark:border-white/10 shadow-sm p-5 space-y-4 backdrop-blur-sm">
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-sky-400 font-bold uppercase tracking-wider">Your Atlas Progress</span>
-              <span className="text-slate-300">{completionPct}% Complete</span>
+              <span className="text-sky-700 dark:text-sky-400 font-bold uppercase tracking-wider">Your Atlas Progress</span>
+              <span className="text-slate-600 dark:text-slate-300 font-semibold">{completionPct}% Complete</span>
             </div>
 
-            <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div className="h-2 rounded-full bg-sky-100 dark:bg-slate-800 overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-300"
+                className="h-full bg-gradient-to-r from-sky-500 via-cyan-500 to-emerald-500 transition-all duration-300"
                 style={{ width: `${completionPct}%` }}
               />
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-center font-mono">
-              <div className="p-2 rounded-lg bg-slate-950 border border-white/10">
-                <span className="text-base font-bold text-white block">{totalPublished}</span>
-                <span className="text-[10px] text-slate-400">Published</span>
+              <div className="p-2 rounded-lg bg-sky-50/75 dark:bg-slate-950 border border-sky-100 dark:border-white/10">
+                <span className="text-base font-bold text-slate-900 dark:text-white block">{totalPublished}</span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400">Published</span>
               </div>
-              <div className="p-2 rounded-lg bg-slate-950 border border-white/10">
-                <span className="text-base font-bold text-emerald-400 block">{completedCount}</span>
-                <span className="text-[10px] text-slate-400">Completed</span>
+              <div className="p-2 rounded-lg bg-emerald-50/75 dark:bg-slate-950 border border-emerald-100 dark:border-white/10">
+                <span className="text-base font-bold text-emerald-600 dark:text-emerald-400 block">{completedCount}</span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400">Completed</span>
               </div>
-              <div className="p-2 rounded-lg bg-slate-950 border border-white/10">
-                <span className="text-base font-bold text-amber-400 block">{progress.bookmarks.length}</span>
-                <span className="text-[10px] text-slate-400">Bookmarks</span>
+              <div className="p-2 rounded-lg bg-amber-50/75 dark:bg-slate-950 border border-amber-100 dark:border-white/10">
+                <span className="text-base font-bold text-amber-600 dark:text-amber-400 block">{progress.bookmarks.length}</span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400">Bookmarks</span>
               </div>
             </div>
 
             {progress.recentlyViewed.length > 0 && (
-              <div className="pt-1 border-t border-white/10 flex flex-wrap items-center gap-1.5">
-                <span className="text-[10px] font-mono text-slate-400 inline-flex items-center gap-1 mr-1">
+              <div className="pt-2 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center gap-1.5">
+                <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 inline-flex items-center gap-1 mr-1">
                   <History className="w-3 h-3" /> Recent:
                 </span>
                 {progress.recentlyViewed.slice(0, 3).map((slug) => (
                   <Link
                     key={slug}
                     to={`/evolution-of-everything/${slug}`}
-                    className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 hover:bg-sky-500/20 text-sky-200 truncate max-w-[140px]"
+                    className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-50 hover:bg-sky-100 dark:bg-white/10 dark:hover:bg-sky-500/20 text-sky-800 dark:text-sky-200 border border-sky-200/70 dark:border-transparent truncate max-w-[140px]"
                   >
                     {slug.replace(/^ch-\d+-/, '').replace(/-/g, ' ')}
                   </Link>

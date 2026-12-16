@@ -366,11 +366,11 @@ export const EvolutionChapterPage: React.FC = () => {
       {/* ── ENGAGING NEXT CHAPTER PREVIEW + PREV / NEXT NAVIGATION ─────────── */}
       <div className="max-w-4xl mx-auto space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
         {chapter.nextPreviewHook && nextChapter && (
-          <div className="rounded-2xl bg-slate-950 border border-sky-500/30 p-6 sm:p-8 text-white space-y-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-sky-400">
+          <div className="rounded-2xl bg-gradient-to-br from-sky-50 via-white to-indigo-50/90 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900 border border-sky-200 dark:border-sky-500/30 p-6 sm:p-8 text-slate-900 dark:text-white space-y-4 shadow-xs">
+            <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-sky-700 dark:text-sky-400">
               Up Next · Chapter {nextChapter.chapterNumber}
             </span>
-            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-3xl">
+            <p className="text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed max-w-3xl">
               {chapter.nextPreviewHook}
             </p>
             <Link
