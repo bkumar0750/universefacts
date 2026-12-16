@@ -55,11 +55,11 @@ export const EVOLUTION_CHAPTER_MEDIA_BY_NUM: Record<number, MediaAssetPreset> = 
   },
   20: {
     url: "/images/evolution/ch20-structure-of-solar-neighbourhood.jpg",
-    alt: "Nearby open star clusters and dust illuminated in our local spiral arm neighborhood",
-    credit: "NASA / JPL (Seven Sisters Get WISE)",
-    sourceUrl: "https://images.nasa.gov/details/PIA13121",
-    license: "Public Domain (NASA)",
-    mediaType: "scientific-photo",
+    alt: "3D visualization of the peanut-shaped ~1,000-light-year Local Bubble cavity cradling the Sun near its center and star-forming nebulae along its expanding shell",
+    credit: "UniverseFacts Scientific Illustration",
+    sourceUrl: "https://www.stsci.edu/contents/news-releases/2022/news-2022-006",
+    license: "UniverseFacts Educational Plate",
+    mediaType: "educational-illustration",
   },
   22: {
     url: "/images/evolution/ch22-solar-nebula-planetary-ingredients.jpg",
