@@ -31,11 +31,11 @@ export const EVOLUTION_CHAPTER_MEDIA_BY_NUM: Record<number, MediaAssetPreset> = 
   },
   16: {
     url: "/images/evolution/ch16-birth-of-supermassive-black-holes.jpg",
-    alt: "Observation and astrophysical view of a supermassive black hole and luminous accretion region",
-    credit: "NASA/CXC/K.Kowal (Illustration of Cygnus A (2000-0216 - cyg illustration))",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Illustration_of_Cygnus_A_(2000-0216_-_cyg_illustration).jpg",
-    license: "Public domain",
-    mediaType: "scientific-photo",
+    alt: "Scientific visualization of primordial gas collapsing into a heavy black hole seed inside a dark matter halo bathed in far-ultraviolet radiation",
+    credit: "UniverseFacts Scientific Illustration",
+    sourceUrl: "https://webbtelescope.org/contents/articles/cosmic-dawn",
+    license: "UniverseFacts Educational Plate",
+    mediaType: "educational-illustration",
   },
   17: {
     url: "/images/evolution/ch17-cosmic-reionization.jpg",

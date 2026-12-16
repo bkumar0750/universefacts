@@ -908,6 +908,7 @@ export async function seedDatabase(): Promise<void> {
       { flag: 'seed_evolution_ch13_upgrade_v1', chapterId: 'ch-13-lives-and-deaths-of-first-stars' },
       { flag: 'seed_evolution_ch14_upgrade_v1', chapterId: 'ch-14-supernovae-heavy-elements' },
       { flag: 'seed_evolution_ch15_upgrade_v1', chapterId: 'ch-15-stellar-nurseries-new-stars' },
+      { flag: 'seed_evolution_ch16_upgrade_v1', chapterId: 'ch-16-birth-of-supermassive-black-holes' },
     ];
     for (const upgrade of chapterUpgrades) {
       const upgraded = queryOne<{ key: string }>(
