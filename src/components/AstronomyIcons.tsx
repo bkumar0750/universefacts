@@ -6,20 +6,13 @@ interface IconProps {
 
 /** Custom UniverseFacts orbital brand mark */
 export const UniverseBrandMark: React.FC<IconProps> = ({ className = 'w-5 h-5' }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.75"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
+  <img
+    src="/brand-logo.png"
+    alt=""
     aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="3.2" />
-    <ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(-28 12 12)" />
-    <circle cx="18.6" cy="8.2" r="1.2" fill="currentColor" stroke="none" />
-  </svg>
+    decoding="async"
+    className={`rounded-xl object-cover select-none ${className}`}
+  />
 );
 
 /** Custom spiral galaxy symbol */

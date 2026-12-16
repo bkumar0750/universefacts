@@ -101,8 +101,8 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-10 border-b border-slate-200 dark:border-slate-800">
           <div className="lg:col-span-5 min-w-0 space-y-5">
             <Link to="/" className="inline-flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-slate-900 dark:bg-sky-950/80 border border-slate-700 dark:border-sky-500/30 flex items-center justify-center text-sky-400">
-                <UniverseBrandMark className="w-5 h-5" />
+              <div className="w-10 h-10 rounded-xl overflow-hidden border border-slate-300/70 dark:border-sky-500/30 shadow-sm shrink-0">
+                <UniverseBrandMark className="w-full h-full" />
               </div>
               <div className="flex flex-col">
                 <span className="font-display font-bold text-xl tracking-tight text-slate-900 dark:text-white">

@@ -70,8 +70,8 @@ export const AdminLoginPage: React.FC = () => {
     <div className="min-h-screen bg-slate-50 dark:bg-[#03060d] text-slate-900 dark:text-slate-100 flex items-center justify-center p-4">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-slate-900 dark:bg-sky-950 border border-slate-700 dark:border-sky-500/30 flex items-center justify-center text-sky-400 mx-auto">
-            <UniverseBrandMark className="w-6 h-6" />
+          <div className="w-14 h-14 rounded-2xl overflow-hidden border border-slate-300/70 dark:border-sky-500/30 mx-auto shadow-lg">
+            <UniverseBrandMark className="w-full h-full" />
           </div>
           <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
             UniverseFacts Control

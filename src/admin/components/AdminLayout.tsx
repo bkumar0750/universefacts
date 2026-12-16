@@ -58,8 +58,8 @@ const AdminSidebarContent: React.FC<AdminSidebarContentProps> = ({ admin, onClos
   <div className="flex flex-col h-full">
     <div className="px-5 py-4 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
       <Link to="/admin/dashboard" className="flex items-center gap-2.5" onClick={onClose}>
-        <div className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-sky-950 border border-slate-700 dark:border-sky-500/30 flex items-center justify-center text-sky-400">
-          <UniverseBrandMark className="w-5 h-5" />
+        <div className="w-9 h-9 rounded-xl overflow-hidden border border-slate-300/70 dark:border-sky-500/30 shadow-sm shrink-0">
+          <UniverseBrandMark className="w-full h-full" />
         </div>
         <div>
           <span className="font-display font-bold text-sm text-slate-900 dark:text-white block leading-none">
@@ -88,10 +88,9 @@ const AdminSidebarContent: React.FC<AdminSidebarContentProps> = ({ admin, onClos
             to={item.path}
             onClick={onClose}
             className={({ isActive }) =>
-              `flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all ${
-                isActive
-                  ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 font-semibold shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white border border-transparent'
+              `flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all ${isActive
+                ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 font-semibold shadow-sm'
+                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white border border-transparent'
               }`
             }
           >
@@ -130,7 +129,7 @@ export const AdminLayout: React.FC = () => {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-[#03060d] flex items-center justify-center p-6">
         <div className="text-center space-y-3">
-          <UniverseBrandMark className="w-8 h-8 text-sky-500 mx-auto" />
+          <UniverseBrandMark className="w-10 h-10 mx-auto shadow-md" />
           <p className="text-xs font-mono text-slate-600 dark:text-slate-400">Verifying administrator session…</p>
         </div>
       </div>

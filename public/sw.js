@@ -2,7 +2,7 @@
 // Network-first for HTML documents so Vercel deploys update immediately;
 // static hashed assets use Stale-While-Revalidate.
 
-const CACHE_NAME = 'universefact-v2.1';
+const CACHE_NAME = 'universefact-v2.2';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

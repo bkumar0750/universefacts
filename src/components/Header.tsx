@@ -128,13 +128,12 @@ export const Header: React.FC<HeaderProps> = ({
       <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 pt-2 transition-all duration-200 pointer-events-none">
         <div
           ref={navContainerRef}
-          className={`max-w-7xl mx-auto rounded-2xl pointer-events-auto transition-[padding,box-shadow] duration-200 border ${
-            mobileMenuOpen
-              ? 'bg-white dark:bg-[#060b16] border-slate-200 dark:border-slate-700 shadow-2xl py-2 px-3 sm:px-4'
-              : scrolled
-                ? 'bg-white/95 dark:bg-[#050914]/95 backdrop-blur-md border-slate-200 dark:border-slate-800 shadow-lg py-1.5 px-3 sm:px-4'
-                : 'bg-white/95 dark:bg-[#070c1a]/95 backdrop-blur-md border-slate-200 dark:border-slate-800 py-2 px-3 sm:px-4'
-          }`}
+          className={`max-w-7xl mx-auto rounded-2xl pointer-events-auto transition-[padding,box-shadow] duration-200 border ${mobileMenuOpen
+            ? 'bg-white dark:bg-[#060b16] border-slate-200 dark:border-slate-700 shadow-2xl py-2 px-3 sm:px-4'
+            : scrolled
+              ? 'bg-white/95 dark:bg-[#050914]/95 backdrop-blur-md border-slate-200 dark:border-slate-800 shadow-lg py-1.5 px-3 sm:px-4'
+              : 'bg-white/95 dark:bg-[#070c1a]/95 backdrop-blur-md border-slate-200 dark:border-slate-800 py-2 px-3 sm:px-4'
+            }`}
         >
           <div className="flex items-center justify-between gap-2 lg:gap-3 w-full">
             {/* Brand Logo */}
@@ -142,8 +141,8 @@ export const Header: React.FC<HeaderProps> = ({
               to="/"
               className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded-xl"
             >
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-900 dark:bg-sky-950/80 border border-slate-700 dark:border-sky-500/30 flex items-center justify-center text-sky-400">
-                <UniverseBrandMark className="w-5 h-5" />
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl overflow-hidden border border-slate-300/70 dark:border-sky-500/30 shadow-sm shrink-0">
+                <UniverseBrandMark className="w-full h-full" />
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="font-display font-bold text-sm sm:text-base lg:text-lg text-slate-900 dark:text-white tracking-tight leading-none">
@@ -203,11 +202,10 @@ export const Header: React.FC<HeaderProps> = ({
                           }, 20);
                         }
                       }}
-                      className={`flex items-center gap-1 px-2 lg:px-2.5 py-1.5 rounded-lg text-[11px] lg:text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
-                        active || isOpen
-                          ? 'text-sky-700 dark:text-sky-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xs font-semibold'
-                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/60 border border-transparent'
-                      }`}
+                      className={`flex items-center gap-1 px-2 lg:px-2.5 py-1.5 rounded-lg text-[11px] lg:text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${active || isOpen
+                        ? 'text-sky-700 dark:text-sky-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xs font-semibold'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/60 border border-transparent'
+                        }`}
                     >
                       <IconComponent
                         className={`w-3.5 h-3.5 hidden lg:inline-block ${active || isOpen ? 'text-sky-600 dark:text-sky-400' : 'opacity-75'}`}
@@ -227,9 +225,8 @@ export const Header: React.FC<HeaderProps> = ({
                         role="menu"
                         aria-label={`${group.label} submenu`}
                         onKeyDown={(e) => handleMenuKeyDown(e, group.id)}
-                        className={`absolute top-full mt-2 w-72 sm:w-80 max-w-[calc(100vw-2rem)] rounded-2xl bg-white dark:bg-[#081020] border border-slate-200 dark:border-slate-700/90 shadow-2xl p-2 z-50 animate-fade-in-down ${
-                          group.alignRight ? 'right-0' : 'left-0'
-                        }`}
+                        className={`absolute top-full mt-2 w-72 sm:w-80 max-w-[calc(100vw-2rem)] rounded-2xl bg-white dark:bg-[#081020] border border-slate-200 dark:border-slate-700/90 shadow-2xl p-2 z-50 animate-fade-in-down ${group.alignRight ? 'right-0' : 'left-0'
+                          }`}
                       >
                         <div className="px-2.5 py-1.5 mb-1 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                           <span className="text-[10px] font-mono uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
@@ -255,7 +252,7 @@ export const Header: React.FC<HeaderProps> = ({
                               item.path === '/'
                                 ? location.pathname === '/'
                                 : location.pathname + location.hash === item.path ||
-                                  (location.pathname === itemPathOnly && !item.path.includes('#'));
+                                (location.pathname === itemPathOnly && !item.path.includes('#'));
 
                             return (
                               <Link
@@ -266,11 +263,10 @@ export const Header: React.FC<HeaderProps> = ({
                                   setOpenDropdownId(null);
                                   track('Category Navigation', { category: `${group.label}:${item.label}` });
                                 }}
-                                className={`block px-3 py-2 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
-                                  itemActive
-                                    ? 'bg-sky-500/10 text-sky-800 dark:text-sky-200 border border-sky-500/25'
-                                    : 'hover:bg-slate-100 dark:hover:bg-slate-800/75 text-slate-800 dark:text-slate-200 border border-transparent'
-                                }`}
+                                className={`block px-3 py-2 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${itemActive
+                                  ? 'bg-sky-500/10 text-sky-800 dark:text-sky-200 border border-sky-500/25'
+                                  : 'hover:bg-slate-100 dark:hover:bg-slate-800/75 text-slate-800 dark:text-slate-200 border border-transparent'
+                                  }`}
                               >
                                 <div className="flex items-center justify-between gap-2">
                                   <span className="text-xs font-semibold">{item.label}</span>
@@ -418,11 +414,10 @@ export const Header: React.FC<HeaderProps> = ({
                                 key={item.path + item.label}
                                 to={item.path}
                                 onClick={() => setMobileMenuOpen(false)}
-                                className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-[13px] transition-colors ${
-                                  active
-                                    ? 'bg-sky-50 dark:bg-sky-950/80 text-sky-900 dark:text-sky-100 border border-sky-200 dark:border-sky-800 font-bold'
-                                    : 'text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent'
-                                }`}
+                                className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-[13px] transition-colors ${active
+                                  ? 'bg-sky-50 dark:bg-sky-950/80 text-sky-900 dark:text-sky-100 border border-sky-200 dark:border-sky-800 font-bold'
+                                  : 'text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent'
+                                  }`}
                               >
                                 <span>{item.label}</span>
                                 {item.badge && (
