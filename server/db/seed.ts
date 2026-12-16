@@ -904,6 +904,7 @@ export async function seedDatabase(): Promise<void> {
       { flag: 'seed_evolution_ch09_upgrade_v1', chapterId: 'ch-09-hydrogen-chemistry-he-h-plus' },
       { flag: 'seed_evolution_ch10_upgrade_v1', chapterId: 'ch-10-cosmic-expansion-acceleration' },
       { flag: 'seed_evolution_ch11_upgrade_v1', chapterId: 'ch-11-population-iii-stars' },
+      { flag: 'seed_evolution_ch12_upgrade_v1', chapterId: 'ch-12-first-galaxies-cosmic-structure' },
     ];
     for (const upgrade of chapterUpgrades) {
       const upgraded = queryOne<{ key: string }>(
@@ -916,15 +917,24 @@ export async function seedDatabase(): Promise<void> {
       execute(
         `UPDATE evolution_chapters
          SET title = ?, subtitle = ?, short_description = ?, time_period = ?,
+             hero_image = ?, hero_image_alt = ?, hero_image_credit = ?,
+             hero_image_source_url = ?, hero_image_license = ?, hero_image_type = ?,
              introduction = ?, estimated_read_minutes = ?, timeline_json = ?,
              discoveries_json = ?, interesting_facts_json = ?, scientific_evidence = ?,
-             evidence_category = ?, updated_at = ?
+             evidence_category = ?, related_chapters_json = ?, next_preview_hook = ?,
+             seo_title = ?, seo_description = ?, updated_at = ?
          WHERE id = ?`,
         [
           sourceChapter.title,
           sourceChapter.subtitle,
           sourceChapter.shortDescription,
           sourceChapter.timePeriod,
+          sourceChapter.heroImage,
+          sourceChapter.heroImageAlt,
+          sourceChapter.heroImageCredit,
+          sourceChapter.heroImageSourceUrl,
+          sourceChapter.heroImageLicense,
+          sourceChapter.heroImageType,
           sourceChapter.introduction,
           sourceChapter.estimatedReadMinutes,
           JSON.stringify(sourceChapter.timeline || []),
@@ -932,6 +942,10 @@ export async function seedDatabase(): Promise<void> {
           JSON.stringify(sourceChapter.interestingFacts || []),
           sourceChapter.scientificEvidence,
           sourceChapter.evidenceCategory,
+          JSON.stringify(sourceChapter.relatedChapterSlugs || []),
+          sourceChapter.nextPreviewHook,
+          sourceChapter.seoTitle,
+          sourceChapter.seoDescription,
           now,
           sourceChapter.id,
         ],
@@ -950,6 +964,43 @@ export async function seedDatabase(): Promise<void> {
             blkType,
             blkSort ?? bi + 1,
             JSON.stringify(restPayload),
+          ],
+        );
+      }
+
+      execute('DELETE FROM chapter_references WHERE chapter_id = ?', [sourceChapter.id]);
+      for (let ri = 0; ri < (sourceChapter.references || []).length; ri++) {
+        const ref = sourceChapter.references[ri];
+        execute(
+          `INSERT INTO chapter_references (id, chapter_id, sort_order, title, source, url, year, evidence_type)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            ref.id || `${sourceChapter.id}-ref-${ri + 1}`,
+            sourceChapter.id,
+            ri + 1,
+            ref.title,
+            ref.source,
+            ref.url,
+            ref.year || '',
+            ref.evidenceType || 'peer-reviewed',
+          ],
+        );
+      }
+
+      execute('DELETE FROM chapter_quizzes WHERE chapter_id = ?', [sourceChapter.id]);
+      for (let qi = 0; qi < (sourceChapter.quiz || []).length; qi++) {
+        const qz = sourceChapter.quiz[qi];
+        execute(
+          `INSERT INTO chapter_quizzes (id, chapter_id, sort_order, question, options_json, correct_index, explanation)
+           VALUES (?, ?, ?, ?, ?, ?, ?)`,
+          [
+            qz.id || `${sourceChapter.id}-quiz-${qi + 1}`,
+            sourceChapter.id,
+            qi + 1,
+            qz.question,
+            JSON.stringify(qz.options || []),
+            qz.correctIndex,
+            qz.explanation,
           ],
         );
       }
