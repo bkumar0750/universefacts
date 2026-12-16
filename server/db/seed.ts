@@ -960,5 +960,51 @@ export async function seedDatabase(): Promise<void> {
         [upgrade.flag, now],
       );
     }
+
+    // One-time upgrade v2: bind unique topic-matched local images onto all 69 added chapters (cards + inline plate)
+    const evoUniqueMediaFlag = queryOne<{ key: string }>(
+      "SELECT key FROM site_settings WHERE key = 'seed_evolution_unique_chapter_images_v2'",
+    );
+    if (!evoUniqueMediaFlag) {
+      const existing31Nums = new Set([
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 18, 21, 24, 28, 31, 35, 38, 42, 47, 51, 58, 62, 67,
+        71, 75, 81, 88, 91, 100,
+      ]);
+      for (const ch of EVOLUTION_CHAPTERS_DATA) {
+        if (existing31Nums.has(ch.chapterNumber)) continue;
+        execute(
+          `UPDATE evolution_chapters
+           SET hero_image = ?, hero_image_alt = ?, hero_image_credit = ?,
+               hero_image_source_url = ?, hero_image_license = ?, hero_image_type = ?, updated_at = ?
+           WHERE id = ?`,
+          [
+            ch.heroImage,
+            ch.heroImageAlt,
+            ch.heroImageCredit,
+            ch.heroImageSourceUrl,
+            ch.heroImageLicense,
+            ch.heroImageType,
+            now,
+            ch.id,
+          ],
+        );
+
+        const imgBlock = (ch.blocks || []).find((b) => b.type === 'image');
+        if (imgBlock) {
+          const { id: blkId, type: _blkType, sortOrder: _blkSort, ...restPayload } = imgBlock;
+          execute(
+            `UPDATE chapter_content_blocks
+             SET payload_json = ?
+             WHERE chapter_id = ? AND id = ? AND block_type = 'image'`,
+            [JSON.stringify(restPayload), ch.id, blkId],
+          );
+        }
+      }
+      execute(
+        `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
+         VALUES ('seed_evolution_unique_chapter_images_v2', 'true', ?, 'system')`,
+        [now],
+      );
+    }
   });
 }

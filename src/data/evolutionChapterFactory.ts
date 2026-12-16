@@ -6,6 +6,7 @@ import type {
   EvolutionChapter,
   EvolutionMediaType,
 } from '../types/evolution';
+import { EVOLUTION_CHAPTER_MEDIA_BY_NUM } from './evolutionChapterMediaMap';
 
 export interface MediaAssetPreset {
   url: string;
@@ -280,7 +281,7 @@ export interface CompactChapterSpec {
 }
 
 export function buildEvolutionChapter(spec: CompactChapterSpec): EvolutionChapter {
-  const media = EVOLUTION_MEDIA_PRESETS[spec.mediaKey];
+  const media = EVOLUTION_CHAPTER_MEDIA_BY_NUM[spec.chapterNumber] ?? EVOLUTION_MEDIA_PRESETS[spec.mediaKey];
   const padNum = String(spec.chapterNumber).padStart(2, '0');
   const chId = `ch-${padNum}-${spec.slug}`;
   const blocks: ChapterContentBlock[] = [];
