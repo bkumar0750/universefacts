@@ -47,11 +47,11 @@ export const EVOLUTION_CHAPTER_MEDIA_BY_NUM: Record<number, MediaAssetPreset> = 
   },
   19: {
     url: "/images/evolution/ch19-local-group-galactic-neighbours.jpg",
-    alt: "Andromeda Galaxy (M31), the largest galactic neighbour of the Milky Way in the Local Group",
-    credit: "NASA / GSFC (Hubble's High-Definition Panoramic View of the Andromeda Gal)",
-    sourceUrl: "https://images.nasa.gov/details/GSFC_20171208_Archive_e000833",
-    license: "Public Domain (NASA)",
-    mediaType: "scientific-photo",
+    alt: "Scientific visualization of the Local Group dominated by the Milky Way and Andromeda surrounded by clustered dwarf spheroidals and isolated dwarf irregulars",
+    credit: "UniverseFacts Scientific Illustration",
+    sourceUrl: "https://esahubble.org/news/heic2508/",
+    license: "UniverseFacts Educational Plate",
+    mediaType: "educational-illustration",
   },
   20: {
     url: "/images/evolution/ch20-structure-of-solar-neighbourhood.jpg",

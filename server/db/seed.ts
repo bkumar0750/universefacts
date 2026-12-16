@@ -911,6 +911,7 @@ export async function seedDatabase(): Promise<void> {
       { flag: 'seed_evolution_ch16_upgrade_v1', chapterId: 'ch-16-birth-of-supermassive-black-holes' },
       { flag: 'seed_evolution_ch17_upgrade_v2', chapterId: 'ch-17-cosmic-reionization' },
       { flag: 'seed_evolution_ch18_upgrade_v1', chapterId: 'ch-18-assembling-the-milky-way' },
+      { flag: 'seed_evolution_ch19_upgrade_v1', chapterId: 'ch-19-local-group-galactic-neighbours' },
     ];
     for (const upgrade of chapterUpgrades) {
       const upgraded = queryOne<{ key: string }>(
