@@ -36,6 +36,11 @@ export const Breadcrumbs: React.FC = () => {
     crumbs.push({ label: 'Earth', path: '/earth' });
     crumbs.push({ label: 'Species Explorer', path: '/species' });
     crumbs.push({ label: toReadableSlug(slug) });
+  } else if (path.startsWith('/evolution-of-everything/')) {
+    const slug = path.replace('/evolution-of-everything/', '');
+    crumbs.push({ label: 'Evolution & Biodiversity', path: '/evolution' });
+    crumbs.push({ label: 'Evolution of Everything', path: '/evolution-of-everything' });
+    crumbs.push({ label: toReadableSlug(slug) });
   } else if (ROUTE_BREADCRUMB_MAP[path]) {
     const meta = ROUTE_BREADCRUMB_MAP[path];
     if (meta.section.path && meta.section.path !== '/' && meta.section.path !== path) {

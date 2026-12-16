@@ -16,7 +16,9 @@ import {
 import {
   safeJsonParse,
   serializeAtlasItem,
+  serializeEvolutionChapter,
   serializeEvolutionEpoch,
+  serializeEvolutionEra,
   serializeFact,
   serializeGalaxy,
   serializeMission,
@@ -24,7 +26,12 @@ import {
   serializeSpecies,
   serializeStar,
   type AtlasItemRow,
+  type ChapterContentBlockRow,
+  type ChapterQuizRow,
+  type ChapterReferenceRow,
+  type EvolutionChapterRow,
   type EvolutionEpochRow,
+  type EvolutionEraRow,
   type FactRow,
   type GalaxyRow,
   type MissionRow,
@@ -246,6 +253,7 @@ const TOPIC_INDEX = [
   { id: 'page-compare', name: 'Planet Comparison Analyzer', sub: 'Compare planetary diameter, mass, gravity, and orbital period', path: '/planet-compare', source: 'NASA JPL', category: 'Pages' },
   { id: 'page-species', name: 'Species Explorer — Discover Life on Earth', sub: 'Animals, plants, fungi, microorganisms, sensory biology, and live GBIF/iNaturalist biodiversity', path: '/species', source: 'GBIF / iNaturalist / IUCN', category: 'Pages' },
   { id: 'page-evolution', name: 'Evolution & Biodiversity', sub: 'Cosmic nucleosynthesis, LUCA, DNA, 8.7M species, and evolutionary mechanisms', path: '/evolution', source: 'NASA Astrobiology / Smithsonian', category: 'Pages' },
+  { id: 'page-evolution-of-everything', name: 'Evolution of Everything', sub: '13.8-billion-year interactive chapter-by-chapter documentary from Big Bang to AI & Spaceflight', path: '/evolution-of-everything', source: 'NASA / ESA / Smithsonian', category: 'Pages' },
   { id: 'page-stars', name: 'Stars & Stellar Evolution', sub: 'Main-sequence stars, red supergiants, pulsars & light curves', path: '/stars', source: 'ESA Gaia / NASA', category: 'Pages' },
   { id: 'page-galaxies', name: 'Galaxies & Extragalactic Atlas', sub: 'Milky Way cutaway, Andromeda, dark matter curves & galaxy collisions', path: '/galaxies', source: 'NASA / ESA', category: 'Pages' },
   { id: 'page-nebulae', name: 'Nebulae & Stellar Nurseries', sub: 'Orion Nebula, Crab Nebula, Ring Nebula & Pillars of Creation', path: '/nebulae', source: 'STScI / NASA', category: 'Pages' },
@@ -481,7 +489,19 @@ publicRouter.get('/public/search', (req, res) => {
       category: 'Evolution',
     }));
 
-    const deepItems = [...matchedAtlas, ...matchedEvolution];
+    const matchedChapters = queryAll<EvolutionChapterRow>(
+      "SELECT * FROM evolution_chapters WHERE status = 'published' AND (LOWER(title) LIKE ? OR LOWER(subtitle) LIKE ? OR LOWER(short_description) LIKE ?) ORDER BY sort_order ASC, chapter_number ASC LIMIT 6",
+      [like, like, like],
+    ).map((c) => ({
+      id: c.slug,
+      name: `Chapter ${c.chapter_number}: ${c.title}`,
+      sub: `${c.time_period} • ${c.short_description}`,
+      path: `/evolution-of-everything/${c.slug}`,
+      source: 'Evolution of Everything',
+      category: 'Evolution Chapters',
+    }));
+
+    const deepItems = [...matchedChapters, ...matchedAtlas, ...matchedEvolution];
     if (deepItems.length > 0) {
       groups.push({ group: 'Deep Space & Topics', items: deepItems });
     }
@@ -837,4 +857,242 @@ publicRouter.get('/public/species/:slug', (req, res) => {
     return;
   }
   res.json({ species: serializeSpecies(row) });
+});
+
+// ── EVOLUTION OF EVERYTHING (CHAPTER-BASED STORYTELLING) ──────────────────────
+function hydrateChapterRelations(chapter: EvolutionChapterRow) {
+  const blocks = queryAll<ChapterContentBlockRow>(
+    'SELECT * FROM chapter_content_blocks WHERE chapter_id = ? ORDER BY sort_order ASC',
+    [chapter.id],
+  );
+  const references = queryAll<ChapterReferenceRow>(
+    'SELECT * FROM chapter_references WHERE chapter_id = ? ORDER BY sort_order ASC',
+    [chapter.id],
+  );
+  const quizzes = queryAll<ChapterQuizRow>(
+    'SELECT * FROM chapter_quizzes WHERE chapter_id = ? ORDER BY sort_order ASC',
+    [chapter.id],
+  );
+  return serializeEvolutionChapter(chapter, blocks, references, quizzes);
+}
+
+publicRouter.get('/public/evolution-of-everything/overview', (req, res) => {
+  const eraFilter = typeof req.query.era === 'string' ? req.query.era.trim().toLowerCase() : 'all';
+  const q = typeof req.query.q === 'string' ? req.query.q.trim().toLowerCase() : '';
+
+  const eraRows = queryAll<EvolutionEraRow>(
+    "SELECT * FROM evolution_eras WHERE status = 'published' ORDER BY sort_order ASC, era_number ASC",
+  );
+  const eraMap = new Map(eraRows.map((e) => [e.id, e]));
+
+  const chapterRows = queryAll<EvolutionChapterRow>(
+    "SELECT * FROM evolution_chapters WHERE status = 'published' ORDER BY sort_order ASC, chapter_number ASC",
+  ).filter((c) => eraMap.has(c.era_id));
+
+  const countsByEra: Record<string, number> = {};
+  for (const ch of chapterRows) {
+    countsByEra[ch.era_id] = (countsByEra[ch.era_id] || 0) + 1;
+  }
+
+  const eras = eraRows.map((e) => ({
+    ...serializeEvolutionEra(e),
+    publishedChapters: countsByEra[e.id] || 0,
+  }));
+
+  const filteredChapters = chapterRows
+    .filter((ch) => {
+      const eraObj = eraMap.get(ch.era_id);
+      const eraOk =
+        !eraFilter ||
+        eraFilter === 'all' ||
+        ch.era_id.toLowerCase() === eraFilter ||
+        eraObj?.slug.toLowerCase() === eraFilter;
+      const qOk =
+        !q ||
+        ch.title.toLowerCase().includes(q) ||
+        ch.subtitle.toLowerCase().includes(q) ||
+        ch.short_description.toLowerCase().includes(q) ||
+        ch.time_period.toLowerCase().includes(q) ||
+        String(ch.chapter_number) === q;
+      return eraOk && qOk;
+    })
+    .map((ch) => {
+      const parentEra = eraMap.get(ch.era_id);
+      const base = serializeEvolutionChapter(ch, [], [], []);
+      return {
+        ...base,
+        eraTitle: parentEra?.title || '',
+        eraNumber: parentEra?.eraNumber ?? Number(parentEra?.era_number || 1),
+      };
+    });
+
+  res.json({
+    eras,
+    chapters: filteredChapters,
+    totalPublished: chapterRows.length,
+  });
+});
+
+publicRouter.get('/public/evolution-of-everything/random', (req, res) => {
+  const excludeRaw = typeof req.query.exclude === 'string' ? req.query.exclude : '';
+  const excluded = new Set(excludeRaw.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean));
+  const chapters = queryAll<EvolutionChapterRow>(
+    `SELECT c.* FROM evolution_chapters c
+     INNER JOIN evolution_eras e ON e.id = c.era_id
+     WHERE c.status = 'published' AND e.status = 'published'
+     ORDER BY c.sort_order ASC, c.chapter_number ASC`,
+  );
+  if (chapters.length === 0) {
+    res.status(404).json({ error: 'No published chapters available.' });
+    return;
+  }
+  const unseen = chapters.filter((c) => !excluded.has(c.slug.toLowerCase()));
+  const pool = unseen.length > 0 ? unseen : chapters;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  const parentEra = queryOne<EvolutionEraRow>('SELECT * FROM evolution_eras WHERE id = ?', [pick.era_id]);
+  res.json({
+    chapter: {
+      ...hydrateChapterRelations(pick),
+      eraTitle: parentEra?.title || '',
+      eraNumber: parentEra?.era_number ?? 1,
+    },
+  });
+});
+
+publicRouter.get('/public/evolution-of-everything/chapters/:slug', (req, res) => {
+  const row = queryOne<EvolutionChapterRow>(
+    `SELECT c.* FROM evolution_chapters c
+     INNER JOIN evolution_eras e ON e.id = c.era_id
+     WHERE (LOWER(c.slug) = LOWER(?) OR LOWER(c.id) = LOWER(?))
+       AND c.status = 'published' AND e.status = 'published'`,
+    [req.params.slug, req.params.slug],
+  );
+  if (!row) {
+    res.status(404).json({ error: 'Evolution chapter not found' });
+    return;
+  }
+
+  const allPublished = queryAll<EvolutionChapterRow>(
+    `SELECT c.* FROM evolution_chapters c
+     INNER JOIN evolution_eras e ON e.id = c.era_id
+     WHERE c.status = 'published' AND e.status = 'published'
+     ORDER BY c.sort_order ASC, c.chapter_number ASC`,
+  );
+  const idx = allPublished.findIndex((c) => c.id === row.id);
+  const prevRow = idx > 0 ? allPublished[idx - 1] : null;
+  const nextRow = idx >= 0 && idx < allPublished.length - 1 ? allPublished[idx + 1] : null;
+  const eraRow = queryOne<EvolutionEraRow>('SELECT * FROM evolution_eras WHERE id = ?', [row.era_id]);
+
+  const serialized = hydrateChapterRelations(row);
+  const related = serialized.relatedChapterSlugs
+    .map((relSlug) => allPublished.find((c) => c.slug === relSlug || c.id === relSlug))
+    .filter((r): r is EvolutionChapterRow => Boolean(r))
+    .map((r) => serializeEvolutionChapter(r, [], [], []));
+
+  res.json({
+    chapter: {
+      ...serialized,
+      eraTitle: eraRow?.title || '',
+      eraNumber: eraRow?.era_number ?? 1,
+    },
+    era: eraRow ? serializeEvolutionEra(eraRow) : null,
+    prevChapter: prevRow ? serializeEvolutionChapter(prevRow, [], [], []) : null,
+    nextChapter: nextRow ? serializeEvolutionChapter(nextRow, [], [], []) : null,
+    relatedChapters: related,
+    totalChapters: allPublished.length,
+    chapterIndex: idx + 1,
+  });
+});
+
+publicRouter.post('/public/evolution-of-everything/chapters/:slug/track', (req, res) => {
+  const action = req.body && req.body.action === 'complete' ? 'complete' : 'view';
+  const row = queryOne<EvolutionChapterRow>(
+    "SELECT id FROM evolution_chapters WHERE (LOWER(slug) = LOWER(?) OR LOWER(id) = LOWER(?)) AND status = 'published'",
+    [req.params.slug, req.params.slug],
+  );
+  if (!row) {
+    res.status(404).json({ error: 'Chapter not found' });
+    return;
+  }
+  if (action === 'complete') {
+    execute('UPDATE evolution_chapters SET completion_count = completion_count + 1 WHERE id = ?', [row.id]);
+  } else {
+    execute('UPDATE evolution_chapters SET view_count = view_count + 1 WHERE id = ?', [row.id]);
+  }
+  res.json({ ok: true });
+});
+
+publicRouter.get('/public/evolution-of-everything/progress', (req, res) => {
+  const visitorId = typeof req.header('x-visitor-id') === 'string' ? req.header('x-visitor-id')!.trim().slice(0, 80) : '';
+  if (!visitorId) {
+    res.json({ bookmarks: [] });
+    return;
+  }
+  const rows = queryAll<{
+    chapter_id: string;
+    progress_percent: number;
+    bookmarked: number;
+    completed: number;
+    last_read_at: string;
+  }>('SELECT chapter_id, progress_percent, bookmarked, completed, last_read_at FROM chapter_bookmarks WHERE visitor_id = ?', [
+    visitorId,
+  ]);
+  res.json({
+    bookmarks: rows.map((r) => ({
+      chapterId: r.chapter_id,
+      progressPercent: r.progress_percent,
+      bookmarked: r.bookmarked === 1,
+      completed: r.completed === 1,
+      lastReadAt: r.last_read_at,
+    })),
+  });
+});
+
+const bookmarkSchema = z.object({
+  chapterId: z.string().trim().min(1).max(120),
+  progressPercent: z.number().int().min(0).max(100).default(0),
+  bookmarked: z.boolean().default(false),
+  completed: z.boolean().default(false),
+});
+
+publicRouter.post('/public/evolution-of-everything/progress', (req, res, next) => {
+  try {
+    const visitorId = typeof req.header('x-visitor-id') === 'string' ? req.header('x-visitor-id')!.trim().slice(0, 80) : '';
+    if (!visitorId) {
+      res.status(400).json({ error: 'Missing visitor identifier' });
+      return;
+    }
+    const body = bookmarkSchema.parse(req.body);
+    const exists = queryOne<{ id: string }>('SELECT id FROM evolution_chapters WHERE id = ? OR slug = ?', [
+      body.chapterId,
+      body.chapterId,
+    ]);
+    if (!exists) {
+      res.status(404).json({ error: 'Chapter not found' });
+      return;
+    }
+    const now = new Date().toISOString();
+    const recordId = `${visitorId}:${exists.id}`;
+    execute(
+      `INSERT INTO chapter_bookmarks (id, visitor_id, chapter_id, progress_percent, bookmarked, completed, last_read_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(visitor_id, chapter_id) DO UPDATE SET
+         progress_percent = MAX(chapter_bookmarks.progress_percent, excluded.progress_percent),
+         bookmarked = excluded.bookmarked,
+         completed = MAX(chapter_bookmarks.completed, excluded.completed),
+         last_read_at = excluded.last_read_at`,
+      [
+        recordId,
+        visitorId,
+        exists.id,
+        body.progressPercent,
+        body.bookmarked ? 1 : 0,
+        body.completed ? 1 : 0,
+        now,
+      ],
+    );
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
 });

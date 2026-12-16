@@ -458,3 +458,177 @@ export function serializeAtlasItem(row: AtlasItemRow) {
     updatedAt: row.updated_at,
   };
 }
+
+export interface EvolutionEraRow extends Record<string, unknown> {
+  id: string;
+  slug: string;
+  era_number: number;
+  sort_order: number;
+  title: string;
+  subtitle: string;
+  time_span: string;
+  chapter_range: string;
+  summary: string;
+  hero_image: string;
+  hero_image_credit: string;
+  hero_image_type: 'scientific-photo' | 'educational-illustration';
+  hero_image_license: string;
+  hero_image_source_url: string;
+  accent_color: string;
+  status: 'draft' | 'published' | 'archived';
+  created_at: string;
+  updated_at: string;
+}
+
+export function serializeEvolutionEra(row: EvolutionEraRow) {
+  return {
+    id: row.id,
+    slug: row.slug,
+    eraNumber: Number(row.era_number || 1),
+    sortOrder: Number(row.sort_order || 0),
+    title: row.title,
+    subtitle: row.subtitle,
+    timeSpan: row.time_span,
+    chapterRange: row.chapter_range,
+    summary: row.summary,
+    heroImage: row.hero_image,
+    heroImageCredit: row.hero_image_credit,
+    heroImageType: row.hero_image_type || 'scientific-photo',
+    heroImageLicense: row.hero_image_license,
+    heroImageSourceUrl: row.hero_image_source_url,
+    accentColor: row.accent_color || '#0ea5e9',
+    status: row.status,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+export interface EvolutionChapterRow extends Record<string, unknown> {
+  id: string;
+  slug: string;
+  era_id: string;
+  chapter_number: number;
+  sort_order: number;
+  title: string;
+  subtitle: string;
+  short_description: string;
+  time_period: string;
+  hero_image: string;
+  hero_image_alt: string;
+  hero_image_credit: string;
+  hero_image_source_url: string;
+  hero_image_license: string;
+  hero_image_type: 'scientific-photo' | 'educational-illustration';
+  introduction: string;
+  estimated_read_minutes: number;
+  timeline_json: string;
+  discoveries_json: string;
+  interesting_facts_json: string;
+  scientific_evidence: string;
+  evidence_category: 'established' | 'mixed' | 'hypothesis';
+  related_chapters_json: string;
+  next_preview_hook: string;
+  visual_theme: string;
+  seo_title: string;
+  seo_description: string;
+  view_count: number;
+  completion_count: number;
+  status: 'draft' | 'published' | 'archived';
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ChapterContentBlockRow extends Record<string, unknown> {
+  id: string;
+  chapter_id: string;
+  block_type: string;
+  sort_order: number;
+  payload_json: string;
+}
+
+export interface ChapterReferenceRow extends Record<string, unknown> {
+  id: string;
+  chapter_id: string;
+  sort_order: number;
+  title: string;
+  source: string;
+  url: string;
+  year: string;
+  evidence_type: string;
+}
+
+export interface ChapterQuizRow extends Record<string, unknown> {
+  id: string;
+  chapter_id: string;
+  sort_order: number;
+  question: string;
+  options_json: string;
+  correct_index: number;
+  explanation: string;
+}
+
+export function serializeEvolutionChapter(
+  row: EvolutionChapterRow,
+  blocks: ChapterContentBlockRow[] = [],
+  references: ChapterReferenceRow[] = [],
+  quizzes: ChapterQuizRow[] = [],
+) {
+  return {
+    id: row.id,
+    slug: row.slug,
+    eraId: row.era_id,
+    chapterNumber: Number(row.chapter_number || 1),
+    sortOrder: Number(row.sort_order || 0),
+    title: row.title,
+    subtitle: row.subtitle,
+    shortDescription: row.short_description,
+    timePeriod: row.time_period,
+    heroImage: row.hero_image,
+    heroImageAlt: row.hero_image_alt,
+    heroImageCredit: row.hero_image_credit,
+    heroImageSourceUrl: row.hero_image_source_url,
+    heroImageLicense: row.hero_image_license,
+    heroImageType: row.hero_image_type || 'scientific-photo',
+    introduction: row.introduction,
+    estimatedReadMinutes: Number(row.estimated_read_minutes || 5),
+    blocks: blocks.map((b) => {
+      const payload = safeJsonParse<Record<string, unknown>>(b.payload_json, {});
+      return {
+        ...payload,
+        id: b.id,
+        type: b.block_type,
+        sortOrder: Number(b.sort_order || 0),
+      };
+    }),
+    timeline: safeJsonParse(row.timeline_json, []),
+    discoveries: safeJsonParse(row.discoveries_json, []),
+    interestingFacts: safeJsonParse(row.interesting_facts_json, []),
+    scientificEvidence: row.scientific_evidence,
+    evidenceCategory: row.evidence_category || 'established',
+    references: references.map((r) => ({
+      id: r.id,
+      title: r.title,
+      source: r.source,
+      url: r.url,
+      year: r.year || undefined,
+      evidenceType: (r.evidence_type as 'observation' | 'fossil-record' | 'peer-reviewed' | 'synthesis') || 'peer-reviewed',
+    })),
+    quiz: quizzes.map((q) => ({
+      id: q.id,
+      question: q.question,
+      options: safeJsonParse<string[]>(q.options_json, []),
+      correctIndex: Number(q.correct_index || 0),
+      explanation: q.explanation,
+    })),
+    relatedChapterSlugs: safeJsonParse<string[]>(row.related_chapters_json, []),
+    nextPreviewHook: row.next_preview_hook,
+    visualTheme: row.visual_theme || 'cosmic',
+    seoTitle: row.seo_title,
+    seoDescription: row.seo_description,
+    viewCount: Number(row.view_count || 0),
+    completionCount: Number(row.completion_count || 0),
+    status: row.status,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}

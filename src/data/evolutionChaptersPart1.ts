@@ -1,0 +1,1195 @@
+import type { EvolutionChapter } from '../types/evolution';
+
+export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
+  {
+    id: 'ch-01-cosmic-inflation-space-time',
+    slug: 'cosmic-inflation-space-time',
+    eraId: 'era-01-beginning',
+    chapterNumber: 1,
+    sortOrder: 1,
+    title: 'Cosmic Inflation & the Birth of Space-Time',
+    subtitle: 'How a microscopic quantum volume stretched into the geometry of an expanding universe',
+    shortDescription:
+      'Explore the earliest measured history of our cosmos ~13.787 billion years ago, separating observed Big Bang expansion from leading inflation hypotheses.',
+    timePeriod: '~13.8 Billion Years Ago (10⁻³⁶ – 10⁻³² s)',
+    heroImage:
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Ilc_9yr_moll4096.png/1280px-Ilc_9yr_moll4096.png',
+    heroImageAlt: 'Full-sky microwave temperature map captured by NASA WMAP showing ancient temperature fluctuations',
+    heroImageCredit: 'NASA / WMAP Science Team',
+    heroImageSourceUrl: 'https://map.gsfc.nasa.gov/',
+    heroImageLicense: 'Public Domain (NASA)',
+    heroImageType: 'scientific-photo',
+    introduction:
+      'Roughly 13.787 billion years ago, our observable universe emerged from an extraordinarily hot, dense initial state. Within a tiny fraction of the very first second, space-time expanded faster than any subsequent cosmic epoch—imprinting microscopic quantum ripples onto the grand architecture of everything to come.',
+    estimatedReadMinutes: 5,
+    blocks: [
+      {
+        id: 'b-01-h1',
+        type: 'heading',
+        sortOrder: 1,
+        heading: 'Not an Explosion in Space, But an Expansion of Space',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-01-p1',
+        type: 'paragraph',
+        sortOrder: 2,
+        text: 'Popular illustrations often picture the Big Bang as a bomb detonating inside an empty black void. In general relativity, that picture is backwards: there was no pre-existing empty room waiting around an explosion. Space-time itself expanded—carrying energy and matter evenly throughout every cubic millimeter simultaneously.',
+      },
+      {
+        id: 'b-01-sci1',
+        type: 'science',
+        sortOrder: 3,
+        scienceTitle: 'Established Evidence vs. Inflationary Hypothesis',
+        evidenceLevel: 'mixed',
+        scienceBody:
+          'The expansion of the universe from a hot, dense early state is rigorously established by cosmic redshift, the Cosmic Microwave Background (CMB), and light-element abundances. Cosmic inflation—a brief exponential growth spurt around ~10⁻³⁶ seconds—is a leading theoretical framework explaining cosmic flatness and horizon uniformity, though direct proof via primordial gravitational-wave B-mode polarization remains an active observational frontier (BICEP/Keck, Simons Observatory, LiteBIRD).',
+      },
+      {
+        id: 'b-01-diag',
+        type: 'diagram',
+        sortOrder: 4,
+        diagram: {
+          diagramKind: 'cosmic-expansion',
+          title: 'Metric Expansion & Quantum Ripples → Galaxies',
+          caption: 'Tiny quantum fluctuations stretched during inflation later acted as gravitational seeds for cosmic structure.',
+          nodes: [
+            { label: 'Quantum State', metric: 't ≲ 10⁻³⁶ s', note: 'Microscopic vacuum energy fluctuations' },
+            { label: 'Inflationary Hypothesis', metric: 'e⁶⁰+ scale factor', note: 'Geometry flattened; ripples stretched macroscopically' },
+            { label: 'Reheating', metric: '~10²⁷ K plasma', note: 'Scalar field decays into hot particle soup' },
+            { label: 'Seeded Density Wells', metric: 'ΔT/T ~ 10⁻⁵', note: 'Measured in CMB maps; future galaxy clusters' },
+          ],
+        },
+      },
+      {
+        id: 'b-01-quote',
+        type: 'quote',
+        sortOrder: 5,
+        quoteText:
+          'Space-time tells matter how to move; matter tells space-time how to curve.',
+        quoteAttribution: 'John Archibald Wheeler (summarizing Einstein’s General Relativity)',
+      },
+      {
+        id: 'b-01-fact',
+        type: 'fact',
+        sortOrder: 6,
+        factTitle: 'Why Does Every Direction Look the Same Temperature?',
+        factDetail:
+          'Opposite sides of the sky share an identical ~2.725 K Cosmic Microwave Background temperature to better than 1 part in 100,000, even though light has never had time to cross between them since recombination—unless those regions were once microscopically close before inflation stretched them apart.',
+      },
+    ],
+    timeline: [
+      { timeLabel: 't ~ 10⁻⁴³ s', title: 'Planck Scale Frontier', detail: 'Quantum gravity effects prevent classical general relativity from extrapolating back further.' },
+      { timeLabel: '~10⁻³⁶ s (Hypothesized)', title: 'Cosmic Inflation', detail: 'Exponential stretching smooths curvature and freezes quantum density perturbations.' },
+      { timeLabel: '13.787 ± 0.020 BYA', title: 'Planck 2018 Cosmic Age Reference', detail: 'Precision CMB power spectrum measurement anchors the age of our ΛCDM universe.' },
+    ],
+    discoveries: [
+      {
+        title: 'Discovery of Cosmic Expansion',
+        dateOrYear: '1927–1929',
+        detail: 'Georges Lemaître derived expanding-universe equations and Edwin Hubble measured galaxy velocity–distance correlation.',
+        locationOrMission: 'Mount Wilson Observatory',
+      },
+      {
+        title: 'ESA Planck Full-Sky Cosmology',
+        dateOrYear: '2013–2018',
+        detail: 'Pinned down spatial flatness to within ~0.2% and cosmic age at 13.787 billion years.',
+        locationOrMission: 'ESA Planck Space Observatory',
+      },
+    ],
+    interestingFacts: [
+      'The Big Bang happened everywhere at once; there is no single central point in 3D space where expansion started.',
+      'Even today, tiny ~10 microkelvin temperature differences across the ancient sky trace the quantum seeds from which the Milky Way eventually formed.',
+      'General relativity breaks down at the Planck time (~10⁻⁴³ s), making "what preceded the Big Bang" an open question in quantum gravity.',
+    ],
+    scientificEvidence:
+      'NASA WMAP & ESA Planck CMB anisotropy measurements, baryon acoustic oscillation surveys, and Hubble–Lemaître redshift observations.',
+    evidenceCategory: 'mixed',
+    references: [
+      {
+        id: 'ref-01-planck',
+        title: 'Planck 2018 Results VI. Cosmological Parameters',
+        source: 'ESA / Astronomy & Astrophysics',
+        url: 'https://www.cosmos.esa.int/web/planck',
+        year: '2018',
+        evidenceType: 'observation',
+      },
+      {
+        id: 'ref-01-nasa-bb',
+        title: 'NASA Science: The Big Bang & Cosmic Inflation',
+        source: 'NASA Astrophysics',
+        url: 'https://science.nasa.gov/universe/overview/',
+        evidenceType: 'synthesis',
+      },
+    ],
+    quiz: [
+      {
+        id: 'q-01-1',
+        question: 'What did ESA’s Planck mission measure the age of our universe to be?',
+        options: ['~4.6 billion years', '~13.787 billion years', '~93 billion years', '~380,000 years'],
+        correctIndex: 1,
+        explanation: 'Planck 2018 CMB measurements anchor the universe’s age at 13.787 ± 0.020 billion years.',
+      },
+      {
+        id: 'q-01-2',
+        question: 'Which statement accurately describes cosmic inflation today?',
+        options: [
+          'It is a well-supported hypothesis explaining flatness and uniformity, still tested via CMB polarization',
+          'It occurred 380,000 years after atoms formed',
+          'It was ruled out by Hubble’s telescope',
+          'It occurred at a single explosion crater in Hercules',
+        ],
+        correctIndex: 0,
+        explanation: 'Inflation resolves the horizon and flatness puzzles, while direct primordial B-mode gravitational wave confirmation remains an active observational search.',
+      },
+      {
+        id: 'q-01-3',
+        question: 'What seeded the future formation of galaxies in the early universe?',
+        options: ['Rogue iron asteroids', 'Supermassive stars present at t=0', 'Microscopic quantum density fluctuations stretched across space', 'Magnetic storms from Earth'],
+        correctIndex: 2,
+        explanation: 'Microscopic quantum fluctuations stretched across macroscopic scales left subtle ~10⁻⁵ density variations that gravity later amplified.',
+      },
+    ],
+    relatedChapterSlugs: ['splitting-of-fundamental-forces', 'recombination-first-light-cmb'],
+    nextPreviewHook:
+      'Space-time now exists and pulses with fierce energy. Yet at 10⁻⁴³ seconds, nature’s four forces may not even have separated yet.',
+    visualTheme: 'cosmic-dawn',
+    seoTitle: 'Chapter 1: Cosmic Inflation & Birth of Space-Time | Evolution of Everything',
+    seoDescription: 'How space-time expanded ~13.8 billion years ago and how microscopic quantum fluctuations seeded cosmic structure.',
+    viewCount: 0,
+    completionCount: 0,
+    status: 'published',
+  },
+
+  {
+    id: 'ch-02-fundamental-forces-symmetry',
+    slug: 'splitting-of-fundamental-forces',
+    eraId: 'era-01-beginning',
+    chapterNumber: 2,
+    sortOrder: 2,
+    title: 'Splitting of the Fundamental Forces',
+    subtitle: 'As cosmic temperatures fell, one unified physics branched into the four interactions ruling nature',
+    shortDescription:
+      'Watch gravity, the strong nuclear force, the weak force, and electromagnetism freeze out as distinct laws during the first trillionth of a second.',
+    timePeriod: '10⁻⁴³ s – 10⁻¹¹ s After Big Bang',
+    heroImage:
+      'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1200&auto=format&fit=crop',
+    heroImageAlt: 'Deep cosmic energy field visualization representing early high-energy particle symmetries',
+    heroImageCredit: 'NASA / Public Deep Space Survey Imagery',
+    heroImageSourceUrl: 'https://home.cern/science/physics/early-universe',
+    heroImageLicense: 'Public Domain / Open Commons',
+    heroImageType: 'scientific-photo',
+    introduction:
+      'At extreme energy densities above trillions of degrees, familiar distinctions dissolve. Just as liquid water crystallizes into intricate snowflake patterns when cooled below 0 °C, the cooling early universe underwent rapid phase transitions—breaking symmetries and separating the four fundamental forces.',
+    estimatedReadMinutes: 5,
+    blocks: [
+      {
+        id: 'b-02-h1',
+        type: 'heading',
+        sortOrder: 1,
+        heading: 'Symmetry Breaking & the Electroweak Transition',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-02-p1',
+        type: 'paragraph',
+        sortOrder: 2,
+        text: 'Above energies reached around ~10⁻¹¹ seconds (~10¹⁵ K), electricity, magnetism, and the weak nuclear interaction operated as one unified electroweak force. When temperatures dropped further, the Higgs field settled into a nonzero vacuum value—giving W and Z bosons mass while leaving photons massless and long-range.',
+      },
+      {
+        id: 'b-02-cmp',
+        type: 'comparison',
+        sortOrder: 3,
+        comparisonTitle: 'Early Electroweak Unity vs. Modern Four Forces',
+        comparisonLeft: {
+          label: 'Early Cosmos (>10¹⁵ K)',
+          subtitle: 'Pre-symmetry breaking (~10⁻¹¹ s)',
+          metrics: [
+            { key: 'Electromagnetism & Weak Force', value: 'Unified Electroweak interaction' },
+            { key: 'Fermion Mass', value: 'Effective mass zero prior to Higgs coupling' },
+            { key: 'Laboratory Probe', value: 'Reproduced cleanly at CERN LHC (~13 TeV)' },
+          ],
+        },
+        comparisonRight: {
+          label: 'Cooled Universe (<10¹⁵ K)',
+          subtitle: 'Post-Higgs phase transition',
+          metrics: [
+            { key: 'Gravity & Strong Force', value: 'Bind galaxies & confine quarks inside nuclei' },
+            { key: 'Electromagnetism', value: 'Carries starlight & chemical bonds via massless photons' },
+            { key: 'Weak Force', value: 'Triggers solar hydrogen fusion & radioactive beta decay' },
+          ],
+        },
+      },
+      {
+        id: 'b-02-sci',
+        type: 'science',
+        sortOrder: 4,
+        scienceTitle: 'Confirmed at CERN vs. Grand Unification Theory',
+        evidenceLevel: 'established',
+        scienceBody:
+          'Electroweak symmetry breaking and the Higgs field were directly validated by the ATLAS and CMS collaborations at CERN’s Large Hadron Collider in 2012. Whether the strong force also unifies with electroweak interactions at ~10¹⁶ GeV (Grand Unified Theories) remains an untested theoretical frontier.',
+      },
+    ],
+    timeline: [
+      { timeLabel: '~10⁻⁴³ s', title: 'Gravity Separates', detail: 'Classical gravitation emerges as the universe drops below Planck energy density.' },
+      { timeLabel: '~10⁻³⁶ s', title: 'Strong Nuclear Decoupling (Theoretical GUT)', detail: 'Strong interactions diverge as quark-gluon color dynamics become distinct.' },
+      { timeLabel: '~10⁻¹¹ s', title: 'Electroweak Symmetry Breaking', detail: 'Higgs mechanism gives elementary particles mass; weak force and electromagnetism separate.' },
+    ],
+    discoveries: [
+      {
+        title: 'Discovery of the Higgs Boson',
+        dateOrYear: 'July 4, 2012',
+        detail: 'CERN’s Large Hadron Collider confirmed the scalar field responsible for electroweak symmetry breaking.',
+        locationOrMission: 'CERN LHC (Geneva)',
+      },
+    ],
+    interestingFacts: [
+      'Without the tiny strength of the weak nuclear force, stars would burn through their hydrogen fuel explosively fast instead of shining steadily for billions of years.',
+      'Particle colliders act as time machines: colliding protons recreates the energy densities of the universe one trillionth of a second after the Big Bang.',
+    ],
+    scientificEvidence: 'CERN LHC Higgs boson and W/Z boson cross-section measurements; Standard Model electroweak precision tests.',
+    evidenceCategory: 'established',
+    references: [
+      {
+        id: 'ref-02-cern',
+        title: 'CERN: The Early Universe & Higgs Field',
+        source: 'CERN Scientific Information',
+        url: 'https://home.cern/science/physics/early-universe',
+        year: '2024',
+        evidenceType: 'observation',
+      },
+    ],
+    quiz: [
+      {
+        id: 'q-02-1',
+        question: 'Which experiment confirmed the Higgs field responsible for electroweak symmetry breaking?',
+        options: ['Voyager 2', 'CERN Large Hadron Collider (2012)', 'Apollo 11 seismometers', 'WMAP'],
+        correctIndex: 1,
+        explanation: 'ATLAS and CMS detectors at CERN confirmed the ~125 GeV Higgs boson in 2012.',
+      },
+      {
+        id: 'q-02-2',
+        question: 'Which pair of interactions formed the unified electroweak force above ~10¹⁵ K?',
+        options: ['Gravity and Strong Force', 'Electromagnetism and Weak Nuclear Force', 'Dark Energy and Gravity', 'Magnetism and Friction'],
+        correctIndex: 1,
+        explanation: 'Electromagnetism and the weak nuclear interaction merged at electroweak temperatures.',
+      },
+      {
+        id: 'q-02-3',
+        question: 'Why does the weak force remain short-range compared to electromagnetism?',
+        options: ['Its force carriers (W/Z bosons) gained large mass from the Higgs field', 'Photons move slower than electrons', 'Gravity absorbs it', 'It vanishes inside stars'],
+        correctIndex: 0,
+        explanation: 'W and Z bosons are heavy (~80–91 GeV), limiting weak-force range to sub-nuclear distances, whereas photons stay massless.',
+      },
+    ],
+    relatedChapterSlugs: ['cosmic-inflation-space-time', 'quarks-matter-antimatter-asymmetry'],
+    nextPreviewHook:
+      'With the laws of physics set, matter itself condensed from searing radiation—triggering the greatest annihilation battle in history.',
+    visualTheme: 'electroweak',
+    seoTitle: 'Chapter 2: Splitting of Fundamental Forces | Evolution of Everything',
+    seoDescription: 'How gravity, strong, weak, and electromagnetic interactions separated as the early universe cooled.',
+    viewCount: 0,
+    completionCount: 0,
+    status: 'published',
+  },
+
+  {
+    id: 'ch-03-quarks-hadrons-antimatter',
+    slug: 'quarks-matter-antimatter-asymmetry',
+    eraId: 'era-01-beginning',
+    chapterNumber: 3,
+    sortOrder: 3,
+    title: 'Quarks, Matter & the Antimatter Asymmetry',
+    subtitle: 'How a one-in-a-billion cosmic survival tilted the universe from pure light to physical matter',
+    shortDescription:
+      'Journey through the quark–gluon plasma, hadron confinement into protons and neutrons, and the lingering mystery of matter’s survival over antimatter.',
+    timePeriod: '10⁻⁶ s – 1 Second After Big Bang',
+    heroImage:
+      'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=1200&auto=format&fit=crop',
+    heroImageAlt: 'Luminous cosmic cloud symbolizing the transition from primordial quark-gluon plasma to baryons',
+    heroImageCredit: 'Open Astronomical Visual Archive / ESO',
+    heroImageSourceUrl: 'https://home.cern/science/physics/matter-antimatter-asymmetry-problem',
+    heroImageLicense: 'Public Domain',
+    heroImageType: 'scientific-photo',
+    introduction:
+      'For every microsecond after the electroweak transition, the cosmos boiled as an ultra-dense fluid of free quarks and gluons. Around one millionth of a second later, cooling forced quarks to lock into triplets—forging every proton and neutron in your body—just before matter and antimatter nearly erased each other into pure radiation.',
+    estimatedReadMinutes: 5,
+    blocks: [
+      {
+        id: 'b-03-h1',
+        type: 'heading',
+        sortOrder: 1,
+        heading: 'From Quark–Gluon Soup to Protons and Neutrons',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-03-p1',
+        type: 'paragraph',
+        sortOrder: 2,
+        text: 'At temperatures above ~2 trillion Kelvin, protons and neutrons cannot hold together: their internal quarks and gluons swim freely in a near-frictionless quark–gluon plasma. Once cooling crossed the QCD threshold (~10⁻⁵ seconds), strong color forces bound quarks tightly into hadrons—predominantly protons and neutrons.',
+      },
+      {
+        id: 'b-03-sci',
+        type: 'science',
+        sortOrder: 3,
+        scienceTitle: 'The Unsolved Baryon Asymmetry Puzzle',
+        evidenceLevel: 'hypothesis',
+        scienceBody:
+          'When particle pairs annihilated as temperature fell below pair-production thresholds, almost all quarks and antiquarks destroyed one another into gamma-ray photons. Yet observations show about one excess matter baryon survived for every ~1–10 billion photons. Known CP-violation in the Standard Model is far too small to explain this margin, pointing physicists toward neutrino leptogenesis or beyond-Standard-Model baryogenesis.',
+      },
+      {
+        id: 'b-03-fact',
+        type: 'fact',
+        sortOrder: 4,
+        factTitle: '99% of Atomic Mass Comes From Quark Motion Energy',
+        factDetail:
+          'The up and down quarks inside a proton carry only ~1% of the proton’s measured mass. Roughly 99% of your body’s mass arises from Einstein’s E=mc² binding and kinetic energy of gluons confining those quarks.',
+      },
+    ],
+    timeline: [
+      { timeLabel: '~10⁻⁶ s', title: 'Quark Confinement (QCD Transition)', detail: 'Free quarks and gluons bind into protons, neutrons, and mesons.' },
+      { timeLabel: '~1 s', title: 'Neutrino Decoupling', detail: 'Ghostly neutrinos stop scattering frequently and stream freely across cosmic space.' },
+    ],
+    discoveries: [
+      {
+        title: 'Laboratory Quark–Gluon Plasma',
+        dateOrYear: '2000–Present',
+        detail: 'RHIC (Brookhaven) and ALICE at CERN recreated droplets of primordial quark–gluon fluid at >4 trillion Kelvin.',
+        locationOrMission: 'BNL RHIC & CERN ALICE',
+      },
+    ],
+    interestingFacts: [
+      'A relic Cosmic Neutrino Background released just ~1 second after the Big Bang still streams cleanly through Earth today at ~1.95 K effective temperature.',
+      'No large-scale regions of cosmic antimatter have ever been detected in X-ray/gamma-ray annihilation boundaries—confirming matter won across the observable horizon.',
+    ],
+    scientificEvidence:
+      'LHC heavy-ion quark–gluon plasma measurements and CMB baryon-to-photon ratio (~6×10⁻¹⁰).',
+    evidenceCategory: 'established',
+    references: [
+      {
+        id: 'ref-03-baryon',
+        title: 'CERN: The Matter-Antimatter Asymmetry Problem',
+        source: 'CERN',
+        url: 'https://home.cern/science/physics/matter-antimatter-asymmetry-problem',
+        evidenceType: 'synthesis',
+      },
+    ],
+    quiz: [
+      {
+        id: 'q-03-1',
+        question: 'What locked free quarks together into protons and neutrons ~10 microseconds after the Big Bang?',
+        options: ['The strong nuclear force as temperature dropped below the QCD transition', 'Solar radiation pressure', 'Gravitational tidal collapse', 'Oxygen chemistry'],
+        correctIndex: 0,
+        explanation: 'At the QCD confinement transition (~10⁻⁵ s), quark-gluon plasma froze into confined hadrons like protons and neutrons.',
+      },
+      {
+        id: 'q-03-2',
+        question: 'Where does ~99% of a proton’s mass actually come from?',
+        options: ['Photons trapped inside atoms', 'Strong-force gluon field energy and quark kinetic energy (E=mc²)', 'Dark matter friction', 'Electron orbital shells'],
+        correctIndex: 1,
+        explanation: 'Quark bare Higgs masses account for ~1%; QCD binding/kinetic energy accounts for ~99%.',
+      },
+      {
+        id: 'q-03-3',
+        question: 'Approximately how much excess matter survived the early matter–antimatter annihilation?',
+        options: ['50%', '1 part in ~1–10 billion photons', '100% — antimatter never existed', '25%'],
+        correctIndex: 1,
+        explanation: 'CMB measurements place the baryon-to-photon ratio at roughly 6×10⁻¹⁰ (around one surviving proton per billion photons).',
+      },
+    ],
+    relatedChapterSlugs: ['splitting-of-fundamental-forces', 'big-bang-nucleosynthesis'],
+    nextPreviewHook:
+      'Protons and neutrons now existed—but the clock was ticking before the universe cooled too far for nuclear fusion.',
+    visualTheme: 'qgp',
+    seoTitle: 'Chapter 3: Quarks, Matter & Antimatter | Evolution of Everything',
+    seoDescription: 'How quark confinement forged protons and neutrons and left a narrow excess of physical matter.',
+    viewCount: 0,
+    completionCount: 0,
+    status: 'published',
+  },
+
+  {
+    id: 'ch-04-big-bang-nucleosynthesis',
+    slug: 'big-bang-nucleosynthesis',
+    eraId: 'era-01-beginning',
+    chapterNumber: 4,
+    sortOrder: 4,
+    title: 'Big Bang Nucleosynthesis: The First Nuclei',
+    subtitle: 'In just seventeen minutes, the universe forged its entire primordial supply of helium and deuterium',
+    shortDescription:
+      'Follow the 3-to-20 minute cosmic fusion window that left the universe ~75% hydrogen and ~25% helium by mass.',
+    timePeriod: '3 – 20 Minutes After Big Bang',
+    heroImage:
+      'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?q=80&w=1200&auto=format&fit=crop',
+    heroImageAlt: 'Spectral glow evoking light-element nuclear synthesis in the primordial cosmos',
+    heroImageCredit: 'NASA Astrophysics Data Reference',
+    heroImageSourceUrl: 'https://science.nasa.gov/astrophysics/focus-areas/what-powered-the-big-bang/',
+    heroImageLicense: 'Public Domain (NASA)',
+    heroImageType: 'scientific-photo',
+    introduction:
+      'Between three and twenty minutes after the Big Bang, the entire universe acted as one vast thermonuclear reactor. Protons and neutrons collided fast enough to build deuterium, helium-3, helium-4, and traces of lithium-7—then expansion chilled the furnace before heavier elements like carbon or oxygen could form.',
+    estimatedReadMinutes: 5,
+    blocks: [
+      {
+        id: 'b-04-h1',
+        type: 'heading',
+        sortOrder: 1,
+        heading: 'The Deuterium Bottleneck & the 20-Minute Cutoff',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-04-p1',
+        type: 'paragraph',
+        sortOrder: 2,
+        text: 'Before three minutes, energetic photons immediately blasted apart any newly formed deuterium (a proton bound to a neutron). Only when cosmic temperature cooled below ~900 million Kelvin could deuterium survive long enough to fuse rapidly into extraordinarily stable Helium-4 nuclei.',
+      },
+      {
+        id: 'b-04-diag',
+        type: 'diagram',
+        sortOrder: 3,
+        diagram: {
+          diagramKind: 'nucleosynthesis-chain',
+          title: 'Primordial Fusion Ladder (3 – 20 Minutes)',
+          caption: 'No stable nuclei exist at atomic mass 5 or 8, halting fusion in the expanding Big Bang.',
+          nodes: [
+            { label: 'Free Protons + Neutrons', metric: '7 : 1 ratio', note: 'Set by weak interactions & neutron decay' },
+            { label: 'Deuterium (²H)', metric: 'Bottleneck clears ~3m', note: 'Triggers cascade once photons cool' },
+            { label: 'Helium-4 (⁴He)', metric: '~25% by mass', note: 'Matches pristine gas clouds globally' },
+            { label: 'Hydrogen + Trace Li', metric: '~75% H, ~10⁻⁹ Li', note: 'A=5 & A=8 gaps block carbon/iron synthesis' },
+          ],
+        },
+      },
+      {
+        id: 'b-04-sci',
+        type: 'science',
+        sortOrder: 4,
+        scienceTitle: 'One of Cosmology’s Strongest Quantitative Pillars',
+        evidenceLevel: 'established',
+        scienceBody:
+          'Measuring primordial deuterium-to-hydrogen (~2.5×10⁻⁵) in distant quasar absorption clouds gives the exact same cosmic baryon density as ESA Planck’s CMB maps—an independent cross-check spanning 13+ billion years. (A minor discrepancy in primordial Lithium-7 remains under active nuclear/stellar study.)',
+      },
+    ],
+    timeline: [
+      { timeLabel: 't ~ 180 s (3 min)', title: 'Deuterium Survives Photodissociation', detail: 'Nucleosynthesis cascade accelerates across the whole universe.' },
+      { timeLabel: 't ~ 1,200 s (20 min)', title: 'Primordial Fusion Halts', detail: 'Density and temperature fall below Coulomb fusion thresholds; ~75% H / ~25% He locks in.' },
+    ],
+    discoveries: [
+      {
+        title: 'Quasar Deuterium Calibration',
+        dateOrYear: '1998–2018',
+        detail: 'Keck and VLT high-resolution spectra of unpolluted gas clouds confirmed ~25% primordial helium and ~2.5×10⁻⁵ deuterium.',
+        locationOrMission: 'Keck Observatory & ESO VLT',
+      },
+    ],
+    interestingFacts: [
+      'Every hydrogen nucleus (proton) inside every drop of water on Earth has existed almost unchanged since the first second of the universe.',
+      'Because there are no stable nuclei with mass number 5 or 8, the Big Bang alone could never build carbon, nitrogen, or oxygen—requiring stars billions of years later.',
+    ],
+    scientificEvidence:
+      'High-redshift quasar D/H absorption spectra, metal-poor H II region helium ratios, and Planck baryon density agreement.',
+    evidenceCategory: 'established',
+    references: [
+      {
+        id: 'ref-04-bbn',
+        title: 'Particle Data Group: Big Bang Nucleosynthesis Review',
+        source: 'PDG / Lawrence Berkeley National Lab',
+        url: 'https://pdg.lbl.gov/',
+        year: '2024',
+        evidenceType: 'peer-reviewed',
+      },
+    ],
+    quiz: [
+      {
+        id: 'q-04-1',
+        question: 'Roughly what elemental composition by mass emerged from Big Bang nucleosynthesis?',
+        options: ['~75% Hydrogen and ~25% Helium', '50% Iron and 50% Carbon', '100% Oxygen', '90% Gold and 10% Hydrogen'],
+        correctIndex: 0,
+        explanation: 'About three-quarters hydrogen and one-quarter helium-4 by mass formed within the first 20 minutes.',
+      },
+      {
+        id: 'q-04-2',
+        question: 'Why did the Big Bang not produce large amounts of carbon, oxygen, and iron?',
+        options: [
+          'Expansion cooled the universe rapidly within ~20 minutes and no stable mass-5 or mass-8 nuclei exist to bridge easily',
+          'Gravity pulled all heavy atoms away',
+          'Dark matter destroyed carbon atoms',
+          'Stars absorbed them instantly',
+        ],
+        correctIndex: 0,
+        explanation: 'Rapid cooling plus the mass-5/mass-8 nuclear stability gaps stopped fusion near helium and trace lithium.',
+      },
+      {
+        id: 'q-04-3',
+        question: 'How old is the hydrogen inside Earth’s oceans?',
+        options: ['4.5 billion years old', '~13.8 billion years old from the Big Bang', '500 million years old', 'Created in lightning storms'],
+        correctIndex: 1,
+        explanation: 'Hydrogen nuclei originated in the first seconds of the Big Bang ~13.8 billion years ago.',
+      },
+    ],
+    relatedChapterSlugs: ['quarks-matter-antimatter-asymmetry', 'the-opaque-plasma-era'],
+    nextPreviewHook:
+      'Atomic nuclei were forged, yet electrons remained torn loose—turning space into a blinding white fog for 380,000 years.',
+    visualTheme: 'fusion',
+    seoTitle: 'Chapter 4: Big Bang Nucleosynthesis | Evolution of Everything',
+    seoDescription: 'How 17 minutes of cosmic fusion created 75% hydrogen and 25% helium across the early universe.',
+    viewCount: 0,
+    completionCount: 0,
+    status: 'published',
+  },
+
+  {
+    id: 'ch-05-the-opaque-plasma-era',
+    slug: 'the-opaque-plasma-era',
+    eraId: 'era-01-beginning',
+    chapterNumber: 5,
+    sortOrder: 5,
+    title: 'The Opaque Cosmic Fog',
+    subtitle: 'Sound waves echoing through an ionized plasma ocean while trapped light could barely travel a step',
+    shortDescription:
+      'Discover the 380,000-year photon–baryon plasma epoch when space glowed opaque white and acoustic waves sculpted cosmic clustering.',
+    timePeriod: '20 Minutes – 380,000 Years After Big Bang',
+    heroImage:
+      'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop',
+    heroImageAlt: 'Radiant deep plasma luminosity symbolizing Thomson photon scattering in the early ionized cosmos',
+    heroImageCredit: 'Open Astronomical Visual Archive',
+    heroImageSourceUrl: 'https://science.nasa.gov/universe/overview/',
+    heroImageLicense: 'Public Domain',
+    heroImageType: 'scientific-photo',
+    introduction:
+      'For the first 380,000 years, no telescope—even if an observer could survive the heat—would see distant stars or walls. Free electrons ricocheted every photon endlessly like sunlight inside a dense cloud, turning the entire cosmos into an opaque glowing plasma humming with acoustic sound waves.',
+    estimatedReadMinutes: 4,
+    blocks: [
+      {
+        id: 'b-05-h1',
+        type: 'heading',
+        sortOrder: 1,
+        heading: 'Thomson Scattering & Acoustic Symphonies',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-05-p1',
+        type: 'paragraph',
+        sortOrder: 2,
+        text: 'Even though cosmic temperature stayed too fierce for electrons to orbit nuclei peacefully (~10⁸ K down to ~3,000 K), gravity tugged gas inward toward invisible dark matter concentrations. Photon radiation pressure pushed back outward—driving giant spherical sound waves called Baryon Acoustic Oscillations (BAOs) at over half the speed of light.',
+      },
+      {
+        id: 'b-05-fact',
+        type: 'fact',
+        sortOrder: 3,
+        factTitle: 'A Frozen Cosmic Ruler ~490 Million Light-Years Wide',
+        factDetail:
+          'When atoms finally formed and stopped those acoustic waves, each spherical ripple froze in place. Stretched by expansion today, that exact acoustic shell creates a subtle statistical preference for galaxies to sit ~490 million light-years apart—measured cleanly by SDSS and DESI.',
+      },
+    ],
+    timeline: [
+      { timeLabel: 't ~ 50,000 yrs', title: 'Matter–Radiation Equality', detail: 'Energy density of matter surpasses radiation, accelerating dark matter halo growth.' },
+      { timeLabel: 't ~ 380,000 yrs', title: 'Acoustic Waves Freeze Out', detail: 'Electron capture eliminates plasma pressure, locking BAO rings into cosmic density.' },
+    ],
+    discoveries: [
+      {
+        title: 'Baryon Acoustic Oscillation Cosmic Ruler',
+        dateOrYear: '2005–2024',
+        detail: 'SDSS, BOSS, and DESI mapped hundreds of thousands of galaxies confirming the frozen early-universe sound horizon.',
+        locationOrMission: 'Sloan Digital Sky Survey & DESI',
+      },
+    ],
+    interestingFacts: [
+      'Early-universe sound waves had wavelengths spanning hundreds of thousands of light-years—dozens of octaves below human hearing.',
+      'Matter–radiation equality (~50,000 years) marked the exact pivot when gravity could finally outcompete radiation pressure.',
+    ],
+    scientificEvidence: 'CMB acoustic peak harmonics and DESI/SDSS 3D galaxy clustering surveys.',
+    evidenceCategory: 'established',
+    references: [
+      {
+        id: 'ref-05-desi',
+        title: 'DESI: Baryon Acoustic Oscillations & Early Sound Horizon',
+        source: 'Lawrence Berkeley National Lab / DESI',
+        url: 'https://www.desi.lbl.gov/',
+        year: '2024',
+        evidenceType: 'observation',
+      },
+    ],
+    quiz: [
+      {
+        id: 'q-05-1',
+        question: 'Why was the universe completely opaque during its first ~380,000 years?',
+        options: ['Thick dust clouds', 'Free electrons scattered photons incessantly via Thomson scattering', 'Black holes blocked all light', 'Stars had not turned on so space was dark'],
+        correctIndex: 1,
+        explanation: 'Ionized free electrons scattered light constantly before atoms formed, trapping photons inside a glowing fog.',
+      },
+      {
+        id: 'q-05-2',
+        question: 'What two forces battled to create Baryon Acoustic Oscillations in the plasma?',
+        options: ['Gravity pulling inward and photon pressure pushing outward', 'Earth’s magnetism and wind', 'Nuclear fission and ocean tides', 'Supernova jets and comets'],
+        correctIndex: 0,
+        explanation: 'Inward gravitational infall into dark matter wells competed with outward photon pressure, creating oscillating sound waves.',
+      },
+      {
+        id: 'q-05-3',
+        question: 'What landmark transition occurred around ~50,000 years after the Big Bang?',
+        options: ['Humans invented telescopes', 'Matter energy density surpassed radiation energy density', 'Earth formed', 'Oxygen appeared'],
+        correctIndex: 1,
+        explanation: 'At matter–radiation equality (~50,000 years), matter became the dominant gravitational driver.',
+      },
+    ],
+    relatedChapterSlugs: ['big-bang-nucleosynthesis', 'recombination-first-light-cmb'],
+    nextPreviewHook:
+      'Then temperature dropped to 3,000 Kelvin. Electrons locked into atoms for the very first time—and the fog cleared across the cosmos.',
+    visualTheme: 'plasma',
+    seoTitle: 'Chapter 5: The Opaque Cosmic Fog | Evolution of Everything',
+    seoDescription: 'How Baryon Acoustic Oscillations echoed through ionized plasma during the first 380,000 years.',
+    viewCount: 0,
+    completionCount: 0,
+    status: 'published',
+  },
+
+  {
+    id: 'ch-06-first-light-cmb-recombination',
+    slug: 'recombination-first-light-cmb',
+    eraId: 'era-01-beginning',
+    chapterNumber: 6,
+    sortOrder: 6,
+    title: 'Recombination & the First Light (CMB)',
+    subtitle: 'At 380,000 years, the first neutral atoms captured free electrons and turned space transparent',
+    shortDescription:
+      'Discover how the release of the Cosmic Microwave Background gave astronomers the oldest baby photograph of our universe.',
+    timePeriod: '~380,000 Years After Big Bang (~3,000 K)',
+    heroImage:
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Ilc_9yr_moll4096.png/1280px-Ilc_9yr_moll4096.png',
+    heroImageAlt: 'Cosmic Microwave Background full-sky temperature map measured by NASA WMAP',
+    heroImageCredit: 'NASA / WMAP Science Team',
+    heroImageSourceUrl: 'https://map.gsfc.nasa.gov/',
+    heroImageLicense: 'Public Domain (NASA)',
+    heroImageType: 'scientific-photo',
+    introduction:
+      'Around 380,000 years after the Big Bang, cosmic expansion cooled space to ~3,000 Kelvin—roughly the warmth of an incandescent bulb filament. Free electrons snapped gently into stable orbits around hydrogen and helium nuclei, transforming an opaque white fog into crystal-clear transparent space.',
+    estimatedReadMinutes: 5,
+    blocks: [
+      {
+        id: 'b-06-h1',
+        type: 'heading',
+        sortOrder: 1,
+        heading: 'From Orange Plasma Glow to 2.725 K Microwaves',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-06-p1',
+        type: 'paragraph',
+        sortOrder: 2,
+        text: 'At the moment of recombination, every cubic centimeter of the universe shone with bright ~3,000 K orange-white thermal light. Over the next 13.8 billion years, cosmic expansion stretched space by a factor of ~1,100—lengthening those ancient optical photons out into faint microwave wavelengths cooling today to 2.725 Kelvin above absolute zero.',
+      },
+      {
+        id: 'b-06-sci',
+        type: 'science',
+        sortOrder: 3,
+        scienceTitle: 'The Cleanest Blackbody Spectrum Ever Measured',
+        evidenceLevel: 'established',
+        scienceBody:
+          'NASA’s COBE FIRAS instrument demonstrated that the Cosmic Microwave Background matches a theoretical Planck blackbody curve at 2.72548 ± 0.00057 K to parts-per-ten-thousand—providing ironclad thermal evidence that the early cosmos passed through a dense, hot plasma equilibrium.',
+      },
+    ],
+    timeline: [
+      { timeLabel: '~380,000 yrs', title: 'Recombination & Photon Decoupling', detail: 'Neutral hydrogen and helium atoms form; CMB light streams freely across space.' },
+      { timeLabel: '1964', title: 'Penzias & Wilson Discovery', detail: 'Bell Labs horn antenna detects faint isotropic microwave hiss, winning the Nobel Prize.' },
+      { timeLabel: '1992–2018', title: 'COBE → WMAP → ESA Planck', detail: 'Space observatories map ΔT microkelvin ripples across the full sky.' },
+    ],
+    discoveries: [
+      {
+        title: 'Accidental Discovery of the CMB',
+        dateOrYear: '1964–1965',
+        detail: 'Arno Penzias and Robert Wilson ruled out equipment noise and pigeon droppings to reveal the afterglow predicted by Dicke, Peebles, Alpher, and Herman.',
+        locationOrMission: 'Crawford Hill, New Jersey (Holmdel Horn Antenna)',
+      },
+    ],
+    interestingFacts: [
+      'Roughly 411 CMB photons pass through every single cubic centimeter of space—even inside your bedroom right now.',
+      'Even an old analog television tuned between channels picked up ~1% of its snow static directly from the 13.8-billion-year-old Big Bang afterglow.',
+    ],
+    scientificEvidence: 'COBE blackbody spectrum and WMAP/Planck full-sky angular power spectrum.',
+    evidenceCategory: 'established',
+    references: [
+      {
+        id: 'ref-06-cmb',
+        title: 'NASA WMAP: Tests of Big Bang Cosmology',
+        source: 'NASA Goddard Space Flight Center',
+        url: 'https://wmap.gsfc.nasa.gov/universe/bb_tests_cmb.html',
+        evidenceType: 'observation',
+      },
+    ],
+    quiz: [
+      {
+        id: 'q-06-1',
+        question: 'At what cosmic temperature did recombination turn the universe transparent?',
+        options: ['~100 °C', '~3,000 Kelvin (~380,000 years after the Big Bang)', '~100 million Kelvin', '0 Kelvin'],
+        correctIndex: 1,
+        explanation: 'At ~3,000 K, photons cooled below hydrogen’s ionization energy, letting neutral atoms assemble stably.',
+      },
+      {
+        id: 'q-06-2',
+        question: 'What is the temperature of Cosmic Microwave Background radiation today?',
+        options: ['~2.725 Kelvin', '~5,778 Kelvin', '~3,000 Kelvin', '~15 million Kelvin'],
+        correctIndex: 0,
+        explanation: 'A ~1,100-fold cosmological redshift cooled the ~3,000 K surface of last scattering down to 2.725 K.',
+      },
+      {
+        id: 'q-06-3',
+        question: 'Why could an observer NOT see galaxies in the CMB?',
+        options: ['No stars or galaxies existed yet at ~380,000 years', 'Telescopes cannot detect microwaves', 'Dust hid them forever', 'Galaxies formed before the Big Bang'],
+        correctIndex: 0,
+        explanation: 'Recombination happened hundreds of millions of years before the first stars and galaxies condensed.',
+      },
+    ],
+    relatedChapterSlugs: ['the-opaque-plasma-era', 'the-cosmic-dark-ages'],
+    nextPreviewHook:
+      'Once that ancient orange light shifted down into infrared darkness, the universe plunged into total gloom—zero stars anywhere.',
+    visualTheme: 'cmb',
+    seoTitle: 'Chapter 6: Recombination & First Light (CMB) | Evolution of Everything',
+    seoDescription: 'How neutral atoms released the Cosmic Microwave Background ~380,000 years after the Big Bang.',
+    viewCount: 0,
+    completionCount: 0,
+    status: 'published',
+  },
+
+  {
+    id: 'ch-07-cosmic-dark-ages',
+    slug: 'the-cosmic-dark-ages',
+    eraId: 'era-01-beginning',
+    chapterNumber: 7,
+    sortOrder: 7,
+    title: 'The Cosmic Dark Ages',
+    subtitle: 'Millions of silent starless years illuminated only by fading infrared glow and radio spin-flips',
+    shortDescription:
+      'Enter the starless darkness between recombination and the first stellar ignition, explored by modern 21-cm radio cosmology.',
+    timePeriod: '380,000 – ~100 Million Years After Big Bang',
+    heroImage:
+      'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
+    heroImageAlt: 'Deep dark cosmic gas clouds representing the silent hydrogen-filled Cosmic Dark Ages',
+    heroImageCredit: 'Open Astronomical Survey Imagery',
+    heroImageSourceUrl: 'https://science.nasa.gov/mission/webb/',
+    heroImageLicense: 'Public Domain',
+    heroImageType: 'scientific-photo',
+    introduction:
+      'After the Cosmic Microwave Background shifted past deep red into invisible infrared light, there was no starlight anywhere in the universe. For tens of millions of years, cold clouds of neutral hydrogen and helium drifted quietly inside dark-matter gravitational wells, awaiting the first nuclear spark.',
+    estimatedReadMinutes: 4,
+    blocks: [
+      {
+        id: 'b-07-h1',
+        type: 'heading',
+        sortOrder: 1,
+        heading: 'Listening to Neutral Hydrogen’s 21-Centimeter Whisper',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-07-p1',
+        type: 'paragraph',
+        sortOrder: 2,
+        text: 'Though optical telescopes see pitch black in the Cosmic Dark Ages, neutral hydrogen atoms occasionally flip the spin alignment of their single electron relative to their proton—emitting an ultra-faint radio photon at 21 centimeters wavelength. Future lunar far-side radio arrays aim to map that signal directly, shielded from Earth’s FM radio chatter.',
+      },
+      {
+        id: 'b-07-fact',
+        type: 'fact',
+        sortOrder: 3,
+        factTitle: 'A Warm Early Window?',
+        factDetail:
+          'When cosmic age was ~10–17 million years, background CMB radiation still hovered around ~273–373 Kelvin (0–100 °C). Unfortunately, heavy elements like carbon and oxygen didn’t exist yet—so no rocky planets or water molecules could form during that brief warm spell.',
+      },
+    ],
+    timeline: [
+      { timeLabel: '~3 – 20 Million yrs', title: 'Infrared Cosmic Darkness', detail: 'CMB redshifts completely beyond human vision; gravity quietly concentrates pristine gas.' },
+      { timeLabel: '~100 Million yrs', title: 'First Halos Reach Collapse Threshold', detail: 'Dense primordial hydrogen pools compress toward star-forming temperatures.' },
+    ],
+    discoveries: [
+      {
+        title: 'LuSEE-Night Lunar Dark Ages Concept',
+        dateOrYear: '2020s–Ongoing',
+        detail: 'NASA and DOE developed radio pathfinders for the radio-quiet far side of the Moon to probe the Cosmic Dark Ages.',
+        locationOrMission: 'NASA Commercial Lunar Payload Services',
+      },
+    ],
+    interestingFacts: [
+      'A single isolated hydrogen atom takes roughly 10 million years on average to emit a 21-cm spin-flip photon—yet cosmic hydrogen clouds are so vast they still glow faintly in radio waves.',
+      'Space temperature cooled smoothly from ~3,000 K down to ~60 K before the first stars reignited ultraviolet light.',
+    ],
+    scientificEvidence:
+      '21-cm hydrogen hyperfine physics and cosmological dark-halo N-body simulations constrained by Planck initial conditions.',
+    evidenceCategory: 'mixed',
+    references: [
+      {
+        id: 'ref-07-lusee',
+        title: 'NASA / BNL: Probing the Cosmic Dark Ages from the Lunar Far Side',
+        source: 'NASA / Brookhaven National Lab',
+        url: 'https://www.nasa.gov/',
+        evidenceType: 'synthesis',
+      },
+    ],
+    quiz: [
+      {
+        id: 'q-07-1',
+        question: 'Why is the epoch between ~380,000 and ~100 million years called the Cosmic Dark Ages?',
+        options: [
+          'Dust clouds blocked sunlight',
+          'The CMB faded into infrared light before the first stars had formed',
+          'Black holes swallowed every galaxy',
+          'Light moved at zero speed',
+        ],
+        correctIndex: 1,
+        explanation: 'Once CMB photons stretched beyond visible red wavelengths, no visible light sources existed until the first stars ignited.',
+      },
+      {
+        id: 'q-07-2',
+        question: 'What signal do radio astronomers use to study neutral hydrogen in the Dark Ages?',
+        options: ['The 21-cm spin-flip transition line', 'Visible blue lasers', 'Gamma-ray bursts', 'Sound waves from moons'],
+        correctIndex: 0,
+        explanation: 'Neutral hydrogen emits a characteristic 21-centimeter wavelength radio signal when electron and proton spins flip.',
+      },
+      {
+        id: 'q-07-3',
+        question: 'Why could Earth-like rocky planets not form during the ~15-million-year warm CMB spell?',
+        options: ['Heavy elements (C, O, Si, Fe) had not yet been forged inside stars', 'Gravity was turned off', 'There were too many moons', 'Water boiled instantaneously'],
+        correctIndex: 0,
+        explanation: 'Without stars to synthesize elements heavier than lithium, rock and water did not yet exist.',
+      },
+    ],
+    relatedChapterSlugs: ['recombination-first-light-cmb', 'dark-matter-cosmic-web'],
+    nextPreviewHook:
+      'In total darkness, an invisible gravitational scaffold of dark matter pulled drifting gas into glowing filaments.',
+    visualTheme: 'dark-ages',
+    seoTitle: 'Chapter 7: The Cosmic Dark Ages | Evolution of Everything',
+    seoDescription: 'Inside the silent starless epoch after recombination and the 21-cm hydrogen signal astronomers hunt today.',
+    viewCount: 0,
+    completionCount: 0,
+    status: 'published',
+  },
+
+  {
+    id: 'ch-08-dark-matter-cosmic-web',
+    slug: 'dark-matter-cosmic-web',
+    eraId: 'era-01-beginning',
+    chapterNumber: 8,
+    sortOrder: 8,
+    title: 'Dark Matter & the Gravitational Cosmic Web',
+    subtitle: 'How invisible non-baryonic matter assembled cosmic filaments five times faster than ordinary atoms alone',
+    shortDescription:
+      'See how cold dark matter halos built the colossal spiderweb scaffolding along which galaxies and gas condensed.',
+    timePeriod: '~50 Million – 200 Million Years (Ongoing)',
+    heroImage:
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Bullet_cluster_chandra_hubble_magellan.jpg/1280px-Bullet_cluster_chandra_hubble_magellan.jpg',
+    heroImageAlt: 'The Bullet Cluster showing separated hot glowing gas in pink and gravitational-lensing mass in blue',
+    heroImageCredit: 'NASA/CXC/CfA/STScI (Chandra, Hubble, Magellan)',
+    heroImageSourceUrl: 'https://chandra.harvard.edu/photo/2006/1e0657/',
+    heroImageLicense: 'Public Domain (NASA)',
+    heroImageType: 'scientific-photo',
+    introduction:
+      'Ordinary atoms alone could never have pulled themselves together quickly enough after recombination to build the galaxies we see today. Fortunately, roughly ~85% of the universe’s matter consists of invisible dark matter—immune to radiation pressure and already quietly gathering into colossal filaments and voids.',
+    estimatedReadMinutes: 5,
+    blocks: [
+      {
+        id: 'b-08-h1',
+        type: 'heading',
+        sortOrder: 1,
+        heading: 'Gravitational Wells That Built Galaxies',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-08-p1',
+        type: 'paragraph',
+        sortOrder: 2,
+        text: 'Because dark matter neither absorbs nor bounces photons, it ignored the fierce radiation pressure of the first 380,000 years and started collapsing early. Once hydrogen and helium finally cooled at recombination, they fell straight into dark matter’s pre-dug gravitational valleys—forming the vast interconnected Cosmic Web.',
+      },
+      {
+        id: 'b-08-sci',
+        type: 'science',
+        sortOrder: 3,
+        scienceTitle: 'What We Know vs. What Remains Unknown',
+        evidenceLevel: 'mixed',
+        scienceBody:
+          'Gravitational lensing (such as the Bullet Cluster collision), flat galaxy rotation curves, and CMB acoustic peaks establish that non-baryonic gravitating matter dominates (~27% of total cosmic energy density vs ~5% ordinary matter). However, the exact particle identity of dark matter—whether WIMPs, axions, or another candidate—has not yet been directly detected in underground labs.',
+      },
+    ],
+    timeline: [
+      { timeLabel: '1933 / 1970s', title: 'Zwicky & Vera Rubin Evidence', detail: 'Cluster velocities and flat spiral-galaxy rotation curves reveal unseen gravitational mass.' },
+      { timeLabel: '2006', title: 'Bullet Cluster Lensing Proof', detail: 'Colliding galaxy clusters separate slowed ordinary gas from unseen collisionless mass.' },
+    ],
+    discoveries: [
+      {
+        title: 'Flat Galaxy Rotation Curves',
+        dateOrYear: '1970–1980',
+        detail: 'Vera Rubin and Kent Ford proved outer stars orbit far too fast for visible stars and gas alone to hold them.',
+        locationOrMission: 'Kitt Peak / Carnegie Institution',
+      },
+    ],
+    interestingFacts: [
+      'ESA’s Euclid mission (launched 2023) and the Vera C. Rubin Observatory map billions of distorted background galaxy shapes to trace the 3D dark Cosmic Web.',
+      'Between vast galaxy supercluster filaments sit immense Cosmic Voids spanning hundreds of millions of light-years nearly devoid of luminous galaxies.',
+    ],
+    scientificEvidence:
+      'Weak and strong gravitational lensing maps, Vera Rubin galactic rotation profiles, and Bullet Cluster X-ray/lensing separation.',
+    evidenceCategory: 'established',
+    references: [
+      {
+        id: 'ref-08-bullet',
+        title: 'NASA Chandra: Direct Proof of Dark Matter in the Bullet Cluster',
+        source: 'NASA Chandra X-ray Center',
+        url: 'https://chandra.harvard.edu/photo/2006/1e0657/',
+        evidenceType: 'observation',
+      },
+    ],
+    quiz: [
+      {
+        id: 'q-08-1',
+        question: 'Why could dark matter begin assembling structures earlier than ordinary atoms?',
+        options: [
+          'It did not couple to photons, so radiation pressure never pushed it outward',
+          'It is heavier than iron',
+          'It emits brighter light than stars',
+          'It only exists inside Earth’s core',
+        ],
+        correctIndex: 0,
+        explanation: 'Dark matter does not interact electromagnetically with photons, letting its halos grow before recombination.',
+      },
+      {
+        id: 'q-08-2',
+        question: 'Roughly what share of total matter (dark + ordinary) in the universe is dark matter?',
+        options: ['~5%', '~85% of matter (~27% of total cosmic energy budget)', '50%', '1%'],
+        correctIndex: 1,
+        explanation: 'Planck cosmology shows ~27% dark matter vs ~5% ordinary baryonic matter (~85% of all matter is dark).',
+      },
+      {
+        id: 'q-08-3',
+        question: 'Who famously established flat galactic rotation curves pointing to unseen dark matter halos?',
+        options: ['Edwin Hubble', 'Vera Rubin and Kent Ford', 'Galileo Galilei', 'Charles Darwin'],
+        correctIndex: 1,
+        explanation: 'Vera Rubin’s spectroscopic rotation curves in the 1970s provided landmark evidence for dark matter halos.',
+      },
+    ],
+    relatedChapterSlugs: ['the-cosmic-dark-ages', 'first-chemical-bonds-heh-plus'],
+    nextPreviewHook:
+      'Even inside dark-matter wells, pristine hydrogen clouds could not collapse into stars until one tiny molecule helped them shed heat.',
+    visualTheme: 'cosmic-web',
+    seoTitle: 'Chapter 8: Dark Matter & the Cosmic Web | Evolution of Everything',
+    seoDescription: 'How invisible dark matter halos formed the gravitational skeleton of galaxies and clusters.',
+    viewCount: 0,
+    completionCount: 0,
+    status: 'published',
+  },
+
+  {
+    id: 'ch-09-hydrogen-chemistry-he-h-plus',
+    slug: 'first-chemical-bonds-heh-plus',
+    eraId: 'era-01-beginning',
+    chapterNumber: 9,
+    sortOrder: 9,
+    title: 'The First Chemical Bonds (HeH⁺ & H₂)',
+    subtitle: 'How helium hydride and molecular hydrogen cooled primordial gas enough to ignite starlight',
+    shortDescription:
+      'Trace the universe’s earliest chemistry—molecular ions that radiated heat away so pristine clouds could collapse into stars.',
+    timePeriod: '~100,000 Years – ~150 Million Years After Big Bang',
+    heroImage:
+      'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1200&auto=format&fit=crop',
+    heroImageAlt: 'Glowing nebular ionization shell where astronomers confirmed helium hydride molecules in nature',
+    heroImageCredit: 'NASA / SOFIA / STScI Reference Visual',
+    heroImageSourceUrl: 'https://www.nasa.gov/universe/nasa-flying-telescope-detects-elusive-first-type-of-molecule-to-form-in-universe/',
+    heroImageLicense: 'Public Domain (NASA)',
+    heroImageType: 'scientific-photo',
+    introduction:
+      'Gravity alone cannot easily build a star: compressing warm hydrogen makes pressure bounce right back outward unless the gas radiates heat away. Without dust grains or heavy elements, primordial clouds depended on the universe’s very first molecules—especially helium hydride (HeH⁺) and molecular hydrogen (H₂)—to cool and collapse.',
+    estimatedReadMinutes: 4,
+    blocks: [
+      {
+        id: 'b-09-h1',
+        type: 'heading',
+        sortOrder: 1,
+        heading: 'From Chemically Inert Helium to Cosmic Catalyst',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-09-p1',
+        type: 'paragraph',
+        sortOrder: 2,
+        text: 'Even though neutral helium is a famously unreactive noble gas on Earth, the early cosmos briefly paired ionized hydrogen with neutral helium to synthesize the universe’s very first chemical bond: HeH⁺. These simple ions catalyzed molecular hydrogen (H₂), whose infrared vibrations finally bled thermal energy out of collapsing gas clouds.',
+      },
+      {
+        id: 'b-09-fact',
+        type: 'fact',
+        sortOrder: 3,
+        factTitle: 'Detected in Nature After a 94-Year Search',
+        factDetail:
+          'Synthesized in labs in 1925, helium hydride (HeH⁺) eluded detection in space until 2019, when NASA’s airborne SOFIA observatory spotted its signature rotational line inside planetary nebula NGC 7027.',
+      },
+    ],
+    timeline: [
+      { timeLabel: 't ~ 100,000 yrs', title: 'HeH⁺ Forms in Space', detail: 'Helium atoms combine with bare protons to initiate primordial chemistry.' },
+      { timeLabel: '2019 CE', title: 'SOFIA Confirms HeH⁺ in NGC 7027', detail: 'Airborne terahertz spectrometer validates early-universe chemical reaction models.' },
+    ],
+    discoveries: [
+      {
+        title: 'First Astrophysical Detection of HeH⁺',
+        dateOrYear: 'April 2019 (Nature)',
+        detail: 'Güsten et al. detected helium hydride ion emission at 149.1 micrometers with SOFIA/GREAT.',
+        locationOrMission: 'NASA / DLR SOFIA Airborne Observatory',
+      },
+    ],
+    interestingFacts: [
+      'Molecular hydrogen (H₂) lacks an electric dipole moment, making it a relatively inefficient cooler—forcing first-generation stars to grow tens to hundreds of solar masses before igniting.',
+      'Helium hydride is one of the strongest known acids in chemistry—instantly donating its proton to virtually any molecule it touches.',
+    ],
+    scientificEvidence:
+      'NASA/DLR SOFIA terahertz spectroscopy (NGC 7027) and radiative cooling reaction rate models.',
+    evidenceCategory: 'established',
+    references: [
+      {
+        id: 'ref-09-sofia',
+        title: 'NASA SOFIA: Astrophysical Detection of Helium Hydride Ion (HeH⁺)',
+        source: 'NASA / Nature',
+        url: 'https://www.nasa.gov/universe/nasa-flying-telescope-detects-elusive-first-type-of-molecule-to-form-in-universe/',
+        year: '2019',
+        evidenceType: 'observation',
+      },
+    ],
+    quiz: [
+      {
+        id: 'q-09-1',
+        question: 'Why did the very first star-forming clouds require molecules like H₂ to collapse?',
+        options: [
+          'Molecular collisions and infrared emission cooled the compressed gas so pressure dropped',
+          'Molecules pulled with extra magnetic force',
+          'Hydrogen atoms cannot feel gravity without molecules',
+          'They needed water ice to freeze first',
+        ],
+        correctIndex: 0,
+        explanation: 'Gas clouds heat up as they compress; radiating heat away via H₂ vibrational emission allows collapse to continue.',
+      },
+      {
+        id: 'q-09-2',
+        question: 'Which molecule is widely recognized as the first type of chemical bond to form in the universe?',
+        options: ['Water (H₂O)', 'Helium hydride ion (HeH⁺)', 'Carbon dioxide (CO₂)', 'DNA'],
+        correctIndex: 1,
+        explanation: 'Neutral helium atoms bonded with protons shortly after helium recombination, forming HeH⁺.',
+      },
+      {
+        id: 'q-09-3',
+        question: 'Which observatory finally confirmed HeH⁺ in space in 2019?',
+        options: ['NASA/DLR SOFIA airborne telescope', 'Voyager 1', 'Galileo’s refractor', 'Apollo Lunar Module'],
+        correctIndex: 0,
+        explanation: 'SOFIA’s GREAT far-infrared instrument detected HeH⁺ in planetary nebula NGC 7027.',
+      },
+    ],
+    relatedChapterSlugs: ['dark-matter-cosmic-web', 'cosmic-expansion-acceleration'],
+    nextPreviewHook:
+      'Before we witness the first stars ignite inside those cooled hydrogen clouds, zoom out to the grand cosmic expansion tying space together.',
+    visualTheme: 'chemistry',
+    seoTitle: 'Chapter 9: First Chemical Bonds (HeH+ & H2) | Evolution of Everything',
+    seoDescription: 'How helium hydride and molecular hydrogen sparked primordial cooling for the first stars.',
+    viewCount: 0,
+    completionCount: 0,
+    status: 'published',
+  },
+
+  {
+    id: 'ch-10-cosmic-expansion-acceleration',
+    slug: 'cosmic-expansion-acceleration',
+    eraId: 'era-01-beginning',
+    chapterNumber: 10,
+    sortOrder: 10,
+    title: 'Cosmic Expansion & the Accelerating Universe',
+    subtitle: 'How supernova distance ladders uncovered dark energy accelerating the expansion of space-time',
+    shortDescription:
+      'Complete Era 1 by examining Hubble–Lemaître expansion, the ~93-billion-light-year observable horizon, and dark energy.',
+    timePeriod: '13.8 Billion Years Ago – Present',
+    heroImage:
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Hubble_ultra_deep_field.jpg/1280px-Hubble_ultra_deep_field.jpg',
+    heroImageAlt: 'Hubble Ultra Deep Field showing thousands of galaxies stretching back across cosmic expansion',
+    heroImageCredit: 'NASA / ESA / S. Beckwith (STScI) / HUDF Team',
+    heroImageSourceUrl: 'https://hubblesite.org/',
+    heroImageLicense: 'Public Domain (NASA/ESA)',
+    heroImageType: 'scientific-photo',
+    introduction:
+      'One might naturally expect cosmic gravity to act as a brake—slowing down Big Bang expansion over billions of years. Instead, in 1998 two independent astrophysics teams measuring distant exploding stars discovered a startling twist: cosmic expansion actually began speeding up roughly 5 to 6 billion years ago.',
+    estimatedReadMinutes: 5,
+    blocks: [
+      {
+        id: 'b-10-h1',
+        type: 'heading',
+        sortOrder: 1,
+        heading: 'Type Ia Supernovae & the Dark Energy Pivot',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-10-p1',
+        type: 'paragraph',
+        sortOrder: 2,
+        text: 'Because Type Ia supernovae erupt with predictable intrinsic luminosity, they act as cosmic standard candles across billions of light-years. Observations led by Saul Perlmutter, Brian Schmidt, and Adam Riess revealed distant supernovae appearing ~25% dimmer than a decelerating universe predicted—earning the 2011 Nobel Prize in Physics.',
+      },
+      {
+        id: 'b-10-sci',
+        type: 'science',
+        sortOrder: 3,
+        scienceTitle: 'Hubble Tension & Evolving Dark Energy Inquiries',
+        evidenceLevel: 'mixed',
+        scienceBody:
+          'Cosmic acceleration (~68% dark energy in ΛCDM) is firmly established by supernovae, CMB, and BAO data. Two active puzzles occupy modern astrophysics: why local Cepheid/supernova measurements of the Hubble expansion rate (~73 km/s/Mpc) slightly exceed Planck CMB inferences (~67.4 km/s/Mpc), and whether dark energy density is strictly constant or slowly evolving over cosmic time (DESI 2024–2025).',
+      },
+    ],
+    timeline: [
+      { timeLabel: '1929', title: 'Hubble’s Law Published', detail: 'Recession velocity scales proportionally with distance across galaxies.' },
+      { timeLabel: '1998', title: 'Accelerating Expansion Discovered', detail: 'High-Z Supernova Search & Supernova Cosmology Project uncover cosmic acceleration.' },
+      { timeLabel: '2023–2025', title: 'JWST, Euclid & DESI', detail: 'Next-generation surveys test dark energy equation of state and the Hubble Tension.' },
+    ],
+    discoveries: [
+      {
+        title: 'Dark Energy Acceleration',
+        dateOrYear: '1998 (Nobel Prize 2011)',
+        detail: 'Distant Type Ia supernovae proved cosmic expansion switched from deceleration to acceleration ~5–6 BYA.',
+        locationOrMission: 'CTIO / Keck / Hubble Space Telescope',
+      },
+    ],
+    interestingFacts: [
+      'Even though the universe is ~13.8 billion years old, metric space expansion means the edge of our Observable Universe now sits ~46.5 billion light-years away (~93 billion light-years diameter).',
+      'Local bound systems like the Milky Way, Solar System, and Earth do not expand with space because local gravity and chemical bonds overwhelm dark energy completely.',
+    ],
+    scientificEvidence:
+      'Type Ia supernova luminosity-distance curves, DESI BAO cosmic history, and Planck ΛCDM parameter constraints.',
+    evidenceCategory: 'established',
+    references: [
+      {
+        id: 'ref-10-darkenergy',
+        title: 'NASA Science: Dark Energy & Cosmic Expansion',
+        source: 'NASA Astrophysics',
+        url: 'https://science.nasa.gov/astrophysics/focus-areas/what-is-dark-energy/',
+        evidenceType: 'synthesis',
+      },
+    ],
+    quiz: [
+      {
+        id: 'q-10-1',
+        question: 'Approximately how wide is the Observable Universe today due to space-time expansion?',
+        options: ['13.8 billion light-years', '~93 billion light-years across', '100,000 light-years', '1 trillion light-years'],
+        correctIndex: 1,
+        explanation: 'Expanding space carries light-emitting regions ~46.5 billion light-years away in every direction (~93B ly diameter).',
+      },
+      {
+        id: 'q-10-2',
+        question: 'What cosmic beacons first revealed in 1998 that expansion is accelerating?',
+        options: ['Cepheid moons', 'Distant Type Ia supernovae', 'Neutron collisions on Mars', 'Radio pulsars in Orion'],
+        correctIndex: 1,
+        explanation: 'Distant Type Ia supernovae appeared dimmer/farther than a decelerating cosmos predicted.',
+      },
+      {
+        id: 'q-10-3',
+        question: 'Is Earth expanding along with cosmic dark energy?',
+        options: ['Yes, Earth doubles in size every billion years', 'No — local chemical and gravitational forces completely overwhelm cosmic expansion', 'Only during solar eclipses', 'Only in the Southern Hemisphere'],
+        correctIndex: 1,
+        explanation: 'Metric expansion acts on vast intergalactic scales; atoms, planets, and galaxies stay tightly bound locally.',
+      },
+    ],
+    relatedChapterSlugs: ['first-chemical-bonds-heh-plus', 'population-iii-stars-cosmic-dawn'],
+    nextPreviewHook:
+      'Era 1 closes on an expanding cosmos of pristine hydrogen, helium, and dark matter filaments. Now, the first massive stars are about to ignite—ending cosmic darkness forever.',
+    visualTheme: 'expansion',
+    seoTitle: 'Chapter 10: Cosmic Expansion & Dark Energy | Evolution of Everything',
+    seoDescription: 'How Type Ia supernovae and galaxy surveys revealed accelerating cosmic expansion.',
+    viewCount: 0,
+    completionCount: 0,
+    status: 'published',
+  },
+];

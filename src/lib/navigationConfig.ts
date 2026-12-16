@@ -59,6 +59,7 @@ export const HEADER_NAV_GROUPS: HeaderDropdownGroup[] = [
       { label: 'Home / Explore All', path: '/', description: 'Main Cosmic Atlas discovery hub and live feeds' },
       { label: 'Facts', path: '/facts', description: 'Browse peer-reviewed astronomy & space facts' },
       { label: 'Timeline', path: '/timeline', description: '13.8 billion years from Big Bang to the Space Age' },
+      { label: 'Evolution of Everything', path: '/evolution-of-everything', description: 'Chapter-by-chapter 13.8B year interactive science documentary', badge: 'Series' },
       { label: 'Compare', path: '/planet-compare', description: 'Side-by-side planetary size, mass, and gravity lab' },
       { label: 'Scientific Sources', path: '/sources', description: 'Agency citations and reference data provenance' },
     ],
@@ -94,11 +95,12 @@ export const HEADER_NAV_GROUPS: HeaderDropdownGroup[] = [
     id: 'species',
     label: 'Species',
     path: '/species',
-    matchPaths: ['/species', '/evolution'],
+    matchPaths: ['/species', '/evolution', '/evolution-of-everything'],
     icon: PawPrint,
     items: [
       { label: 'Species Explorer', path: '/species', description: 'Taxonomy, senses, adaptations, and IUCN status' },
       { label: 'Evolution and Biodiversity', path: '/evolution', description: 'Scale chart & deep-time evolutionary milestones' },
+      { label: 'Evolution of Everything', path: '/evolution-of-everything', description: '10 eras, interactive chapters, quizzes & timelines', badge: 'New' },
       { label: 'Planet Earth', path: '/earth', description: 'Planetary environment supporting terrestrial life' },
     ],
   },
@@ -275,6 +277,14 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: Clock,
   },
   {
+    title: 'Evolution of Everything (Documentary)',
+    path: '/evolution-of-everything',
+    category: 'Earth & Life',
+    description: 'Interactive 10-era chapter series from the Big Bang to life, Homo sapiens, and modern science.',
+    keywords: ['evolution of everything', 'chapters', 'big bang', 'homo sapiens', 'science history'],
+    icon: Dna,
+  },
+  {
     title: 'Scientific Data Sources',
     path: '/sources',
     category: 'Knowledge Base',
@@ -355,7 +365,12 @@ export const ROUTE_BREADCRUMB_MAP: Record<string, StaticRouteMeta> = {
   '/evolution': {
     section: { label: 'Species', path: '/species' },
     label: 'Evolution & Biodiversity',
-    relatedPaths: ['/species', '/timeline', '/earth'],
+    relatedPaths: ['/evolution-of-everything', '/species', '/timeline'],
+  },
+  '/evolution-of-everything': {
+    section: { label: 'Evolution & Biodiversity', path: '/evolution' },
+    label: 'Evolution of Everything',
+    relatedPaths: ['/evolution', '/species', '/universe'],
   },
   '/stars': {
     section: { label: 'Deep Space', path: '/universe' },

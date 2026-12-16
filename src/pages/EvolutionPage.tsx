@@ -275,12 +275,19 @@ export const EvolutionPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap gap-2.5 pt-1">
+            <Link
+              to="/evolution-of-everything"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-sky-600 hover:bg-sky-500 shadow-md transition-colors"
+            >
+              <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <span>Launch Evolution of Everything</span>
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+            </Link>
             <a
               href="#epochs"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-sky-600 hover:bg-sky-500 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-100 glass-button"
             >
               <span>Explore Timeline</span>
-              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
             </a>
             <button
               type="button"
@@ -336,6 +343,37 @@ export const EvolutionPage: React.FC = () => {
         </figure>
       </section>
 
+      {/* ── EVOLUTION OF EVERYTHING DOCUMENTARY GATEWAY ───────────────────── */}
+      <section className="rounded-2xl bg-slate-950 border border-sky-500/30 p-6 sm:p-7 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="space-y-2 max-w-3xl">
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider font-bold text-sky-400">
+            <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
+            <span>Interactive Chapter Series · 10 Eras</span>
+          </div>
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
+            Explore Evolution of Everything — Chapter by Chapter
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Ready to step inside an interactive science documentary spanning 13.8 billion years? Read from Cosmic Inflation and Big Bang Nucleosynthesis to <strong className="text-white">The Emergence of Homo sapiens (Ch. 67)</strong>, Civilizations, and Modern Science—complete with diagrams, quizzes, and swipe navigation.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <Link
+            to="/evolution-of-everything"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-md transition-colors"
+          >
+            <span>Open All Chapters</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+          <Link
+            to="/evolution-of-everything/emergence-of-homo-sapiens"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-sky-200 text-xs font-mono font-semibold transition-colors"
+          >
+            <span>Read Ch. 67: Homo sapiens</span>
+          </Link>
+        </div>
+      </section>
+
       <hr className="section-divider" />
 
       {/* ── SECTION 1: DEEP-TIME EVOLUTIONARY EPOCHS ─────────────────────── */}
@@ -368,11 +406,10 @@ export const EvolutionPage: React.FC = () => {
                   key={epoch.id}
                   type="button"
                   onClick={() => setSelectedEpochId(epoch.id)}
-                  className={`w-full text-left p-3.5 rounded-xl border transition-colors ${
-                    active
-                      ? 'bg-sky-500/10 border-sky-500/50 text-slate-900 dark:text-white'
-                      : 'bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-sky-500/35 text-slate-700 dark:text-slate-300'
-                  }`}
+                  className={`w-full text-left p-3.5 rounded-xl border transition-colors ${active
+                    ? 'bg-sky-500/10 border-sky-500/50 text-slate-900 dark:text-white'
+                    : 'bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-sky-500/35 text-slate-700 dark:text-slate-300'
+                    }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
                     <span className={active ? 'text-sky-700 dark:text-sky-300 font-semibold' : 'text-slate-500 dark:text-slate-400'}>
@@ -452,11 +489,10 @@ export const EvolutionPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setSelectedBandId('all')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
-                selectedBandId === 'all'
-                  ? 'bg-sky-600 text-white border-sky-600'
-                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-sky-500/40'
-              }`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${selectedBandId === 'all'
+                ? 'bg-sky-600 text-white border-sky-600'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-sky-500/40'
+                }`}
             >
               All 6 Scales
             </button>
@@ -465,11 +501,10 @@ export const EvolutionPage: React.FC = () => {
                 key={band.id}
                 type="button"
                 onClick={() => setSelectedBandId(band.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
-                  selectedBandId === band.id
-                    ? 'bg-sky-600 text-white border-sky-600'
-                    : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-sky-500/40'
-                }`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${selectedBandId === band.id
+                  ? 'bg-sky-600 text-white border-sky-600'
+                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-sky-500/40'
+                  }`}
               >
                 {band.label.split(' ')[0]}
               </button>

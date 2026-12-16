@@ -369,6 +369,86 @@ try {
   });
   assert.equal(delAt.status, 200);
 
+  // 8b. Evolution of Everything Admin CRUD, Draft Visibility Guard, Publish & Analytics
+  const unauthEvoCreate = await req('/api/admin/evolution/chapters', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title: 'Unauthorized Chapter' }),
+  });
+  assert.equal(unauthEvoCreate.status, 401);
+
+  const erasAdmin = await req('/api/admin/evolution/eras', {
+    headers: { Cookie: cookieHeader },
+  });
+  assert.equal(erasAdmin.status, 200);
+  assert.equal(erasAdmin.json.eras.length, 10, 'Expected 10 seeded major eras');
+
+  const createDraftChap = await req('/api/admin/evolution/chapters', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Cookie: cookieHeader,
+      'X-CSRF-Token': csrfToken,
+    },
+    body: JSON.stringify({
+      eraId: 'era-07-human-evolution',
+      chapterNumber: 68,
+      sortOrder: 99,
+      title: 'E2E Test Chapter 68 Draft',
+      subtitle: 'Testing draft isolation & publish transition',
+      shortDescription: 'Draft verification chapter',
+      timePeriod: '~60,000 Years Ago',
+      introduction: 'Scientific draft introduction for E2E verification.',
+      blocks: [
+        { type: 'paragraph', sortOrder: 1, text: 'Draft body paragraph verified cleanly.' },
+      ],
+      references: [
+        { title: 'Smithsonian Human Origins', source: 'Smithsonian', url: 'https://humanorigins.si.edu/', evidenceType: 'synthesis' },
+      ],
+      quiz: [
+        { question: 'Test question?', options: ['Yes', 'No'], correctIndex: 0, explanation: 'Correct.' },
+      ],
+      status: 'draft',
+    }),
+  });
+  assert.equal(createDraftChap.status, 201);
+  const draftSlug = createDraftChap.json.chapter.slug;
+
+  // Draft must NOT appear publicly
+  const publicDraftCheck = await req(`/api/public/evolution-of-everything/chapters/${draftSlug}`);
+  assert.equal(publicDraftCheck.status, 404, 'Draft chapter must not be publicly readable');
+
+  // Admin can still preview/fetch draft chapter
+  const adminDraftCheck = await req(`/api/admin/evolution/chapters/${createDraftChap.json.chapter.id}`, {
+    headers: { Cookie: cookieHeader },
+  });
+  assert.equal(adminDraftCheck.status, 200);
+  assert.equal(adminDraftCheck.json.chapter.blocks.length, 1);
+
+  // Publish chapter -> immediately visible on public API
+  const publishChap = await req(`/api/admin/evolution/chapters/${createDraftChap.json.chapter.id}/status`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', Cookie: cookieHeader, 'X-CSRF-Token': csrfToken },
+    body: JSON.stringify({ status: 'published' }),
+  });
+  assert.equal(publishChap.status, 200);
+
+  const publicPublishedCheck = await req(`/api/public/evolution-of-everything/chapters/${draftSlug}`);
+  assert.equal(publicPublishedCheck.status, 200);
+  assert.equal(publicPublishedCheck.json.chapter.title, 'E2E Test Chapter 68 Draft');
+
+  const delTestChap = await req(`/api/admin/evolution/chapters/${createDraftChap.json.chapter.id}`, {
+    method: 'DELETE',
+    headers: { Cookie: cookieHeader, 'X-CSRF-Token': csrfToken },
+  });
+  assert.equal(delTestChap.status, 200);
+
+  const evoAnalytics = await req('/api/admin/evolution/analytics', {
+    headers: { Cookie: cookieHeader },
+  });
+  assert.equal(evoAnalytics.status, 200);
+  assert.ok(evoAnalytics.json.summary.totalChapters >= 31);
+
   // 9. Logout invalidates session
   const logoutRes = await req('/api/admin/auth/logout', {
     method: 'POST',
@@ -439,6 +519,33 @@ try {
   assert.ok(
     searchSpecies.json.groups.some((g) => g.items.some((i) => i.path === '/species/tiger')),
     'Expected global search to match Tiger',
+  );
+
+  // 12. Evolution of Everything Public Experience (Overview, Ch. 67, Tracking, Bookmarks, Search)
+  const evoOverview = await req('/api/public/evolution-of-everything/overview');
+  assert.equal(evoOverview.status, 200);
+  assert.equal(evoOverview.json.eras.length, 10, 'Expected 10 published eras');
+  assert.ok(evoOverview.json.chapters.length >= 31, 'Expected 31+ seeded chapters');
+
+  const ch67 = await req('/api/public/evolution-of-everything/chapters/emergence-of-homo-sapiens');
+  assert.equal(ch67.status, 200);
+  assert.equal(ch67.json.chapter.chapterNumber, 67);
+  assert.ok(ch67.json.chapter.blocks.length >= 4);
+  assert.ok(ch67.json.chapter.quiz.length >= 3);
+  assert.ok(ch67.json.prevChapter && ch67.json.nextChapter);
+
+  const evoTrackRes = await req('/api/public/evolution-of-everything/chapters/emergence-of-homo-sapiens/track', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'view' }),
+  });
+  assert.equal(evoTrackRes.status, 200);
+
+  const searchCh67 = await req('/api/public/search?q=Homo%20sapiens');
+  assert.equal(searchCh67.status, 200);
+  assert.ok(
+    searchCh67.json.groups.some((g) => g.items.some((i) => i.path === '/evolution-of-everything/emergence-of-homo-sapiens')),
+    'Expected global search to index Ch. 67 Homo sapiens',
   );
 
   console.log('ALL_E2E_AND_SECURITY_TESTS_PASSED');

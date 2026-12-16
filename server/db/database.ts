@@ -420,6 +420,102 @@ function createSchema(database: Database): void {
       updated_at TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS evolution_eras (
+      id TEXT PRIMARY KEY,
+      slug TEXT NOT NULL UNIQUE,
+      era_number INTEGER NOT NULL DEFAULT 1,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      title TEXT NOT NULL,
+      subtitle TEXT NOT NULL DEFAULT '',
+      time_span TEXT NOT NULL DEFAULT '',
+      chapter_range TEXT NOT NULL DEFAULT '',
+      summary TEXT NOT NULL DEFAULT '',
+      hero_image TEXT NOT NULL DEFAULT '',
+      hero_image_credit TEXT NOT NULL DEFAULT '',
+      hero_image_type TEXT NOT NULL DEFAULT 'scientific-photo' CHECK (hero_image_type IN ('scientific-photo', 'educational-illustration')),
+      hero_image_license TEXT NOT NULL DEFAULT '',
+      hero_image_source_url TEXT NOT NULL DEFAULT '',
+      accent_color TEXT NOT NULL DEFAULT '#0ea5e9',
+      status TEXT NOT NULL DEFAULT 'published' CHECK (status IN ('draft', 'published', 'archived')),
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS evolution_chapters (
+      id TEXT PRIMARY KEY,
+      slug TEXT NOT NULL UNIQUE,
+      era_id TEXT NOT NULL REFERENCES evolution_eras(id) ON DELETE CASCADE,
+      chapter_number INTEGER NOT NULL DEFAULT 1,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      title TEXT NOT NULL,
+      subtitle TEXT NOT NULL DEFAULT '',
+      short_description TEXT NOT NULL DEFAULT '',
+      time_period TEXT NOT NULL DEFAULT '',
+      hero_image TEXT NOT NULL DEFAULT '',
+      hero_image_alt TEXT NOT NULL DEFAULT '',
+      hero_image_credit TEXT NOT NULL DEFAULT '',
+      hero_image_source_url TEXT NOT NULL DEFAULT '',
+      hero_image_license TEXT NOT NULL DEFAULT '',
+      hero_image_type TEXT NOT NULL DEFAULT 'scientific-photo' CHECK (hero_image_type IN ('scientific-photo', 'educational-illustration')),
+      introduction TEXT NOT NULL DEFAULT '',
+      estimated_read_minutes INTEGER NOT NULL DEFAULT 5,
+      timeline_json TEXT NOT NULL DEFAULT '[]',
+      discoveries_json TEXT NOT NULL DEFAULT '[]',
+      interesting_facts_json TEXT NOT NULL DEFAULT '[]',
+      scientific_evidence TEXT NOT NULL DEFAULT '',
+      evidence_category TEXT NOT NULL DEFAULT 'established' CHECK (evidence_category IN ('established', 'mixed', 'hypothesis')),
+      related_chapters_json TEXT NOT NULL DEFAULT '[]',
+      next_preview_hook TEXT NOT NULL DEFAULT '',
+      visual_theme TEXT NOT NULL DEFAULT 'cosmic',
+      seo_title TEXT NOT NULL DEFAULT '',
+      seo_description TEXT NOT NULL DEFAULT '',
+      view_count INTEGER NOT NULL DEFAULT 0,
+      completion_count INTEGER NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'published' CHECK (status IN ('draft', 'published', 'archived')),
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS chapter_content_blocks (
+      id TEXT PRIMARY KEY,
+      chapter_id TEXT NOT NULL REFERENCES evolution_chapters(id) ON DELETE CASCADE,
+      block_type TEXT NOT NULL,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      payload_json TEXT NOT NULL DEFAULT '{}'
+    );
+
+    CREATE TABLE IF NOT EXISTS chapter_references (
+      id TEXT PRIMARY KEY,
+      chapter_id TEXT NOT NULL REFERENCES evolution_chapters(id) ON DELETE CASCADE,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      title TEXT NOT NULL,
+      source TEXT NOT NULL,
+      url TEXT NOT NULL,
+      year TEXT NOT NULL DEFAULT '',
+      evidence_type TEXT NOT NULL DEFAULT 'peer-reviewed'
+    );
+
+    CREATE TABLE IF NOT EXISTS chapter_quizzes (
+      id TEXT PRIMARY KEY,
+      chapter_id TEXT NOT NULL REFERENCES evolution_chapters(id) ON DELETE CASCADE,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      question TEXT NOT NULL,
+      options_json TEXT NOT NULL DEFAULT '[]',
+      correct_index INTEGER NOT NULL DEFAULT 0,
+      explanation TEXT NOT NULL DEFAULT ''
+    );
+
+    CREATE TABLE IF NOT EXISTS chapter_bookmarks (
+      id TEXT PRIMARY KEY,
+      visitor_id TEXT NOT NULL,
+      chapter_id TEXT NOT NULL REFERENCES evolution_chapters(id) ON DELETE CASCADE,
+      progress_percent INTEGER NOT NULL DEFAULT 0,
+      bookmarked INTEGER NOT NULL DEFAULT 0,
+      completed INTEGER NOT NULL DEFAULT 0,
+      last_read_at TEXT NOT NULL,
+      UNIQUE(visitor_id, chapter_id)
+    );
+
     CREATE TABLE IF NOT EXISTS atlas_items (
       id TEXT PRIMARY KEY,
       slug TEXT NOT NULL UNIQUE,
@@ -449,6 +545,13 @@ function createSchema(database: Database): void {
     CREATE INDEX IF NOT EXISTS idx_missions_status_agency ON missions(status, agency);
     CREATE INDEX IF NOT EXISTS idx_species_status_cat ON species(status, category);
     CREATE INDEX IF NOT EXISTS idx_evolution_status_order ON evolution_epochs(status, sort_order);
+    CREATE INDEX IF NOT EXISTS idx_evolution_eras_status_order ON evolution_eras(status, sort_order);
+    CREATE INDEX IF NOT EXISTS idx_evolution_chapters_era_order ON evolution_chapters(era_id, status, sort_order);
+    CREATE INDEX IF NOT EXISTS idx_evolution_chapters_num ON evolution_chapters(status, chapter_number);
+    CREATE INDEX IF NOT EXISTS idx_chapter_blocks_chap_order ON chapter_content_blocks(chapter_id, sort_order);
+    CREATE INDEX IF NOT EXISTS idx_chapter_refs_chap_order ON chapter_references(chapter_id, sort_order);
+    CREATE INDEX IF NOT EXISTS idx_chapter_quiz_chap_order ON chapter_quizzes(chapter_id, sort_order);
+    CREATE INDEX IF NOT EXISTS idx_chapter_bookmarks_visitor ON chapter_bookmarks(visitor_id, bookmarked);
     CREATE INDEX IF NOT EXISTS idx_atlas_type_status ON atlas_items(item_type, status, sort_order);
     CREATE INDEX IF NOT EXISTS idx_analytics_created ON analytics_events(created_at);
     CREATE INDEX IF NOT EXISTS idx_analytics_event_type ON analytics_events(event_type, path);

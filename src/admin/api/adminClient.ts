@@ -176,11 +176,74 @@ export const adminApi = {
   updateSpecies: (id: string, payload: any) => request<{ species: any }>(`/api/admin/species/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
   deleteSpecies: (id: string) => request<{ ok: boolean }>(`/api/admin/species/${id}`, { method: 'DELETE' }),
 
-  // Evolution Epochs
+  // Evolution Epochs (/evolution overview)
   getEvolution: () => request<{ epochs: any[] }>('/api/admin/evolution'),
   createEvolution: (payload: any) => request<{ epoch: any }>('/api/admin/evolution', { method: 'POST', body: JSON.stringify(payload) }),
   updateEvolution: (id: string, payload: any) => request<{ epoch: any }>(`/api/admin/evolution/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
   deleteEvolution: (id: string) => request<{ ok: boolean }>(`/api/admin/evolution/${id}`, { method: 'DELETE' }),
+
+  // Evolution of Everything (Eras, Chapters, Blocks, Quizzes, Reading Analytics)
+  getEvolutionEras: () => request<{ eras: any[] }>('/api/admin/evolution/eras'),
+  createEvolutionEra: (payload: any) =>
+    request<{ era: any }>('/api/admin/evolution/eras', { method: 'POST', body: JSON.stringify(payload) }),
+  updateEvolutionEra: (id: string, payload: any) =>
+    request<{ era: any }>(`/api/admin/evolution/eras/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  reorderEvolutionEras: (orderedIds: string[]) =>
+    request<{ ok: boolean }>('/api/admin/evolution/eras-reorder', {
+      method: 'PUT',
+      body: JSON.stringify({ orderedIds }),
+    }),
+  deleteEvolutionEra: (id: string, force = false) =>
+    request<{ ok: boolean }>(`/api/admin/evolution/eras/${id}${force ? '?force=true' : ''}`, {
+      method: 'DELETE',
+    }),
+
+  getEvolutionChapters: (params?: { eraId?: string; status?: string; q?: string }) => {
+    const sp = new URLSearchParams();
+    if (params?.eraId) sp.set('eraId', params.eraId);
+    if (params?.status) sp.set('status', params.status);
+    if (params?.q) sp.set('q', params.q);
+    return request<{ chapters: any[] }>(`/api/admin/evolution/chapters?${sp.toString()}`);
+  },
+  getEvolutionChapter: (id: string) => request<{ chapter: any }>(`/api/admin/evolution/chapters/${id}`),
+  createEvolutionChapter: (payload: any) =>
+    request<{ chapter: any }>('/api/admin/evolution/chapters', { method: 'POST', body: JSON.stringify(payload) }),
+  updateEvolutionChapter: (id: string, payload: any) =>
+    request<{ chapter: any }>(`/api/admin/evolution/chapters/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  updateEvolutionChapterStatus: (id: string, status: 'draft' | 'published' | 'archived') =>
+    request<{ ok: boolean; status: string }>(`/api/admin/evolution/chapters/${id}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    }),
+  reorderEvolutionChapters: (orderedIds: string[]) =>
+    request<{ ok: boolean }>('/api/admin/evolution/chapters-reorder', {
+      method: 'PUT',
+      body: JSON.stringify({ orderedIds }),
+    }),
+  deleteEvolutionChapter: (id: string) =>
+    request<{ ok: boolean }>(`/api/admin/evolution/chapters/${id}`, { method: 'DELETE' }),
+  getEvolutionAnalytics: () =>
+    request<{
+      summary: {
+        totalEras: number;
+        totalChapters: number;
+        publishedCount: number;
+        draftCount: number;
+        totalViews: number;
+        totalCompletions: number;
+        totalBookmarks: number;
+      };
+      chapters: {
+        id: string;
+        slug: string;
+        chapterNumber: number;
+        title: string;
+        eraTitle: string;
+        status: string;
+        viewCount: number;
+        completionCount: number;
+      }[];
+    }>('/api/admin/evolution/analytics'),
 
   // Atlas Items (Moons, Nebulae, Black Holes, Cosmic Timeline)
   getAtlas: (type?: 'moon' | 'nebula' | 'black-hole' | 'timeline') =>

@@ -10,7 +10,9 @@ import { getClientIp, logAdminAudit, requireAdmin, requireCsrf } from '../middle
 import {
   safeJsonParse,
   serializeAtlasItem,
+  serializeEvolutionChapter,
   serializeEvolutionEpoch,
+  serializeEvolutionEra,
   serializeFact,
   serializeGalaxy,
   serializeMission,
@@ -19,7 +21,12 @@ import {
   serializeStar,
   slugify,
   type AtlasItemRow,
+  type ChapterContentBlockRow,
+  type ChapterQuizRow,
+  type ChapterReferenceRow,
+  type EvolutionChapterRow,
   type EvolutionEpochRow,
+  type EvolutionEraRow,
   type FactRow,
   type GalaxyRow,
   type MissionRow,
@@ -1815,4 +1822,651 @@ adminCmsRouter.delete('/atlas/:id', (req, res) => {
   execute('DELETE FROM atlas_items WHERE id = ?', [req.params.id]);
   logAdminAudit(req.admin!, 'DELETE_ATLAS_ITEM', 'atlas', req.params.id, `Deleted ${existing.item_type}: ${existing.title}`, getClientIp(req));
   res.json({ ok: true });
+});
+
+// ── EVOLUTION OF EVERYTHING (ERAS, CHAPTERS, BLOCKS, QUIZZES, ANALYTICS) ──────
+const evolutionMediaTypeEnum = z.enum(['scientific-photo', 'educational-illustration']);
+const optionalImageSchema = z
+  .string()
+  .trim()
+  .max(1000)
+  .default('')
+  .refine(
+    (val) =>
+      val === '' ||
+      val.startsWith('https://') ||
+      val.startsWith('http://') ||
+      val.startsWith('/uploads/') ||
+      val.startsWith('/images/'),
+    'Image URL must be https://, http://, /uploads/..., or /images/...',
+  );
+
+const evolutionEraSchema = z.object({
+  eraNumber: z.number().int().min(1).max(999).default(1),
+  sortOrder: z.number().int().min(0).max(999).default(1),
+  title: z.string().trim().min(2).max(160),
+  subtitle: z.string().trim().max(300).default(''),
+  timeSpan: z.string().trim().min(2).max(120),
+  chapterRange: z.string().trim().max(80).default(''),
+  summary: z.string().trim().max(2500).default(''),
+  heroImage: optionalImageSchema,
+  heroImageCredit: z.string().trim().max(240).default(''),
+  heroImageType: evolutionMediaTypeEnum.default('scientific-photo'),
+  heroImageLicense: z.string().trim().max(160).default(''),
+  heroImageSourceUrl: z.string().trim().max(500).default(''),
+  accentColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).default('#0ea5e9'),
+  status: statusEnum.default('published'),
+});
+
+const contentBlockSchema = z
+  .object({
+    id: z.string().trim().max(120).optional(),
+    type: z.enum([
+      'paragraph',
+      'heading',
+      'image',
+      'gallery',
+      'video',
+      'quote',
+      'timeline',
+      'fact',
+      'science',
+      'comparison',
+      'diagram',
+      'quiz',
+      'reference',
+    ]),
+    sortOrder: z.number().int().min(0).max(999).default(0),
+  })
+  .passthrough();
+
+const chapterReferenceSchema = z.object({
+  id: z.string().trim().max(120).optional(),
+  title: z.string().trim().min(2).max(260),
+  source: z.string().trim().min(1).max(180),
+  url: z.string().trim().min(1).max(600),
+  year: z.string().trim().max(40).optional().default(''),
+  evidenceType: z.enum(['observation', 'fossil-record', 'peer-reviewed', 'synthesis']).default('peer-reviewed'),
+});
+
+const chapterQuizSchema = z.object({
+  id: z.string().trim().max(120).optional(),
+  question: z.string().trim().min(5).max(500),
+  options: z.array(z.string().trim().min(1).max(280)).min(2).max(6),
+  correctIndex: z.number().int().min(0).max(5),
+  explanation: z.string().trim().max(600).default(''),
+});
+
+const evolutionChapterSchema = z.object({
+  eraId: z.string().trim().min(1).max(120),
+  chapterNumber: z.number().int().min(1).max(999),
+  sortOrder: z.number().int().min(0).max(999).default(1),
+  slug: z.string().trim().max(180).optional(),
+  title: z.string().trim().min(3).max(220),
+  subtitle: z.string().trim().max(320).default(''),
+  shortDescription: z.string().trim().max(600).default(''),
+  timePeriod: z.string().trim().max(140).default(''),
+  heroImage: optionalImageSchema,
+  heroImageAlt: z.string().trim().max(260).default(''),
+  heroImageCredit: z.string().trim().max(240).default(''),
+  heroImageSourceUrl: z.string().trim().max(600).default(''),
+  heroImageLicense: z.string().trim().max(180).default(''),
+  heroImageType: evolutionMediaTypeEnum.default('scientific-photo'),
+  introduction: z.string().trim().max(5000).default(''),
+  estimatedReadMinutes: z.number().int().min(1).max(60).default(5),
+  blocks: z.array(contentBlockSchema).max(120).default([]),
+  timeline: z
+    .array(
+      z.object({
+        timeLabel: z.string().trim().min(1).max(120),
+        title: z.string().trim().min(1).max(200),
+        detail: z.string().trim().min(1).max(1000),
+        evidenceNote: z.string().trim().max(400).optional(),
+      }),
+    )
+    .max(40)
+    .default([]),
+  discoveries: z
+    .array(
+      z.object({
+        title: z.string().trim().min(1).max(200),
+        dateOrYear: z.string().trim().min(1).max(100),
+        detail: z.string().trim().min(1).max(1000),
+        locationOrMission: z.string().trim().max(200).optional(),
+      }),
+    )
+    .max(40)
+    .default([]),
+  interestingFacts: z.array(z.string().trim().min(2).max(800)).max(30).default([]),
+  scientificEvidence: z.string().trim().max(3000).default(''),
+  evidenceCategory: z.enum(['established', 'mixed', 'hypothesis']).default('established'),
+  references: z.array(chapterReferenceSchema).max(40).default([]),
+  quiz: z.array(chapterQuizSchema).max(20).default([]),
+  relatedChapterSlugs: z.array(z.string().trim().max(180)).max(15).default([]),
+  nextPreviewHook: z.string().trim().max(600).default(''),
+  visualTheme: z.string().trim().max(60).default('cosmic'),
+  seoTitle: z.string().trim().max(200).default(''),
+  seoDescription: z.string().trim().max(360).default(''),
+  status: statusEnum.default('draft'),
+});
+
+function hydrateAdminChapter(row: EvolutionChapterRow) {
+  const blocks = queryAll<ChapterContentBlockRow>(
+    'SELECT * FROM chapter_content_blocks WHERE chapter_id = ? ORDER BY sort_order ASC',
+    [row.id],
+  );
+  const refs = queryAll<ChapterReferenceRow>(
+    'SELECT * FROM chapter_references WHERE chapter_id = ? ORDER BY sort_order ASC',
+    [row.id],
+  );
+  const quizzes = queryAll<ChapterQuizRow>(
+    'SELECT * FROM chapter_quizzes WHERE chapter_id = ? ORDER BY sort_order ASC',
+    [row.id],
+  );
+  return serializeEvolutionChapter(row, blocks, refs, quizzes);
+}
+
+function replaceChapterRelations(
+  chapterId: string,
+  blocks: z.infer<typeof contentBlockSchema>[],
+  references: z.infer<typeof chapterReferenceSchema>[],
+  quiz: z.infer<typeof chapterQuizSchema>[],
+) {
+  execute('DELETE FROM chapter_content_blocks WHERE chapter_id = ?', [chapterId]);
+  execute('DELETE FROM chapter_references WHERE chapter_id = ?', [chapterId]);
+  execute('DELETE FROM chapter_quizzes WHERE chapter_id = ?', [chapterId]);
+
+  blocks.forEach((blk, idx) => {
+    const { id: blkId, type: blkType, sortOrder: blkSort, ...rest } = blk;
+    execute(
+      `INSERT INTO chapter_content_blocks (id, chapter_id, block_type, sort_order, payload_json)
+       VALUES (?, ?, ?, ?, ?)`,
+      [blkId || crypto.randomUUID(), chapterId, blkType, blkSort ?? idx + 1, JSON.stringify(rest)],
+    );
+  });
+
+  references.forEach((ref, idx) => {
+    execute(
+      `INSERT INTO chapter_references (id, chapter_id, sort_order, title, source, url, year, evidence_type)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [ref.id || crypto.randomUUID(), chapterId, idx + 1, ref.title, ref.source, ref.url, ref.year || '', ref.evidenceType],
+    );
+  });
+
+  quiz.forEach((q, idx) => {
+    execute(
+      `INSERT INTO chapter_quizzes (id, chapter_id, sort_order, question, options_json, correct_index, explanation)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [
+        q.id || crypto.randomUUID(),
+        chapterId,
+        idx + 1,
+        q.question,
+        JSON.stringify(q.options),
+        Math.min(q.correctIndex, Math.max(0, q.options.length - 1)),
+        q.explanation,
+      ],
+    );
+  });
+}
+
+// Eras CRUD & Reorder
+adminCmsRouter.get('/evolution/eras', (_req, res) => {
+  const eras = queryAll<EvolutionEraRow>('SELECT * FROM evolution_eras ORDER BY sort_order ASC, era_number ASC');
+  const chaps = queryAll<{ era_id: string; status: string }>('SELECT era_id, status FROM evolution_chapters');
+  const totals = new Map<string, { total: number; published: number }>();
+  for (const c of chaps) {
+    const entry = totals.get(c.era_id) || { total: 0, published: 0 };
+    entry.total += 1;
+    if (c.status === 'published') entry.published += 1;
+    totals.set(c.era_id, entry);
+  }
+  res.json({
+    eras: eras.map((e) => ({
+      ...serializeEvolutionEra(e),
+      totalChapters: totals.get(e.id)?.total ?? 0,
+      publishedChapters: totals.get(e.id)?.published ?? 0,
+    })),
+  });
+});
+
+adminCmsRouter.post('/evolution/eras', (req, res, next) => {
+  try {
+    const body = evolutionEraSchema.parse(req.body);
+    let slug = slugify(body.title);
+    if (queryOne('SELECT id FROM evolution_eras WHERE id = ? OR slug = ?', [slug, slug])) {
+      slug = `${slug}-${crypto.randomUUID().slice(0, 5)}`;
+    }
+    const now = new Date().toISOString();
+    execute(
+      `INSERT INTO evolution_eras (
+        id, slug, era_number, sort_order, title, subtitle, time_span, chapter_range,
+        summary, hero_image, hero_image_credit, hero_image_type, hero_image_license,
+        hero_image_source_url, accent_color, status, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        slug,
+        slug,
+        body.eraNumber,
+        body.sortOrder,
+        body.title,
+        body.subtitle,
+        body.timeSpan,
+        body.chapterRange,
+        body.summary,
+        body.heroImage,
+        body.heroImageCredit,
+        body.heroImageType,
+        body.heroImageLicense,
+        body.heroImageSourceUrl,
+        body.accentColor,
+        body.status,
+        now,
+        now,
+      ],
+    );
+    logAdminAudit(req.admin!, 'CREATE_EVOLUTION_ERA', 'evolution_era', slug, `Created era ${body.title}`, getClientIp(req));
+    const created = queryOne<EvolutionEraRow>('SELECT * FROM evolution_eras WHERE id = ?', [slug])!;
+    res.status(201).json({ era: serializeEvolutionEra(created) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminCmsRouter.put('/evolution/eras/:id', (req, res, next) => {
+  try {
+    const existing = queryOne<EvolutionEraRow>('SELECT * FROM evolution_eras WHERE id = ?', [req.params.id]);
+    if (!existing) {
+      res.status(404).json({ error: 'Evolution era not found' });
+      return;
+    }
+    const body = evolutionEraSchema.parse(req.body);
+    const now = new Date().toISOString();
+    execute(
+      `UPDATE evolution_eras
+       SET era_number = ?, sort_order = ?, title = ?, subtitle = ?, time_span = ?,
+           chapter_range = ?, summary = ?, hero_image = ?, hero_image_credit = ?,
+           hero_image_type = ?, hero_image_license = ?, hero_image_source_url = ?,
+           accent_color = ?, status = ?, updated_at = ?
+       WHERE id = ?`,
+      [
+        body.eraNumber,
+        body.sortOrder,
+        body.title,
+        body.subtitle,
+        body.timeSpan,
+        body.chapterRange,
+        body.summary,
+        body.heroImage,
+        body.heroImageCredit,
+        body.heroImageType,
+        body.heroImageLicense,
+        body.heroImageSourceUrl,
+        body.accentColor,
+        body.status,
+        now,
+        req.params.id,
+      ],
+    );
+    logAdminAudit(req.admin!, 'UPDATE_EVOLUTION_ERA', 'evolution_era', req.params.id, `Updated era ${body.title}`, getClientIp(req));
+    const updated = queryOne<EvolutionEraRow>('SELECT * FROM evolution_eras WHERE id = ?', [req.params.id])!;
+    res.json({ era: serializeEvolutionEra(updated) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminCmsRouter.put('/evolution/eras-reorder', (req, res, next) => {
+  try {
+    const { orderedIds } = z.object({ orderedIds: z.array(z.string().trim().min(1)).min(1) }).parse(req.body);
+    const now = new Date().toISOString();
+    transaction(() => {
+      orderedIds.forEach((id, idx) => {
+        execute('UPDATE evolution_eras SET sort_order = ?, era_number = ?, updated_at = ? WHERE id = ?', [
+          idx + 1,
+          idx + 1,
+          now,
+          id,
+        ]);
+      });
+    });
+    logAdminAudit(req.admin!, 'REORDER_EVOLUTION_ERAS', 'evolution_era', 'bulk', `Reordered ${orderedIds.length} eras`, getClientIp(req));
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminCmsRouter.delete('/evolution/eras/:id', (req, res) => {
+  const existing = queryOne<EvolutionEraRow>('SELECT * FROM evolution_eras WHERE id = ?', [req.params.id]);
+  if (!existing) {
+    res.status(404).json({ error: 'Evolution era not found' });
+    return;
+  }
+  const force = req.query.force === 'true';
+  const childCount = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM evolution_chapters WHERE era_id = ?', [
+    req.params.id,
+  ])?.cnt ?? 0;
+  if (childCount > 0 && !force) {
+    res.status(409).json({
+      error: `This era currently contains ${childCount} chapter(s). Pass ?force=true to confirm deletion.`,
+    });
+    return;
+  }
+  execute('DELETE FROM evolution_eras WHERE id = ?', [req.params.id]);
+  logAdminAudit(req.admin!, 'DELETE_EVOLUTION_ERA', 'evolution_era', req.params.id, `Deleted era ${existing.title}`, getClientIp(req));
+  res.json({ ok: true });
+});
+
+// Chapters CRUD, Reorder, Publish Validation & Analytics
+adminCmsRouter.get('/evolution/chapters', (req, res) => {
+  const eraId = typeof req.query.eraId === 'string' ? req.query.eraId.trim() : '';
+  const status = typeof req.query.status === 'string' ? req.query.status.trim() : '';
+  const q = typeof req.query.q === 'string' ? req.query.q.trim().toLowerCase() : '';
+
+  const eras = queryAll<EvolutionEraRow>('SELECT id, title, era_number FROM evolution_eras');
+  const eraMap = new Map(eras.map((e) => [e.id, e]));
+
+  const rows = queryAll<EvolutionChapterRow>('SELECT * FROM evolution_chapters ORDER BY sort_order ASC, chapter_number ASC');
+  const filtered = rows.filter((r) => {
+    if (eraId && eraId !== 'all' && r.era_id !== eraId) return false;
+    if (status && status !== 'all' && r.status !== status) return false;
+    if (q) {
+      const hay = `${r.title} ${r.subtitle} ${r.short_description} ${r.chapter_number}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  res.json({
+    chapters: filtered.map((r) => ({
+      ...hydrateAdminChapter(r),
+      eraTitle: eraMap.get(r.era_id)?.title || '',
+      eraNumber: eraMap.get(r.era_id)?.era_number ?? 1,
+    })),
+  });
+});
+
+adminCmsRouter.get('/evolution/chapters/:id', (req, res) => {
+  const row = queryOne<EvolutionChapterRow>('SELECT * FROM evolution_chapters WHERE id = ? OR slug = ?', [
+    req.params.id,
+    req.params.id,
+  ]);
+  if (!row) {
+    res.status(404).json({ error: 'Evolution chapter not found' });
+    return;
+  }
+  const era = queryOne<EvolutionEraRow>('SELECT id, title, era_number FROM evolution_eras WHERE id = ?', [row.era_id]);
+  res.json({
+    chapter: {
+      ...hydrateAdminChapter(row),
+      eraTitle: era?.title || '',
+      eraNumber: era?.era_number ?? 1,
+    },
+  });
+});
+
+adminCmsRouter.post('/evolution/chapters', (req, res, next) => {
+  try {
+    const body = evolutionChapterSchema.parse(req.body);
+    const parentEra = queryOne<EvolutionEraRow>('SELECT id FROM evolution_eras WHERE id = ?', [body.eraId]);
+    if (!parentEra) {
+      res.status(400).json({ error: 'Selected Era does not exist.' });
+      return;
+    }
+    if (body.status === 'published' && (!body.introduction.trim() && body.blocks.length === 0)) {
+      res.status(400).json({ error: 'Publishing requires either an introduction or at least one content block.' });
+      return;
+    }
+
+    let slug = body.slug ? slugify(body.slug) : slugify(`ch-${body.chapterNumber}-${body.title}`);
+    if (queryOne('SELECT id FROM evolution_chapters WHERE id = ? OR slug = ?', [slug, slug])) {
+      slug = `${slug}-${crypto.randomUUID().slice(0, 5)}`;
+    }
+    const now = new Date().toISOString();
+
+    transaction(() => {
+      execute(
+        `INSERT INTO evolution_chapters (
+          id, slug, era_id, chapter_number, sort_order, title, subtitle, short_description,
+          time_period, hero_image, hero_image_alt, hero_image_credit, hero_image_source_url,
+          hero_image_license, hero_image_type, introduction, estimated_read_minutes,
+          timeline_json, discoveries_json, interesting_facts_json, scientific_evidence,
+          evidence_category, related_chapters_json, next_preview_hook, visual_theme,
+          seo_title, seo_description, view_count, completion_count, status, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?, ?)`,
+        [
+          slug,
+          slug,
+          body.eraId,
+          body.chapterNumber,
+          body.sortOrder,
+          body.title,
+          body.subtitle,
+          body.shortDescription,
+          body.timePeriod,
+          body.heroImage,
+          body.heroImageAlt,
+          body.heroImageCredit,
+          body.heroImageSourceUrl,
+          body.heroImageLicense,
+          body.heroImageType,
+          body.introduction,
+          body.estimatedReadMinutes,
+          JSON.stringify(body.timeline),
+          JSON.stringify(body.discoveries),
+          JSON.stringify(body.interestingFacts),
+          body.scientificEvidence,
+          body.evidenceCategory,
+          JSON.stringify(body.relatedChapterSlugs),
+          body.nextPreviewHook,
+          body.visualTheme,
+          body.seoTitle,
+          body.seoDescription,
+          body.status,
+          now,
+          now,
+        ],
+      );
+      replaceChapterRelations(slug, body.blocks, body.references, body.quiz);
+    });
+
+    logAdminAudit(req.admin!, 'CREATE_EVOLUTION_CHAPTER', 'evolution_chapter', slug, `Created Chapter ${body.chapterNumber}: ${body.title}`, getClientIp(req));
+    const created = queryOne<EvolutionChapterRow>('SELECT * FROM evolution_chapters WHERE id = ?', [slug])!;
+    res.status(201).json({ chapter: hydrateAdminChapter(created) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminCmsRouter.put('/evolution/chapters/:id', (req, res, next) => {
+  try {
+    const existing = queryOne<EvolutionChapterRow>('SELECT * FROM evolution_chapters WHERE id = ?', [req.params.id]);
+    if (!existing) {
+      res.status(404).json({ error: 'Evolution chapter not found' });
+      return;
+    }
+    const body = evolutionChapterSchema.parse(req.body);
+    if (body.status === 'published' && (!body.introduction.trim() && body.blocks.length === 0)) {
+      res.status(400).json({ error: 'Publishing requires either an introduction or at least one content block.' });
+      return;
+    }
+    const nextSlug = body.slug ? slugify(body.slug) : existing.slug;
+    const conflict = queryOne<{ id: string }>('SELECT id FROM evolution_chapters WHERE slug = ? AND id != ?', [
+      nextSlug,
+      req.params.id,
+    ]);
+    if (conflict) {
+      res.status(409).json({ error: `Another chapter already uses slug "${nextSlug}".` });
+      return;
+    }
+
+    const now = new Date().toISOString();
+    transaction(() => {
+      execute(
+        `UPDATE evolution_chapters
+         SET slug = ?, era_id = ?, chapter_number = ?, sort_order = ?, title = ?, subtitle = ?,
+             short_description = ?, time_period = ?, hero_image = ?, hero_image_alt = ?,
+             hero_image_credit = ?, hero_image_source_url = ?, hero_image_license = ?,
+             hero_image_type = ?, introduction = ?, estimated_read_minutes = ?,
+             timeline_json = ?, discoveries_json = ?, interesting_facts_json = ?,
+             scientific_evidence = ?, evidence_category = ?, related_chapters_json = ?,
+             next_preview_hook = ?, visual_theme = ?, seo_title = ?, seo_description = ?,
+             status = ?, updated_at = ?
+         WHERE id = ?`,
+        [
+          nextSlug,
+          body.eraId,
+          body.chapterNumber,
+          body.sortOrder,
+          body.title,
+          body.subtitle,
+          body.shortDescription,
+          body.timePeriod,
+          body.heroImage,
+          body.heroImageAlt,
+          body.heroImageCredit,
+          body.heroImageSourceUrl,
+          body.heroImageLicense,
+          body.heroImageType,
+          body.introduction,
+          body.estimatedReadMinutes,
+          JSON.stringify(body.timeline),
+          JSON.stringify(body.discoveries),
+          JSON.stringify(body.interestingFacts),
+          body.scientificEvidence,
+          body.evidenceCategory,
+          JSON.stringify(body.relatedChapterSlugs),
+          body.nextPreviewHook,
+          body.visualTheme,
+          body.seoTitle,
+          body.seoDescription,
+          body.status,
+          now,
+          req.params.id,
+        ],
+      );
+      replaceChapterRelations(req.params.id, body.blocks, body.references, body.quiz);
+    });
+
+    logAdminAudit(req.admin!, 'UPDATE_EVOLUTION_CHAPTER', 'evolution_chapter', req.params.id, `Updated Chapter ${body.chapterNumber}: ${body.title}`, getClientIp(req));
+    const updated = queryOne<EvolutionChapterRow>('SELECT * FROM evolution_chapters WHERE id = ?', [req.params.id])!;
+    res.json({ chapter: hydrateAdminChapter(updated) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminCmsRouter.patch('/evolution/chapters/:id/status', (req, res, next) => {
+  try {
+    const existing = queryOne<EvolutionChapterRow>('SELECT * FROM evolution_chapters WHERE id = ?', [req.params.id]);
+    if (!existing) {
+      res.status(404).json({ error: 'Evolution chapter not found' });
+      return;
+    }
+    const { status } = z.object({ status: statusEnum }).parse(req.body);
+    if (status === 'published') {
+      const blkCount =
+        queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM chapter_content_blocks WHERE chapter_id = ?', [req.params.id])
+          ?.cnt ?? 0;
+      if (!existing.introduction.trim() && blkCount === 0) {
+        res.status(400).json({ error: 'Add an introduction or content block before publishing.' });
+        return;
+      }
+    }
+    const now = new Date().toISOString();
+    execute('UPDATE evolution_chapters SET status = ?, updated_at = ? WHERE id = ?', [status, now, req.params.id]);
+    logAdminAudit(req.admin!, 'STATUS_EVOLUTION_CHAPTER', 'evolution_chapter', req.params.id, `Set chapter "${existing.title}" to ${status}`, getClientIp(req));
+    res.json({ ok: true, status });
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminCmsRouter.put('/evolution/chapters-reorder', (req, res, next) => {
+  try {
+    const { orderedIds } = z.object({ orderedIds: z.array(z.string().trim().min(1)).min(1) }).parse(req.body);
+    const now = new Date().toISOString();
+    transaction(() => {
+      orderedIds.forEach((id, idx) => {
+        execute('UPDATE evolution_chapters SET sort_order = ?, updated_at = ? WHERE id = ?', [idx + 1, now, id]);
+      });
+    });
+    logAdminAudit(req.admin!, 'REORDER_EVOLUTION_CHAPTERS', 'evolution_chapter', 'bulk', `Reordered ${orderedIds.length} chapters`, getClientIp(req));
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminCmsRouter.delete('/evolution/chapters/:id', (req, res) => {
+  const existing = queryOne<EvolutionChapterRow>('SELECT id, title FROM evolution_chapters WHERE id = ?', [req.params.id]);
+  if (!existing) {
+    res.status(404).json({ error: 'Evolution chapter not found' });
+    return;
+  }
+  transaction(() => {
+    execute('DELETE FROM chapter_content_blocks WHERE chapter_id = ?', [req.params.id]);
+    execute('DELETE FROM chapter_references WHERE chapter_id = ?', [req.params.id]);
+    execute('DELETE FROM chapter_quizzes WHERE chapter_id = ?', [req.params.id]);
+    execute('DELETE FROM chapter_bookmarks WHERE chapter_id = ?', [req.params.id]);
+    execute('DELETE FROM evolution_chapters WHERE id = ?', [req.params.id]);
+  });
+  logAdminAudit(req.admin!, 'DELETE_EVOLUTION_CHAPTER', 'evolution_chapter', req.params.id, `Deleted chapter ${existing.title}`, getClientIp(req));
+  res.json({ ok: true });
+});
+
+adminCmsRouter.get('/evolution/analytics', (_req, res) => {
+  const chapters = queryAll<{
+    id: string;
+    slug: string;
+    chapter_number: number;
+    title: string;
+    era_id: string;
+    status: string;
+    view_count: number;
+    completion_count: number;
+  }>('SELECT id, slug, chapter_number, title, era_id, status, view_count, completion_count FROM evolution_chapters ORDER BY sort_order ASC, chapter_number ASC');
+
+  const eras = queryAll<{ id: string; title: string }>('SELECT id, title FROM evolution_eras');
+  const eraTitleMap = new Map(eras.map((e) => [e.id, e.title]));
+
+  let totalViews = 0;
+  let totalCompletions = 0;
+  let publishedCount = 0;
+  let draftCount = 0;
+
+  const perChapter = chapters.map((c) => {
+    totalViews += Number(c.view_count || 0);
+    totalCompletions += Number(c.completion_count || 0);
+    if (c.status === 'published') publishedCount += 1;
+    else if (c.status === 'draft') draftCount += 1;
+    return {
+      id: c.id,
+      slug: c.slug,
+      chapterNumber: c.chapter_number,
+      title: c.title,
+      eraTitle: eraTitleMap.get(c.era_id) || '',
+      status: c.status,
+      viewCount: Number(c.view_count || 0),
+      completionCount: Number(c.completion_count || 0),
+    };
+  });
+
+  const bookmarkStats = queryOne<{ totalBookmarks: number }>(
+    'SELECT COUNT(*) as totalBookmarks FROM chapter_bookmarks WHERE bookmarked = 1',
+  );
+
+  res.json({
+    summary: {
+      totalEras: eras.length,
+      totalChapters: chapters.length,
+      publishedCount,
+      draftCount,
+      totalViews,
+      totalCompletions,
+      totalBookmarks: bookmarkStats?.totalBookmarks ?? 0,
+    },
+    chapters: perChapter,
+  });
 });

@@ -30,6 +30,12 @@ const MissionDetailPage = lazy(() => import('./pages/MissionDetailPage').then((m
 const UniversePage = lazy(() => import('./pages/UniversePage').then((m) => ({ default: m.UniversePage })));
 const TimelinePage = lazy(() => import('./pages/TimelinePage').then((m) => ({ default: m.TimelinePage })));
 const EvolutionPage = lazy(() => import('./pages/EvolutionPage').then((m) => ({ default: m.EvolutionPage })));
+const EvolutionOfEverythingPage = lazy(() =>
+  import('./pages/EvolutionOfEverythingPage').then((m) => ({ default: m.EvolutionOfEverythingPage })),
+);
+const EvolutionChapterPage = lazy(() =>
+  import('./pages/EvolutionChapterPage').then((m) => ({ default: m.EvolutionChapterPage })),
+);
 const SpeciesPage = lazy(() => import('./pages/SpeciesPage').then((m) => ({ default: m.SpeciesPage })));
 const SpeciesDetailPage = lazy(() => import('./pages/SpeciesDetailPage').then((m) => ({ default: m.SpeciesDetailPage })));
 const MultiversePage = lazy(() => import('./pages/MultiversePage').then((m) => ({ default: m.MultiversePage })));
@@ -60,6 +66,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/universe': 'Observable Universe & Cosmology | UniverseFacts',
   '/timeline': '13.8 Billion Year Cosmic Timeline | UniverseFacts',
   '/evolution': 'Cosmic & Biological Evolution on Earth | UniverseFacts',
+  '/evolution-of-everything': 'Evolution of Everything | 13.8B Year Documentary | UniverseFacts',
   '/species': 'Species Explorer — Discover Life on Earth | UniverseFacts',
   '/multiverse': 'Multiverse Hypotheses | UniverseFacts',
   '/about': 'About UniverseFacts | Interactive Cosmic Atlas',
@@ -180,6 +187,8 @@ function PublicAppShell() {
               <Route path="/universe" element={<UniversePage />} />
               <Route path="/timeline" element={<TimelinePage />} />
               <Route path="/evolution" element={<EvolutionPage />} />
+              <Route path="/evolution-of-everything" element={<EvolutionOfEverythingPage />} />
+              <Route path="/evolution-of-everything/:chapterSlug" element={<EvolutionChapterPage />} />
               <Route path="/species" element={<SpeciesPage />} />
               <Route path="/species/:slug" element={<SpeciesDetailPage />} />
               <Route path="/multiverse" element={<MultiversePage />} />
