@@ -1788,9 +1788,9 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     chapterNumber: 6,
     sortOrder: 6,
     title: 'Recombination & the First Light (CMB)',
-    subtitle: 'At 380,000 years, the first neutral atoms captured free electrons and turned space transparent',
+    subtitle: 'At ~380,000 years and ~3,000 K, the first neutral atoms cleared space and released the 2.7 K microwave sky',
     shortDescription:
-      'Discover how the release of the Cosmic Microwave Background gave astronomers the oldest baby photograph of our universe.',
+      'From the 3,000 K threshold below hydrogen’s 13.6 eV ionization to two-step recombination, last scattering (~z=1090), Planck anomalies, and CMB polarization.',
     timePeriod: '~380,000 Years After Big Bang (~3,000 K)',
     heroImage: '/images/evolution/ch06-wmap-cmb.png',
     heroImageAlt: 'Cosmic Microwave Background full-sky temperature map measured by NASA WMAP',
@@ -1799,36 +1799,254 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     heroImageLicense: 'Public Domain (NASA)',
     heroImageType: 'scientific-photo',
     introduction:
-      'Around 380,000 years after the Big Bang, cosmic expansion cooled space to ~3,000 Kelvin—roughly the warmth of an incandescent bulb filament. Free electrons snapped gently into stable orbits around hydrogen and helium nuclei, transforming an opaque white fog into crystal-clear transparent space.',
-    estimatedReadMinutes: 5,
+      'Core Conclusion: At approximately 380,000 years after the Big Bang, the universe cooled to about 3,000 K, and free electrons finally combined with protons to form neutral hydrogen atoms. This process—misleadingly called "recombination"—cleared the opaque plasma fog that had trapped light for nearly 400,000 years. Photons were set free for the first time to stream unimpeded across the cosmos. Today we detect that liberated light as the Cosmic Microwave Background (CMB): a nearly uniform 2.7 K glow whose one-part-in-100,000 temperature ripples seeded every galaxy, star, and planet.',
+    estimatedReadMinutes: 8,
     blocks: [
       {
         id: 'b-06-h1',
         type: 'heading',
         sortOrder: 1,
-        heading: 'From Orange Plasma Glow to 2.725 K Microwaves',
+        heading: '6.1 Why "Recombination" Is a Misnomer',
         headingLevel: 2,
       },
       {
         id: 'b-06-p1',
         type: 'paragraph',
         sortOrder: 2,
-        text: 'At the moment of recombination, every cubic centimeter of the universe shone with bright ~3,000 K orange-white thermal light. Over the next 13.8 billion years, cosmic expansion stretched space by a factor of ~1,100—lengthening those ancient optical photons out into faint microwave wavelengths cooling today to 2.725 Kelvin above absolute zero.',
+        text: 'The term "recombination" sounds as though protons and electrons were reuniting after a prior atomic existence. They were not: before ~380,000 years, the cosmos had never been cool enough for neutral atoms to hold together. Coined in laboratory plasma physics before the hot Big Bang model prevailed, the label stuck—even though the event was the universe’s transition from fully ionized plasma into its very first neutral atoms.',
+      },
+      {
+        id: 'b-06-f1',
+        type: 'fact',
+        sortOrder: 3,
+        factTitle: 'Combined for the First Time',
+        factDetail:
+          'The universe did not "recombine" at 380,000 years—electrons and nuclei combined into stable neutral atoms for the very first time in cosmic history.',
+      },
+      {
+        id: 'b-06-h2',
+        type: 'heading',
+        sortOrder: 4,
+        heading: '6.2 The Temperature Threshold: Why 3,000 K, Not 13.6 eV',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-06-p2',
+        type: 'paragraph',
+        sortOrder: 5,
+        text: 'Hydrogen’s ionization energy is 13.6 eV (~158,000 K), yet neutral hydrogen could not survive until cosmic temperature dropped all the way to ~3,000 K (~0.3 eV). Why the dramatic delay? Photons outnumbered baryons roughly one billion to one (~10⁹ : 1). Even after the average photon energy fell far below 13.6 eV, the high-energy exponential tail of blackbody photons still packed enough >13.6 eV light to strip any fledgling atom—until cooling dropped below ~1/50th of ionization energy.',
+      },
+      {
+        id: 'b-06-f2',
+        type: 'fact',
+        sortOrder: 6,
+        factTitle: 'Cooled to Less Than 1/50th of Ionization Energy',
+        factDetail:
+          'Because photons outnumbered protons by ~10⁹ to 1, the universe had to cool to less than 1/50th of hydrogen’s 13.6 eV ionization energy before neutral hydrogen could permanently survive.',
+      },
+      {
+        id: 'b-06-h3',
+        type: 'heading',
+        sortOrder: 7,
+        heading: '6.3 The Two-Step Recombination: Helium First, Hydrogen Second',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-06-p3',
+        type: 'paragraph',
+        sortOrder: 8,
+        text: 'Neutralization proceeded in two overlapping stages: helium (24.6 eV ionization energy) captured electrons earlier around redshift z ≈ 6000 (~100,000 years), while hydrogen neutralized around redshift z ≈ 1100 (~380,000 years). Nor was hydrogen capture instantaneous—spanning roughly Δz ≈ 200 across tens of thousands of years, so the "surface of last scattering" is a fuzzy cosmic shell of finite thickness rather than a razor-thin curtain.',
+      },
+      {
+        id: 'b-06-f3',
+        type: 'fact',
+        sortOrder: 9,
+        factTitle: 'A Fuzzy Last-Scattering Shell Across Tens of Thousands of Years',
+        factDetail:
+          'Recombination spanned tens of thousands of years (Δz ≈ 200), not a sudden flash. The Cosmic Microwave Background comes from a thick, "fuzzy" surface of last scattering rather than a razor-sharp boundary.',
+      },
+      {
+        id: 'b-06-h4',
+        type: 'heading',
+        sortOrder: 10,
+        heading: '6.4 The Decoupling: Light Escapes',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-06-p4',
+        type: 'paragraph',
+        sortOrder: 11,
+        text: 'As free electrons locked into neutral hydrogen, free-electron density plummeted, collapsing Thomson scattering. Once the photon-electron scattering rate fell below cosmic expansion (~z ≈ 1090, t ≈ 380,000 years), photons decoupled from matter and free-streamed across space—growing their mean free path from sub-cosmic plasma scales to the horizon itself, and stretching by ~1,100× from 3,000 K visible/infrared glow into microwaves today.',
+      },
+      {
+        id: 'b-06-f4',
+        type: 'fact',
+        sortOrder: 12,
+        factTitle: 'The Oldest Light We Can Directly Observe',
+        factDetail:
+          'The CMB is the oldest electromagnetic light we can observe. Anything earlier than photon decoupling (~380,000 years) is permanently veiled behind the ionized plasma fog.',
+      },
+      {
+        id: 'b-06-h5',
+        type: 'heading',
+        sortOrder: 13,
+        heading: '6.5 The CMB Today: A 2.7 K Baby Picture',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-06-img',
+        type: 'image',
+        sortOrder: 14,
+        imageUrl: '/images/evolution/ch06-wmap-cmb.png',
+        imageAlt: 'Cosmic Microwave Background full-sky temperature fluctuation map measured by NASA WMAP',
+        imageCaption:
+          'Full-sky temperature map of the Cosmic Microwave Background (~2.725 K average with ±200 microkelvin ripples—one part in 100,000) tracing the seeds of cosmic galaxies and voids.',
+        imageCredit: 'NASA / WMAP Science Team',
+        imageSourceUrl: 'https://map.gsfc.nasa.gov/',
+        imageLicense: 'Public Domain (NASA)',
+        mediaType: 'scientific-photo',
+      },
+      {
+        id: 'b-06-p5',
+        type: 'paragraph',
+        sortOrder: 15,
+        text: 'Measured across every direction in the sky, the CMB follows an almost exact 2.725 K blackbody curve (about −455°F or −270°C; COBE FIRAS measured 2.72548 ± 0.00057 K). Superimposed upon that uniform warmth are tiny hot and cold spots of roughly one part in 100,000: denser pockets possessed stronger gravity to pull in matter and build galaxies and clusters, while underdense pockets emptied into vast cosmic voids.',
+      },
+      {
+        id: 'b-06-f5',
+        type: 'fact',
+        sortOrder: 16,
+        factTitle: 'Both Ancient Relic & Structural Blueprint',
+        factDetail:
+          'The CMB is not merely a cooling thermal relic: it is a direct structural blueprint preserving the exact initial conditions of every galaxy cluster and cosmic void alive today.',
+      },
+      {
+        id: 'b-06-h6',
+        type: 'heading',
+        sortOrder: 17,
+        heading: '6.6 What the CMB Tells Us: Precision Cosmology',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-06-diag-obs',
+        type: 'diagram',
+        sortOrder: 18,
+        diagram: {
+          diagramKind: 'custom-nodes',
+          title: 'What the CMB Power Spectrum & Sky Map Reveal',
+          caption: 'Select each CMB observable to see how ESA Planck (2009–2013) pins down cosmic parameters and open anomalies.',
+          nodes: [
+            { label: 'Acoustic Peak Positions & Heights', metric: 'Flatness + Baryon/DM Density', note: 'Peak spacing measures spatial flatness (Ω ≈ 1); odd/even peak heights weigh normal baryons vs. dark matter.' },
+            { label: 'Damping Tail', metric: 'Silk Diffusion Scale', note: 'High-multipole drop-off directly measures finite photon diffusion thickness during decoupling.' },
+            { label: 'Polarization Patterns', metric: 'Reionization & Inflation Probes', note: 'E-mode polarization checks optical depth to reionization while B-modes search for inflationary gravity waves.' },
+            { label: 'Large-Scale Anomalies', metric: 'Hemispherical Tilt & Cold Spot', note: 'Planck revealed puzzling ~20°–60° anomalies—possible statistical flukes or hints beyond the simplest ΛCDM.' },
+          ],
+        },
+      },
+      {
+        id: 'b-06-p6',
+        type: 'paragraph',
+        sortOrder: 19,
+        text: 'The ESA Planck mission (2009–2013) produced humanity’s sharpest CMB temperature and polarization maps, confirming the six-parameter ΛCDM standard model with sub-percent precision—an "almost perfect Universe"—while highlighting intriguing large-scale anomalies, including a temperature asymmetry between opposite hemispheres and an unexpectedly huge Cold Spot.',
+      },
+      {
+        id: 'b-06-f6',
+        type: 'fact',
+        sortOrder: 20,
+        factTitle: 'Confirming Standard Cosmology While Hinting at New Physics',
+        factDetail:
+          'CMB harmonic peaks confirm inflation’s perturbations, dark matter, and dark energy cleanly—yet large-scale anomalies remind cosmologists that our model may still remain incomplete.',
+      },
+      {
+        id: 'b-06-h7',
+        type: 'heading',
+        sortOrder: 21,
+        heading: '6.7 The Polarization Signal: A Memory of Last Scattering',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-06-p7',
+        type: 'paragraph',
+        sortOrder: 22,
+        text: 'Beyond temperature alone, the CMB is partially linearly polarized. Polarization arose wherever free electrons scattered quadrupole radiation gradients right before decoupling (~z = 1090). Mapping full-sky E-mode polarization at high resolution for the first time, ESA Planck independently verified cosmic age (~13.787 billion years), expansion rate, and matter-energy composition.',
+      },
+      {
+        id: 'b-06-f7',
+        type: 'fact',
+        sortOrder: 23,
+        factTitle: 'A Fossil Memory Temperature Maps Cannot Supply',
+        factDetail:
+          'CMB polarization preserves a fossil record of the final quadrupole scattering encounter between light and electrons—providing an independent cosmological cross-check beyond temperature alone.',
+      },
+      {
+        id: 'b-06-cmp',
+        type: 'comparison',
+        sortOrder: 24,
+        comparisonTitle: 'Last Scattering (~380,000 yr) vs. Precision Microwave Sky Today',
+        comparisonLeft: {
+          label: 'At Last Scattering (z ≈ 1090)',
+          subtitle: '~380,000 Years After Big Bang',
+          metrics: [
+            { key: 'Ambient Temperature & State', value: '~3,000 K (~0.3 eV); fuzzy ~Δz ≈ 200 recombination shell' },
+            { key: 'Dominant Optical Process', value: 'Thomson scattering cuts off; photons begin cosmological free-streaming' },
+          ],
+        },
+        comparisonRight: {
+          label: 'Observed Today (13.8 BYA Snapshot)',
+          subtitle: 'COBE · WMAP · ESA Planck',
+          metrics: [
+            { key: 'Redshifted Spectrum & Fluctuations', value: '2.72548 ± 0.00057 K (~1,100× redshift); ΔT/T ~ 1 in 100,000' },
+            { key: 'Photon Count & Legacy Signal', value: '~411 CMB photons/cm³ everywhere + mapped full-sky E-mode polarization' },
+          ],
+        },
       },
       {
         id: 'b-06-sci',
         type: 'science',
-        sortOrder: 3,
-        scienceTitle: 'The Cleanest Blackbody Spectrum Ever Measured',
+        sortOrder: 25,
+        scienceTitle: 'The Cleanest Blackbody Spectrum & Precision CMB Verification',
         evidenceLevel: 'established',
         scienceBody:
-          'NASA’s COBE FIRAS instrument demonstrated that the Cosmic Microwave Background matches a theoretical Planck blackbody curve at 2.72548 ± 0.00057 K to parts-per-ten-thousand—providing ironclad thermal evidence that the early cosmos passed through a dense, hot plasma equilibrium.',
+          'NASA’s COBE FIRAS instrument demonstrated that the CMB matches a Planck blackbody curve at 2.72548 ± 0.00057 K, while WMAP and ESA Planck temperature and E-mode polarization spectra independently fix cosmic geometry, baryon/dark matter fractions, and age—with only large-scale sky anomalies and primordial B-mode polarization still open.',
+      },
+      {
+        id: 'b-06-summary',
+        type: 'fact',
+        sortOrder: 26,
+        factTitle: 'One-Sentence Summary',
+        factDetail:
+          'At 380,000 years, electrons finally bound to protons, clearing the cosmic fog and releasing the first light—a 2.7 K glow whose one-in-100,000 fluctuations encode the blueprint for every galaxy, star, and planet that followed.',
+      },
+      {
+        id: 'b-06-quote',
+        type: 'quote',
+        sortOrder: 27,
+        quoteText:
+          'Looking at the Cosmic Microwave Background is peering directly ~13.8 billion years backward to the fading orange wall where light itself broke free.',
+        quoteAttribution: 'COBE · WMAP · ESA Planck Cosmological Legacy',
       },
     ],
     timeline: [
-      { timeLabel: '~380,000 yrs', title: 'Recombination & Photon Decoupling', detail: 'Neutral hydrogen and helium atoms form; CMB light streams freely across space.' },
-      { timeLabel: '1964', title: 'Penzias & Wilson Discovery', detail: 'Bell Labs horn antenna detects faint isotropic microwave hiss, winning the Nobel Prize.' },
-      { timeLabel: '1992–2018', title: 'COBE → WMAP → ESA Planck', detail: 'Space observatories map ΔT microkelvin ripples across the full sky.' },
+      {
+        timeLabel: '~100,000 yr (z ≈ 6000)',
+        title: 'Helium Recombines',
+        detail: 'First neutral atoms form as helium captures electrons (24.6 eV ionization), though abundant free hydrogen electrons keep space opaque.',
+      },
+      {
+        timeLabel: '~380,000 yr (z ≈ 1100)',
+        title: 'Hydrogen Recombines (~3,000 K)',
+        detail: 'High-energy photons cool below ~1/50th of 13.6 eV over Δz ≈ 200; neutral hydrogen forms and cosmic space clears.',
+      },
+      {
+        timeLabel: '~380,000 yr (z ≈ 1090)',
+        title: 'Photon Decoupling',
+        detail: 'Thomson scattering drops below Hubble expansion; CMB photons free-stream with imprinted E-mode quadrupole polarization.',
+      },
+      {
+        timeLabel: 'Today (1964–2018 Probes)',
+        title: 'CMB Observed at 2.725 K',
+        detail: 'COBE, WMAP, and ESA Planck measure 2.7 K microwave light and ~10⁻⁵ fluctuations—plus large-scale asymmetry & Cold Spot.',
+      },
     ],
     discoveries: [
       {
@@ -1837,12 +2055,20 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
         detail: 'Arno Penzias and Robert Wilson ruled out equipment noise and pigeon droppings to reveal the afterglow predicted by Dicke, Peebles, Alpher, and Herman.',
         locationOrMission: 'Crawford Hill, New Jersey (Holmdel Horn Antenna)',
       },
+      {
+        title: 'COBE, WMAP & ESA Planck Precision Maps',
+        dateOrYear: '1992–2018',
+        detail: 'Confirmed the exact 2.725 K blackbody curve, measured microkelvin fluctuations, mapped full-sky E-mode polarization, and identified large-scale hemispherical anomalies.',
+        locationOrMission: 'NASA COBE / WMAP & ESA Planck',
+      },
     ],
     interestingFacts: [
       'Roughly 411 CMB photons pass through every single cubic centimeter of space—even inside your bedroom right now.',
       'Even an old analog television tuned between channels picked up ~1% of its snow static directly from the 13.8-billion-year-old Big Bang afterglow.',
+      'The ESA Planck mission’s Cold Spot anomaly and slight hemispherical asymmetry remain intriguing statistical puzzles in the precision CMB map.',
     ],
-    scientificEvidence: 'COBE blackbody spectrum and WMAP/Planck full-sky angular power spectrum.',
+    scientificEvidence:
+      'COBE FIRAS 2.72548 ± 0.00057 K blackbody spectrum, WMAP & ESA Planck full-sky temperature and E-mode polarization power spectra.',
     evidenceCategory: 'established',
     references: [
       {
@@ -1852,6 +2078,14 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
         url: 'https://wmap.gsfc.nasa.gov/universe/bb_tests_cmb.html',
         evidenceType: 'observation',
       },
+      {
+        id: 'ref-06-planck-cmb',
+        title: 'ESA Planck: The Most Detailed Map of the CMB & Polarization',
+        source: 'ESA / Planck Collaboration',
+        url: 'https://www.cosmos.esa.int/web/planck',
+        year: '2018',
+        evidenceType: 'observation',
+      },
     ],
     quiz: [
       {
@@ -1859,7 +2093,7 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
         question: 'At what cosmic temperature did recombination turn the universe transparent?',
         options: ['~100 °C', '~3,000 Kelvin (~380,000 years after the Big Bang)', '~100 million Kelvin', '0 Kelvin'],
         correctIndex: 1,
-        explanation: 'At ~3,000 K, photons cooled below hydrogen’s ionization energy, letting neutral atoms assemble stably.',
+        explanation: 'At ~3,000 K (~0.3 eV), the blackbody high-energy tail dropped low enough for neutral hydrogen to survive.',
       },
       {
         id: 'q-06-2',
@@ -1881,7 +2115,7 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
       'Once that ancient orange light shifted down into infrared darkness, the universe plunged into total gloom—zero stars anywhere.',
     visualTheme: 'cmb',
     seoTitle: 'Chapter 6: Recombination & First Light (CMB) | Evolution of Everything',
-    seoDescription: 'How neutral atoms released the Cosmic Microwave Background ~380,000 years after the Big Bang.',
+    seoDescription: 'How neutral hydrogen and helium cleared the cosmic fog at ~380,000 years and released the 2.7 K polarized Cosmic Microwave Background.',
     viewCount: 0,
     completionCount: 0,
     status: 'published',
