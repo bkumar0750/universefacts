@@ -277,11 +277,10 @@ export const SpeciesPage: React.FC = () => {
                     setPageSize(pill.limit);
                     setPage(1);
                   }}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors ${
-                    active
-                      ? 'bg-emerald-600 text-white border-emerald-600 font-semibold'
-                      : 'bg-slate-50 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-emerald-500/40'
-                  }`}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors ${active
+                    ? 'bg-emerald-600 text-white border-emerald-600 font-semibold'
+                    : 'bg-slate-50 dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-emerald-500/40'
+                    }`}
                 >
                   {pill.label}
                 </button>
@@ -291,11 +290,10 @@ export const SpeciesPage: React.FC = () => {
             <button
               type="button"
               onClick={handleShowAllSpecies}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold border transition-colors ${
-                collectionTag === 'All' && category === 'All' && pageSize >= 250
-                  ? 'bg-sky-600 text-white border-sky-600'
-                  : 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25 hover:bg-sky-500/15'
-              }`}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold border transition-colors ${collectionTag === 'All' && category === 'All' && pageSize >= 250
+                ? 'bg-sky-600 text-white border-sky-600'
+                : 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25 hover:bg-sky-500/15'
+                }`}
             >
               Show All ({totalCatalogCount || total})
             </button>
@@ -534,11 +532,10 @@ export const SpeciesPage: React.FC = () => {
                       key={n}
                       type="button"
                       onClick={() => setPage(n)}
-                      className={`w-7 h-7 rounded-lg text-xs font-mono font-semibold border transition-colors ${
-                        page === n
-                          ? 'bg-sky-600 text-white border-sky-600'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-500/40'
-                      }`}
+                      className={`w-7 h-7 rounded-lg text-xs font-mono font-semibold border transition-colors ${page === n
+                        ? 'bg-sky-600 text-white border-sky-600'
+                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-500/40'
+                        }`}
                     >
                       {n}
                     </button>

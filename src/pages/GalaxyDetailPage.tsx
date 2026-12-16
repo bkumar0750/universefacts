@@ -131,11 +131,10 @@ export const GalaxyDetailPage: React.FC = () => {
             <button
               key={idx}
               onClick={() => setZoomStep(idx)}
-              className={`p-3 rounded-xl text-left text-xs font-mono transition-all ${
-                zoomStep === idx
-                  ? 'bg-cyan-500/20 text-cyan-800 dark:text-cyan-300 border border-cyan-500/50 shadow-md font-bold'
-                  : 'glass-button text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-              }`}
+              className={`p-3 rounded-xl text-left text-xs font-mono transition-all ${zoomStep === idx
+                ? 'bg-cyan-500/20 text-cyan-800 dark:text-cyan-300 border border-cyan-500/50 shadow-md font-bold'
+                : 'glass-button text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
             >
               <div className="text-[10px] text-slate-500 dark:text-slate-400">{step.scale}</div>
               <div className="font-bold text-slate-900 dark:text-white text-xs mt-0.5">{step.title}</div>

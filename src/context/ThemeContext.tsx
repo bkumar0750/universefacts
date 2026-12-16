@@ -9,7 +9,7 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue>({
   theme: 'dark',
-  toggle: () => {},
+  toggle: () => { },
 });
 
 export const useTheme = () => useContext(ThemeContext);

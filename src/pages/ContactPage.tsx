@@ -88,7 +88,7 @@ export const ContactPage: React.FC = () => {
 
       {/* ── CONTACT GRID: DIRECT EMAIL CARD + FORM ───────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
+
         {/* LEFT: Direct Contact Info Box */}
         <div className="lg:col-span-5 space-y-6">
           <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-slate-900/80 space-y-6 shadow-xl text-slate-900 dark:text-white">
@@ -106,7 +106,7 @@ export const ContactPage: React.FC = () => {
               <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase font-semibold block">
                 Primary Contact Address
               </span>
-              
+
               <div className="flex items-center justify-between gap-2 font-mono text-sm sm:text-base font-bold text-cyan-600 dark:text-cyan-300 bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-cyan-500/30">
                 <span className="truncate">{contactEmail}</span>
                 <button

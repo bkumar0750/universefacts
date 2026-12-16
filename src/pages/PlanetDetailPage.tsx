@@ -58,7 +58,7 @@ export const PlanetDetailPage: React.FC = () => {
 
   return (
     <div className="space-y-10 pb-12">
-      
+
       {/* Back Button */}
       <button
         onClick={() => navigate(-1)}
@@ -123,7 +123,7 @@ export const PlanetDetailPage: React.FC = () => {
 
       {/* PHYSICAL & ORBITAL DYNAMICS WITH CONFIDENCE BADGES */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        
+
         {/* Physical Properties */}
         <div className="glass-panel p-6 rounded-2xl border border-white/10 space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
@@ -258,7 +258,7 @@ export const PlanetDetailPage: React.FC = () => {
 
                 <div className="p-3 space-y-2 flex-1 flex flex-col justify-between">
                   <h4 className="font-display font-semibold text-xs text-slate-900 dark:text-white line-clamp-1">{img.title}</h4>
-                  
+
                   <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-white/10">
                     <span>Credit: {img.sourceName}</span>
                     <a

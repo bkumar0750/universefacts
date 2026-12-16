@@ -63,11 +63,10 @@ export const SourcesPage: React.FC = () => {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold transition-colors ${
-                activeCategory === cat
-                  ? 'bg-sky-600 text-white'
-                  : 'bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-500/40'
-              }`}
+              className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold transition-colors ${activeCategory === cat
+                ? 'bg-sky-600 text-white'
+                : 'bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-500/40'
+                }`}
             >
               {cat}
             </button>

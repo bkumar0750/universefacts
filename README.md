@@ -59,3 +59,4 @@ npm run build
 2. Run `npm run build` to build both `dist/` (frontend) and `dist-server/index.mjs` (backend).
 3. Start the production server with `npm start` (serves both the `/api` & `/uploads` backend and the compiled `dist/` SPA from a single HTTPS origin).
 4. Persist `./data` and `./uploads` on a mounted volume so SQLite records and uploaded media survive container restarts.
+

@@ -17,7 +17,7 @@ export const StarsPage: React.FC = () => {
       .then((list) => {
         if (list.length > 0) setStars(list);
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const starTypes = ['All', 'Yellow Star', 'Red Dwarf', 'Supergiant', 'Blue Giant', 'White Dwarf', 'Neutron Star'];
@@ -65,11 +65,10 @@ export const StarsPage: React.FC = () => {
             <button
               key={idx}
               onClick={() => setActiveTimelineStep(idx)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-colors ${
-                activeTimelineStep === idx
-                  ? 'bg-amber-600 text-white font-bold'
-                  : 'glass-button text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-              }`}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-colors ${activeTimelineStep === idx
+                ? 'bg-amber-600 text-white font-bold'
+                : 'glass-button text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
             >
               {step.title}
             </button>
@@ -92,11 +91,10 @@ export const StarsPage: React.FC = () => {
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-colors ${
-              selectedCategory === cat
-                ? 'bg-sky-600 text-white font-bold'
-                : 'glass-button text-slate-700 dark:text-slate-300'
-            }`}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-colors ${selectedCategory === cat
+              ? 'bg-sky-600 text-white font-bold'
+              : 'glass-button text-slate-700 dark:text-slate-300'
+              }`}
           >
             {cat} {cat === 'All' ? `(${stars.length})` : ''}
           </button>

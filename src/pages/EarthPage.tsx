@@ -172,10 +172,10 @@ export const EarthPage: React.FC = () => {
 
   return (
     <div className="space-y-10 pb-8">
-      
+
       {/* 🚀 1. DIGITAL TWIN EARTH HERO */}
       <section className="glass-panel p-5 sm:p-7 rounded-2xl border border-slate-200 dark:border-cyan-500/20 bg-white/95 dark:bg-slate-950/90 text-slate-900 dark:text-white relative overflow-hidden space-y-6">
-        
+
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
           <div>
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-cyan-500/10 dark:bg-cyan-500/20 border border-cyan-500/30 text-cyan-800 dark:text-cyan-300">
@@ -256,7 +256,7 @@ export const EarthPage: React.FC = () => {
 
       {/* 🎬 3. FEATURED CINEMATIC SPOTLIGHT: "WAIT... EARTH DOES THAT?" */}
       <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-cyan-500/20 bg-white/90 dark:bg-gradient-to-br dark:from-slate-900/90 dark:via-slate-950 dark:to-cyan-950/40 text-slate-900 dark:text-white relative overflow-hidden shadow-2xl space-y-6">
-        
+
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-500/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex flex-wrap items-center justify-between gap-4 relative z-10">
@@ -293,7 +293,7 @@ export const EarthPage: React.FC = () => {
 
         {/* Spotlight Active Content */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10 py-2">
-          
+
           <div className="lg:col-span-7 space-y-4">
             <div className="text-xs font-mono text-sky-700 dark:text-sky-400 uppercase tracking-wider font-semibold">
               UniverseFacts Planetary Spotlight
@@ -347,9 +347,8 @@ export const EarthPage: React.FC = () => {
             <div
               key={idx}
               onClick={() => setSpotlightIndex(idx)}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                spotlightIndex === idx ? 'w-10 bg-cyan-400' : 'w-3 bg-white/20 hover:bg-white/40'
-              }`}
+              className={`h-1.5 rounded-full transition-all cursor-pointer ${spotlightIndex === idx ? 'w-10 bg-cyan-400' : 'w-3 bg-white/20 hover:bg-white/40'
+                }`}
             />
           ))}
         </div>
@@ -474,17 +473,16 @@ export const EarthPage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          
+
           <div className="lg:col-span-5 space-y-2">
             {interiorLayers.map((layer, idx) => (
               <button
                 key={layer.name}
                 onClick={() => setSelectedInteriorLayer(idx)}
-                className={`w-full p-4 rounded-xl text-left font-mono transition-all flex items-center justify-between border ${
-                  selectedInteriorLayer === idx
-                    ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300 border-amber-500/50 shadow-md font-bold'
-                    : 'bg-white dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-amber-500/40'
-                }`}
+                className={`w-full p-4 rounded-xl text-left font-mono transition-all flex items-center justify-between border ${selectedInteriorLayer === idx
+                  ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300 border-amber-500/50 shadow-md font-bold'
+                  : 'bg-white dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-amber-500/40'
+                  }`}
               >
                 <div>
                   <span className="block text-sm font-bold font-display">{layer.name}</span>
@@ -617,11 +615,10 @@ export const EarthPage: React.FC = () => {
             <button
               key={idx}
               onClick={() => setSelectedMotionIndex(idx)}
-              className={`p-4 rounded-xl text-left font-mono transition-all flex flex-col justify-between space-y-2 border ${
-                selectedMotionIndex === idx
-                  ? 'bg-cyan-600 dark:bg-cyan-500/20 text-white dark:text-cyan-300 border-cyan-600 dark:border-cyan-500/50 shadow-md font-bold'
-                  : 'bg-white dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-cyan-500/40'
-              }`}
+              className={`p-4 rounded-xl text-left font-mono transition-all flex flex-col justify-between space-y-2 border ${selectedMotionIndex === idx
+                ? 'bg-cyan-600 dark:bg-cyan-500/20 text-white dark:text-cyan-300 border-cyan-600 dark:border-cyan-500/50 shadow-md font-bold'
+                : 'bg-white dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-cyan-500/40'
+                }`}
             >
               <span className="text-[10px] uppercase opacity-75">{item.name}</span>
               <span className="text-base font-extrabold font-display">{item.speed}</span>
@@ -682,25 +679,22 @@ export const EarthPage: React.FC = () => {
           <div className="flex gap-1.5 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-mono">
             <button
               onClick={() => setSunSeasonMode('perihelion')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                sunSeasonMode === 'perihelion' ? 'bg-amber-500 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
-              }`}
+              className={`px-3 py-1.5 rounded-lg transition-all ${sunSeasonMode === 'perihelion' ? 'bg-amber-500 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
+                }`}
             >
               Perihelion (Jan)
             </button>
             <button
               onClick={() => setSunSeasonMode('average')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                sunSeasonMode === 'average' ? 'bg-amber-500 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
-              }`}
+              className={`px-3 py-1.5 rounded-lg transition-all ${sunSeasonMode === 'average' ? 'bg-amber-500 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
+                }`}
             >
               Average (1 AU)
             </button>
             <button
               onClick={() => setSunSeasonMode('aphelion')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                sunSeasonMode === 'aphelion' ? 'bg-amber-500 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
-              }`}
+              className={`px-3 py-1.5 rounded-lg transition-all ${sunSeasonMode === 'aphelion' ? 'bg-amber-500 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
+                }`}
             >
               Aphelion (July)
             </button>
@@ -758,11 +752,10 @@ export const EarthPage: React.FC = () => {
 
           <button
             onClick={() => setShowPlanetStacking(!showPlanetStacking)}
-            className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all border ${
-              showPlanetStacking
-                ? 'bg-purple-600 text-white border-purple-500 shadow-md'
-                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-purple-500'
-            }`}
+            className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all border ${showPlanetStacking
+              ? 'bg-purple-600 text-white border-purple-500 shadow-md'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-purple-500'
+              }`}
           >
             {showPlanetStacking ? 'Hide Planetary Stacking Model' : 'Compare: Can All 7 Other Planets Fit Between Earth & Moon?'}
           </button>
@@ -836,17 +829,15 @@ export const EarthPage: React.FC = () => {
           <div className="flex gap-1.5 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-mono">
             <button
               onClick={() => setScaleMode('visual')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                scaleMode === 'visual' ? 'bg-cyan-600 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
-              }`}
+              className={`px-3 py-1.5 rounded-lg transition-all ${scaleMode === 'visual' ? 'bg-cyan-600 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
+                }`}
             >
               Visual Scale Card
             </button>
             <button
               onClick={() => setScaleMode('trueRelative')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                scaleMode === 'trueRelative' ? 'bg-cyan-600 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
-              }`}
+              className={`px-3 py-1.5 rounded-lg transition-all ${scaleMode === 'trueRelative' ? 'bg-cyan-600 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
+                }`}
             >
               True Relative Scale
             </button>
@@ -854,7 +845,7 @@ export const EarthPage: React.FC = () => {
         </div>
 
         <div className="glass-panel p-6 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-950 text-white flex flex-col md:flex-row items-center justify-around gap-6 text-center font-mono">
-          
+
           <div className="space-y-2 flex flex-col items-center">
             <div
               className="rounded-full bg-slate-300 shadow-md transition-all duration-500"
@@ -902,7 +893,7 @@ export const EarthPage: React.FC = () => {
 
       {/* 📖 16. COMPLETE 51 UNIVERSEFACT EARTH CATALOG WITH IMAGES */}
       <section className="space-y-6 pt-4">
-        
+
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
@@ -920,7 +911,7 @@ export const EarthPage: React.FC = () => {
 
         {/* Search Bar & 16 Category Filters */}
         <div className="space-y-4">
-          
+
           <div className="relative max-w-md">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <input
@@ -937,11 +928,10 @@ export const EarthPage: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setActiveCategoryFilter(cat)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-mono transition-all ${
-                  activeCategoryFilter === cat
-                    ? 'bg-cyan-600 dark:bg-cyan-500/20 text-white dark:text-cyan-300 border border-cyan-600 dark:border-cyan-500/50 font-bold shadow-sm'
-                    : 'bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300'
-                }`}
+                className={`px-3 py-1.5 rounded-xl text-xs font-mono transition-all ${activeCategoryFilter === cat
+                  ? 'bg-cyan-600 dark:bg-cyan-500/20 text-white dark:text-cyan-300 border border-cyan-600 dark:border-cyan-500/50 font-bold shadow-sm'
+                  : 'bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300'
+                  }`}
               >
                 {cat} {cat === 'All' ? `(${EARTH_51_FACTS.length})` : ''}
               </button>
@@ -957,7 +947,7 @@ export const EarthPage: React.FC = () => {
               key={fact.id}
               className="glass-panel rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col justify-between bg-white/80 dark:bg-slate-900/60 hover:border-cyan-500/40 transition-all shadow-sm"
             >
-              
+
               {/* Card Image Banner */}
               <div className="relative h-44 overflow-hidden">
                 <img
@@ -980,7 +970,7 @@ export const EarthPage: React.FC = () => {
 
               {/* Content Body */}
               <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
-                
+
                 <div className="space-y-2">
                   <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white leading-snug">
                     {fact.title}
@@ -1000,15 +990,14 @@ export const EarthPage: React.FC = () => {
                 </div>
 
                 <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-                  
+
                   <div className="flex items-center gap-1">
                     <span className="text-[10px] text-slate-500 font-semibold uppercase mr-1">SURPRISE LEVEL:</span>
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
-                        className={`w-3.5 h-3.5 ${
-                          i < fact.wowLevel ? 'text-amber-400 fill-amber-400' : 'text-slate-300 dark:text-slate-700'
-                        }`}
+                        className={`w-3.5 h-3.5 ${i < fact.wowLevel ? 'text-amber-400 fill-amber-400' : 'text-slate-300 dark:text-slate-700'
+                          }`}
                       />
                     ))}
                   </div>

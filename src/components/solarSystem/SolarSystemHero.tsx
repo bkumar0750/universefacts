@@ -121,7 +121,7 @@ export const SolarSystemHero: React.FC<SolarSystemHeroProps> = ({
 
   return (
     <section className="glass-panel p-6 sm:p-12 rounded-3xl border border-slate-200 dark:border-cyan-500/20 bg-white/90 dark:bg-gradient-to-br dark:from-slate-950 dark:via-slate-900 dark:to-cyan-950/60 text-slate-900 dark:text-white relative overflow-hidden shadow-2xl space-y-8 animate-fade-in-up">
-      
+
       {/* Background Canvas */}
       <div className="absolute inset-0 opacity-40 dark:opacity-60 pointer-events-none">
         <canvas ref={canvasRef} className="w-full h-full" />

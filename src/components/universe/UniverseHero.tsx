@@ -81,11 +81,10 @@ export const UniverseHero: React.FC = () => {
               key={s.label}
               type="button"
               onClick={() => setZoomStep(idx)}
-              className={`px-2.5 py-1 rounded-md text-[11px] transition-colors ${
-                zoomStep === idx
-                  ? 'bg-sky-600 text-white font-semibold'
-                  : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
-              }`}
+              className={`px-2.5 py-1 rounded-md text-[11px] transition-colors ${zoomStep === idx
+                ? 'bg-sky-600 text-white font-semibold'
+                : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
+                }`}
             >
               {s.label}
             </button>

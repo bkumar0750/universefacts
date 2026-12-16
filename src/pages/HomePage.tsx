@@ -45,55 +45,55 @@ const PRIMARY_DISCOVERY_CARDS: {
   path: string;
   img: string;
 }[] = [
-  {
-    title: 'Earth',
-    eyebrow: 'Planetary Home',
-    mediaKind: 'Real Photograph',
-    sub: 'Interactive 3D Earth digital twin, oceans, atmosphere, satellites, and plate tectonics.',
-    path: '/earth',
-    img: 'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=700&auto=format&fit=crop',
-  },
-  {
-    title: 'Solar System',
-    eyebrow: 'Orbital Atlas',
-    mediaKind: 'Scientific Illustration',
-    sub: 'Eight major planets, dwarf worlds, moons Explorer, and real-time planetary comparisons.',
-    path: '/solar-system',
-    img: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?q=80&w=700&auto=format&fit=crop',
-  },
-  {
-    title: 'Species Explorer',
-    eyebrow: 'Life on Earth',
-    mediaKind: 'Real Photograph',
-    sub: 'Animals, plants, fungi, microorganisms, sensory biology, and live GBIF/iNaturalist taxa.',
-    path: '/species',
-    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Walking_tiger_female.jpg/800px-Walking_tiger_female.jpg',
-  },
-  {
-    title: 'Galaxies',
-    eyebrow: 'Extragalactic',
-    mediaKind: 'Scientific Observation',
-    sub: 'Milky Way 3D structure, Andromeda, dark matter rotation curves, and galaxy merger labs.',
-    path: '/galaxies',
-    img: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=700&auto=format&fit=crop',
-  },
-  {
-    title: 'Deep Space',
-    eyebrow: 'Cosmology',
-    mediaKind: "Artist's Concept",
-    sub: 'Observable 93B ly universe, stars, nebulae, black holes, and 5,600+ confirmed exoplanets.',
-    path: '/universe',
-    img: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=700&auto=format&fit=crop',
-  },
-  {
-    title: 'Space Missions',
-    eyebrow: 'Spaceflight',
-    mediaKind: 'Real Photograph',
-    sub: 'NASA, ESA, ISRO & JAXA active spacecraft, launch timelines, and primary science goals.',
-    path: '/missions',
-    img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=700&auto=format&fit=crop',
-  },
-];
+    {
+      title: 'Earth',
+      eyebrow: 'Planetary Home',
+      mediaKind: 'Real Photograph',
+      sub: 'Interactive 3D Earth digital twin, oceans, atmosphere, satellites, and plate tectonics.',
+      path: '/earth',
+      img: 'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=700&auto=format&fit=crop',
+    },
+    {
+      title: 'Solar System',
+      eyebrow: 'Orbital Atlas',
+      mediaKind: 'Scientific Illustration',
+      sub: 'Eight major planets, dwarf worlds, moons Explorer, and real-time planetary comparisons.',
+      path: '/solar-system',
+      img: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?q=80&w=700&auto=format&fit=crop',
+    },
+    {
+      title: 'Species Explorer',
+      eyebrow: 'Life on Earth',
+      mediaKind: 'Real Photograph',
+      sub: 'Animals, plants, fungi, microorganisms, sensory biology, and live GBIF/iNaturalist taxa.',
+      path: '/species',
+      img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Walking_tiger_female.jpg/800px-Walking_tiger_female.jpg',
+    },
+    {
+      title: 'Galaxies',
+      eyebrow: 'Extragalactic',
+      mediaKind: 'Scientific Observation',
+      sub: 'Milky Way 3D structure, Andromeda, dark matter rotation curves, and galaxy merger labs.',
+      path: '/galaxies',
+      img: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=700&auto=format&fit=crop',
+    },
+    {
+      title: 'Deep Space',
+      eyebrow: 'Cosmology',
+      mediaKind: "Artist's Concept",
+      sub: 'Observable 93B ly universe, stars, nebulae, black holes, and 5,600+ confirmed exoplanets.',
+      path: '/universe',
+      img: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=700&auto=format&fit=crop',
+    },
+    {
+      title: 'Space Missions',
+      eyebrow: 'Spaceflight',
+      mediaKind: 'Real Photograph',
+      sub: 'NASA, ESA, ISRO & JAXA active spacecraft, launch timelines, and primary science goals.',
+      path: '/missions',
+      img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=700&auto=format&fit=crop',
+    },
+  ];
 
 const COSMIC_SCALES = [
   {
@@ -172,7 +172,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSearch, onOpenRandomFa
         if (res.latestMissions.length > 0) setLatestMissions(res.latestMissions);
         if (res.settings) setHeroSettings(res.settings);
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const factPool = useMemo(() => {
@@ -665,11 +665,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSearch, onOpenRandomFa
                   <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
                     <span className="font-bold text-sky-700 dark:text-sky-300">{m.agency}</span>
                     <span
-                      className={`px-2 py-0.5 rounded-full border ${
-                        m.status === 'Active'
-                          ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
-                          : 'bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/30'
-                      }`}
+                      className={`px-2 py-0.5 rounded-full border ${m.status === 'Active'
+                        ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
+                        : 'bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/30'
+                        }`}
                     >
                       {m.status}
                     </span>
@@ -772,11 +771,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSearch, onOpenRandomFa
               key={cat}
               type="button"
               onClick={() => setDirectoryCategory(cat)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
-                directoryCategory === cat
-                  ? 'bg-sky-600 text-white font-semibold'
-                  : 'bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-sky-500/40'
-              }`}
+              className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${directoryCategory === cat
+                ? 'bg-sky-600 text-white font-semibold'
+                : 'bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-sky-500/40'
+                }`}
             >
               {cat}
             </button>

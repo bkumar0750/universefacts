@@ -16,7 +16,7 @@ export const PlanetsPage: React.FC = () => {
       .then((list) => {
         if (list.length > 0) setPlanets(list);
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const categories = ['All', 'Terrestrial', 'Gas Giant', 'Ice Giant', 'Dwarf Planet'];
@@ -57,11 +57,10 @@ export const PlanetsPage: React.FC = () => {
           <button
             key={cat}
             onClick={() => setFilterType(cat)}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-colors ${
-              filterType === cat
-                ? 'bg-sky-600 text-white font-bold'
-                : 'glass-button text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-            }`}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-colors ${filterType === cat
+              ? 'bg-sky-600 text-white font-bold'
+              : 'glass-button text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+              }`}
           >
             {cat} {cat === 'All' ? `(${planets.length})` : ''}
           </button>

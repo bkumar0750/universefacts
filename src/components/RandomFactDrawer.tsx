@@ -22,7 +22,7 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
       .then((list) => {
         if (list.length > 0) setFacts(list);
       })
-      .catch(() => {});
+      .catch(() => { });
   }, [isOpen]);
 
   useEffect(() => {
@@ -137,11 +137,10 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
             <button
               key={cat}
               onClick={() => handleCategoryChange(cat)}
-              className={`px-3 py-1.5 rounded-full whitespace-nowrap transition-all ${
-                selectedCategory === cat
-                  ? 'bg-amber-500 text-slate-950 font-bold shadow-sm'
-                  : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-white/10'
-              }`}
+              className={`px-3 py-1.5 rounded-full whitespace-nowrap transition-all ${selectedCategory === cat
+                ? 'bg-amber-500 text-slate-950 font-bold shadow-sm'
+                : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-white/10'
+                }`}
             >
               {cat}
             </button>

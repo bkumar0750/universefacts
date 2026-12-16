@@ -54,7 +54,7 @@ export const MissionDetailPage: React.FC = () => {
 
   return (
     <div className="space-y-10 pb-12">
-      
+
       <button
         onClick={() => navigate('/missions')}
         className="inline-flex items-center gap-2 text-xs font-mono font-bold text-cyan-700 dark:text-cyan-400 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors"

@@ -116,11 +116,10 @@ export const GalaxyHero: React.FC<GalaxyHeroProps> = ({
                 key={step.name}
                 type="button"
                 onClick={() => setActiveStep(index)}
-                className={`w-full px-3 py-2 rounded-lg text-left text-xs flex items-center justify-between border transition-colors ${
-                  activeStep === index
-                    ? 'bg-sky-600 text-white border-sky-600 font-semibold'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-sky-500/40'
-                }`}
+                className={`w-full px-3 py-2 rounded-lg text-left text-xs flex items-center justify-between border transition-colors ${activeStep === index
+                  ? 'bg-sky-600 text-white border-sky-600 font-semibold'
+                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-sky-500/40'
+                  }`}
               >
                 <span>{step.name}</span>
                 <span className={activeStep === index ? 'text-sky-100' : 'text-slate-500'}>{step.scale}</span>
