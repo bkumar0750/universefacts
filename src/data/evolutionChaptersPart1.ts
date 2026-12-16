@@ -2456,9 +2456,9 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     chapterNumber: 8,
     sortOrder: 8,
     title: 'Dark Matter & the Gravitational Cosmic Web',
-    subtitle: 'How invisible non-baryonic matter assembled cosmic filaments five times faster than ordinary atoms alone',
+    subtitle: 'How invisible, collisionless dark matter assembled cosmic filaments, nodes, and voids long before stars shone',
     shortDescription:
-      'See how cold dark matter halos built the colossal spiderweb scaffolding along which galaxies and gas condensed.',
+      'Making up ~85% of all matter, cold dark matter collapsed into minihalos and filaments ahead of atoms—from Vera Rubin and lensing probes to 4.2-trillion-particle simulations.',
     timePeriod: '~50 Million – 200 Million Years (Ongoing)',
     heroImage: '/images/evolution/ch08-bullet-cluster.jpg',
     heroImageAlt: 'Chandra and Hubble composite of dark matter gravitational lensing core in colliding cluster Abell 520',
@@ -2467,50 +2467,282 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     heroImageLicense: 'Public Domain (NASA)',
     heroImageType: 'scientific-photo',
     introduction:
-      'Ordinary atoms alone could never have pulled themselves together quickly enough after recombination to build the galaxies we see today. Fortunately, roughly ~85% of the universe’s matter consists of invisible dark matter—immune to radiation pressure and already quietly gathering into colossal filaments and voids.',
-    estimatedReadMinutes: 5,
+      'Core Conclusion: During the Dark Ages, the universe was not empty—it was being sculpted by something invisible. Dark matter, making up roughly 85% of all cosmic matter, had already begun collapsing under gravity long before recombination. It built a vast interconnected network of filaments, sheets, and dense knots—the cosmic web—pulling ordinary gas into gravitational wells. Without dark matter, the cosmos would have remained a near-uniform fog with no galaxies, stars, planets, or life.',
+    estimatedReadMinutes: 9,
     blocks: [
       {
         id: 'b-08-h1',
         type: 'heading',
         sortOrder: 1,
-        heading: 'Gravitational Wells That Built Galaxies',
+        heading: '8.1 What Dark Matter Is—and What It Is Not',
         headingLevel: 2,
       },
       {
         id: 'b-08-p1',
         type: 'paragraph',
         sortOrder: 2,
-        text: 'Because dark matter neither absorbs nor bounces photons, it ignored the fierce radiation pressure of the first 380,000 years and started collapsing early. Once hydrogen and helium finally cooled at recombination, they fell straight into dark matter’s pre-dug gravitational valleys—forming the vast interconnected Cosmic Web.',
+        text: 'What we know: dark matter does not emit, absorb, or reflect electromagnetic radiation; it interacts via gravity—revealed through visible stars, bent light, and cosmic expansion—and moves slowly ("cold" non-relativistic particles) so small halos can grow first. What remains unknown: its particle identity (WIMPs, axions, sterile neutrinos, primordial black holes, or something new), whether it comprises one species or many, whether it self-interacts slightly beyond gravity, and why its exact density exists.',
+      },
+      {
+        id: 'b-08-f1',
+        type: 'fact',
+        sortOrder: 3,
+        factTitle: 'Dark Because It Is Transparent, Not Black',
+        factDetail:
+          'Dark matter is not "dark" like charcoal absorbing light—it is dark because it is completely transparent, refusing to participate in the electromagnetic force at all.',
+      },
+      {
+        id: 'b-08-h2',
+        type: 'heading',
+        sortOrder: 4,
+        heading: '8.2 The Cosmic Web: Architecture of the Invisible',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-08-p2',
+        type: 'paragraph',
+        sortOrder: 5,
+        text: 'Dark matter arranges itself into three monumental features: Filaments (dense cosmic bridges funneling gas into galaxies), Nodes / Halos (dense cluster hubs housing up to quadrillions of solar masses), and Voids (vast near-empty expanses expanding slightly faster than average due to weaker self-gravity). Growing hierarchically over billions of years, small early halos merged into gigantic supercluster junctions.',
+      },
+      {
+        id: 'b-08-f2',
+        type: 'fact',
+        sortOrder: 6,
+        factTitle: 'The Largest Structure in the Universe',
+        factDetail:
+          'The cosmic web is the largest known structure in the universe: dark matter filaments stretch across hundreds of millions of light-years, separated by even wider cosmic voids.',
+      },
+      {
+        id: 'b-08-h3',
+        type: 'heading',
+        sortOrder: 7,
+        heading: '8.3 How the Web Grew: Hierarchical Collapse',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-08-p3',
+        type: 'paragraph',
+        sortOrder: 8,
+        text: 'Hierarchical structure unfolded in four steps: (1) Initial ~1-in-100,000 density seeds planted during cosmic inflation (Chapter 1); (2) Linear growth as dense regions pulled matter in while voids drained; (3) Non-linear collapse detaching from cosmic expansion into relaxed dark matter halos; and (4) Hierarchical merging into today’s web. Because dark matter ignored photon radiation pressure prior to recombination (Chapter 6), its skeleton stood ready before neutral atoms formed.',
+      },
+      {
+        id: 'b-08-f3',
+        type: 'fact',
+        sortOrder: 9,
+        factTitle: 'Older Than the First Stars',
+        factDetail:
+          'The gravitational cosmic web is older than starlight itself: dark matter halos had already assembled during the Dark Ages, waiting silently for ordinary gas to fall inward and cool.',
+      },
+      {
+        id: 'b-08-h4',
+        type: 'heading',
+        sortOrder: 10,
+        heading: '8.4 The Role of Gas: Waiting in the Wells',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-08-p4',
+        type: 'paragraph',
+        sortOrder: 11,
+        text: 'Visible galaxies are made of baryons—ordinary gas—not dark matter. After recombination, uniform gas fell into dark matter halos, accelerating until supersonic infall triggered shocks that heated gas to the halo’s virial temperature and left a hot, hydrostatic atmosphere. Before condensing into stars, that pristine metal-free gas had to radiate thermal energy away—a slow process waiting on density and molecular coolants.',
+      },
+      {
+        id: 'b-08-f4',
+        type: 'fact',
+        sortOrder: 12,
+        factTitle: 'Halos Are Containers; Gas Is the Contents',
+        factDetail:
+          'Dark matter halos act as cosmic containers while ordinary baryonic gas provides the contents—and stars form only when those contents cool enough to collapse.',
+      },
+      {
+        id: 'b-08-h5',
+        type: 'heading',
+        sortOrder: 13,
+        heading: '8.5 The First Halos: Where Structure Began',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-08-p5',
+        type: 'paragraph',
+        sortOrder: 14,
+        text: 'The earliest gravitationally bound objects were 10⁵–10⁶ solar-mass "minihalos." Inside them, gas shock-heated, forged trace molecular hydrogen (H₂, Chapter 7), cooled to ~200–300 K, and ignited metal-free Population III stars. Yet post-recombination baryon–dark-matter streaming velocities gave gas extra kinetic drift—preventing capture in the tiniest wells so only deeper, rarer halos birthed the first stars.',
+      },
+      {
+        id: 'b-08-f5',
+        type: 'fact',
+        sortOrder: 15,
+        factTitle: 'Smallest Minihalos Stayed Empty While Deep Halos Lit Up',
+        factDetail:
+          'Streaming velocities ensured that only the deepest, rarest minihalos trapped gas to spark the first Population III stars, leaving countless tiny halos dark.',
+      },
+      {
+        id: 'b-08-h6',
+        type: 'heading',
+        sortOrder: 16,
+        heading: '8.6 Observational Evidence: How We Know the Web Exists',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-08-diag-obs',
+        type: 'diagram',
+        sortOrder: 17,
+        diagram: {
+          diagramKind: 'custom-nodes',
+          title: 'Five Gravitational Probes Mapping the Invisible Cosmic Web',
+          caption: 'Select each probe to inspect how unseen mass reveals itself without emitting light.',
+          nodes: [
+            { label: 'Galaxy Rotation Curves', metric: 'Vera Rubin & Kent Ford', note: 'Outer stars orbit too rapidly for visible stars/gas alone, pointing to extended halos.' },
+            { label: 'Gravitational Lensing', metric: 'Euclid · Rubin · JWST', note: 'Distant galaxy shapes shear around unseen dark matter filaments and cluster cores.' },
+            { label: 'CMB Anisotropies & Clustering', metric: '~85% of Total Matter', note: 'CMB acoustic peak heights & 3D galaxy surveys quantify ~27% dark matter vs. ~5% baryons.' },
+            { label: 'Bullet Cluster Mergers', metric: 'X-Ray Gas vs. Lensing Peak', note: 'Colliding clusters separate slowed hot plasma from collisionless mass (while JWST tests alternatives).' },
+          ],
+        },
+      },
+      {
+        id: 'b-08-img',
+        type: 'image',
+        sortOrder: 18,
+        imageUrl: '/images/evolution/ch08-bullet-cluster.jpg',
+        imageAlt: 'Chandra and Hubble composite of dark matter gravitational lensing core in colliding cluster Abell 520',
+        imageCaption:
+          'Chandra X-ray hot gas combined with Hubble gravitational lensing mass reconstructions—spotlighted in ongoing Bullet Cluster & JWST tests of collisionless dark matter vs. modified gravity.',
+        imageCredit: 'NASA/CXC/STScI (Chandra & Hubble Survey)',
+        imageSourceUrl: 'https://chandra.harvard.edu/photo/2006/1e0657/',
+        imageLicense: 'Public Domain (NASA)',
+        mediaType: 'scientific-photo',
+      },
+      {
+        id: 'b-08-f6',
+        type: 'fact',
+        sortOrder: 19,
+        factTitle: 'Gravitational Consensus Meets Ongoing Cluster Debate',
+        factDetail:
+          'Rotation curves, lensing, CMB peaks, and galaxy clustering converge on unseen mass (~85% of matter), while recent JWST analyses of cluster mergers like the Bullet Cluster continue testing whether modified gravity could mimic parts of the signal.',
+      },
+      {
+        id: 'b-08-h7',
+        type: 'heading',
+        sortOrder: 20,
+        heading: '8.7 Simulations: Recreating the Web',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-08-p7',
+        type: 'paragraph',
+        sortOrder: 21,
+        text: 'Because no telescope sees the entire web at once, cosmologists run trillion-particle N-body simulations: the classic Millennium Simulation visualized filaments and knots; Uchuu tracked 2.1 trillion particles over 13.8 billion years; and HyperMillennium (千衍) evolved 4.2 trillion dark matter particles across ~12 billion light-years with 100 snapshots—showing standard ΛCDM matches JWST observations even in extreme merging clusters like Abell 2744.',
+      },
+      {
+        id: 'b-08-f7',
+        type: 'fact',
+        sortOrder: 22,
+        factTitle: 'Simulations Are Quantitative Predictions, Not Just Pictures',
+        factDetail:
+          'Trillion-particle projects like Uchuu (2.1 trillion) and HyperMillennium (4.2 trillion particles) turn cold dark matter plus gravity into testable statistical predictions compared against JWST, Euclid, and Rubin surveys.',
+      },
+      {
+        id: 'b-08-h8',
+        type: 'heading',
+        sortOrder: 23,
+        heading: '8.8 The Unresolved Questions',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-08-cmp',
+        type: 'comparison',
+        sortOrder: 24,
+        comparisonTitle: 'What We Know vs. Four Open Dark Matter Mysteries',
+        comparisonLeft: {
+          label: 'Firm Cosmological Framework',
+          subtitle: 'Cold, Collisionless Scaffolding (~85% Matter)',
+          metrics: [
+            { key: 'Dominant Gravitational Driver', value: '~27% of total cosmic energy density (~85% of matter) vs. ~5% ordinary baryons' },
+            { key: 'Hierarchical Morphology', value: 'Natural emergence of filaments, nodes (clusters), and giant cosmic voids' },
+          ],
+        },
+        comparisonRight: {
+          label: 'Four Unresolved Frontiers',
+          subtitle: 'Particle Physics & Small-Scale Tests',
+          metrics: [
+            { key: 'Particle Identity & Small Scales', value: 'WIMPs, axions, sterile neutrinos, or PBHs? Dwarf galaxies & Lyman-α test warm DM' },
+            { key: 'Core vs. Cusp & Cluster Debate', value: 'Flatter observed dwarf galaxy cores vs. steep simulated cusps; Bullet Cluster JWST tests' },
+          ],
+        },
       },
       {
         id: 'b-08-sci',
         type: 'science',
-        sortOrder: 3,
+        sortOrder: 25,
         scienceTitle: 'What We Know vs. What Remains Unknown',
         evidenceLevel: 'mixed',
         scienceBody:
-          'Gravitational lensing (such as the Bullet Cluster collision), flat galaxy rotation curves, and CMB acoustic peaks establish that non-baryonic gravitating matter dominates (~27% of total cosmic energy density vs ~5% ordinary matter). However, the exact particle identity of dark matter—whether WIMPs, axions, or another candidate—has not yet been directly detected in underground labs.',
+          'Gravitational lensing, flat spiral rotation curves, CMB acoustic peaks, and N-body simulations confirm non-baryonic gravitating matter shapes cosmic structure (~27% dark matter vs. ~5% baryons). Yet no dark matter particle has been detected directly in underground detectors, and core-cusp profiles plus Bullet Cluster alternative gravity debates remain open.',
+      },
+      {
+        id: 'b-08-summary',
+        type: 'fact',
+        sortOrder: 26,
+        factTitle: 'One-Sentence Summary',
+        factDetail:
+          'Dark matter—invisible, collisionless, and gravitationally dominant—collapsed into a vast cosmic web of filaments and halos during the Dark Ages, creating the gravitational wells that trapped ordinary gas and set the stage for the first stars.',
+      },
+      {
+        id: 'b-08-quote',
+        type: 'quote',
+        sortOrder: 27,
+        quoteText:
+          'The visible universe of gleaming galaxies is only the luminous frosting traced along an invisible 85%-dark-matter cosmic skeleton.',
+        quoteAttribution: 'Cosmic Web & Gravitational Lensing Synthesis',
       },
     ],
     timeline: [
-      { timeLabel: '1933 / 1970s', title: 'Zwicky & Vera Rubin Evidence', detail: 'Cluster velocities and flat spiral-galaxy rotation curves reveal unseen gravitational mass.' },
-      { timeLabel: '2006', title: 'Bullet Cluster Lensing Proof', detail: 'Colliding galaxy clusters separate slowed ordinary gas from unseen collisionless mass.' },
+      {
+        timeLabel: 'Recombination +',
+        title: 'Dark Matter Halos Collapsing',
+        detail: 'Having decoupled from photons long earlier, dark matter leads structure growth while baryons begin infalling.',
+      },
+      {
+        timeLabel: '~50 – 100 Myr',
+        title: 'Minihalos Form (10⁵–10⁶ M☉)',
+        detail: 'First gravitationally bound dark matter minihalos assemble across emerging cosmic filaments.',
+      },
+      {
+        timeLabel: '~100 – 200 Myr',
+        title: 'Gas Shock-Heats & Waits in Wells',
+        detail: 'Ordinary gas settles inside halos at virial temperature, awaiting H₂ radiative cooling.',
+      },
+      {
+        timeLabel: '1933 / 1970s – 2006',
+        title: 'Zwicky, Vera Rubin & Bullet Cluster',
+        detail: 'Cluster dynamics, flat galaxy rotation curves, and colliding-cluster lensing map unseen halo mass.',
+      },
+      {
+        timeLabel: 'Present Surveys & Sims',
+        title: 'Cosmic Web, Euclid & HyperMillennium',
+        detail: 'Millennium, Uchuu (2.1T particles), and HyperMillennium (4.2T) compare ΛCDM webs directly against Euclid, Rubin, and JWST.',
+      },
     ],
     discoveries: [
       {
         title: 'Flat Galaxy Rotation Curves',
         dateOrYear: '1970–1980',
-        detail: 'Vera Rubin and Kent Ford proved outer stars orbit far too fast for visible stars and gas alone to hold them.',
+        detail: 'Vera Rubin and Kent Ford proved outer stars orbit far too rapidly for visible stars and gas alone to bind them.',
         locationOrMission: 'Kitt Peak / Carnegie Institution',
+      },
+      {
+        title: 'Uchuu & 4.2-Trillion-Particle HyperMillennium Simulations',
+        dateOrYear: '2021–2025',
+        detail: 'Massive N-body projects (2.1T and 4.2T particles across ~12 B light-years) reproduced cosmic filaments and JWST cluster structures like Abell 2744.',
+        locationOrMission: 'CfCA Japan / Chinese Academy of Sciences',
       },
     ],
     interestingFacts: [
       'ESA’s Euclid mission (launched 2023) and the Vera C. Rubin Observatory map billions of distorted background galaxy shapes to trace the 3D dark Cosmic Web.',
-      'Between vast galaxy supercluster filaments sit immense Cosmic Voids spanning hundreds of millions of light-years nearly devoid of luminous galaxies.',
+      'Between vast galaxy supercluster filaments sit immense Cosmic Voids spanning hundreds of millions of light-years expanding faster than average.',
+      'Dark matter’s particle mass remains unconstrained across dozens of orders of magnitude—from ultra-light axions to multi-solar-mass primordial black holes.',
     ],
     scientificEvidence:
-      'Weak and strong gravitational lensing maps, Vera Rubin galactic rotation profiles, and Bullet Cluster X-ray/lensing separation.',
+      'Weak and strong gravitational lensing maps (Hubble, JWST, Euclid), Vera Rubin galactic rotation profiles, CMB dark matter peaks, Bullet Cluster X-ray/lensing tests, and trillion-particle N-body simulations.',
     evidenceCategory: 'established',
     references: [
       {
@@ -2518,6 +2750,13 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
         title: 'NASA Chandra: Direct Proof of Dark Matter in the Bullet Cluster',
         source: 'NASA Chandra X-ray Center',
         url: 'https://chandra.harvard.edu/photo/2006/1e0657/',
+        evidenceType: 'observation',
+      },
+      {
+        id: 'ref-08-euclid',
+        title: 'ESA Euclid: Mapping the Dark Universe & Cosmic Web',
+        source: 'European Space Agency (ESA)',
+        url: 'https://www.esa.int/Science_Exploration/Space_Science/Euclid',
         evidenceType: 'observation',
       },
     ],
@@ -2553,8 +2792,8 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     nextPreviewHook:
       'Even inside dark-matter wells, pristine hydrogen clouds could not collapse into stars until one tiny molecule helped them shed heat.',
     visualTheme: 'cosmic-web',
-    seoTitle: 'Chapter 8: Dark Matter & the Cosmic Web | Evolution of Everything',
-    seoDescription: 'How invisible dark matter halos formed the gravitational skeleton of galaxies and clusters.',
+    seoTitle: 'Chapter 8: Dark Matter & the Gravitational Cosmic Web | Evolution of Everything',
+    seoDescription: 'How ~85% dark matter built cosmic filaments, nodes, and voids—from Vera Rubin and Bullet Cluster lensing to HyperMillennium N-body simulations.',
     viewCount: 0,
     completionCount: 0,
     status: 'published',
