@@ -3154,9 +3154,9 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     chapterNumber: 10,
     sortOrder: 10,
     title: 'Cosmic Expansion & the Accelerating Universe',
-    subtitle: 'How supernova distance ladders uncovered dark energy accelerating the expansion of space-time',
+    subtitle: 'From 1998 supernova probes to DESI DR2’s 4.2σ hint that dark energy may evolve across cosmic time',
     shortDescription:
-      'Complete Era 1 by examining Hubble–Lemaître expansion, the ~93-billion-light-year observable horizon, and dark energy.',
+      'Discover how supernovae, CMB, and BAO converge on ~68–73% dark energy pushing expansion faster—and why the Hubble tension and DESI DR2 reveal cracks in ΛCDM.',
     timePeriod: '13.8 Billion Years Ago – Present',
     heroImage: '/images/evolution/ch10-hubble-deep-field.jpg',
     heroImageAlt: 'Hubble Ultra Deep Field showing thousands of galaxies stretching back across cosmic expansion',
@@ -3165,51 +3165,289 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     heroImageLicense: 'Public Domain (NASA/ESA)',
     heroImageType: 'scientific-photo',
     introduction:
-      'One might naturally expect cosmic gravity to act as a brake—slowing down Big Bang expansion over billions of years. Instead, in 1998 two independent astrophysics teams measuring distant exploding stars discovered a startling twist: cosmic expansion actually began speeding up roughly 5 to 6 billion years ago.',
-    estimatedReadMinutes: 5,
+      'Core Conclusion: The universe has not been slowing down—it is accelerating. In 1998, two independent teams studying distant Type Ia supernovae discovered cosmic expansion is speeding up rather than decelerating under gravity. Pushing space apart is dark energy (~68–73% of the universe’s total energy budget). While Einstein’s cosmological constant (Λ) with negative pressure remains the simplest explanation, DESI DR2 data challenge strict ΛCDM constancy at up to 4.2σ, hinting dark energy may evolve over time.',
+    estimatedReadMinutes: 9,
     blocks: [
       {
         id: 'b-10-h1',
         type: 'heading',
         sortOrder: 1,
-        heading: 'Type Ia Supernovae & the Dark Energy Pivot',
+        heading: '10.1 The Expectation Before 1998: Gravity Should Slow Things Down',
         headingLevel: 2,
       },
       {
         id: 'b-10-p1',
         type: 'paragraph',
         sortOrder: 2,
-        text: 'Because Type Ia supernovae erupt with predictable intrinsic luminosity, they act as cosmic standard candles across billions of light-years. Observations led by Saul Perlmutter, Brian Schmidt, and Adam Riess revealed distant supernovae appearing ~25% dimmer than a decelerating universe predicted—earning the 2011 Nobel Prize in Physics.',
+        text: 'For 70 years after Edwin Hubble’s 1929 discovery of cosmic expansion, astronomers assumed attractive gravity from stars, gas, and dark matter had to slow expansion down—asking only whether space would halt into a Big Crunch or coast slower forever. Under deceleration, distant Type Ia supernovae should have appeared brighter and closer. Instead, they appeared ~25% dimmer—and farther away—meaning cosmic expansion was actually speeding up.',
+      },
+      {
+        id: 'b-10-f1',
+        type: 'fact',
+        sortOrder: 3,
+        factTitle: 'Overturning a 70-Year Consensus Assumption',
+        factDetail:
+          'The 1998 supernova observations overturned seven decades of expectation: cosmologists had been measuring how rapidly expansion slowed—only to find it had been accelerating.',
+      },
+      {
+        id: 'b-10-h2',
+        type: 'heading',
+        sortOrder: 4,
+        heading: '10.2 The 1998 Discovery: Two Teams, One Answer',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-10-p2',
+        type: 'paragraph',
+        sortOrder: 5,
+        text: 'Two rival teams reached the same conclusion nearly simultaneously: the Supernova Cosmology Project led by Saul Perlmutter and the High-Z Supernova Search Team led by Brian Schmidt and Adam Riess. Treating exploding white dwarfs (Type Ia supernovae) as calibrated "standard candles" (apparent dimness -> distance vs. redshift -> velocity), both proved cosmic expansion transitioned into acceleration roughly 5–6 billion years ago.',
+      },
+      {
+        id: 'b-10-f2',
+        type: 'fact',
+        sortOrder: 6,
+        factTitle: 'Awarded the 2011 Nobel Prize in Physics',
+        factDetail:
+          'Saul Perlmutter, Brian Schmidt, and Adam Riess received the 2011 Nobel Prize in Physics for independently proving the accelerating expansion of the universe.',
+      },
+      {
+        id: 'b-10-h3',
+        type: 'heading',
+        sortOrder: 7,
+        heading: '10.3 What Is Dark Energy?',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-10-p3',
+        type: 'paragraph',
+        sortOrder: 8,
+        text: 'Accelerating expansion requires negative pressure. In general relativity, pressure itself gravitates: positive pressure adds attraction, whereas uniform negative vacuum pressure pushes space apart repulsively. Einstein’s 1917 cosmological constant (Λ)—a constant energy density embedded in empty space—was revived as the leading candidate, filling roughly 68–73% of the cosmos alongside ~22–27% dark matter and only ~4.5–5% ordinary baryons.',
+      },
+      {
+        id: 'b-10-f3',
+        type: 'fact',
+        sortOrder: 9,
+        factTitle: 'Less Than 5% of Cosmic Reality Is Visible Atoms',
+        factDetail:
+          'Dark energy is not a tiny perturbation: at ~68–73% of total cosmic energy density, it dominates the universe, while all stars, planets, gas, and dust comprise less than 5%.',
+      },
+      {
+        id: 'b-10-h4',
+        type: 'heading',
+        sortOrder: 10,
+        heading: '10.4 The Evidence: Three Independent Pillars',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-10-diag-pillars',
+        type: 'diagram',
+        sortOrder: 11,
+        diagram: {
+          diagramKind: 'custom-nodes',
+          title: 'Three Independent Observational Pillars Confirming Dark Energy',
+          caption: 'Select each probe to inspect why three totally separate physical methods confirm accelerating expansion.',
+          nodes: [
+            { label: 'Type Ia Supernovae', metric: 'Distance vs. Redshift', note: 'Standard-candle white dwarf explosions reveal ~5–6 billion years of accelerated stretching.' },
+            { label: 'Cosmic Microwave Background (CMB)', metric: 'Spatial Flatness & Energy Sum', note: 'Flat geometry demands 100% critical density; matter (~26–32%) leaves ~68–74% dark energy.' },
+            { label: 'Baryon Acoustic Oscillations (BAO)', metric: 'Frozen Sound Horizon Ruler', note: 'Galaxy clustering across redshifts tracks expansion rates independently of supernovae.' },
+          ],
+        },
+      },
+      {
+        id: 'b-10-img',
+        type: 'image',
+        sortOrder: 12,
+        imageUrl: '/images/evolution/ch10-hubble-deep-field.jpg',
+        imageAlt: 'Hubble Ultra Deep Field showing thousands of galaxies stretching back across cosmic expansion',
+        imageCaption:
+          'NASA/ESA Hubble Ultra Deep Field peering across billions of light-years of expanding space-time—anchored within a ~93-billion-light-year observable horizon.',
+        imageCredit: 'NASA / ESA / S. Beckwith (STScI) / HUDF Team',
+        imageSourceUrl: 'https://hubblesite.org/',
+        imageLicense: 'Public Domain (NASA/ESA)',
+        mediaType: 'scientific-photo',
+      },
+      {
+        id: 'b-10-f4',
+        type: 'fact',
+        sortOrder: 13,
+        factTitle: 'Exploding Stars, Big Bang Relic Light & Galaxy Clustering Agree',
+        factDetail:
+          'Three completely independent probes—Type Ia supernovae, CMB flatness, and BAO clustering—converge on the same cosmic reality: dark energy accelerates intergalactic expansion.',
+      },
+      {
+        id: 'b-10-h5',
+        type: 'heading',
+        sortOrder: 14,
+        heading: '10.5 The ΛCDM Model: Success and Cracks',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-10-p5',
+        type: 'paragraph',
+        sortOrder: 15,
+        text: 'For two decades, ΛCDM (Cold Dark Matter + Cosmological Constant) fitted CMB, supernovae, and galaxy clustering with astonishing economy. Today two cracks stand out: (1) The Hubble Tension—early CMB yields H₀ ≈ 67 km/s/Mpc versus local Cepheids + supernovae at ~74 km/s/Mpc, a 4–6σ gap (4.5σ in DESI even without CMB); and (2) Dark Energy Evolution—DESI DR2 (2025) combined with CMB + supernovae disfavors rigid constant w = −1 at up to 4.2σ significance.',
+      },
+      {
+        id: 'b-10-f5',
+        type: 'fact',
+        sortOrder: 16,
+        factTitle: 'ΛCDM Faces 4–6σ Tension Across Multiple Surveys',
+        factDetail:
+          'ΛCDM is not overthrown—but with a 4–6σ Hubble tension and a 4.2σ hint of evolving dark energy in combined DESI DR2 datasets, the standard model may be incomplete.',
+      },
+      {
+        id: 'b-10-h6',
+        type: 'heading',
+        sortOrder: 17,
+        heading: '10.6 The DESI Surprise: Dark Energy May Not Be Constant',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-10-p6',
+        type: 'paragraph',
+        sortOrder: 18,
+        text: 'Mapping millions of galaxies and quasars, the Dark Energy Spectroscopic Instrument (DESI) found that assuming constant w = −1 leaves tension between CMB, BAO, and supernovae—whereas letting equation-of-state w(z) vary with cosmic time reconciles them. Combined fits hint at "Quintom-B" evolution (phantom w < −1 earlier, crossing w = −1 toward quintessence w > −1 later), though conclusions remain sensitive to w(z) parameterization and supernova systematics.',
+      },
+      {
+        id: 'b-10-f6',
+        type: 'fact',
+        sortOrder: 19,
+        factTitle: 'Not a Constant, but a Dynamical Field?',
+        factDetail:
+          'If dark energy’s equation of state genuinely evolves over time rather than staying fixed at w = −1, it cannot be Einstein’s rigid cosmological constant (Λ)—signaling the biggest revision to cosmology since 1998.',
+      },
+      {
+        id: 'b-10-h7',
+        type: 'heading',
+        sortOrder: 20,
+        heading: '10.7 The Fate of the Universe',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-10-diag-fate',
+        type: 'diagram',
+        sortOrder: 21,
+        diagram: {
+          diagramKind: 'cosmic-expansion',
+          title: 'Three Cosmic Destiny Scenarios Governed by Dark Energy',
+          caption: 'Explore how constant w = −1, escalating phantom w < −1, or decaying dark energy govern cosmic fate.',
+          nodes: [
+            { label: 'Big Freeze / Heat Death', metric: 'Constant w = −1', note: 'Galaxies cross cosmic horizons, stars burn out, and space ends cold, dark, and diffuse.' },
+            { label: 'Big Rip', metric: 'Phantom w < −1 Escalating', note: 'Unchecked accelerating expansion eventually unbinds galaxies, stars, planets, and atoms.' },
+            { label: 'Big Crunch', metric: 'Decay / Sign Reversal', note: 'Should dark energy fade or turn attractive, cosmic gravity could halt and reverse expansion.' },
+            { label: 'DESI Frontier Horizon', metric: '~70% Unknown Physics', note: 'Current fits lean slightly toward evolving dark energy near w = −1, leaving ultimate fate open.' },
+          ],
+        },
+      },
+      {
+        id: 'b-10-f7',
+        type: 'fact',
+        sortOrder: 22,
+        factTitle: 'Ultimate Destiny Hinges on What ~70% Dark Energy Is',
+        factDetail:
+          'Because dark energy governs ~70% of the cosmos’s total energy budget yet remains physically unexplained, whether space meets a Big Freeze, Big Rip, or Big Crunch stays wide open.',
+      },
+      {
+        id: 'b-10-cmp',
+        type: 'comparison',
+        sortOrder: 23,
+        comparisonTitle: 'ΛCDM Standard Pillars vs. 2024–2025 Precision Tensions',
+        comparisonLeft: {
+          label: 'Three Pillars Supporting ΛCDM',
+          subtitle: 'Supernovae · CMB · BAO (~68–73% DE)',
+          metrics: [
+            { key: '1998 Supernovae + CMB + BAO', value: 'All independently confirm accelerated expansion over the past ~5–6 BYA' },
+            { key: 'Bound Local Structures', value: 'Galaxies, stars, and Earth remain tightly bound; dark energy acts on Mpc+ voids' },
+          ],
+        },
+        comparisonRight: {
+          label: 'Active Cracks & Revision Tests',
+          subtitle: 'Hubble Tension & DESI DR2 (2025)',
+          metrics: [
+            { key: 'Hubble Tension (4–6σ)', value: 'Early CMB ~67 km/s/Mpc vs. local Cepheid/SNe ~74 km/s/Mpc (DESI 4.5σ sans CMB)' },
+            { key: 'Evolving Dark Energy (up to 4.2σ)', value: 'DESI DR2 + CMB + SNe favors evolving Quintom-B w(z) crossing w = −1' },
+          ],
+        },
       },
       {
         id: 'b-10-sci',
         type: 'science',
-        sortOrder: 3,
+        sortOrder: 24,
         scienceTitle: 'Hubble Tension & Evolving Dark Energy Inquiries',
         evidenceLevel: 'mixed',
         scienceBody:
-          'Cosmic acceleration (~68% dark energy in ΛCDM) is firmly established by supernovae, CMB, and BAO data. Two active puzzles occupy modern astrophysics: why local Cepheid/supernova measurements of the Hubble expansion rate (~73 km/s/Mpc) slightly exceed Planck CMB inferences (~67.4 km/s/Mpc), and whether dark energy density is strictly constant or slowly evolving over cosmic time (DESI 2024–2025).',
+          'Cosmic acceleration (~68–73% dark energy) is firmly established by supernovae, CMB, and BAO data. Two active puzzles dominate modern cosmology: the 4–6σ Hubble tension (~67 vs. ~74 km/s/Mpc) and DESI DR2’s up-to-4.2σ preference for evolving Quintom-B dark energy w(z) over a static cosmological constant.',
+      },
+      {
+        id: 'b-10-summary',
+        type: 'fact',
+        sortOrder: 25,
+        factTitle: 'One-Sentence Summary',
+        factDetail:
+          'The universe’s expansion is accelerating, driven by a mysterious dark energy that makes up ~70% of the cosmos—but recent data suggest it may not be constant, and the standard model is showing its first serious cracks.',
+      },
+      {
+        id: 'b-10-quote',
+        type: 'quote',
+        sortOrder: 26,
+        quoteText:
+          'Everything we have ever touched or seen through telescopes accounts for less than five percent of cosmic reality; dark energy owns the expansion clock.',
+        quoteAttribution: '1998 Supernova Discovery through DESI DR2 Synthesis',
       },
     ],
     timeline: [
-      { timeLabel: '1929', title: 'Hubble’s Law Published', detail: 'Recession velocity scales proportionally with distance across galaxies.' },
-      { timeLabel: '1998', title: 'Accelerating Expansion Discovered', detail: 'High-Z Supernova Search & Supernova Cosmology Project uncover cosmic acceleration.' },
-      { timeLabel: '2023–2025', title: 'JWST, Euclid & DESI', detail: 'Next-generation surveys test dark energy equation of state and the Hubble Tension.' },
+      {
+        timeLabel: '1929',
+        title: 'Hubble Discovers Cosmic Expansion',
+        detail: 'Recession velocity scales proportionally with distance—showing the universe is not static.',
+      },
+      {
+        timeLabel: '1998 (Nobel 2011)',
+        title: 'Cosmic Acceleration Discovered',
+        detail: 'Supernova Cosmology Project & High-Z Search Team find distant Type Ia supernovae dimmer than expected.',
+      },
+      {
+        timeLabel: '2000s – 2018',
+        title: 'CMB + BAO Confirm ~70% Dark Energy',
+        detail: 'WMAP, Planck, and SDSS BAO establish flat geometry (~68–73% DE, ~22–27% DM, ~4.5–5% baryons).',
+      },
+      {
+        timeLabel: '2024 – 2025',
+        title: 'DESI DR2 Hints Dark Energy Evolves (4.2σ)',
+        detail: 'Combined DESI + CMB + supernovae fits favor time-varying Quintom-B w(z) over constant w = −1.',
+      },
+      {
+        timeLabel: 'Present',
+        title: 'Hubble Tension Persists (4.5–6σ)',
+        detail: 'Early CMB H₀ (~67 km/s/Mpc) disagrees sharply with local distance ladders (~74 km/s/Mpc).',
+      },
+      {
+        timeLabel: 'Far Future',
+        title: 'Ultimate Cosmic Fate Unknown',
+        detail: 'Depends on dark energy physics: Big Freeze (w = −1), Big Rip (phantom w < −1), or Big Crunch.',
+      },
     ],
     discoveries: [
       {
         title: 'Dark Energy Acceleration',
         dateOrYear: '1998 (Nobel Prize 2011)',
-        detail: 'Distant Type Ia supernovae proved cosmic expansion switched from deceleration to acceleration ~5–6 BYA.',
+        detail: 'Saul Perlmutter, Brian Schmidt, and Adam Riess proved distant Type Ia supernovae show cosmic acceleration started ~5–6 BYA.',
         locationOrMission: 'CTIO / Keck / Hubble Space Telescope',
+      },
+      {
+        title: 'DESI DR2 Dynamical Dark Energy Hint & Hubble Tension',
+        dateOrYear: '2024–2025',
+        detail: 'DESI galaxy and quasar BAO surveys detected up to 4.2σ preference for evolving w(z) dark energy alongside a persistent 4.5σ H₀ discrepancy.',
+        locationOrMission: 'DESI / Kitt Peak / JWST / ESA Euclid',
       },
     ],
     interestingFacts: [
       'Even though the universe is ~13.8 billion years old, metric space expansion means the edge of our Observable Universe now sits ~46.5 billion light-years away (~93 billion light-years diameter).',
       'Local bound systems like the Milky Way, Solar System, and Earth do not expand with space because local gravity and chemical bonds overwhelm dark energy completely.',
+      'Einstein introduced the cosmological constant (Λ) in 1917 to force a static universe, later abandoned it—only for cosmologists to revive it in 1998 as dark energy’s leading baseline.',
     ],
     scientificEvidence:
-      'Type Ia supernova luminosity-distance curves, DESI BAO cosmic history, and Planck ΛCDM parameter constraints.',
+      'Type Ia supernova luminosity-distance curves (1998+), Planck CMB spatial flatness, DESI DR2 (2025) BAO fits reaching 4.2σ for evolving w(z), and 4–6σ H₀ measurements.',
     evidenceCategory: 'established',
     references: [
       {
@@ -3218,6 +3456,14 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
         source: 'NASA Astrophysics',
         url: 'https://science.nasa.gov/astrophysics/focus-areas/what-is-dark-energy/',
         evidenceType: 'synthesis',
+      },
+      {
+        id: 'ref-10-desi-dr2',
+        title: 'DESI Collaboration: Baryon Acoustic Oscillations & Dark Energy Constraints',
+        source: 'Berkeley Lab / DESI',
+        url: 'https://www.desi.lbl.gov/',
+        year: '2025',
+        evidenceType: 'observation',
       },
     ],
     quiz: [
@@ -3233,7 +3479,7 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
         question: 'What cosmic beacons first revealed in 1998 that expansion is accelerating?',
         options: ['Cepheid moons', 'Distant Type Ia supernovae', 'Neutron collisions on Mars', 'Radio pulsars in Orion'],
         correctIndex: 1,
-        explanation: 'Distant Type Ia supernovae appeared dimmer/farther than a decelerating cosmos predicted.',
+        explanation: 'Distant Type Ia supernovae appeared ~25% dimmer/farther than a decelerating cosmos predicted.',
       },
       {
         id: 'q-10-3',
@@ -3247,8 +3493,8 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     nextPreviewHook:
       'Era 1 closes on an expanding cosmos of pristine hydrogen, helium, and dark matter filaments. Now, the first massive stars are about to ignite—ending cosmic darkness forever.',
     visualTheme: 'expansion',
-    seoTitle: 'Chapter 10: Cosmic Expansion & Dark Energy | Evolution of Everything',
-    seoDescription: 'How Type Ia supernovae and galaxy surveys revealed accelerating cosmic expansion.',
+    seoTitle: 'Chapter 10: Cosmic Expansion & the Accelerating Universe | Evolution of Everything',
+    seoDescription: 'How 1998 Type Ia supernovae, CMB flatness, BAO, and DESI DR2 (2025) revealed accelerating dark energy and new cracks in ΛCDM.',
     viewCount: 0,
     completionCount: 0,
     status: 'published',
