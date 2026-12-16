@@ -865,6 +865,7 @@ export async function seedDatabase(): Promise<void> {
       { flag: 'seed_evolution_ch02_upgrade_v1', chapterId: 'ch-02-fundamental-forces-symmetry' },
       { flag: 'seed_evolution_ch03_upgrade_v1', chapterId: 'ch-03-quarks-hadrons-antimatter' },
       { flag: 'seed_evolution_ch04_upgrade_v1', chapterId: 'ch-04-big-bang-nucleosynthesis' },
+      { flag: 'seed_evolution_ch05_upgrade_v1', chapterId: 'ch-05-the-opaque-plasma-era' },
     ];
     for (const upgrade of chapterUpgrades) {
       const upgraded = queryOne<{ key: string }>(

@@ -1431,10 +1431,10 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     eraId: 'era-01-beginning',
     chapterNumber: 5,
     sortOrder: 5,
-    title: 'The Opaque Cosmic Fog',
-    subtitle: 'Sound waves echoing through an ionized plasma ocean while trapped light could barely travel a step',
+    title: 'The Opaque Cosmic Fog (The Plasma Era)',
+    subtitle: 'For 380,000 years, scattered photons and baryon sound waves etched the blueprint of galaxies onto the sky',
     shortDescription:
-      'Discover the 380,000-year photon–baryon plasma epoch when space glowed opaque white and acoustic waves sculpted cosmic clustering.',
+      'From 10⁸ K cooling to 3,000 K, witness Thomson scattering, Baryon Acoustic Oscillations at 57% light speed, Silk damping, and two-stage helium/hydrogen recombination.',
     timePeriod: '20 Minutes – 380,000 Years After Big Bang',
     heroImage: '/images/evolution/ch05-bao-plasma-waves.jpg',
     heroImageAlt: 'ESA Planck observatory over full-sky primordial acoustic temperature fluctuations (PIA17449)',
@@ -1443,48 +1443,291 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     heroImageLicense: 'Public Domain (NASA/ESA)',
     heroImageType: 'scientific-photo',
     introduction:
-      'For the first 380,000 years, no telescope—even if an observer could survive the heat—would see distant stars or walls. Free electrons ricocheted every photon endlessly like sunlight inside a dense cloud, turning the entire cosmos into an opaque glowing plasma humming with acoustic sound waves.',
-    estimatedReadMinutes: 4,
+      'Core Conclusion: For the first 380,000 years, the universe was completely blind. It was a scorching, dense, glowing fog of free electrons and protons coupled to photons by constant scattering. Light could not travel far before bouncing off a free electron. Meanwhile, dark matter pulled inward into web-like filaments while radiation resisted normal matter, generating rippling sound waves—baryon acoustic oscillations (BAO)—that echoed across space and imprinted the exact blueprint of future galaxies and clusters onto the microwave sky.',
+    estimatedReadMinutes: 8,
     blocks: [
       {
         id: 'b-05-h1',
         type: 'heading',
         sortOrder: 1,
-        heading: 'Thomson Scattering & Acoustic Symphonies',
+        heading: '5.1 The Temperature of the Universe: A Cooling Crucible',
         headingLevel: 2,
       },
       {
         id: 'b-05-p1',
         type: 'paragraph',
         sortOrder: 2,
-        text: 'Even though cosmic temperature stayed too fierce for electrons to orbit nuclei peacefully (~10⁸ K down to ~3,000 K), gravity tugged gas inward toward invisible dark matter concentrations. Photon radiation pressure pushed back outward—driving giant spherical sound waves called Baryon Acoustic Oscillations (BAOs) at over half the speed of light.',
+        text: 'When Big Bang nucleosynthesis ended at ~20 minutes, cosmic temperature stood near 10⁸ K (~10 keV), bathed in X-ray photons capable of stripping electrons instantly from any nucleus. Over the next 380,000 years, cosmic expansion stretched space by a factor of ~1,100—cooling the universe to ~3,000 K (~0.26 eV, like a red dwarf star), finally dropping below hydrogen’s 13.6 eV ionization threshold.',
       },
       {
-        id: 'b-05-fact',
+        id: 'b-05-f1',
         type: 'fact',
         sortOrder: 3,
-        factTitle: 'A Frozen Cosmic Ruler ~490 Million Light-Years Wide',
+        factTitle: '99.997% of Early History Was Ionized Plasma',
         factDetail:
-          'When atoms finally formed and stopped those acoustic waves, each spherical ripple froze in place. Stretched by expansion today, that exact acoustic shell creates a subtle statistical preference for galaxies to sit ~490 million light-years apart—measured cleanly by SDSS and DESI.',
+          'For 99.997% of the first 380,000 years, the universe remained an ionized plasma. Neutral atoms—the building blocks of stars, planets, and living beings—did not yet exist.',
+      },
+      {
+        id: 'b-05-h2',
+        type: 'heading',
+        sortOrder: 4,
+        heading: '5.2 The Photon-Baryon Fluid: Why the Universe Was Opaque',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-05-p2',
+        type: 'paragraph',
+        sortOrder: 5,
+        text: 'With ~1 billion photons for every proton or electron—and free electrons carrying a large cross-section for Thomson scattering—photons ricocheted incessantly in all directions without changing wavelength. Their mean free path was so short that light behaved as a liquid tightly coupled to baryons, sealing space inside an optically thick, uniform, blinding orange-white fog with no empty darkness or stars.',
+      },
+      {
+        id: 'b-05-f2',
+        type: 'fact',
+        sortOrder: 6,
+        factTitle: 'Brighter Than the Sun Everywhere, Yet Blind',
+        factDetail:
+          'The infant universe was literally brighter than the surface of the Sun in every direction at all times—yet so dense with scattering electrons that no photon could travel across large distances.',
+      },
+      {
+        id: 'b-05-h3',
+        type: 'heading',
+        sortOrder: 7,
+        heading: '5.3 Gravity vs. Radiation Pressure: The Great Tug-of-War',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-05-p3',
+        type: 'paragraph',
+        sortOrder: 8,
+        text: 'Invisible dark matter ignored photon scattering and began collapsing gravitationally into dense knots and filaments long before atoms formed. As gravity tugged coupled protons and electrons inward toward dark-matter wells, intense radiation pressure pushed back outward—heating waves upon compression, cooling upon expansion, and sending primordial acoustic sound waves racing through the plasma at roughly 57% of the speed of light.',
+      },
+      {
+        id: 'b-05-f3',
+        type: 'fact',
+        sortOrder: 9,
+        factTitle: 'Roaring Cosmic Sound Waves',
+        factDetail:
+          'The plasma era was not silent. It roared with cosmic acoustic waves—each spherical pressure wave spanning hundreds of thousands of light-years across the early cosmos.',
+      },
+      {
+        id: 'b-05-h4',
+        type: 'heading',
+        sortOrder: 10,
+        heading: '5.4 Baryon Acoustic Oscillations (BAO): The Cosmic Ruler',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-05-p4',
+        type: 'paragraph',
+        sortOrder: 11,
+        text: 'At recombination, free electrons vanished into neutral atoms, radiation pressure evaporated, and expanding sound waves froze in place—leaving crests and troughs visible as hot and cold CMB spots and a subtle ~490-million-light-year separation preference among galaxies today. First detected cleanly in 2005 galaxy surveys and now pinned with sub-percent precision by SDSS, BOSS, and DESI, BAO provides a calibrated cosmic standard ruler.',
+      },
+      {
+        id: 'b-05-img',
+        type: 'image',
+        sortOrder: 12,
+        imageUrl: '/images/evolution/ch05-bao-plasma-waves.jpg',
+        imageAlt: 'ESA Planck observatory over full-sky primordial acoustic temperature fluctuations (PIA17449)',
+        imageCaption:
+          'ESA Planck full-sky CMB fluctuations capture the crests and troughs of Baryon Acoustic Oscillations frozen at the end of the 380,000-year plasma fog.',
+        imageCredit: 'ESA / NASA JPL-Caltech (PIA17449)',
+        imageSourceUrl: 'https://www.cosmos.esa.int/web/planck',
+        imageLicense: 'Public Domain (NASA/ESA)',
+        mediaType: 'scientific-photo',
+      },
+      {
+        id: 'b-05-f4',
+        type: 'fact',
+        sortOrder: 13,
+        factTitle: 'A Frozen ~490-Million-Light-Year Standard Ruler',
+        factDetail:
+          'Acoustic waves generated inside the opaque fog left a permanent ~490-million-light-year clustering scale in the cosmos—a fossil sound ruler still measured across SDSS and DESI 3D galaxy maps.',
+      },
+      {
+        id: 'b-05-h5',
+        type: 'heading',
+        sortOrder: 14,
+        heading: '5.5 The Silk Damping Tail: Why Small-Scale Ripples Erased',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-05-p5',
+        type: 'paragraph',
+        sortOrder: 15,
+        text: 'Because photons still possessed a finite random-walk diffusion length inside the plasma, high-frequency waves smaller than the Silk diffusion scale blurred as photons leaked from hot crests into cooler troughs. ESA’s Planck satellite confirmed this Silk damping tail across the CMB power spectrum to within a few percent.',
+      },
+      {
+        id: 'b-05-f5',
+        type: 'fact',
+        sortOrder: 16,
+        factTitle: 'Smoothed by Diffusion, Not Noise',
+        factDetail:
+          'The CMB appears smooth at tiny angular scales not because initial fluctuations were absent, but because diffusing photons physically erased ripples below the Silk scale before light broke free.',
+      },
+      {
+        id: 'b-05-h6',
+        type: 'heading',
+        sortOrder: 17,
+        heading: '5.6 Helium Recombination: The Two-Step Freeze-Out',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-05-p6',
+        type: 'paragraph',
+        sortOrder: 18,
+        text: 'Because helium holds its electrons more tightly than hydrogen (24.6 eV vs. 13.6 eV), recombination happened in two distinct stages: helium nuclei neutralized first at redshift z ≈ 6000 (t ≈ 100,000 years), leaving subtle CMB signatures (~8% of nuclei by number), before protons finally neutralized into hydrogen at z ≈ 1100 (t ≈ 380,000 years).',
+      },
+      {
+        id: 'b-05-diag-timeline',
+        type: 'diagram',
+        sortOrder: 19,
+        diagram: {
+          diagramKind: 'cosmic-expansion',
+          title: 'Two-Stage Recombination & Acoustic Freeze-Out Timeline',
+          caption: 'Track cosmic cooling from 10⁸ K post-BBN plasma through matter equality and two-stage neutralization.',
+          nodes: [
+            { label: 'Post-BBN Plasma', metric: 't ~ 20 min · ~10⁸ K', note: 'X-ray photons keep all hydrogen and helium fully stripped; Thomson scattering dominates.' },
+            { label: 'Matter-Radiation Equality', metric: 't ~ 50,000 yr', note: 'Matter density overtakes radiation, empowering dark matter wells to deepen.' },
+            { label: 'Helium Recombines', metric: 'z ≈ 6000 · ~100,000 yr', note: 'Higher 24.6 eV binding lets helium neutralize first, though plasma remains opaque.' },
+            { label: 'Hydrogen Recombines', metric: 'z ≈ 1100 · ~380,000 yr · 3,000 K', note: 'BAO sound waves freeze and the cosmic fog finally clears (Chapter 6).' },
+          ],
+        },
+      },
+      {
+        id: 'b-05-f6',
+        type: 'fact',
+        sortOrder: 20,
+        factTitle: 'A Two-Stage Clearing of the Fog',
+        factDetail:
+          'The universe cleared not all at once, but in two steps: helium neutralized first (~100,000 years), then hydrogen (~380,000 years) finally ended scattering across cosmic space.',
+      },
+      {
+        id: 'b-05-h7',
+        type: 'heading',
+        sortOrder: 21,
+        heading: '5.7 What We Learn from the Plasma Era',
+        headingLevel: 2,
+      },
+      {
+        id: 'b-05-diag-obs',
+        type: 'diagram',
+        sortOrder: 22,
+        diagram: {
+          diagramKind: 'custom-nodes',
+          title: 'What the Plasma Era Encoded in Cosmic Observables',
+          caption: 'Select each observable to see what physical property of the universe it reveals.',
+          nodes: [
+            { label: 'CMB Anisotropies (ΔT/T ~ 10⁻⁵)', metric: 'Temperature Ripples', note: 'Primordial density fluctuations imprinted before recombination.' },
+            { label: 'Acoustic Peak Positions', metric: 'Spatial Flatness', note: 'Angular scale of sound horizon pins cosmic spatial geometry (flatness).' },
+            { label: 'Acoustic Peak Heights & Silk Tail', metric: 'Density & Diffusion', note: 'Peak ratios fix baryon vs. dark matter density; damping tail verifies photon diffusion.' },
+            { label: 'BAO Scale (~490 Mly)', metric: 'Expansion History', note: 'Galaxy clustering ruler measures cosmic acceleration and Hubble history.' },
+          ],
+        },
+      },
+      {
+        id: 'b-05-cmp',
+        type: 'comparison',
+        sortOrder: 23,
+        comparisonTitle: 'Plasma Tug-of-War Dynamics vs. Surviving Blueprint',
+        comparisonLeft: {
+          label: 'Inside the 380,000-Year Fog',
+          subtitle: 'Coupled photon-baryon hydrodynamics',
+          metrics: [
+            { key: 'Dark Matter', value: 'Collapses unseen into gravitational wells without feeling photons' },
+            { key: 'Baryons + Photons', value: 'Bounce outward at ~57% light speed; diffusion erases small ripples (Silk damping)' },
+          ],
+        },
+        comparisonRight: {
+          label: 'Precision Readout Today',
+          subtitle: 'Planck CMB + SDSS / DESI Galaxy Surveys',
+          metrics: [
+            { key: 'CMB Harmonic Peaks & Tail', value: 'Matches flatness, baryon/dark-matter ratios & Silk diffusion predictions' },
+            { key: 'BAO Galaxy Separation', value: '~490 million light-year frozen sound scale tracks expansion across billions of years' },
+          ],
+        },
+      },
+      {
+        id: 'b-05-f7',
+        type: 'fact',
+        sortOrder: 24,
+        factTitle: 'Not Mere Waiting—Cosmic Blueprint Forging',
+        factDetail:
+          'The plasma era was not a passive waiting room: it was the creative phase where all structural seeds and fundamental cosmological parameters were written directly into cosmic light.',
+      },
+      {
+        id: 'b-05-sci',
+        type: 'science',
+        sortOrder: 25,
+        scienceTitle: 'CMB Harmonics, Silk Damping & DESI BAO Cross-Check',
+        evidenceLevel: 'established',
+        scienceBody:
+          'Independent datasets—ESA Planck CMB acoustic peak heights and Silk damping tail alongside SDSS, BOSS, and DESI 3D galaxy clustering surveys—agree quantitatively on the sound-horizon ruler frozen at z ≈ 1100.',
+      },
+      {
+        id: 'b-05-summary',
+        type: 'fact',
+        sortOrder: 26,
+        factTitle: 'One-Sentence Summary',
+        factDetail:
+          'For 380,000 years, the universe was an opaque, glowing plasma where photons and matter were locked in a tug-of-war, imprinting sound waves and damping small scales—until hydrogen finally captured its electrons and cleared the fog forever.',
+      },
+      {
+        id: 'b-05-quote',
+        type: 'quote',
+        sortOrder: 27,
+        quoteText:
+          'Before a single photon could shine freely across space, sound waves spanning hundreds of thousands of light-years composed the hidden score for every galaxy to come.',
+        quoteAttribution: 'Primordial Plasma Acoustics Synthesis',
       },
     ],
     timeline: [
-      { timeLabel: 't ~ 50,000 yrs', title: 'Matter–Radiation Equality', detail: 'Energy density of matter surpasses radiation, accelerating dark matter halo growth.' },
-      { timeLabel: 't ~ 380,000 yrs', title: 'Acoustic Waves Freeze Out', detail: 'Electron capture eliminates plasma pressure, locking BAO rings into cosmic density.' },
+      {
+        timeLabel: '20 min – 100,000 yr',
+        title: 'Helium Recombination Precursor',
+        detail: 'Expansion cools the universe from 10⁸ K downward; photons remain trapped in an opaque ionized plasma.',
+      },
+      {
+        timeLabel: 't ~ 50,000 yr',
+        title: 'Matter–Radiation Equality',
+        detail: 'Energy density of matter surpasses radiation, accelerating dark matter halo growth inside the fog.',
+      },
+      {
+        timeLabel: 't ~ 100,000 yr (z ≈ 6000)',
+        title: 'Helium Recombines',
+        detail: 'First neutral atoms form as helium captures electrons (24.6 eV), though abundant free hydrogen electrons still trap photons.',
+      },
+      {
+        timeLabel: '20 min – 380,000 yr',
+        title: 'Baryon Acoustic Oscillations & Silk Damping',
+        detail: 'Sound waves ripple at ~57% c across the plasma while photon diffusion damps ripples smaller than the Silk scale.',
+      },
+      {
+        timeLabel: 't ~ 380,000 yr (z ≈ 1100)',
+        title: 'Hydrogen Recombination & Fog Clears',
+        detail: 'At ~3,000 K (~0.26 eV), protons bind electrons; acoustic waves freeze out (~490 Mly today) and space turns transparent (Chapter 6).',
+      },
     ],
     discoveries: [
       {
         title: 'Baryon Acoustic Oscillation Cosmic Ruler',
         dateOrYear: '2005–2024',
-        detail: 'SDSS, BOSS, and DESI mapped hundreds of thousands of galaxies confirming the frozen early-universe sound horizon.',
+        detail: 'SDSS, BOSS, and DESI mapped hundreds of thousands to millions of galaxies confirming the frozen early-universe sound horizon.',
         locationOrMission: 'Sloan Digital Sky Survey & DESI',
+      },
+      {
+        title: 'Planck Acoustic Peak & Silk Damping Precision',
+        dateOrYear: '2013–2018',
+        detail: 'Measured seven acoustic harmonics and the small-scale Silk photon-diffusion damping tail to within a few percent.',
+        locationOrMission: 'ESA Planck Space Observatory',
       },
     ],
     interestingFacts: [
       'Early-universe sound waves had wavelengths spanning hundreds of thousands of light-years—dozens of octaves below human hearing.',
       'Matter–radiation equality (~50,000 years) marked the exact pivot when gravity could finally outcompete radiation pressure.',
+      'The glowing plasma universe stretched by a factor of ~1,100 between 20 minutes and hydrogen recombination (~380,000 years).',
     ],
-    scientificEvidence: 'CMB acoustic peak harmonics and DESI/SDSS 3D galaxy clustering surveys.',
+    scientificEvidence:
+      'ESA Planck CMB acoustic peak harmonics & Silk damping tail combined with SDSS/BOSS/DESI 3D BAO galaxy clustering surveys.',
     evidenceCategory: 'established',
     references: [
       {
@@ -1493,6 +1736,14 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
         source: 'Lawrence Berkeley National Lab / DESI',
         url: 'https://www.desi.lbl.gov/',
         year: '2024',
+        evidenceType: 'observation',
+      },
+      {
+        id: 'ref-05-planck',
+        title: 'ESA Planck: Cosmological Power Spectrum & Recombination',
+        source: 'ESA / Planck Collaboration',
+        url: 'https://www.cosmos.esa.int/web/planck',
+        year: '2018',
         evidenceType: 'observation',
       },
     ],
@@ -1509,7 +1760,7 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
         question: 'What two forces battled to create Baryon Acoustic Oscillations in the plasma?',
         options: ['Gravity pulling inward and photon pressure pushing outward', 'Earth’s magnetism and wind', 'Nuclear fission and ocean tides', 'Supernova jets and comets'],
         correctIndex: 0,
-        explanation: 'Inward gravitational infall into dark matter wells competed with outward photon pressure, creating oscillating sound waves.',
+        explanation: 'Inward gravitational infall into dark matter wells competed with outward photon pressure, creating oscillating sound waves (~57% c).',
       },
       {
         id: 'q-05-3',
@@ -1523,8 +1774,8 @@ export const EVOLUTION_CHAPTERS_PART1: EvolutionChapter[] = [
     nextPreviewHook:
       'Then temperature dropped to 3,000 Kelvin. Electrons locked into atoms for the very first time—and the fog cleared across the cosmos.',
     visualTheme: 'plasma',
-    seoTitle: 'Chapter 5: The Opaque Cosmic Fog | Evolution of Everything',
-    seoDescription: 'How Baryon Acoustic Oscillations echoed through ionized plasma during the first 380,000 years.',
+    seoTitle: 'Chapter 5: The Opaque Cosmic Fog (The Plasma Era) | Evolution of Everything',
+    seoDescription: 'How Baryon Acoustic Oscillations echoed through ionized plasma and Silk damping shaped the microwave blueprint over the first 380,000 years.',
     viewCount: 0,
     completionCount: 0,
     status: 'published',
