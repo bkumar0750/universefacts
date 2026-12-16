@@ -342,7 +342,7 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     slug: 'supernovae-and-stardust-elements',
     eraId: 'era-02-stars-galaxies',
     chapterNumber: 14,
-    sortOrder: 12,
+    sortOrder: 14,
     title: 'Supernovae, Neutron Stars & Cosmic Alchemy',
     subtitle: 'Stellar furnaces and colliding neutron stars forged every element on the periodic table beyond helium',
     shortDescription:
@@ -449,7 +449,7 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     slug: 'assembling-the-milky-way',
     eraId: 'era-02-stars-galaxies',
     chapterNumber: 18,
-    sortOrder: 13,
+    sortOrder: 18,
     title: 'Assembling the Milky Way',
     subtitle: 'Hierarchical galactic mergers revealed by ancient stellar streams mapped by ESA’s Gaia observatory',
     shortDescription:
@@ -556,7 +556,7 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     slug: 'birth-of-the-sun-and-solar-system',
     eraId: 'era-03-solar-system',
     chapterNumber: 21,
-    sortOrder: 14,
+    sortOrder: 21,
     title: 'Birth of the Sun & Protoplanetary Disk',
     subtitle: 'How angular momentum flattened a collapsing molecular cloud into eight sorted worlds',
     shortDescription:
@@ -674,7 +674,7 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     slug: 'earth-and-giant-impact-moon',
     eraId: 'era-03-solar-system',
     chapterNumber: 24,
-    sortOrder: 15,
+    sortOrder: 24,
     title: 'Earth’s Violent Birth & the Giant Impact Moon',
     subtitle: 'How a cataclysmic protoplanet collision melted Earth’s mantle and assembled an unusually huge Moon',
     shortDescription:
@@ -790,7 +790,7 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     slug: 'early-oceans-and-zircons',
     eraId: 'era-03-solar-system',
     chapterNumber: 28,
-    sortOrder: 16,
+    sortOrder: 28,
     title: 'Hadean Oceans, Atmosphere & Ancient Zircons',
     subtitle: '4.4-billion-year-old mineral time capsules reveal cool oceans emerged shockingly early on young Earth',
     shortDescription:
@@ -895,7 +895,7 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     slug: 'prebiotic-chemistry-and-vents',
     eraId: 'era-04-origin-of-life',
     chapterNumber: 31,
-    sortOrder: 17,
+    sortOrder: 31,
     title: 'Prebiotic Chemistry & Hydrothermal Cradles',
     subtitle: 'How simple geochemistry assembled amino acids, lipids, and RNA nucleotides before cells existed',
     shortDescription:
@@ -1027,7 +1027,7 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     slug: 'luca-and-universal-genetic-code',
     eraId: 'era-04-origin-of-life',
     chapterNumber: 35,
-    sortOrder: 18,
+    sortOrder: 35,
     title: 'LUCA & the Universal Genetic Code',
     subtitle: 'Why redwoods, blue whales, mushrooms, and gut bacteria all run on the exact same biochemical software',
     shortDescription:
@@ -1137,7 +1137,7 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     slug: 'cyanobacteria-and-great-oxidation',
     eraId: 'era-04-origin-of-life',
     chapterNumber: 38,
-    sortOrder: 19,
+    sortOrder: 38,
     title: 'Oxygenic Photosynthesis & the Great Oxidation',
     subtitle: 'How microscopic cyanobacteria rusted entire oceans and engineered our breathable blue sky',
     shortDescription:
@@ -1242,7 +1242,7 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     slug: 'endosymbiosis-and-cambrian-explosion',
     eraId: 'era-05-evolution-of-life',
     chapterNumber: 42,
-    sortOrder: 20,
+    sortOrder: 42,
     title: 'Endosymbiosis & the Cambrian Diversification',
     subtitle: 'Cellular cooperation powered complex genomes, leading to an astonishing explosion of animal body plans',
     shortDescription:
@@ -1355,7 +1355,7 @@ export const EVOLUTION_CHAPTERS_PART2A: EvolutionChapter[] = [
     slug: 'colonization-of-land-tetrapods',
     eraId: 'era-05-evolution-of-life',
     chapterNumber: 47,
-    sortOrder: 21,
+    sortOrder: 47,
     title: 'Green Continents, Insects & Tetrapod Footprints',
     subtitle: 'How plants partnered with fungi and lobe-finned fish adapted weight-bearing limbs onto terrestrial shores',
     shortDescription:

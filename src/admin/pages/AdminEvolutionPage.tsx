@@ -160,7 +160,15 @@ export const AdminEvolutionPage: React.FC = () => {
 
   // ── CHAPTER HANDLERS ───────────────────────────────────────────────────────
   const handleCreateChapter = () => {
-    const nextNum = chapters.reduce((m, c) => Math.max(m, Number(c.chapterNumber || 0)), 0) + 1;
+    const usedNumbers = new Set(chapters.map((c) => Number(c.chapterNumber)));
+    let nextNum = 1;
+    while (usedNumbers.has(nextNum) && nextNum <= 100) {
+      nextNum += 1;
+    }
+    if (nextNum > 100) {
+      notify('All 100 chapter numbers (1–100) are already assigned. Edit an existing chapter instead.', 'error');
+      return;
+    }
     setEditingChapter(buildEmptyChapter(eras, nextNum));
     setChapterEditorOpen(true);
   };

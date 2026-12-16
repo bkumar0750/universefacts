@@ -383,6 +383,63 @@ try {
   assert.equal(erasAdmin.status, 200);
   assert.equal(erasAdmin.json.eras.length, 10, 'Expected 10 seeded major eras');
 
+  const publicHubCheck = await req('/api/public/evolution-of-everything/overview');
+  assert.equal(publicHubCheck.status, 200);
+  assert.equal(publicHubCheck.json.chapters.length, 100, 'Expected 100 seeded published Evolution chapters');
+
+  const listAdminChaps = await req('/api/admin/evolution/chapters', {
+    headers: { Cookie: cookieHeader },
+  });
+  assert.equal(listAdminChaps.status, 200);
+  assert.equal(listAdminChaps.json.chapters.length, 100);
+  const seededCh68 = listAdminChaps.json.chapters.find((c) => c.chapterNumber === 68);
+  assert.ok(seededCh68, 'Seeded Chapter 68 must exist');
+
+  // Duplicate chapterNumber must return 409 Conflict
+  const dupChapRes = await req('/api/admin/evolution/chapters', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Cookie: cookieHeader,
+      'X-CSRF-Token': csrfToken,
+    },
+    body: JSON.stringify({
+      eraId: 'era-07-human-evolution',
+      chapterNumber: 68,
+      sortOrder: 68,
+      title: 'Duplicate Chapter 68 Test',
+      introduction: 'Should fail with 409',
+      status: 'draft',
+    }),
+  });
+  assert.equal(dupChapRes.status, 409, 'Duplicate chapterNumber must be rejected with 409');
+
+  // Out-of-range chapterNumber (101) must return 400
+  const overMaxRes = await req('/api/admin/evolution/chapters', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Cookie: cookieHeader,
+      'X-CSRF-Token': csrfToken,
+    },
+    body: JSON.stringify({
+      eraId: 'era-10-modern-beyond',
+      chapterNumber: 101,
+      sortOrder: 101,
+      title: 'Out of Range Chapter 101',
+      introduction: 'Should fail validation',
+      status: 'draft',
+    }),
+  });
+  assert.equal(overMaxRes.status, 400, 'Chapter number > 100 must be rejected');
+
+  // Free slot 68 inside temp test DB to verify draft isolation & publish lifecycle
+  const delSeeded68 = await req(`/api/admin/evolution/chapters/${seededCh68.id}`, {
+    method: 'DELETE',
+    headers: { Cookie: cookieHeader, 'X-CSRF-Token': csrfToken },
+  });
+  assert.equal(delSeeded68.status, 200);
+
   const createDraftChap = await req('/api/admin/evolution/chapters', {
     method: 'POST',
     headers: {
@@ -393,7 +450,7 @@ try {
     body: JSON.stringify({
       eraId: 'era-07-human-evolution',
       chapterNumber: 68,
-      sortOrder: 99,
+      sortOrder: 68,
       title: 'E2E Test Chapter 68 Draft',
       subtitle: 'Testing draft isolation & publish transition',
       shortDescription: 'Draft verification chapter',
@@ -447,7 +504,7 @@ try {
     headers: { Cookie: cookieHeader },
   });
   assert.equal(evoAnalytics.status, 200);
-  assert.ok(evoAnalytics.json.summary.totalChapters >= 31);
+  assert.equal(evoAnalytics.json.summary.totalChapters, 99);
 
   // 9. Logout invalidates session
   const logoutRes = await req('/api/admin/auth/logout', {

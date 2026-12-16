@@ -249,6 +249,11 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
       notify('Chapter title must be at least 3 characters.', 'error');
       return;
     }
+    const chNum = Number(form.chapterNumber);
+    if (!Number.isInteger(chNum) || chNum < 1 || chNum > 100) {
+      notify('Chapter number must be an integer between 1 and 100.', 'error');
+      return;
+    }
     if (finalStatus === 'published' && !form.introduction.trim() && form.blocks.length === 0) {
       notify('To publish, add an introduction or at least one content block.', 'error');
       return;
@@ -424,10 +429,11 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                     <div className="space-y-1">
-                      <label className="text-xs font-semibold">Chapter # *</label>
+                      <label className="text-xs font-semibold">Chapter # (1–100) *</label>
                       <input
                         type="number"
                         min={1}
+                        max={100}
                         value={form.chapterNumber}
                         onChange={(e) => updateField('chapterNumber', Number(e.target.value))}
                         className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono"

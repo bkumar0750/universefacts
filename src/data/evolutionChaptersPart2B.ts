@@ -6,7 +6,7 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     slug: 'rise-of-dinosaurs-and-mammals',
     eraId: 'era-06-age-of-dinosaurs',
     chapterNumber: 51,
-    sortOrder: 22,
+    sortOrder: 51,
     title: 'Rise of Dinosaurs, Feathers & Early Mammals',
     subtitle: 'Out of the end-Permian catastrophe, archosaurs conquered sunlit ecosystems while early mammals thrived in shadows',
     shortDescription:
@@ -117,7 +117,7 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     slug: 'chicxulub-impact-and-avian-survivors',
     eraId: 'era-06-age-of-dinosaurs',
     chapterNumber: 58,
-    sortOrder: 23,
+    sortOrder: 58,
     title: 'The Chicxulub Impact & Survival of Birds and Mammals',
     subtitle: 'One catastrophic afternoon 66 million years ago ended the Cretaceous—and opened the world for mammals',
     shortDescription:
@@ -227,7 +227,7 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     slug: 'bipedal-hominins-african-mosaic',
     eraId: 'era-07-human-evolution',
     chapterNumber: 62,
-    sortOrder: 24,
+    sortOrder: 62,
     title: 'Bipedal Hominins & the African Branching Bush',
     subtitle: 'Human evolution was never a neat march forward—multiple upright hominin species coexisted across changing Africa',
     shortDescription:
@@ -339,7 +339,7 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     slug: 'emergence-of-homo-sapiens',
     eraId: 'era-07-human-evolution',
     chapterNumber: 67,
-    sortOrder: 25,
+    sortOrder: 67,
     title: 'The Emergence of Homo sapiens',
     subtitle: 'Pan-African mosaic origins, cumulative symbolic culture, and shared ancestry across ancient cousins',
     shortDescription:
@@ -509,7 +509,7 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     slug: 'agricultural-revolutions-and-settlements',
     eraId: 'era-08-civilizations',
     chapterNumber: 71,
-    sortOrder: 26,
+    sortOrder: 71,
     title: 'Agriculture & Permanent Settlements',
     subtitle: 'Independent crop domestications across continents transformed wandering bands into towns and cities',
     shortDescription:
@@ -619,7 +619,7 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     slug: 'writing-astronomy-mathematics',
     eraId: 'era-08-civilizations',
     chapterNumber: 75,
-    sortOrder: 27,
+    sortOrder: 75,
     title: 'Writing, Mathematics & Ancient Observatories',
     subtitle: 'Externalizing human memory onto clay, papyrus, and sky-tracking stones launched cumulative science',
     shortDescription:
@@ -730,7 +730,7 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     slug: 'scientific-revolution-and-industrial-power',
     eraId: 'era-09-scientific-industrial',
     chapterNumber: 81,
-    sortOrder: 28,
+    sortOrder: 81,
     title: 'Printing, Telescopes & Industrial Thermodynamics',
     subtitle: 'Replacing isolated hand-labor and untested dogma with controlled experiment, calculus, and steam engines',
     shortDescription:
@@ -857,7 +857,7 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     slug: 'germ-theory-quantum-digital-era',
     eraId: 'era-09-scientific-industrial',
     chapterNumber: 88,
-    sortOrder: 29,
+    sortOrder: 88,
     title: 'Germ Theory, DNA, Quantum Physics & Digital Silicon',
     subtitle: 'Doubling human life expectancy while decoding the atom, the double helix, and programmable microprocessors',
     shortDescription:
@@ -968,7 +968,7 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     slug: 'spaceflight-jwst-exoplanets',
     eraId: 'era-10-modern-beyond',
     chapterNumber: 91,
-    sortOrder: 30,
+    sortOrder: 91,
     title: 'Spaceflight, Deep-Space Telescopes & Exoplanets',
     subtitle: 'From Sputnik and Apollo moonwalks to ISRO polar missions and 5,600+ discovered worlds beyond our Sun',
     shortDescription:
@@ -1074,7 +1074,7 @@ export const EVOLUTION_CHAPTERS_PART2B: EvolutionChapter[] = [
     slug: 'ai-quantum-climate-and-future',
     eraId: 'era-10-modern-beyond',
     chapterNumber: 100,
-    sortOrder: 31,
+    sortOrder: 100,
     title: 'AI, Biotechnology, Climate & Cosmic Futures',
     subtitle: 'Separating verified scientific capabilities today from engineering challenges and far-future speculation',
     shortDescription:

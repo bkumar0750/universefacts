@@ -713,103 +713,135 @@ export async function seedDatabase(): Promise<void> {
       }
     }
 
+    const seedEvolutionChapterTree = (ch: (typeof EVOLUTION_CHAPTERS_DATA)[number]) => {
+      execute(
+        `INSERT OR IGNORE INTO evolution_chapters (
+          id, slug, era_id, chapter_number, sort_order, title, subtitle, short_description,
+          time_period, hero_image, hero_image_alt, hero_image_credit, hero_image_source_url,
+          hero_image_license, hero_image_type, introduction, estimated_read_minutes,
+          timeline_json, discoveries_json, interesting_facts_json, scientific_evidence,
+          evidence_category, related_chapters_json, next_preview_hook, visual_theme,
+          seo_title, seo_description, view_count, completion_count, status, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?, ?)`,
+        [
+          ch.id,
+          ch.slug,
+          ch.eraId,
+          ch.chapterNumber,
+          ch.sortOrder,
+          ch.title,
+          ch.subtitle,
+          ch.shortDescription,
+          ch.timePeriod,
+          ch.heroImage,
+          ch.heroImageAlt,
+          ch.heroImageCredit,
+          ch.heroImageSourceUrl,
+          ch.heroImageLicense,
+          ch.heroImageType,
+          ch.introduction,
+          ch.estimatedReadMinutes,
+          JSON.stringify(ch.timeline || []),
+          JSON.stringify(ch.discoveries || []),
+          JSON.stringify(ch.interestingFacts || []),
+          ch.scientificEvidence,
+          ch.evidenceCategory,
+          JSON.stringify(ch.relatedChapterSlugs || []),
+          ch.nextPreviewHook,
+          ch.visualTheme,
+          ch.seoTitle,
+          ch.seoDescription,
+          ch.status,
+          now,
+          now,
+        ],
+      );
+
+      for (let bi = 0; bi < (ch.blocks || []).length; bi++) {
+        const blk = ch.blocks[bi];
+        const { id: blkId, type: blkType, sortOrder: blkSort, ...restPayload } = blk;
+        execute(
+          `INSERT OR IGNORE INTO chapter_content_blocks (id, chapter_id, block_type, sort_order, payload_json)
+           VALUES (?, ?, ?, ?, ?)`,
+          [
+            blkId || `${ch.id}-blk-${bi + 1}`,
+            ch.id,
+            blkType,
+            blkSort ?? bi + 1,
+            JSON.stringify(restPayload),
+          ],
+        );
+      }
+
+      for (let ri = 0; ri < (ch.references || []).length; ri++) {
+        const ref = ch.references[ri];
+        execute(
+          `INSERT OR IGNORE INTO chapter_references (id, chapter_id, sort_order, title, source, url, year, evidence_type)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            ref.id || `${ch.id}-ref-${ri + 1}`,
+            ch.id,
+            ri + 1,
+            ref.title,
+            ref.source,
+            ref.url,
+            ref.year || '',
+            ref.evidenceType || 'peer-reviewed',
+          ],
+        );
+      }
+
+      for (let qi = 0; qi < (ch.quiz || []).length; qi++) {
+        const qz = ch.quiz[qi];
+        execute(
+          `INSERT OR IGNORE INTO chapter_quizzes (id, chapter_id, sort_order, question, options_json, correct_index, explanation)
+           VALUES (?, ?, ?, ?, ?, ?, ?)`,
+          [
+            qz.id || `${ch.id}-quiz-${qi + 1}`,
+            ch.id,
+            qi + 1,
+            qz.question,
+            JSON.stringify(qz.options || []),
+            qz.correctIndex,
+            qz.explanation,
+          ],
+        );
+      }
+    };
+
     const chaptersCount = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM evolution_chapters');
     if (!chaptersCount || chaptersCount.cnt === 0) {
       for (const ch of EVOLUTION_CHAPTERS_DATA) {
-        execute(
-          `INSERT OR IGNORE INTO evolution_chapters (
-            id, slug, era_id, chapter_number, sort_order, title, subtitle, short_description,
-            time_period, hero_image, hero_image_alt, hero_image_credit, hero_image_source_url,
-            hero_image_license, hero_image_type, introduction, estimated_read_minutes,
-            timeline_json, discoveries_json, interesting_facts_json, scientific_evidence,
-            evidence_category, related_chapters_json, next_preview_hook, visual_theme,
-            seo_title, seo_description, view_count, completion_count, status, created_at, updated_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?, ?)`,
-          [
-            ch.id,
-            ch.slug,
-            ch.eraId,
-            ch.chapterNumber,
-            ch.sortOrder,
-            ch.title,
-            ch.subtitle,
-            ch.shortDescription,
-            ch.timePeriod,
-            ch.heroImage,
-            ch.heroImageAlt,
-            ch.heroImageCredit,
-            ch.heroImageSourceUrl,
-            ch.heroImageLicense,
-            ch.heroImageType,
-            ch.introduction,
-            ch.estimatedReadMinutes,
-            JSON.stringify(ch.timeline || []),
-            JSON.stringify(ch.discoveries || []),
-            JSON.stringify(ch.interestingFacts || []),
-            ch.scientificEvidence,
-            ch.evidenceCategory,
-            JSON.stringify(ch.relatedChapterSlugs || []),
-            ch.nextPreviewHook,
-            ch.visualTheme,
-            ch.seoTitle,
-            ch.seoDescription,
-            ch.status,
-            now,
-            now,
-          ],
+        seedEvolutionChapterTree(ch);
+      }
+      execute(
+        `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
+         VALUES ('seed_evolution_100_chapters_v1', 'true', ?, 'system')`,
+        [now],
+      );
+    }
+
+    // One-time non-destructive additive seeding: insert missing chapters 1..100 without overwriting existing rows
+    const complete100Flag = queryOne<{ key: string }>(
+      "SELECT key FROM site_settings WHERE key = 'seed_evolution_100_chapters_v1'",
+    );
+    if (!complete100Flag) {
+      // Align pre-existing sparse sort_order (12..31) with chapter_number so Prev/Next runs 1..100 cleanly
+      execute('UPDATE evolution_chapters SET sort_order = chapter_number WHERE sort_order != chapter_number');
+      for (const ch of EVOLUTION_CHAPTERS_DATA) {
+        const existingRow = queryOne<{ id: string }>(
+          'SELECT id FROM evolution_chapters WHERE id = ? OR slug = ? OR chapter_number = ?',
+          [ch.id, ch.slug, ch.chapterNumber],
         );
-
-        for (let bi = 0; bi < (ch.blocks || []).length; bi++) {
-          const blk = ch.blocks[bi];
-          const { id: blkId, type: blkType, sortOrder: blkSort, ...restPayload } = blk;
-          execute(
-            `INSERT OR IGNORE INTO chapter_content_blocks (id, chapter_id, block_type, sort_order, payload_json)
-             VALUES (?, ?, ?, ?, ?)`,
-            [
-              blkId || `${ch.id}-blk-${bi + 1}`,
-              ch.id,
-              blkType,
-              blkSort ?? bi + 1,
-              JSON.stringify(restPayload),
-            ],
-          );
-        }
-
-        for (let ri = 0; ri < (ch.references || []).length; ri++) {
-          const ref = ch.references[ri];
-          execute(
-            `INSERT OR IGNORE INTO chapter_references (id, chapter_id, sort_order, title, source, url, year, evidence_type)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-            [
-              ref.id || `${ch.id}-ref-${ri + 1}`,
-              ch.id,
-              ri + 1,
-              ref.title,
-              ref.source,
-              ref.url,
-              ref.year || '',
-              ref.evidenceType || 'peer-reviewed',
-            ],
-          );
-        }
-
-        for (let qi = 0; qi < (ch.quiz || []).length; qi++) {
-          const qz = ch.quiz[qi];
-          execute(
-            `INSERT OR IGNORE INTO chapter_quizzes (id, chapter_id, sort_order, question, options_json, correct_index, explanation)
-             VALUES (?, ?, ?, ?, ?, ?, ?)`,
-            [
-              qz.id || `${ch.id}-quiz-${qi + 1}`,
-              ch.id,
-              qi + 1,
-              qz.question,
-              JSON.stringify(qz.options || []),
-              qz.correctIndex,
-              qz.explanation,
-            ],
-          );
+        if (!existingRow) {
+          seedEvolutionChapterTree(ch);
         }
       }
+      execute(
+        `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
+         VALUES ('seed_evolution_100_chapters_v1', 'true', ?, 'system')`,
+        [now],
+      );
     }
 
     // One-time upgrade: sync verified unique local hero imagery onto seeded Evolution eras & chapters

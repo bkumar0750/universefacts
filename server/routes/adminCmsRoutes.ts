@@ -1899,7 +1899,7 @@ const chapterQuizSchema = z.object({
 
 const evolutionChapterSchema = z.object({
   eraId: z.string().trim().min(1).max(120),
-  chapterNumber: z.number().int().min(1).max(999),
+  chapterNumber: z.number().int().min(1).max(100),
   sortOrder: z.number().int().min(0).max(999).default(1),
   slug: z.string().trim().max(180).optional(),
   title: z.string().trim().min(3).max(220),
@@ -2219,8 +2219,25 @@ adminCmsRouter.post('/evolution/chapters', (req, res, next) => {
       return;
     }
 
+    const numConflict = queryOne<{ id: string }>(
+      'SELECT id FROM evolution_chapters WHERE chapter_number = ?',
+      [body.chapterNumber],
+    );
+    if (numConflict) {
+      res.status(409).json({ error: `Another chapter already uses Chapter #${body.chapterNumber}.` });
+      return;
+    }
+
     let slug = body.slug ? slugify(body.slug) : slugify(`ch-${body.chapterNumber}-${body.title}`);
-    if (queryOne('SELECT id FROM evolution_chapters WHERE id = ? OR slug = ?', [slug, slug])) {
+    const slugConflict = queryOne<{ id: string }>(
+      'SELECT id FROM evolution_chapters WHERE id = ? OR slug = ?',
+      [slug, slug],
+    );
+    if (slugConflict) {
+      if (body.slug?.trim()) {
+        res.status(409).json({ error: `Another chapter already uses slug "${slug}".` });
+        return;
+      }
       slug = `${slug}-${crypto.randomUUID().slice(0, 5)}`;
     }
     const now = new Date().toISOString();
@@ -2298,6 +2315,14 @@ adminCmsRouter.put('/evolution/chapters/:id', (req, res, next) => {
     ]);
     if (conflict) {
       res.status(409).json({ error: `Another chapter already uses slug "${nextSlug}".` });
+      return;
+    }
+    const numConflict = queryOne<{ id: string }>(
+      'SELECT id FROM evolution_chapters WHERE chapter_number = ? AND id != ?',
+      [body.chapterNumber, req.params.id],
+    );
+    if (numConflict) {
+      res.status(409).json({ error: `Another chapter already uses Chapter #${body.chapterNumber}.` });
       return;
     }
 
