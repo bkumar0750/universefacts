@@ -3,7 +3,10 @@
 
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.json" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="theme-color" content="#06b6d4" />
@@ -15,8 +18,10 @@
 
   <!-- Primary SEO Meta Tags -->
   <title>UniverseFacts | Interactive Cosmic Atlas & Space Mission Explorer</title>
-  <meta name="description" content="UniverseFacts is an interactive cosmic atlas and space mission explorer. Discover verified astrophysics data, 3D Earth & planetary models, galaxies, stars, and space exploration records from NASA, ESA, and ISRO." />
-  <meta name="keywords" content="UniverseFacts, space exploration, NASA, ISRO, ESA, JWST, solar system, galaxies, astronomy, astrophysics" />
+  <meta name="description"
+    content="UniverseFacts is an interactive cosmic atlas and space mission explorer. Discover verified astrophysics data, 3D Earth & planetary models, galaxies, stars, and space exploration records from NASA, ESA, and ISRO." />
+  <meta name="keywords"
+    content="UniverseFacts, space exploration, NASA, ISRO, ESA, JWST, solar system, galaxies, astronomy, astrophysics" />
   <meta name="author" content="UniverseFacts Science Engineering Team" />
   <link rel="canonical" href="https://www.universefacts.space/" />
 
@@ -24,15 +29,17 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.universefacts.space/" />
   <meta property="og:title" content="UniverseFacts | Interactive Cosmic Atlas & Space Mission Database" />
-  <meta property="og:description" content="Explore everything humanity knows about the observable cosmos—from Earth and the Solar System to deep space galaxies and space missions." />
-  <meta property="og:image" content="https://www.universefacts.space/favicon.svg" />
+  <meta property="og:description"
+    content="Explore everything humanity knows about the observable cosmos—from Earth and the Solar System to deep space galaxies and space missions." />
+  <meta property="og:image" content="https://www.universefacts.space/images/universefacts-app-icon.jpg" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://www.universefacts.space/" />
   <meta name="twitter:title" content="UniverseFacts | Interactive Cosmic Atlas & Space Exploration" />
-  <meta name="twitter:description" content="Interactive 3D Earth & planets, verified astrophysics metrics, real mission telemetry, and cosmic exploration." />
-  <meta name="twitter:image" content="https://www.universefacts.space/favicon.svg" />
+  <meta name="twitter:description"
+    content="Interactive 3D Earth & planets, verified astrophysics metrics, real mission telemetry, and cosmic exploration." />
+  <meta name="twitter:image" content="https://www.universefacts.space/images/universefacts-app-icon.jpg" />
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -71,7 +78,7 @@
           }
         });
         navigator.serviceWorker.register('/sw.js').then((reg) => {
-          reg.update().catch(() => {});
+          reg.update().catch(() => { });
         }).catch((err) => {
           console.warn('SW registration failed:', err);
         });

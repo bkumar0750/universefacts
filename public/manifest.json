@@ -1,6 +1,6 @@
 {
-  "name": "universefact | Digital Atlas of the Cosmos",
-  "short_name": "universefact",
+  "name": "UniverseFacts | Interactive Cosmic Atlas",
+  "short_name": "UniverseFacts",
   "description": "An interactive digital atlas of the cosmos. Scientifically sourced. Endlessly explorable.",
   "start_url": "/",
   "display": "standalone",
@@ -9,10 +9,28 @@
   "orientation": "any",
   "icons": [
     {
-      "src": "/vite.svg",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/app-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
