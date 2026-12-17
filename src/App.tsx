@@ -10,6 +10,7 @@ import { BackToTopButton } from './components/BackToTopButton';
 import { Breadcrumbs } from './components/Breadcrumbs';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { NetworkStatusBanner } from './components/NetworkStatusBanner';
+import { SeoHead } from './components/SeoHead';
 import { trackPublicEvent } from './lib/api/publicApi';
 
 // Code-split pages for fast initial load
@@ -50,36 +51,6 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ de
 // Completely separate lazy-loaded Admin Bundle
 const AdminRouter = lazy(() => import('./admin/AdminRouter'));
 
-const ROUTE_TITLES: Record<string, string> = {
-  '/': 'UniverseFacts | Interactive Cosmic Atlas & Space Mission Explorer',
-  '/facts': 'Verified Astronomy Facts | UniverseFacts',
-  '/earth': 'Planet Earth 3D & Planetary Science | UniverseFacts',
-  '/solar-system': 'Solar System Orbital Atlas | UniverseFacts',
-  '/planets': 'Planets & Dwarf Worlds Catalog | UniverseFacts',
-  '/planet-compare': 'Planet Comparison Tool | UniverseFacts',
-  '/moons': 'Planetary Moons Explorer | UniverseFacts',
-  '/stars': 'Stars & Stellar Evolution | UniverseFacts',
-  '/galaxies': 'Galaxies & Extragalactic Atlas | UniverseFacts',
-  '/black-holes': 'Black Holes Archive | UniverseFacts',
-  '/exoplanets': 'Confirmed Exoplanets Catalog | UniverseFacts',
-  '/nebulae': 'Nebulae & Stellar Nurseries | UniverseFacts',
-  '/missions': 'NASA, ESA & ISRO Space Missions | UniverseFacts',
-  '/universe': 'Observable Universe & Cosmology | UniverseFacts',
-  '/timeline': '13.8 Billion Year Cosmic Timeline | UniverseFacts',
-  '/evolution': 'Cosmic & Biological Evolution on Earth | UniverseFacts',
-  '/evolution-of-everything': 'Evolution of Everything | 13.8B Year Documentary | UniverseFacts',
-  '/evolution-of-everything/all': 'All 100 Chapters — Evolution of Everything | UniverseFacts',
-  '/species': 'Species Explorer — Discover Life on Earth | UniverseFacts',
-  '/multiverse': 'Multiverse Hypotheses | UniverseFacts',
-  '/about': 'About UniverseFacts | Interactive Cosmic Atlas',
-  '/sources': 'Verified Scientific Sources | UniverseFacts',
-  '/contact': 'Contact UniverseFacts | Scientific Inquiries',
-  '/privacy': 'Privacy Policy | UniverseFacts',
-  '/terms': 'Terms of Use | UniverseFacts',
-  '/disclaimer': 'Scientific Disclaimer | UniverseFacts',
-  '/credits': 'Image & Telemetry Credits | UniverseFacts',
-};
-
 function PageSkeleton() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-6 animate-pulse">
@@ -109,8 +80,6 @@ function PublicAppShell() {
   };
 
   useEffect(() => {
-    const title = ROUTE_TITLES[location.pathname] || 'UniverseFacts | Interactive Cosmic Atlas';
-    document.title = title;
     if (location.hash) {
       const targetId = location.hash.slice(1);
       window.setTimeout(() => {
@@ -230,18 +199,21 @@ function RootRouter() {
     location.pathname === '/admin' ||
     (location.pathname.startsWith('/admin/') && location.pathname !== '/admin/login');
 
-  if (isAdminRoute) {
-    return (
-      <ErrorBoundary>
-        <Suspense fallback={<PageSkeleton />}>
-          <AdminRouter />
-        </Suspense>
-        <NetworkStatusBanner />
-      </ErrorBoundary>
-    );
-  }
-
-  return <PublicAppShell />;
+  return (
+    <>
+      <SeoHead />
+      {isAdminRoute ? (
+        <ErrorBoundary>
+          <Suspense fallback={<PageSkeleton />}>
+            <AdminRouter />
+          </Suspense>
+          <NetworkStatusBanner />
+        </ErrorBoundary>
+      ) : (
+        <PublicAppShell />
+      )}
+    </>
+  );
 }
 
 export function App() {

@@ -76,7 +76,7 @@ export const ContactPage: React.FC = () => {
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-black tracking-tight text-slate-900 dark:text-white leading-tight">
             Have a Query? <br />
-            <span className="text-gradient-cyan">Contact UniverseFacts</span>
+            <span className="text-gradient-cyan">Contact Universe Facts</span>
           </h1>
 
           <p className="text-slate-700 dark:text-slate-300 text-base sm:text-lg font-sans leading-relaxed">

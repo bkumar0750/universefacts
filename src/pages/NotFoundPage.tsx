@@ -31,7 +31,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onOpenSearch }) => {
         </h1>
 
         <p className="text-sm sm:text-base font-sans text-slate-700 dark:text-slate-300 max-w-xl mx-auto leading-relaxed">
-          The page or cosmic record you requested could not be found. Jump back into any major section of the UniverseFacts atlas below or search directly.
+          The page or cosmic record you requested could not be found. Jump back into any major section of the Universe Facts atlas below or search directly.
         </p>
 
         {onOpenSearch && (

@@ -28,10 +28,11 @@ export const AboutPage: React.FC = () => {
           <span>MISSION &amp; SCIENTIFIC METHODOLOGY</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white leading-tight">
-          About UniverseFacts
+          About Universe Facts
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans max-w-3xl leading-relaxed">
-          UniverseFacts is an open scientific atlas combining verifiable measurements, interactive cross-section diagrams, and biodiversity exploration sourced directly from space agencies and research repositories.
+          <strong>Universe Facts</strong> (also styled as <em>UniverseFacts</em> at{' '}
+          <span className="font-mono text-sky-700 dark:text-sky-300">www.universefacts.space</span>) is an independent astronomy and natural science education platform combining verifiable physical measurements, interactive 3D visualizations, and biodiversity records sourced directly from space agencies and peer-reviewed repositories.
         </p>
       </div>
 
@@ -94,6 +95,30 @@ export const AboutPage: React.FC = () => {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* Editorial Authorship & Revision Policy */}
+      <section className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-3">
+        <h2 className="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <BookOpen className="w-5 h-5 text-sky-600 dark:text-sky-400" />
+          <span>Editorial Authorship, Review &amp; Correction Policy</span>
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/75 border border-slate-200 dark:border-white/10 space-y-1">
+            <strong className="text-slate-900 dark:text-white block font-display text-sm">Authorship &amp; Curation</strong>
+            <p>Compiled by the Universe Facts Science Editorial Team by cross-checking NASA Planetary Fact Sheets, JPL Horizons ephemerides, ESA mission briefings, and IUCN Red List assessments.</p>
+          </div>
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/75 border border-slate-200 dark:border-white/10 space-y-1">
+            <strong className="text-slate-900 dark:text-white block font-display text-sm">Live Telemetry &amp; Updates</strong>
+            <p>Dynamic feeds (NASA APOD, JPL NeoWs asteroids, Caltech Exoplanet Archive, GBIF, and iNaturalist) display fresh institutional records alongside baseline fallback dates when offline.</p>
+          </div>
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/75 border border-slate-200 dark:border-white/10 space-y-1">
+            <strong className="text-slate-900 dark:text-white block font-display text-sm">Transparent Corrections</strong>
+            <p>Submitted errata are verified against primary agency catalogs and peer-reviewed publications within 24–48 hours via our{' '}
+              <Link to="/sources" className="text-sky-600 dark:text-sky-400 underline font-medium">Sources Directory</Link>.
+            </p>
+          </div>
         </div>
       </section>
 

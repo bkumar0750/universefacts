@@ -7,7 +7,7 @@
     "dev": "concurrently -n API,WEB -c cyan,magenta \"npx tsx watch server/index.ts\" \"vite\"",
     "dev:web": "vite",
     "dev:server": "npx tsx watch server/index.ts",
-    "build": "tsc -b && vite build && tsc -p tsconfig.server.json && esbuild server/index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/index.mjs",
+    "build": "tsc -b && vite build && npx tsx scripts/generate-seo.ts && tsc -p tsconfig.server.json && esbuild server/index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/index.mjs",
     "start": "node dist-server/index.mjs",
     "admin:setup": "npx tsx server/scripts/provisionAdmin.ts",
     "test": "npx tsx tests/verify-e2e.mjs",

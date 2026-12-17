@@ -46,7 +46,7 @@ export const SpeciesDetailPage: React.FC = () => {
         if (cancelled) return;
         setSpecies(found);
         if (found) {
-          document.title = `${found.commonName} (${found.scientificName}) | UniverseFacts`;
+          document.title = `${found.commonName} (${found.scientificName}) Facts, Habitat & Senses | Universe Facts`;
           setLoadingLive(true);
           getSpeciesLiveEnrichment(found.slug, found)
             .then((enrich) => {

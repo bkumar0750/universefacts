@@ -369,13 +369,95 @@ try {
   const onlineBannerText = await page.evaluate(() => document.body.innerText);
   assert.ok(/Connection restored/i.test(onlineBannerText), 'Reconnect banner should appear when back online');
 
+  // 6. Technical SEO Verification (Sitemap, Robots, Prerendered HTML, Canonicals, JSON-LD & Core Web Vitals)
+  const robotsRes = await fetch(`${baseUrl}/robots.txt`);
+  assert.equal(robotsRes.status, 200);
+  const robotsBody = await robotsRes.text();
+  assert.ok(robotsBody.includes('Sitemap: https://www.universefacts.space/sitemap.xml'), 'robots.txt must reference canonical sitemap URL');
+  assert.ok(robotsBody.includes('Disallow: /admin/') && robotsBody.includes('Disallow: /universefactcontrol'), 'robots.txt must disallow admin paths');
+
+  const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`);
+  assert.equal(sitemapRes.status, 200);
+  const sitemapXml = await sitemapRes.text();
+  assert.ok(sitemapXml.includes('<loc>https://www.universefacts.space/</loc>'), 'sitemap.xml must use www.universefacts.space');
+  assert.ok(!sitemapXml.includes('universefacts.org'), 'sitemap.xml must not reference universefacts.org');
+  assert.ok(!sitemapXml.includes('/admin') && !sitemapXml.includes('/universefactcontrol'), 'sitemap.xml must exclude admin routes');
+  const sitemapUrlCount = (sitemapXml.match(/<url>/g) || []).length;
+  assert.ok(sitemapUrlCount >= 100, `Expected >=100 indexable URLs in sitemap.xml, got ${sitemapUrlCount}`);
+
+  const seoRoutesToVerify = [
+    { path: '/', canonical: 'https://www.universefacts.space/' },
+    { path: '/earth', canonical: 'https://www.universefacts.space/earth' },
+    { path: '/planets/mars', canonical: 'https://www.universefacts.space/planets/mars' },
+    { path: '/galaxies/milky-way', canonical: 'https://www.universefacts.space/galaxies/milky-way' },
+    { path: '/missions/james-webb', canonical: 'https://www.universefacts.space/missions/james-webb' },
+    { path: '/species/african-elephant', canonical: 'https://www.universefacts.space/species/african-elephant' },
+    { path: '/evolution-of-everything/cosmic-inflation-space-time', canonical: 'https://www.universefacts.space/evolution-of-everything/cosmic-inflation-space-time' },
+    { path: '/about', canonical: 'https://www.universefacts.space/about' },
+    { path: '/sources', canonical: 'https://www.universefacts.space/sources' },
+  ];
+
+  const seenTitles = new Set();
+  for (const item of seoRoutesToVerify) {
+    const rawRes = await fetch(`${baseUrl}${item.path}`);
+    assert.equal(rawRes.status, 200, `Expected HTTP 200 for ${item.path}`);
+    const rawHtml = await rawRes.text();
+    const titleMatch = rawHtml.match(/<title>([^<]+)<\/title>/i);
+    assert.ok(titleMatch?.[1], `Missing <title> in prerendered HTML for ${item.path}`);
+    assert.ok(!seenTitles.has(titleMatch[1]), `Duplicate <title> detected: ${titleMatch[1]}`);
+    seenTitles.add(titleMatch[1]);
+    assert.ok(rawHtml.includes(`<link rel="canonical" href="${item.canonical}"`), `Missing exact canonical URL for ${item.path}`);
+    assert.ok(/<h1[^>]*>[^<]+<\/h1>/i.test(rawHtml), `Prerendered HTML must contain semantic <h1> for ${item.path}`);
+    const ldMatch = rawHtml.match(/<script id="uf-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+    assert.ok(ldMatch?.[1], `Missing JSON-LD structured data for ${item.path}`);
+    const parsedLd = JSON.parse(ldMatch[1]);
+    assert.equal(parsedLd['@context'], 'https://schema.org');
+  }
+
+  const adminHtmlRes = await fetch(`${baseUrl}/universefactcontrol`);
+  assert.equal(adminHtmlRes.headers.get('x-robots-tag'), 'noindex, nofollow');
+
+  // Measure real headless Chrome Core Web Vitals on HomePage (mobile 390x844)
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    window.__ufVitals = { cls: 0, lcp: 0, fcp: 0 };
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (entry.name === 'first-contentful-paint') window.__ufVitals.fcp = Math.round(entry.startTime);
+        }
+      }).observe({ type: 'paint', buffered: true });
+      new PerformanceObserver((list) => {
+        const entries = list.getEntries();
+        const last = entries[entries.length - 1];
+        if (last) window.__ufVitals.lcp = Math.round(last.startTime);
+      }).observe({ type: 'largest-contentful-paint', buffered: true });
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (!entry.hadRecentInput) window.__ufVitals.cls += entry.value;
+        }
+      }).observe({ type: 'layout-shift', buffered: true });
+    } catch {}
+  });
+  await page.goto(`${baseUrl}/`, { waitUntil: 'load' });
+  await page.waitForTimeout(500);
+  const vitals = await page.evaluate(() => {
+    const nav = performance.getEntriesByType('navigation')[0];
+    return {
+      fcpMs: window.__ufVitals?.fcp ?? 0,
+      lcpMs: window.__ufVitals?.lcp ?? 0,
+      cls: Number((window.__ufVitals?.cls ?? 0).toFixed(4)),
+      domContentLoadedMs: nav ? Math.round(nav.domContentLoadedEventEnd) : 0,
+    };
+  });
+
   assert.deepEqual(pageErrors, [], `Uncaught page errors:\n${pageErrors.join('\n')}`);
   assert.deepEqual(localHttpErrors, [], `Local HTTP >=400 errors:\n${localHttpErrors.join('\n')}`);
   assert.deepEqual(renderFailures, [], `Render/image failures:\n${renderFailures.join('\n')}`);
   assert.deepEqual(overflowFailures, [], `Horizontal overflow detected:\n${overflowFailures.join('\n')}`);
 
   console.log(
-    `MOBILE_UI_AND_FUNCTIONAL_TESTS_PASSED (${PUBLIC_ROUTES.length + 2} public routes + ${ADMIN_ROUTES.length} admin routes + TWA assetlinks/manifest verified)`,
+    `MOBILE_UI_AND_FUNCTIONAL_TESTS_PASSED (${PUBLIC_ROUTES.length + 2} public routes + ${ADMIN_ROUTES.length} admin routes + ${sitemapUrlCount} sitemap URLs + prerendered SEO verified; vitals=${JSON.stringify(vitals)})`,
   );
 } finally {
   if (browser) await browser.close();

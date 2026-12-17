@@ -37,7 +37,7 @@ export const SourcesPage: React.FC = () => {
           Data &amp; Source Directory
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-          Every fact, coordinate, and spacecraft specification on UniverseFacts is sourced from authoritative scientific institutions. Browse all institutional archives, observatories, and image providers below.
+          Every fact, coordinate, and spacecraft specification on <strong>Universe Facts</strong> is sourced from authoritative scientific institutions. Browse all institutional archives, observatories, and image providers below.
         </p>
         <div className="scientific-disclaimer max-w-2xl">
           <p className="text-xs text-amber-900 dark:text-amber-200 font-sans leading-relaxed">

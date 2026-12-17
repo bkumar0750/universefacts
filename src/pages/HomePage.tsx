@@ -235,7 +235,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSearch, onOpenRandomFa
           <div className="lg:col-span-6 min-w-0 space-y-5">
             <div className="eyebrow">
               <Orbit className="w-3.5 h-3.5" strokeWidth={1.75} />
-              <span>Interactive Cosmic Atlas · universefacts.space</span>
+              <span>Universe Facts · Independent Astronomy &amp; Cosmic Atlas</span>
             </div>
 
             <div className="space-y-3">
@@ -251,7 +251,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSearch, onOpenRandomFa
               </h1>
               <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
                 {heroSettings.heroDescription ||
-                  'Explore planets, stars, galaxies, spacecraft missions, and biodiversity on Earth through one scientific atlas grounded in NASA, ESA, ISRO, and GBIF data.'}
+                  'Universe Facts is an independent science education platform exploring space facts, planets, stars, galaxies, spacecraft missions, and biodiversity on Earth using verified NASA, ESA, ISRO, and GBIF data.'}
               </p>
             </div>
 

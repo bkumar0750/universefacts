@@ -165,7 +165,30 @@ export function createApp() {
         next();
         return;
       }
+      if (config.isProd && req.hostname === 'universefacts.space') {
+        res.redirect(308, `https://www.universefacts.space${req.originalUrl}`);
+        return;
+      }
       res.setHeader('Cache-Control', 'no-cache');
+      if (
+        req.path === '/universefactcontrol' ||
+        req.path === '/admin' ||
+        req.path.startsWith('/admin/')
+      ) {
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+        res.sendFile(path.join(distDir, 'index.html'));
+        return;
+      }
+
+      const cleanRel = req.path.replace(/^\/+/, '').replace(/\/+$/, '');
+      if (cleanRel) {
+        const prerenderedPath = path.resolve(distDir, `${cleanRel}.html`);
+        if (prerenderedPath.startsWith(distDir + path.sep) && fs.existsSync(prerenderedPath)) {
+          res.sendFile(prerenderedPath);
+          return;
+        }
+      }
+
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }
