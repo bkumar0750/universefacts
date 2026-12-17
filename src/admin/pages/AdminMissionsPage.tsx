@@ -220,7 +220,7 @@ export const AdminMissionsPage: React.FC = () => {
                 <option value="Extended Mission">Extended Mission</option>
               </select>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
               <input required placeholder="Launch Date *" value={form.launchDate} onChange={(e) => setForm({ ...form, launchDate: e.target.value })} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
               <input required placeholder="Destination *" value={form.destination} onChange={(e) => setForm({ ...form, destination: e.target.value })} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
               <input required placeholder="Rocket *" value={form.rocket} onChange={(e) => setForm({ ...form, rocket: e.target.value })} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
@@ -237,9 +237,9 @@ export const AdminMissionsPage: React.FC = () => {
             </div>
             <textarea required rows={3} placeholder="Mission Description *" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
             <textarea rows={3} placeholder="Major Discoveries (one per line)" value={form.majorDiscoveriesText} onChange={(e) => setForm({ ...form, majorDiscoveriesText: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
-            <div className="flex gap-2">
-              <input required placeholder="Image URL *" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className="flex-1 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
-              <button type="button" onClick={() => setMediaOpen(true)} className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold flex items-center gap-1">
+            <div className="flex flex-wrap sm:flex-nowrap gap-2">
+              <input required placeholder="Image URL *" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className="w-full sm:flex-1 min-w-0 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+              <button type="button" onClick={() => setMediaOpen(true)} className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold flex items-center gap-1 shrink-0">
                 <ImageIcon className="w-4 h-4 text-cyan-500" />
                 <span>Library</span>
               </button>

@@ -1,6 +1,8 @@
 // ─── NASA EXOPLANET ARCHIVE API SERVICE ────────────────────────────────────────
 // Calls backend /api/exoplanets proxy (with SQLite cache & graceful fallback).
 
+import { apiUrl } from '../runtime';
+
 export interface NormalizedExoplanet {
   id: string;
   name: string;
@@ -24,7 +26,7 @@ export async function fetchLiveExoplanets(limit = 40): Promise<{
   fallback?: boolean;
 }> {
   try {
-    const res = await fetch(`/api/exoplanets?limit=${limit}`);
+    const res = await fetch(apiUrl(`/api/exoplanets?limit=${limit}`));
     if (!res.ok) throw new Error(`Exoplanet proxy HTTP ${res.status}`);
     return await res.json();
   } catch {

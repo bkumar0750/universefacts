@@ -374,11 +374,42 @@ export const Earth3DCanvas: React.FC<Earth3DCanvasProps> = ({
     starGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
     scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.15, transparent: true, opacity: 0.8 })));
 
-    // Drag & Click Controls
+    // Drag & Click Controls (Mouse + Touch)
     let isDragging = false;
+    let isTouchActive = false;
     let prevMouse = { x: 0, y: 0 };
     const raycaster = new THREE.Raycaster();
     const mouseVec = new THREE.Vector2();
+
+    const applyRotationDelta = (dx: number, dy: number) => {
+      if (!earthRef.current) return;
+      earthRef.current.rotation.y += dx * 0.005;
+      earthRef.current.rotation.x += dy * 0.005;
+      if (cloudsRef.current) {
+        cloudsRef.current.rotation.y += dx * 0.005;
+        cloudsRef.current.rotation.x += dy * 0.005;
+      }
+      if (internalLayersGroupRef.current) {
+        internalLayersGroupRef.current.rotation.y += dx * 0.005;
+        internalLayersGroupRef.current.rotation.x += dy * 0.005;
+      }
+    };
+
+    const pickHotspot = (clientX: number, clientY: number) => {
+      if (!mount || !cameraRef.current || !hotspotsGroupRef.current) return;
+      const rect = mount.getBoundingClientRect();
+      mouseVec.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      mouseVec.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(mouseVec, cameraRef.current);
+      const intersects = raycaster.intersectObjects(hotspotsGroupRef.current.children);
+      if (intersects.length > 0) {
+        const hitSpot = intersects[0].object.userData as Hotspot;
+        if (hitSpot && hitSpot.name) {
+          setSelectedHotspot(hitSpot);
+        }
+      }
+    };
 
     const onMouseDown = (e: MouseEvent) => {
       isDragging = false;
@@ -390,45 +421,49 @@ export const Earth3DCanvas: React.FC<Earth3DCanvasProps> = ({
       const deltaY = Math.abs(e.clientY - prevMouse.y);
       if (deltaX > 3 || deltaY > 3) isDragging = true;
 
-      if (e.buttons === 1 && earthRef.current) {
-        const dx = e.clientX - prevMouse.x;
-        const dy = e.clientY - prevMouse.y;
-        earthRef.current.rotation.y += dx * 0.005;
-        earthRef.current.rotation.x += dy * 0.005;
-        if (cloudsRef.current) {
-          cloudsRef.current.rotation.y += dx * 0.005;
-          cloudsRef.current.rotation.x += dy * 0.005;
-        }
-        if (internalLayersGroupRef.current) {
-          internalLayersGroupRef.current.rotation.y += dx * 0.005;
-          internalLayersGroupRef.current.rotation.x += dy * 0.005;
-        }
+      if (e.buttons === 1) {
+        applyRotationDelta(e.clientX - prevMouse.x, e.clientY - prevMouse.y);
       }
       prevMouse = { x: e.clientX, y: e.clientY };
     };
 
     const onMouseUp = (e: MouseEvent) => {
-      if (!isDragging && mount && cameraRef.current && hotspotsGroupRef.current) {
-        const rect = mount.getBoundingClientRect();
-        mouseVec.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        mouseVec.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-
-        raycaster.setFromCamera(mouseVec, cameraRef.current);
-        const intersects = raycaster.intersectObjects(hotspotsGroupRef.current.children);
-
-        if (intersects.length > 0) {
-          const hitSpot = intersects[0].object.userData as Hotspot;
-          if (hitSpot && hitSpot.name) {
-            setSelectedHotspot(hitSpot);
-          }
-        }
+      if (!isDragging) {
+        pickHotspot(e.clientX, e.clientY);
       }
+    };
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      isTouchActive = true;
+      isDragging = false;
+      prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (!isTouchActive || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const deltaX = Math.abs(t.clientX - prevMouse.x);
+      const deltaY = Math.abs(t.clientY - prevMouse.y);
+      if (deltaX > 3 || deltaY > 3) isDragging = true;
+      applyRotationDelta(t.clientX - prevMouse.x, t.clientY - prevMouse.y);
+      prevMouse = { x: t.clientX, y: t.clientY };
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (isTouchActive && !isDragging && e.changedTouches.length > 0) {
+        pickHotspot(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+      }
+      isTouchActive = false;
     };
 
     const domElement = renderer.domElement;
     domElement.addEventListener('mousedown', onMouseDown);
     window.addEventListener('mousemove', onMouseMove);
     window.addEventListener('mouseup', onMouseUp);
+    domElement.addEventListener('touchstart', onTouchStart, { passive: true });
+    domElement.addEventListener('touchmove', onTouchMove, { passive: true });
+    domElement.addEventListener('touchend', onTouchEnd, { passive: true });
 
     // Animation Loop
     let reqId: number;
@@ -463,6 +498,9 @@ export const Earth3DCanvas: React.FC<Earth3DCanvasProps> = ({
       domElement.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseup', onMouseUp);
+      domElement.removeEventListener('touchstart', onTouchStart);
+      domElement.removeEventListener('touchmove', onTouchMove);
+      domElement.removeEventListener('touchend', onTouchEnd);
       if (mount.contains(renderer.domElement)) {
         mount.removeChild(renderer.domElement);
       }
@@ -534,16 +572,16 @@ export const Earth3DCanvas: React.FC<Earth3DCanvasProps> = ({
     <div className={`glass-panel rounded-3xl overflow-hidden border border-slate-200 dark:border-cyan-500/20 shadow-2xl relative ${className}`}>
       
       {/* 3D WebGL Canvas */}
-      <div ref={mountRef} className="w-full h-full bg-slate-950 cursor-grab active:cursor-grabbing relative overflow-hidden" />
+      <div ref={mountRef} className="w-full h-full bg-slate-950 cursor-grab active:cursor-grabbing relative overflow-hidden touch-none" />
 
       {/* Top Bar Header & Earth Layer Selector */}
-      <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none z-10">
+      <div className="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none z-10">
         
         {/* Title Badge */}
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping" />
-          <span className="text-xs font-mono font-bold tracking-wider text-cyan-300 uppercase px-3.5 py-1.5 rounded-full border border-cyan-500/40 bg-slate-950/90 backdrop-blur-md shadow-lg">
-            NASA Blue Marble 3D Globe & Earth Layers Cutaway
+        <div className="flex items-center gap-2 max-w-full">
+          <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping shrink-0" />
+          <span className="text-[10px] sm:text-xs font-mono font-bold tracking-wider text-cyan-300 uppercase px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-cyan-500/40 bg-slate-950/90 backdrop-blur-md shadow-lg truncate">
+            NASA Blue Marble 3D &amp; Layers
           </span>
         </div>
 
@@ -602,7 +640,7 @@ export const Earth3DCanvas: React.FC<Earth3DCanvasProps> = ({
 
       {/* Earth Active Layer Telemetry Overlay Card */}
       {currentLayerData && activeLayer !== 'surface' && (
-        <div className="absolute top-20 left-4 sm:left-6 w-80 glass-panel p-5 rounded-2xl border border-cyan-500/40 bg-slate-950/90 shadow-2xl space-y-3 z-20 animate-fade-in-up">
+        <div className="absolute top-24 sm:top-20 left-3 right-3 sm:right-auto sm:left-6 sm:w-80 max-h-[52%] overflow-y-auto glass-panel p-4 sm:p-5 rounded-2xl border border-cyan-500/40 bg-slate-950/95 shadow-2xl space-y-3 z-20 animate-fade-in-up">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-cyan-400" />
@@ -641,7 +679,7 @@ export const Earth3DCanvas: React.FC<Earth3DCanvasProps> = ({
 
       {/* Selected Surface Hotspot Telemetry Overlay */}
       {selectedHotspot && activeLayer === 'surface' && (
-        <div className="absolute top-20 right-4 sm:right-6 w-80 glass-panel p-4 rounded-2xl border border-cyan-500/40 bg-slate-950/90 shadow-2xl space-y-2.5 z-20 animate-fade-in-up">
+        <div className="absolute top-24 sm:top-20 left-3 right-3 sm:left-auto sm:right-6 sm:w-80 max-h-[52%] overflow-y-auto glass-panel p-4 rounded-2xl border border-cyan-500/40 bg-slate-950/95 shadow-2xl space-y-2.5 z-20 animate-fade-in-up">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-cyan-400" />
@@ -758,8 +796,8 @@ export const Earth3DCanvas: React.FC<Earth3DCanvasProps> = ({
         </div>
       )}
 
-      {/* Footer Info */}
-      <div className="absolute bottom-2 left-4 right-4 flex items-center justify-between text-[10px] font-mono text-slate-400 pointer-events-none z-0">
+      {/* Footer Info (Desktop only to prevent overlapping mobile toolbar) */}
+      <div className="hidden md:flex absolute bottom-1 left-4 right-4 items-center justify-between text-[10px] font-mono text-slate-400 pointer-events-none z-0">
         <span>Click Earth Layer buttons (Surface, Crust, Mantle, Core) or 3D Pins to inspect</span>
         <span className="text-cyan-400 font-bold">Official NASA Blue Marble 60FPS</span>
       </div>

@@ -12,7 +12,7 @@ export const MoonsPage: React.FC = () => {
   const [selectedParent, setSelectedParent] = useState<string>('All');
 
   useEffect(() => {
-    getPublicMoons().then(setMoons);
+    getPublicMoons().then(setMoons).catch(() => { });
   }, []);
 
   const parentPlanets = ['All', 'Earth', 'Jupiter', 'Saturn', 'Neptune', 'Mars', 'Pluto'];
@@ -57,6 +57,20 @@ export const MoonsPage: React.FC = () => {
       </div>
 
       {/* Moons Grid */}
+      {filteredMoons.length === 0 ? (
+        <div className="glass-panel rounded-2xl p-8 text-center space-y-3 border border-slate-200 dark:border-white/10">
+          <p className="text-sm font-semibold text-slate-900 dark:text-white">
+            No moons listed for {selectedParent}.
+          </p>
+          <button
+            type="button"
+            onClick={() => setSelectedParent('All')}
+            className="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-600 text-white hover:bg-sky-500"
+          >
+            Show All Moons
+          </button>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {filteredMoons.map((moon) => (
           <div
@@ -118,6 +132,7 @@ export const MoonsPage: React.FC = () => {
           </div>
         ))}
       </div>
+      )}
     </div>
   );
 };

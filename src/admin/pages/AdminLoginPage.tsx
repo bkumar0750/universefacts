@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, Lock, ShieldCheck, AlertCircle, User } from 'lucide-react';
 import { UniverseBrandMark } from '../../components/AstronomyIcons';
+import { apiUrl } from '../../lib/runtime';
 import { AdminApiError } from '../api/adminClient';
 import { useAdminAuth } from '../context/AdminAuthContext';
 
@@ -17,7 +18,7 @@ export const AdminLoginPage: React.FC = () => {
   const [apiStatus, setApiStatus] = useState<'checking' | 'online' | 'offline' | 'unprovisioned'>('checking');
 
   useEffect(() => {
-    fetch('/api/health')
+    fetch(apiUrl('/api/health'))
       .then(async (res) => {
         if (!res.ok) {
           setApiStatus('offline');

@@ -409,7 +409,7 @@ export const AdminEvolutionPage: React.FC = () => {
       </div>
 
       {/* Main Mode Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 dark:border-white/10 pb-3">
+      <div className="flex items-center gap-2 overflow-x-auto md:flex-wrap mobile-touch-scroll border-b border-slate-200 dark:border-white/10 pb-3">
         {[
           { id: 'chapters', label: `Chapters (${chapters.length})`, icon: BookOpen },
           { id: 'eras', label: `Manage Eras (${eras.length})`, icon: Layers },
@@ -423,7 +423,7 @@ export const AdminEvolutionPage: React.FC = () => {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id as any)}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors ${
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 ${
                 active
                   ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
                   : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300'
@@ -440,8 +440,8 @@ export const AdminEvolutionPage: React.FC = () => {
       {activeTab === 'chapters' && (
         <div className="space-y-4">
           <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 p-4 flex flex-col lg:flex-row gap-3 justify-between">
-            <div className="flex flex-wrap flex-1 gap-2.5">
-              <div className="relative flex-1 min-w-[200px]">
+            <div className="flex flex-col sm:flex-row flex-wrap flex-1 gap-2.5">
+              <div className="relative flex-1 min-w-0 sm:min-w-[200px]">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   value={chapterQuery}
@@ -453,7 +453,7 @@ export const AdminEvolutionPage: React.FC = () => {
               <select
                 value={chapterEraFilter}
                 onChange={(e) => setChapterEraFilter(e.target.value)}
-                className="p-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
+                className="w-full sm:w-auto p-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
               >
                 <option value="all">All Eras ({chapters.length})</option>
                 {eras.map((e) => (
@@ -465,7 +465,7 @@ export const AdminEvolutionPage: React.FC = () => {
               <select
                 value={chapterStatusFilter}
                 onChange={(e) => setChapterStatusFilter(e.target.value)}
-                className="p-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
+                className="w-full sm:w-auto p-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
               >
                 <option value="all">All Status</option>
                 <option value="published">Published</option>
@@ -729,33 +729,54 @@ export const AdminEvolutionPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="overflow-x-auto rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/10">
-            <table className="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr className="border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950 text-[11px] font-mono uppercase text-slate-500">
-                  <th className="py-2.5 px-4">Ch #</th>
-                  <th className="py-2.5 px-4">Chapter Title</th>
-                  <th className="py-2.5 px-4">Era</th>
-                  <th className="py-2.5 px-4">Status</th>
-                  <th className="py-2.5 px-4 text-right">Views</th>
-                  <th className="py-2.5 px-4 text-right">Completions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200/70 dark:divide-white/5">
-                {analytics.chapters.map((c) => (
-                  <tr key={c.id}>
-                    <td className="py-2.5 px-4 font-mono font-bold">Ch. {c.chapterNumber}</td>
-                    <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">{c.title}</td>
-                    <td className="py-2.5 px-4 text-slate-500">{c.eraTitle}</td>
-                    <td className="py-2.5 px-4">
-                      <StatusBadge status={c.status as any} />
-                    </td>
-                    <td className="py-2.5 px-4 text-right font-mono">{c.viewCount}</td>
-                    <td className="py-2.5 px-4 text-right font-mono">{c.completionCount}</td>
+          {/* Mobile Cards + Desktop Table */}
+          <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 overflow-hidden">
+            <div className="md:hidden divide-y divide-slate-200/70 dark:divide-white/5 text-xs">
+              {analytics.chapters.map((c) => (
+                <div key={c.id} className="p-4 space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <span className="font-mono font-bold text-sky-600 dark:text-sky-400">Ch. {c.chapterNumber}</span>
+                      <p className="font-semibold text-slate-900 dark:text-white">{c.title}</p>
+                      <p className="text-[11px] text-slate-500">{c.eraTitle}</p>
+                    </div>
+                    <StatusBadge status={c.status as any} />
+                  </div>
+                  <div className="flex items-center gap-4 text-[11px] font-mono text-slate-600 dark:text-slate-300">
+                    <span>Views: <strong>{c.viewCount}</strong></span>
+                    <span>Completions: <strong>{c.completionCount}</strong></span>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950 text-[11px] font-mono uppercase text-slate-500">
+                    <th className="py-2.5 px-4">Ch #</th>
+                    <th className="py-2.5 px-4">Chapter Title</th>
+                    <th className="py-2.5 px-4">Era</th>
+                    <th className="py-2.5 px-4">Status</th>
+                    <th className="py-2.5 px-4 text-right">Views</th>
+                    <th className="py-2.5 px-4 text-right">Completions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-200/70 dark:divide-white/5">
+                  {analytics.chapters.map((c) => (
+                    <tr key={c.id}>
+                      <td className="py-2.5 px-4 font-mono font-bold">Ch. {c.chapterNumber}</td>
+                      <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">{c.title}</td>
+                      <td className="py-2.5 px-4 text-slate-500">{c.eraTitle}</td>
+                      <td className="py-2.5 px-4">
+                        <StatusBadge status={c.status as any} />
+                      </td>
+                      <td className="py-2.5 px-4 text-right font-mono">{c.viewCount}</td>
+                      <td className="py-2.5 px-4 text-right font-mono">{c.completionCount}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}
@@ -790,7 +811,7 @@ export const AdminEvolutionPage: React.FC = () => {
                 <input
                   value={infographicUrl}
                   onChange={(e) => setInfographicUrl(e.target.value)}
-                  className="flex-1 min-w-[220px] p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono"
+                  className="w-full sm:flex-1 min-w-0 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono"
                 />
                 <button
                   type="button"

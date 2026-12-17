@@ -181,8 +181,8 @@ export const MoonScaleDiagram: React.FC<{ moons: Moon[] }> = ({ moons }) => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {topMoons.map((m) => (
           <div key={m.id} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-display font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-display font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-1.5">
                 <span>{m.name}</span>
                 <span className="text-[10px] font-mono font-normal text-slate-500">({m.parentPlanet})</span>
                 {m.isOceanWorld && (

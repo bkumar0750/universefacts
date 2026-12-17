@@ -84,7 +84,7 @@ export const UniverseMasterNav: React.FC<UniverseMasterNavProps> = ({
           </button>
 
           {isOpenMenu && (
-            <div className="absolute left-0 mt-2 w-80 sm:w-96 max-h-96 overflow-y-auto rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 shadow-xl z-50 space-y-2 text-xs">
+            <div className="absolute left-0 mt-2 w-[min(22rem,calc(100vw-2rem))] sm:w-96 max-h-96 overflow-y-auto rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 shadow-xl z-50 space-y-2 text-xs">
               <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 pb-1.5">
                 Jump to Topic
               </div>

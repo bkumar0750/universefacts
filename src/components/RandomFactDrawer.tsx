@@ -104,8 +104,8 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in" role="dialog" aria-modal="true" aria-label="Random Astronomy Fact Explorer">
-      <div className="w-full max-w-xl bg-white dark:bg-[#080e1d] rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-2xl relative space-y-5">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in" role="dialog" aria-modal="true" aria-label="Random Astronomy Fact Explorer">
+      <div className="w-full max-w-xl max-h-[90dvh] overflow-y-auto bg-white dark:bg-[#080e1d] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-2xl relative space-y-5">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
           <div className="flex items-center gap-2.5">
@@ -163,8 +163,8 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
               "{currentFact.fact}"
             </blockquote>
 
-            <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/10 text-xs font-mono">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-white/10 text-xs font-mono">
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
                 <span className="text-slate-500 dark:text-slate-400">Source:</span>
                 <a
                   href={currentFact.source.url}
@@ -179,7 +179,7 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
 
               <button
                 onClick={handleCopy}
-                className="flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+                className="flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors py-1 px-2 rounded-lg"
                 title="Copy fact to clipboard"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
@@ -192,7 +192,7 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
         )}
 
         {/* Controls */}
-        <div className="flex items-center justify-between pt-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrev}

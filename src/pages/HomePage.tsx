@@ -677,9 +677,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSearch, onOpenRandomFa
                     <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white truncate">{m.name}</h3>
                     <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mt-0.5">{m.description}</p>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[10px] font-mono text-slate-500 pt-1">
-                    <Calendar className="w-3 h-3" />
-                    <span>Launch: {m.launchDate} · {m.destination}</span>
+                  <div className="flex items-center gap-1.5 text-[10px] font-mono text-slate-500 pt-1 min-w-0">
+                    <Calendar className="w-3 h-3 shrink-0" />
+                    <span className="truncate">Launch: {m.launchDate} · {m.destination}</span>
                   </div>
                 </Link>
               ))}

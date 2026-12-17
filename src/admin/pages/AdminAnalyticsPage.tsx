@@ -72,18 +72,18 @@ export const AdminAnalyticsPage: React.FC = () => {
                 No visitor events recorded for this window yet. Browse the public website to generate live telemetry.
               </div>
             ) : (
-              <div className="flex items-end gap-2 h-44 pt-4 overflow-x-auto">
+              <div className="flex items-end gap-2 h-48 pt-6 overflow-x-auto mobile-touch-scroll pb-1">
                 {data.dailySeries.map((day) => {
                   const pct = Math.max(8, Math.round((day.pageviews / maxViews) * 100));
                   return (
-                    <div key={day.day} className="flex-1 min-w-[28px] flex flex-col items-center gap-1.5 group">
-                      <span className="text-[10px] font-mono text-slate-500 opacity-0 group-hover:opacity-100">{day.pageviews}</span>
+                    <div key={day.day} className="flex-1 min-w-[34px] flex flex-col items-center gap-1.5 group">
+                      <span className="text-[10px] font-mono text-slate-600 dark:text-slate-300 font-semibold">{day.pageviews}</span>
                       <div
                         className="w-full max-w-[36px] rounded-t-lg bg-gradient-to-t from-cyan-600 to-indigo-500 transition-all"
                         style={{ height: `${pct}%` }}
                         title={`${day.day}: ${day.pageviews} views, ${day.visitors} visitors`}
                       />
-                      <span className="text-[9px] font-mono text-slate-500">{day.day.slice(5)}</span>
+                      <span className="text-[9px] font-mono text-slate-500 whitespace-nowrap">{day.day.slice(5)}</span>
                     </div>
                   );
                 })}
@@ -100,9 +100,9 @@ export const AdminAnalyticsPage: React.FC = () => {
               ) : (
                 <div className="space-y-2 text-xs">
                   {data.topPages.map((p) => (
-                    <div key={p.path} className="flex justify-between items-center py-1.5 border-b border-slate-100 dark:border-white/5 last:border-0">
-                      <span className="font-mono text-cyan-600 dark:text-cyan-400 truncate">{p.path}</span>
-                      <span className="font-mono font-bold">{p.views}</span>
+                    <div key={p.path} className="flex justify-between items-center gap-3 py-1.5 border-b border-slate-100 dark:border-white/5 last:border-0 min-w-0">
+                      <span className="font-mono text-cyan-600 dark:text-cyan-400 truncate min-w-0">{p.path}</span>
+                      <span className="font-mono font-bold shrink-0">{p.views}</span>
                     </div>
                   ))}
                 </div>

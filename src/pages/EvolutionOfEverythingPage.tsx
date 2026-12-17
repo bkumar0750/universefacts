@@ -648,7 +648,7 @@ export const EvolutionOfEverythingPage: React.FC = () => {
                   key={part.eraId}
                   className="rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-4 space-y-2.5"
                 >
-                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                     <div className="min-w-0">
                       <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
                         Era {String(part.eraNumber).padStart(2, '0')} · {part.range}

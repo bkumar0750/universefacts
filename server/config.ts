@@ -21,6 +21,22 @@ function resolveSessionSecret(): string {
   return ephemeralSessionSecret;
 }
 
+const defaultAllowedOrigins = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:3001',
+  'http://127.0.0.1:3001',
+  'https://www.universefacts.space',
+  'https://universefacts.space',
+];
+
+function parseTrustProxy(raw: string | undefined): boolean | number {
+  if (!raw || raw === 'false' || raw === '0') return false;
+  if (raw === 'true') return 1;
+  const num = Number(raw);
+  return Number.isInteger(num) && num >= 0 ? num : false;
+}
+
 export const config = {
   port: Number(process.env.PORT || 3001),
   nodeEnv: process.env.NODE_ENV || 'development',
@@ -33,9 +49,14 @@ export const config = {
   adminInitialPassword: process.env.ADMIN_INITIAL_PASSWORD || '',
   sessionSecret: resolveSessionSecret(),
   sessionTtlMs: 8 * 60 * 60 * 1000, // 8 hours
-  allowedOrigins: (process.env.ALLOWED_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:3001,http://127.0.0.1:3001')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean),
-  trustProxy: process.env.TRUST_PROXY === 'true',
+  allowedOrigins: Array.from(
+    new Set([
+      ...defaultAllowedOrigins,
+      ...(process.env.ALLOWED_ORIGINS || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+    ]),
+  ),
+  trustProxy: parseTrustProxy(process.env.TRUST_PROXY),
 };

@@ -11,17 +11,26 @@
     "start": "node dist-server/index.mjs",
     "admin:setup": "npx tsx server/scripts/provisionAdmin.ts",
     "test": "npx tsx tests/verify-e2e.mjs",
+    "test:mobile": "npx tsx tests/verify-mobile-ui.mjs",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "twa:doctor": "npx bubblewrap doctor",
+    "twa:validate": "npx bubblewrap validate --url https://www.universefacts.space/manifest.json",
+    "twa:update": "npx bubblewrap update --manifest android/twa-manifest.json --directory android",
+    "twa:build": "node scripts/build-twa.mjs",
+    "twa:debug": "cd android && .\\gradlew assembleDebug",
+    "twa:fingerprint": "npx bubblewrap fingerprint generateAssetLinks --manifest android/twa-manifest.json"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.8",
     "@react-three/fiber": "^9.7.0",
+    "@types/compression": "^1.8.1",
     "@types/three": "^0.185.4",
     "@vercel/analytics": "^2.0.1",
     "autoprefixer": "^10.4.20",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
+    "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
@@ -43,6 +52,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@bubblewrap/cli": "^1.28.1",
     "@types/bcryptjs": "^3.0.0",
     "@types/cookie-parser": "^1.4.10",
     "@types/cors": "^2.8.19",
@@ -55,6 +65,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^10.1.0",
     "oxlint": "^1.79.0",
+    "playwright-core": "^1.66.0",
     "tsx": "^4.23.16",
     "typescript": "~6.0.2",
     "vite": "^5.4.11"

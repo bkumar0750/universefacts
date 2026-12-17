@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "space.universefacts.app",
+        "sha256_cert_fingerprints": ["37:1C:C8:BE:02:C2:3E:90:0B:0F:08:D3:90:66:67:2D:74:19:18:72:7F:B2:5F:1A:BD:C7:56:4D:38:87:63:5B"]
+      }
+    }]

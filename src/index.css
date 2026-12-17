@@ -206,77 +206,79 @@ html.light .stars-bg::before {
 }
 
 /* ─── OBSERVATORY SURFACES (Restrained, crisp scientific plates) ─ */
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--border-subtle);
-}
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-subtle);
+  }
 
-.glass-panel {
-  background: var(--glass-bg);
-  border: 1px solid var(--border-dim);
-  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.08), 0 4px 14px rgba(2, 6, 23, 0.12);
-}
+  .glass-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-dim);
+    box-shadow: 0 1px 2px rgba(2, 6, 23, 0.08), 0 4px 14px rgba(2, 6, 23, 0.12);
+  }
 
-.glass-card {
-  background: var(--glass-card-bg);
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.06);
-  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
-}
+  .glass-card {
+    background: var(--glass-card-bg);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 1px 2px rgba(2, 6, 23, 0.06);
+    transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+  }
 
-.glass-card:hover {
-  border-color: var(--border-accent);
-  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.14);
-}
+  .glass-card:hover {
+    border-color: var(--border-accent);
+    box-shadow: 0 4px 12px rgba(2, 6, 23, 0.14);
+  }
 
-.glass-panel-hover {
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
+  .glass-panel-hover {
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
 
-.glass-panel-hover:hover {
-  border-color: var(--border-accent) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
-}
+  .glass-panel-hover:hover {
+    border-color: var(--border-accent);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+  }
 
-.glass-button {
-  background: var(--glass-btn-bg);
-  border: 1px solid var(--border-dim);
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-}
+  .glass-button {
+    background: var(--glass-btn-bg);
+    border: 1px solid var(--border-dim);
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
 
-.glass-button:hover {
-  background: rgba(56, 189, 248, 0.10);
-  border-color: var(--border-accent);
-}
+  .glass-button:hover {
+    background: rgba(56, 189, 248, 0.10);
+    border-color: var(--border-accent);
+  }
 
-html.light .glass-panel {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.09);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 20px rgba(15, 23, 42, 0.04);
-}
+  html.light .glass-panel {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.09);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 20px rgba(15, 23, 42, 0.04);
+  }
 
-html.light .glass-card {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.08);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-}
+  html.light .glass-card {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.08);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
 
-html.light .glass-card:hover {
-  background: #ffffff;
-  border-color: rgba(2, 132, 199, 0.35);
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
-}
+  html.light .glass-card:hover {
+    background: #ffffff;
+    border-color: rgba(2, 132, 199, 0.35);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+  }
 
-html.light .glass-button {
-  background: rgba(15, 23, 42, 0.035);
-  border-color: rgba(15, 23, 42, 0.12);
-}
+  html.light .glass-button {
+    background: rgba(15, 23, 42, 0.035);
+    border-color: rgba(15, 23, 42, 0.12);
+  }
 
-html.light .glass-button:hover {
-  background: rgba(2, 132, 199, 0.08);
-  border-color: rgba(2, 132, 199, 0.35);
+  html.light .glass-button:hover {
+    background: rgba(2, 132, 199, 0.08);
+    border-color: rgba(2, 132, 199, 0.35);
+  }
 }
 
 /* ─── NAV BAR ────────────────────────────────────────────────── */
@@ -669,7 +671,8 @@ html.light .badge-unknown {
   button,
   a,
   input,
-  select {
+  select,
+  textarea {
     touch-action: manipulation;
   }
 
@@ -681,9 +684,14 @@ html.light .badge-unknown {
 }
 
 .pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 16px);
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
 }
 
 .pt-safe {
-  padding-top: env(safe-area-inset-top, 16px);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.px-safe {
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
 }

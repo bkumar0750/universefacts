@@ -2,13 +2,15 @@
 // Calls server-side NASA proxy (/api/nasa/*) to keep API keys private and
 // benefit from SQLite caching, timeout protection, and graceful fallbacks.
 
+import { apiUrl } from './runtime';
+
 const DEFAULT_TIMEOUT_MS = 10000;
 
 async function fetchWithTimeout(url: string, options: RequestInit = {}, timeoutMs = DEFAULT_TIMEOUT_MS): Promise<Response> {
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    return await fetch(url, { ...options, signal: controller.signal });
+    return await fetch(apiUrl(url), { ...options, signal: controller.signal });
   } finally {
     clearTimeout(id);
   }
@@ -72,23 +74,40 @@ export interface NASASearchResult {
   total_hits: number;
 }
 
-export async function fetchAPOD(date?: string): Promise<APODResponse> {
-  const params = new URLSearchParams();
-  if (date) params.set('date', date);
-  const query = params.toString() ? `?${params.toString()}` : '';
+const OFFLINE_FALLBACK_APOD: APODResponse = {
+  date: '2026-08-27',
+  title: 'The Pillars of Creation in Infrared (JWST NIRCam)',
+  explanation:
+    'NASA James Webb Space Telescope captured crisp infrared light piercing through interstellar dust clouds inside the Eagle Nebula (M16), revealing newly forming stars 6,500 light-years away.',
+  url: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
+  hdurl: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1400&auto=format&fit=crop',
+  media_type: 'image',
+  copyright: 'NASA, ESA, CSA, STScI (Cached Baseline)',
+  service_version: 'v1',
+  _meta: { isLive: false, cached: true, fallback: true },
+};
 
-  const res = await fetchWithTimeout(`/api/nasa/apod${query}`);
-  if (!res.ok) throw new Error(`APOD proxy error: ${res.status}`);
-  const payload = (await res.json()) as {
-    data: APODResponse;
-    isLive: boolean;
-    cached: boolean;
-    fallback: boolean;
-  };
-  return {
-    ...payload.data,
-    _meta: { isLive: payload.isLive, cached: payload.cached, fallback: payload.fallback },
-  };
+export async function fetchAPOD(date?: string): Promise<APODResponse> {
+  try {
+    const params = new URLSearchParams();
+    if (date) params.set('date', date);
+    const query = params.toString() ? `?${params.toString()}` : '';
+
+    const res = await fetchWithTimeout(`/api/nasa/apod${query}`);
+    if (!res.ok) throw new Error(`APOD proxy error: ${res.status}`);
+    const payload = (await res.json()) as {
+      data: APODResponse;
+      isLive: boolean;
+      cached: boolean;
+      fallback: boolean;
+    };
+    return {
+      ...payload.data,
+      _meta: { isLive: payload.isLive, cached: payload.cached, fallback: payload.fallback },
+    };
+  } catch {
+    return OFFLINE_FALLBACK_APOD;
+  }
 }
 
 export async function searchNASAImages(
@@ -96,15 +115,19 @@ export async function searchNASAImages(
   mediaType: 'image' | 'video' = 'image',
   limit = 12,
 ): Promise<NASASearchResult> {
-  const params = new URLSearchParams({
-    q: query,
-    mediaType,
-    limit: String(limit),
-  });
-  const res = await fetchWithTimeout(`/api/nasa/images?${params}`);
-  if (!res.ok) throw new Error(`NASA Image proxy error: ${res.status}`);
-  const payload = (await res.json()) as { data: NASASearchResult };
-  return payload.data;
+  try {
+    const params = new URLSearchParams({
+      q: query,
+      mediaType,
+      limit: String(limit),
+    });
+    const res = await fetchWithTimeout(`/api/nasa/images?${params}`);
+    if (!res.ok) throw new Error(`NASA Image proxy error: ${res.status}`);
+    const payload = (await res.json()) as { data: NASASearchResult };
+    return payload.data;
+  } catch {
+    return { items: [], total_hits: 0 };
+  }
 }
 
 export function getNASAImagePreviewUrl(item: NASAImageItem): string | null {
@@ -132,19 +155,56 @@ export interface NEO {
 }
 
 export async function fetchNEOs(startDate: string, endDate: string): Promise<NEOFeed> {
-  const params = new URLSearchParams({ startDate, endDate });
-  const res = await fetchWithTimeout(`/api/nasa/neo?${params}`);
-  if (!res.ok) throw new Error(`NEO proxy error: ${res.status}`);
-  const payload = (await res.json()) as {
-    data: NEOFeed;
-    isLive: boolean;
-    cached: boolean;
-    fallback: boolean;
-  };
-  return {
-    ...payload.data,
-    _meta: { isLive: payload.isLive, cached: payload.cached, fallback: payload.fallback },
-  };
+  try {
+    const params = new URLSearchParams({ startDate, endDate });
+    const res = await fetchWithTimeout(`/api/nasa/neo?${params}`);
+    if (!res.ok) throw new Error(`NEO proxy error: ${res.status}`);
+    const payload = (await res.json()) as {
+      data: NEOFeed;
+      isLive: boolean;
+      cached: boolean;
+      fallback: boolean;
+    };
+    return {
+      ...payload.data,
+      _meta: { isLive: payload.isLive, cached: payload.cached, fallback: payload.fallback },
+    };
+  } catch {
+    return {
+      element_count: 2,
+      near_earth_objects: {
+        [startDate]: [
+          {
+            id: '2099942',
+            name: '99942 Apophis (Baseline)',
+            estimated_diameter: { kilometers: { estimated_diameter_min: 0.31, estimated_diameter_max: 0.69 } },
+            is_potentially_hazardous_asteroid: false,
+            close_approach_data: [
+              {
+                close_approach_date: startDate,
+                relative_velocity: { kilometers_per_second: '30.7' },
+                miss_distance: { kilometers: '38400000' },
+              },
+            ],
+          },
+          {
+            id: '2101955',
+            name: '101955 Bennu (Baseline)',
+            estimated_diameter: { kilometers: { estimated_diameter_min: 0.48, estimated_diameter_max: 0.52 } },
+            is_potentially_hazardous_asteroid: false,
+            close_approach_data: [
+              {
+                close_approach_date: startDate,
+                relative_velocity: { kilometers_per_second: '28.0' },
+                miss_distance: { kilometers: '45200000' },
+              },
+            ],
+          },
+        ],
+      },
+      _meta: { isLive: false, cached: true, fallback: true },
+    };
+  }
 }
 
 export interface EPICImage {
@@ -155,10 +215,14 @@ export interface EPICImage {
 }
 
 export async function fetchEPICLatest(): Promise<EPICImage[]> {
-  const res = await fetchWithTimeout('/api/nasa/epic');
-  if (!res.ok) throw new Error(`EPIC proxy error: ${res.status}`);
-  const payload = (await res.json()) as { data: EPICImage[] };
-  return payload.data || [];
+  try {
+    const res = await fetchWithTimeout('/api/nasa/epic');
+    if (!res.ok) throw new Error(`EPIC proxy error: ${res.status}`);
+    const payload = (await res.json()) as { data: EPICImage[] };
+    return payload.data || [];
+  } catch {
+    return [];
+  }
 }
 
 export function getEPICImageUrl(img: EPICImage): string {

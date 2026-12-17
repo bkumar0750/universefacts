@@ -18,7 +18,7 @@ export const BackToTopButton: React.FC = () => {
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Back to top"
       title="Back to top"
-      className="fixed bottom-5 sm:bottom-6 right-4 z-40 inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 shadow-lg hover:border-sky-500/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+      className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] sm:bottom-6 right-4 z-40 inline-flex items-center gap-1.5 px-3 py-2.5 min-h-[42px] rounded-xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 shadow-lg hover:border-sky-500/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
     >
       <ArrowUp className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" strokeWidth={2} />
       <span className="hidden sm:inline">Top</span>

@@ -125,7 +125,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 pt-2 transition-all duration-200 pointer-events-none">
+      <header className="fixed top-0 left-0 right-0 z-50 px-2.5 sm:px-6 lg:px-8 pt-[max(0.5rem,env(safe-area-inset-top))] transition-all duration-200 pointer-events-none">
         <div
           ref={navContainerRef}
           className={`max-w-7xl mx-auto rounded-2xl pointer-events-auto transition-[padding,box-shadow] duration-200 border ${mobileMenuOpen
@@ -310,7 +310,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenSearch()}
-                className="xl:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                className="xl:hidden p-2.5 sm:p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                 title="Search Atlas (Ctrl+K)"
                 aria-label="Search Atlas"
               >
@@ -322,7 +322,7 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={toggleTheme}
                 title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-                className="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-sky-500/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                className="p-2.5 sm:p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-sky-500/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                 aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               >
                 {theme === 'dark' ? (
@@ -351,7 +351,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((o) => !o)}
-                className="md:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                className="md:hidden p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
                 aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-atlas-drawer"
@@ -365,7 +365,7 @@ export const Header: React.FC<HeaderProps> = ({
           {mobileMenuOpen && (
             <div
               id="mobile-atlas-drawer"
-              className="md:hidden mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3 max-h-[75vh] overflow-y-auto"
+              className="md:hidden mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3 max-h-[calc(100dvh-5.5rem)] overflow-y-auto pb-safe"
             >
               {/* Full-width Search Bar inside mobile drawer */}
               <button

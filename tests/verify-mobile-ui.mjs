@@ -1,0 +1,371 @@
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { chromium } from 'playwright-core';
+
+// Isolated temporary SQLite & uploads dir for UI/browser verification
+const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'uf-ui-test-'));
+const testPassword = `MobileUI#${crypto.randomBytes(6).toString('hex')}`;
+process.env.NODE_ENV = 'production';
+process.env.DATABASE_PATH = path.join(tmpDir, 'ui-test.db');
+process.env.UPLOAD_DIR = path.join(tmpDir, 'uploads');
+process.env.ADMIN_USERNAME = 'universefactcontrol';
+process.env.ADMIN_EMAIL = 'imbhuvi@gmail.com';
+process.env.ADMIN_INITIAL_PASSWORD = testPassword;
+process.env.SESSION_SECRET = crypto.randomBytes(32).toString('hex');
+process.env.TRUST_PROXY = 'false';
+
+function findBrowserExecutable() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+  ].filter(Boolean);
+
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  throw new Error('No Chrome or Edge executable found for Playwright verification.');
+}
+
+const executablePath = findBrowserExecutable();
+const { initDatabase, closeDatabase } = await import('../server/db/database.js');
+const { seedDatabase } = await import('../server/db/seed.js');
+const { createApp } = await import('../server/app.js');
+
+await initDatabase(process.env.DATABASE_PATH);
+await seedDatabase();
+
+const app = createApp();
+const server = await new Promise((resolve) => {
+  const s = app.listen(0, '127.0.0.1', () => resolve(s));
+});
+const port = server.address().port;
+const baseUrl = `http://127.0.0.1:${port}`;
+
+const ALL_BREAKPOINTS = [
+  { name: 'mobile-320', width: 320, height: 568 },
+  { name: 'android-360', width: 360, height: 800 },
+  { name: 'mobile-375', width: 375, height: 812 },
+  { name: 'mobile-390', width: 390, height: 844 },
+  { name: 'mobile-414', width: 414, height: 896 },
+  { name: 'mobile-480', width: 480, height: 854 },
+  { name: 'tablet-768', width: 768, height: 1024 },
+  { name: 'laptop-1024', width: 1024, height: 768 },
+  { name: 'desktop-1280', width: 1280, height: 800 },
+  { name: 'desktop-1440', width: 1440, height: 900 },
+];
+
+const KEY_VIEWPORTS = [
+  { name: 'mobile-320', width: 320, height: 568 },
+  { name: 'android-360', width: 360, height: 800 },
+  { name: 'tablet-768', width: 768, height: 1024 },
+  { name: 'desktop-1280', width: 1280, height: 800 },
+];
+
+const PUBLIC_ROUTES = [
+  '/',
+  '/facts',
+  '/earth',
+  '/solar-system',
+  '/planets',
+  '/planets/earth',
+  '/planet-compare',
+  '/moons',
+  '/stars',
+  '/galaxies',
+  '/galaxies/milky-way',
+  '/black-holes',
+  '/exoplanets',
+  '/nebulae',
+  '/missions',
+  '/universe',
+  '/timeline',
+  '/evolution',
+  '/evolution-of-everything',
+  '/evolution-of-everything/all',
+  '/species',
+  '/multiverse',
+  '/about',
+  '/sources',
+  '/contact',
+  '/privacy',
+];
+
+const CORE_SWEEP_ROUTES = new Set([
+  '/',
+  '/earth',
+  '/solar-system',
+  '/exoplanets',
+  '/planet-compare',
+  '/evolution-of-everything',
+  '/species',
+  '/contact',
+]);
+
+let browser;
+try {
+  browser = await chromium.launch({
+    executablePath,
+    headless: true,
+    args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'],
+  });
+
+  const context = await browser.newContext({ viewport: { width: 360, height: 800 } });
+  // Fast-abort third-party external CDN requests in local headless verification
+  // so font/media fetches do not stall while verifying all local routes, APIs, and fallback UI.
+  await context.route('**/*', (route) => {
+    const url = route.request().url();
+    if (url.startsWith(baseUrl) || url.startsWith('data:') || url.startsWith('blob:') || url === 'about:blank') {
+      return route.continue();
+    }
+    return route.abort();
+  });
+
+  const page = await context.newPage();
+
+  const pageErrors = [];
+  const localHttpErrors = [];
+  let expectInitialAdmin401 = false;
+  page.on('pageerror', (err) => {
+    pageErrors.push(`${page.url()} -> ${err.message}`);
+  });
+  page.on('response', (res) => {
+    if (res.url().startsWith(baseUrl) && res.status() >= 400) {
+      if (expectInitialAdmin401 && res.status() === 401 && res.url().endsWith('/api/admin/auth/me')) {
+        return;
+      }
+      localHttpErrors.push(`${res.status()} ${res.url()}`);
+    }
+  });
+
+  const overflowFailures = [];
+  const renderFailures = [];
+
+  async function inspectRoute(route, viewports, testLightMode = false) {
+    await page.setViewportSize({ width: viewports[0].width, height: viewports[0].height });
+    await page.goto(`${baseUrl}${route}`, { waitUntil: 'domcontentloaded', timeout: 15000 });
+    await page.waitForFunction(() => (document.body?.innerText?.trim().length ?? 0) > 40, { timeout: 10000 });
+    await page.waitForTimeout(250);
+
+    for (const vp of viewports) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      if (testLightMode && vp.width === 360) {
+        await page.evaluate(() => {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+        });
+      } else {
+        await page.evaluate(() => {
+          document.documentElement.classList.remove('light');
+          document.documentElement.classList.add('dark');
+        });
+      }
+      await page.waitForTimeout(70);
+
+      const metrics = await page.evaluate(() => {
+        const root = document.documentElement;
+        const bodyText = document.body?.innerText?.trim() || '';
+        const hasOverflow = Math.ceil(root.scrollWidth) > window.innerWidth + 1;
+        const brokenLocalImgs = Array.from(document.querySelectorAll('img'))
+          .filter((img) => {
+            const src = img.getAttribute('src') || '';
+            return src.startsWith('/') && img.complete && img.naturalWidth === 0;
+          })
+          .map((img) => img.getAttribute('src'));
+        return {
+          scrollWidth: Math.ceil(root.scrollWidth),
+          innerWidth: window.innerWidth,
+          hasOverflow,
+          textLen: bodyText.length,
+          brokenLocalImgs,
+        };
+      });
+
+      if (metrics.textLen < 40) {
+        renderFailures.push(`${route} @ ${vp.name}: empty body text (${metrics.textLen})`);
+      }
+      if (metrics.hasOverflow) {
+        overflowFailures.push(
+          `${route} @ ${vp.name}: scrollWidth=${metrics.scrollWidth} > innerWidth=${metrics.innerWidth}`,
+        );
+      }
+      if (metrics.brokenLocalImgs.length > 0) {
+        renderFailures.push(`${route} @ ${vp.name}: broken local images: ${metrics.brokenLocalImgs.join(', ')}`);
+      }
+    }
+  }
+
+  console.log('[1/4] Checking all 26 public routes across responsive viewports (including full 10-breakpoint sweep)...');
+  for (const route of PUBLIC_ROUTES) {
+    const viewports = CORE_SWEEP_ROUTES.has(route) ? ALL_BREAKPOINTS : KEY_VIEWPORTS;
+    await inspectRoute(route, viewports, true);
+  }
+
+  console.log('[2/4] Verifying theme persistence, mobile drawer navigation, search modal, and contact form...');
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => (document.body?.innerText?.trim().length ?? 0) > 40, { timeout: 10000 });
+  await page.waitForTimeout(250);
+
+  const toggleBtn = page.locator('button[aria-label*="Switch to"]').first();
+  const initialLight = await page.evaluate(() => document.documentElement.classList.contains('light'));
+  await toggleBtn.click();
+  await page.waitForTimeout(150);
+  const afterToggleLight = await page.evaluate(() => document.documentElement.classList.contains('light'));
+  assert.notEqual(afterToggleLight, initialLight, 'Theme toggle must switch class on <html>');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(250);
+  const afterReloadLight = await page.evaluate(() => document.documentElement.classList.contains('light'));
+  assert.equal(afterReloadLight, afterToggleLight, 'Theme selection must persist after reload');
+
+  // Mobile navigation drawer
+  await page.locator('button[aria-label="Open navigation menu"]').click();
+  await page.waitForTimeout(200);
+  await page.locator('header a[href="/evolution-of-everything"]').first().click();
+  await page.waitForTimeout(350);
+  assert.ok(
+    page.url().endsWith('/evolution-of-everything'),
+    `Expected /evolution-of-everything navigation, got ${page.url()}`,
+  );
+
+  // Global search modal
+  await page.locator('button[aria-label="Search Atlas"]').first().click();
+  await page.waitForTimeout(200);
+  await page.locator('input[placeholder*="Search"]').first().fill('Mars');
+  await page.waitForTimeout(450);
+  const searchBody = await page.evaluate(() => document.body.innerText);
+  assert.ok(searchBody.includes('Mars'), 'Search modal should display Mars results');
+  await page.keyboard.press('Escape');
+
+  // Contact form real submission
+  await page.goto(`${baseUrl}/contact`, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(300);
+  await page.locator('input[placeholder*="Dr."]').first().fill('QA Verification');
+  await page.locator('input[type="email"]').first().fill('qa@universefacts.space');
+  await page.locator('select').first().selectOption('Scientific Data Correction');
+  await page.locator('textarea').first().fill('Automated Playwright mobile submission verification message.');
+  await page.locator('button[type="submit"]').first().click();
+  await page.waitForTimeout(600);
+  const contactText = await page.evaluate(() => document.body.innerText);
+  assert.ok(/received|thank|sent|submitted|dispatch/i.test(contactText), 'Contact form must confirm submission');
+
+  console.log('[3/4] Checking dynamic Evolution chapter & Species detail routes...');
+  await page.goto(`${baseUrl}/evolution-of-everything`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('a[href^="/evolution-of-everything/"]:not([href="/evolution-of-everything/all"])', {
+    timeout: 10000,
+  });
+  const firstChapterHref = await page.evaluate(() => {
+    const a = document.querySelector('a[href^="/evolution-of-everything/"]:not([href="/evolution-of-everything/all"])');
+    return a?.getAttribute('href') || null;
+  });
+  assert.ok(firstChapterHref, 'Expected a chapter link on /evolution-of-everything');
+  await inspectRoute(firstChapterHref, KEY_VIEWPORTS, true);
+
+  await page.goto(`${baseUrl}/species`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('a[href^="/species/"]', { timeout: 10000 });
+  const firstSpeciesHref = await page.evaluate(() => {
+    const a = document.querySelector('a[href^="/species/"]');
+    return a?.getAttribute('href') || null;
+  });
+  assert.ok(firstSpeciesHref, 'Expected a species link on /species');
+  await inspectRoute(firstSpeciesHref, KEY_VIEWPORTS, true);
+
+  console.log('[4/4] Authenticating Admin Portal & verifying admin pages on mobile & desktop...');
+  await page.setViewportSize({ width: 360, height: 800 });
+  expectInitialAdmin401 = true;
+  await page.goto(`${baseUrl}/universefactcontrol`, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(300);
+  await page.locator('input[autocomplete="username"]').fill('universefactcontrol');
+  await page.locator('input[autocomplete="current-password"]').fill(testPassword);
+  await page.locator('button[type="submit"]').click();
+  await page.waitForURL('**/admin/dashboard', { timeout: 10000 });
+  expectInitialAdmin401 = false;
+  await page.waitForTimeout(500);
+
+  const dashText = await page.evaluate(() => document.body.innerText);
+  assert.ok(dashText.includes('Facts'), 'Admin dashboard should render real CMS KPI metrics');
+
+  const ADMIN_ROUTES = [
+    '/admin/dashboard',
+    '/admin/facts',
+    '/admin/planets',
+    '/admin/galaxies',
+    '/admin/stars',
+    '/admin/missions',
+    '/admin/evolution',
+    '/admin/species',
+    '/admin/analytics',
+    '/admin/profile',
+  ];
+
+  for (const route of ADMIN_ROUTES) {
+    await inspectRoute(route, [
+      { name: 'mobile-320', width: 320, height: 568 },
+      { name: 'android-360', width: 360, height: 800 },
+      { name: 'desktop-1280', width: 1280, height: 800 },
+    ]);
+  }
+
+  // 5. TWA Infrastructure Verification (Digital Asset Links, Manifest, Offline fallback & NetworkStatusBanner)
+  const assetLinksRes = await fetch(`${baseUrl}/.well-known/assetlinks.json`, { redirect: 'manual' });
+  assert.equal(assetLinksRes.status, 200, '/.well-known/assetlinks.json must return HTTP 200 without redirects');
+  assert.ok(
+    (assetLinksRes.headers.get('content-type') || '').includes('application/json'),
+    'assetlinks.json must be served with application/json content-type',
+  );
+  const assetLinksJson = await assetLinksRes.json();
+  assert.equal(assetLinksJson[0]?.target?.package_name, 'space.universefacts.app');
+  assert.ok(
+    assetLinksJson[0]?.relation?.includes('delegate_permission/common.handle_all_urls'),
+    'assetlinks.json must declare handle_all_urls relation',
+  );
+  assert.match(
+    assetLinksJson[0]?.target?.sha256_cert_fingerprints?.[0] || '',
+    /^[0-9A-F]{2}(:[0-9A-F]{2}){31}$/,
+    'assetlinks.json must include valid uppercase SHA-256 fingerprint',
+  );
+
+  const manifestRes = await fetch(`${baseUrl}/manifest.json`);
+  assert.equal(manifestRes.status, 200);
+  const webManifest = await manifestRes.json();
+  assert.equal(webManifest.name, 'Universe Facts');
+  assert.equal(webManifest.short_name, 'Universe Facts');
+  assert.equal(webManifest.display, 'standalone');
+  assert.equal(webManifest.orientation, 'portrait-primary');
+  assert.equal(webManifest.scope, '/');
+  assert.equal(webManifest.start_url, '/');
+
+  const offlineRes = await fetch(`${baseUrl}/offline.html`);
+  assert.equal(offlineRes.status, 200);
+
+  // Offline / reconnect status banner check
+  await page.goto(`${baseUrl}/planets`, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(250);
+  await page.evaluate(() => window.dispatchEvent(new Event('offline')));
+  await page.waitForTimeout(150);
+  const offlineBannerText = await page.evaluate(() => document.body.innerText);
+  assert.ok(/You are offline/i.test(offlineBannerText), 'Offline banner should appear when offline');
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+  await page.waitForTimeout(150);
+  const onlineBannerText = await page.evaluate(() => document.body.innerText);
+  assert.ok(/Connection restored/i.test(onlineBannerText), 'Reconnect banner should appear when back online');
+
+  assert.deepEqual(pageErrors, [], `Uncaught page errors:\n${pageErrors.join('\n')}`);
+  assert.deepEqual(localHttpErrors, [], `Local HTTP >=400 errors:\n${localHttpErrors.join('\n')}`);
+  assert.deepEqual(renderFailures, [], `Render/image failures:\n${renderFailures.join('\n')}`);
+  assert.deepEqual(overflowFailures, [], `Horizontal overflow detected:\n${overflowFailures.join('\n')}`);
+
+  console.log(
+    `MOBILE_UI_AND_FUNCTIONAL_TESTS_PASSED (${PUBLIC_ROUTES.length + 2} public routes + ${ADMIN_ROUTES.length} admin routes + TWA assetlinks/manifest verified)`,
+  );
+} finally {
+  if (browser) await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+  closeDatabase();
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+}

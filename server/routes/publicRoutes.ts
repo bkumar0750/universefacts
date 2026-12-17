@@ -1,11 +1,16 @@
 import crypto from 'node:crypto';
-import { Router } from 'express';
+import { Router, type Response } from 'express';
 import { z } from 'zod';
 import { config } from '../config.js';
 import { execute, queryAll, queryOne } from '../db/database.js';
 import { ensureAdminProvisionedFromEnv } from '../db/seed.js';
 import { getClientIp } from '../middleware/auth.js';
-import { contactLimiter } from '../middleware/rateLimit.js';
+import {
+  contactLimiter,
+  searchLimiter,
+  telemetryLimiter,
+  upstreamProxyLimiter,
+} from '../middleware/rateLimit.js';
 import {
   getApodData,
   getEpicData,
@@ -43,17 +48,29 @@ import { getLiveSpeciesEnrichment, searchLiveBiodiversityTaxa } from '../service
 
 export const publicRouter = Router();
 
+function escapeLike(input: string): string {
+  return input.replace(/[\\%_]/g, '\\$&');
+}
+
+function setPublicCache(res: Response, maxAgeSeconds = 60): void {
+  res.setHeader('Cache-Control', `public, max-age=${maxAgeSeconds}, stale-while-revalidate=${maxAgeSeconds * 4}`);
+}
+
 publicRouter.get('/health', async (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
   try {
     await ensureAdminProvisionedFromEnv();
     const row = queryOne<{ ok: number }>('SELECT 1 AS ok');
-    const adminRow = queryOne<{ cnt: number }>('SELECT COUNT(*) AS cnt FROM admins');
-    res.json({
+    const payload: Record<string, unknown> = {
       status: row?.ok === 1 ? 'healthy' : 'degraded',
       service: 'UniverseFacts API',
-      adminProvisioned: (adminRow?.cnt ?? 0) > 0,
       timestamp: new Date().toISOString(),
-    });
+    };
+    if (!config.isProd) {
+      const adminRow = queryOne<{ cnt: number }>('SELECT COUNT(*) AS cnt FROM admins');
+      payload.adminProvisioned = (adminRow?.cnt ?? 0) > 0;
+    }
+    res.json(payload);
   } catch {
     res.status(503).json({ status: 'unhealthy' });
   }
@@ -105,13 +122,14 @@ publicRouter.get('/public/facts', (req, res) => {
     params.push(category);
   }
   if (search) {
-    sql += ' AND (LOWER(fact) LIKE ? OR LOWER(category) LIKE ? OR LOWER(source_name) LIKE ?)';
-    const like = `%${search}%`;
+    sql += " AND (LOWER(fact) LIKE ? ESCAPE '\\' OR LOWER(category) LIKE ? ESCAPE '\\' OR LOWER(source_name) LIKE ? ESCAPE '\\')";
+    const like = `%${escapeLike(search)}%`;
     params.push(like, like, like);
   }
 
   sql += ' ORDER BY featured DESC, updated_at DESC';
   const rows = queryAll<FactRow>(sql, params);
+  setPublicCache(res, 60);
   res.json({ facts: rows.map(serializeFact) });
 });
 
@@ -219,8 +237,8 @@ publicRouter.get('/public/missions', (req, res) => {
   const params: string[] = [];
 
   if (agency && agency !== 'ALL') {
-    sql += ' AND (agency = ? OR partner_agencies_json LIKE ?)';
-    params.push(agency, `%${agency}%`);
+    sql += " AND (agency = ? OR partner_agencies_json LIKE ? ESCAPE '\\')";
+    params.push(agency, `%${escapeLike(agency)}%`);
   }
   if (statusFilter && statusFilter !== 'ALL') {
     sql += ' AND mission_status = ?';
@@ -270,8 +288,8 @@ const TOPIC_INDEX = [
   { id: 'page-privacy', name: 'Privacy Policy & Governance', sub: 'Search privacy guarantees, zero personal tracking & terms', path: '/privacy', source: 'UniverseFacts', category: 'Pages' },
 ];
 
-publicRouter.get('/public/search', (req, res) => {
-  const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+publicRouter.get('/public/search', searchLimiter, (req, res) => {
+  const q = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 120) : '';
   const type = typeof req.query.type === 'string' ? req.query.type.trim().toLowerCase() : 'all';
   const needle = q.toLowerCase();
 
@@ -326,7 +344,7 @@ publicRouter.get('/public/search', (req, res) => {
     return;
   }
 
-  const like = `%${needle}%`;
+  const like = `%${escapeLike(needle)}%`;
 
   if (type === 'all' || type === 'pages') {
     const matchedPages = TOPIC_INDEX.filter(
@@ -339,7 +357,7 @@ publicRouter.get('/public/search', (req, res) => {
 
   if (type === 'all' || type === 'planets') {
     const planets = queryAll<PlanetRow>(
-      "SELECT * FROM planets WHERE status = 'published' AND (LOWER(name) LIKE ? OR LOWER(subtitle) LIKE ? OR LOWER(summary) LIKE ? OR LOWER(type) LIKE ?) LIMIT 10",
+      "SELECT * FROM planets WHERE status = 'published' AND (LOWER(name) LIKE ? ESCAPE '\\' OR LOWER(subtitle) LIKE ? ESCAPE '\\' OR LOWER(summary) LIKE ? ESCAPE '\\' OR LOWER(type) LIKE ? ESCAPE '\\') LIMIT 10",
       [like, like, like, like],
     );
     if (planets.length > 0) {
@@ -359,7 +377,7 @@ publicRouter.get('/public/search', (req, res) => {
 
   if (type === 'all' || type === 'galaxies') {
     const galaxies = queryAll<GalaxyRow>(
-      "SELECT * FROM galaxies WHERE status = 'published' AND (LOWER(name) LIKE ? OR LOWER(type) LIKE ? OR LOWER(description) LIKE ?) LIMIT 10",
+      "SELECT * FROM galaxies WHERE status = 'published' AND (LOWER(name) LIKE ? ESCAPE '\\' OR LOWER(type) LIKE ? ESCAPE '\\' OR LOWER(description) LIKE ? ESCAPE '\\') LIMIT 10",
       [like, like, like],
     );
     if (galaxies.length > 0) {
@@ -379,7 +397,7 @@ publicRouter.get('/public/search', (req, res) => {
 
   if (type === 'all' || type === 'stars') {
     const stars = queryAll<StarRow>(
-      "SELECT * FROM stars WHERE status = 'published' AND (LOWER(name) LIKE ? OR LOWER(type) LIKE ? OR LOWER(constellation) LIKE ? OR LOWER(description) LIKE ?) LIMIT 10",
+      "SELECT * FROM stars WHERE status = 'published' AND (LOWER(name) LIKE ? ESCAPE '\\' OR LOWER(type) LIKE ? ESCAPE '\\' OR LOWER(constellation) LIKE ? ESCAPE '\\' OR LOWER(description) LIKE ? ESCAPE '\\') LIMIT 10",
       [like, like, like, like],
     );
     if (stars.length > 0) {
@@ -399,7 +417,7 @@ publicRouter.get('/public/search', (req, res) => {
 
   if (type === 'all' || type === 'missions') {
     const missions = queryAll<MissionRow>(
-      "SELECT * FROM missions WHERE status = 'published' AND (LOWER(name) LIKE ? OR LOWER(agency) LIKE ? OR LOWER(destination) LIKE ? OR LOWER(description) LIKE ?) LIMIT 10",
+      "SELECT * FROM missions WHERE status = 'published' AND (LOWER(name) LIKE ? ESCAPE '\\' OR LOWER(agency) LIKE ? ESCAPE '\\' OR LOWER(destination) LIKE ? ESCAPE '\\' OR LOWER(description) LIKE ? ESCAPE '\\') LIMIT 10",
       [like, like, like, like],
     );
     if (missions.length > 0) {
@@ -419,7 +437,7 @@ publicRouter.get('/public/search', (req, res) => {
 
   if (type === 'all' || type === 'facts') {
     const facts = queryAll<FactRow>(
-      "SELECT * FROM facts WHERE status = 'published' AND (LOWER(fact) LIKE ? OR LOWER(category) LIKE ?) LIMIT 8",
+      "SELECT * FROM facts WHERE status = 'published' AND (LOWER(fact) LIKE ? ESCAPE '\\' OR LOWER(category) LIKE ? ESCAPE '\\') LIMIT 8",
       [like, like],
     );
     if (facts.length > 0) {
@@ -439,7 +457,7 @@ publicRouter.get('/public/search', (req, res) => {
 
   if (type === 'all' || type === 'moons') {
     const matchedMoons = queryAll<AtlasItemRow>(
-      "SELECT * FROM atlas_items WHERE status = 'published' AND item_type = 'moon' AND (LOWER(title) LIKE ? OR LOWER(subtitle) LIKE ? OR LOWER(category) LIKE ? OR LOWER(description) LIKE ?) LIMIT 8",
+      "SELECT * FROM atlas_items WHERE status = 'published' AND item_type = 'moon' AND (LOWER(title) LIKE ? ESCAPE '\\' OR LOWER(subtitle) LIKE ? ESCAPE '\\' OR LOWER(category) LIKE ? ESCAPE '\\' OR LOWER(description) LIKE ? ESCAPE '\\') LIMIT 8",
       [like, like, like, like],
     ).map((a) => ({
       id: a.id,
@@ -456,7 +474,7 @@ publicRouter.get('/public/search', (req, res) => {
 
   if (type === 'all' || type === 'topics') {
     const matchedAtlas = queryAll<AtlasItemRow>(
-      "SELECT * FROM atlas_items WHERE status = 'published' AND item_type != 'moon' AND (LOWER(title) LIKE ? OR LOWER(subtitle) LIKE ? OR LOWER(description) LIKE ?) LIMIT 12",
+      "SELECT * FROM atlas_items WHERE status = 'published' AND item_type != 'moon' AND (LOWER(title) LIKE ? ESCAPE '\\' OR LOWER(subtitle) LIKE ? ESCAPE '\\' OR LOWER(description) LIKE ? ESCAPE '\\') LIMIT 12",
       [like, like, like],
     ).map((a) => ({
       id: a.id,
@@ -478,7 +496,7 @@ publicRouter.get('/public/search', (req, res) => {
     }));
 
     const matchedEvolution = queryAll<EvolutionEpochRow>(
-      "SELECT * FROM evolution_epochs WHERE status = 'published' AND (LOWER(title) LIKE ? OR LOWER(summary) LIKE ?) LIMIT 5",
+      "SELECT * FROM evolution_epochs WHERE status = 'published' AND (LOWER(title) LIKE ? ESCAPE '\\' OR LOWER(summary) LIKE ? ESCAPE '\\') LIMIT 5",
       [like, like],
     ).map((e) => ({
       id: e.id,
@@ -490,7 +508,7 @@ publicRouter.get('/public/search', (req, res) => {
     }));
 
     const matchedChapters = queryAll<EvolutionChapterRow>(
-      "SELECT * FROM evolution_chapters WHERE status = 'published' AND (LOWER(title) LIKE ? OR LOWER(subtitle) LIKE ? OR LOWER(short_description) LIKE ?) ORDER BY sort_order ASC, chapter_number ASC LIMIT 6",
+      "SELECT * FROM evolution_chapters WHERE status = 'published' AND (LOWER(title) LIKE ? ESCAPE '\\' OR LOWER(subtitle) LIKE ? ESCAPE '\\' OR LOWER(short_description) LIKE ? ESCAPE '\\') ORDER BY sort_order ASC, chapter_number ASC LIMIT 6",
       [like, like, like],
     ).map((c) => ({
       id: c.slug,
@@ -578,7 +596,7 @@ const analyticsTrackSchema = z.object({
   topic: z.string().trim().max(100).optional(),
 });
 
-publicRouter.post('/public/analytics/track', (req, res, next) => {
+publicRouter.post('/public/analytics/track', telemetryLimiter, (req, res, next) => {
   try {
     const parsed = analyticsTrackSchema.parse(req.body);
     // Do not track admin paths in public visitor analytics
@@ -621,19 +639,20 @@ publicRouter.post('/public/analytics/track', (req, res, next) => {
 });
 
 // ── SERVER-SIDE NASA / CALTECH PROXIES ───────────────────────────────────────
-publicRouter.get('/nasa/apod', async (req, res, next) => {
+publicRouter.get('/nasa/apod', upstreamProxyLimiter, async (req, res, next) => {
   try {
     const date = typeof req.query.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(req.query.date)
       ? req.query.date
       : undefined;
     const result = await getApodData(date);
+    setPublicCache(res, 300);
     res.json(result);
   } catch (err) {
     next(err);
   }
 });
 
-publicRouter.get('/nasa/neo', async (req, res, next) => {
+publicRouter.get('/nasa/neo', upstreamProxyLimiter, async (req, res, next) => {
   try {
     const today = new Date().toISOString().slice(0, 10);
     const startDate = typeof req.query.startDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(req.query.startDate)
@@ -643,37 +662,41 @@ publicRouter.get('/nasa/neo', async (req, res, next) => {
       ? req.query.endDate
       : today;
     const result = await getNeoData(startDate, endDate);
+    setPublicCache(res, 300);
     res.json(result);
   } catch (err) {
     next(err);
   }
 });
 
-publicRouter.get('/nasa/images', async (req, res, next) => {
+publicRouter.get('/nasa/images', searchLimiter, async (req, res, next) => {
   try {
     const q = typeof req.query.q === 'string' && req.query.q.trim() ? req.query.q.trim() : 'galaxy';
     const mediaType = req.query.mediaType === 'video' ? 'video' : 'image';
     const limit = Number(req.query.limit || 12);
     const result = await searchNasaImagesProxy(q, mediaType, Number.isFinite(limit) ? limit : 12);
+    setPublicCache(res, 300);
     res.json(result);
   } catch (err) {
     next(err);
   }
 });
 
-publicRouter.get('/nasa/epic', async (_req, res, next) => {
+publicRouter.get('/nasa/epic', upstreamProxyLimiter, async (_req, res, next) => {
   try {
     const result = await getEpicData();
+    setPublicCache(res, 300);
     res.json(result);
   } catch (err) {
     next(err);
   }
 });
 
-publicRouter.get('/exoplanets', async (req, res, next) => {
+publicRouter.get('/exoplanets', upstreamProxyLimiter, async (req, res, next) => {
   try {
     const limit = Number(req.query.limit || 40);
     const result = await getExoplanetsData(Number.isFinite(limit) ? limit : 40);
+    setPublicCache(res, 300);
     res.json(result);
   } catch (err) {
     next(err);
@@ -810,7 +833,7 @@ publicRouter.get('/public/species/random', (req, res) => {
   res.json({ species: pick });
 });
 
-publicRouter.get('/public/species/live/search', async (req, res, next) => {
+publicRouter.get('/public/species/live/search', searchLimiter, async (req, res, next) => {
   try {
     const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
     const limit = Number(req.query.limit || 10);
@@ -819,13 +842,14 @@ publicRouter.get('/public/species/live/search', async (req, res, next) => {
       return;
     }
     const payload = await searchLiveBiodiversityTaxa(q, Number.isFinite(limit) ? limit : 10);
+    setPublicCache(res, 120);
     res.json(payload);
   } catch (err) {
     next(err);
   }
 });
 
-publicRouter.get('/public/species/:slug/live', async (req, res, next) => {
+publicRouter.get('/public/species/:slug/live', upstreamProxyLimiter, async (req, res, next) => {
   try {
     const row = queryOne<SpeciesRow>(
       "SELECT * FROM species WHERE (LOWER(slug) = LOWER(?) OR LOWER(id) = LOWER(?)) AND status = 'published'",
@@ -1004,7 +1028,7 @@ publicRouter.get('/public/evolution-of-everything/chapters/:slug', (req, res) =>
   });
 });
 
-publicRouter.post('/public/evolution-of-everything/chapters/:slug/track', (req, res) => {
+publicRouter.post('/public/evolution-of-everything/chapters/:slug/track', telemetryLimiter, (req, res) => {
   const action = req.body && req.body.action === 'complete' ? 'complete' : 'view';
   const row = queryOne<EvolutionChapterRow>(
     "SELECT id FROM evolution_chapters WHERE (LOWER(slug) = LOWER(?) OR LOWER(id) = LOWER(?)) AND status = 'published'",
@@ -1022,8 +1046,16 @@ publicRouter.post('/public/evolution-of-everything/chapters/:slug/track', (req, 
   res.json({ ok: true });
 });
 
+function parseValidVisitorId(req: { header: (name: string) => string | undefined }): string | null {
+  const raw = req.header('x-visitor-id');
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  return /^[a-zA-Z0-9_-]{8,80}$/.test(trimmed) ? trimmed : null;
+}
+
 publicRouter.get('/public/evolution-of-everything/progress', (req, res) => {
-  const visitorId = typeof req.header('x-visitor-id') === 'string' ? req.header('x-visitor-id')!.trim().slice(0, 80) : '';
+  res.setHeader('Cache-Control', 'no-store');
+  const visitorId = parseValidVisitorId(req);
   if (!visitorId) {
     res.json({ bookmarks: [] });
     return;
@@ -1055,11 +1087,11 @@ const bookmarkSchema = z.object({
   completed: z.boolean().default(false),
 });
 
-publicRouter.post('/public/evolution-of-everything/progress', (req, res, next) => {
+publicRouter.post('/public/evolution-of-everything/progress', telemetryLimiter, (req, res, next) => {
   try {
-    const visitorId = typeof req.header('x-visitor-id') === 'string' ? req.header('x-visitor-id')!.trim().slice(0, 80) : '';
+    const visitorId = parseValidVisitorId(req);
     if (!visitorId) {
-      res.status(400).json({ error: 'Missing visitor identifier' });
+      res.status(400).json({ error: 'Invalid or missing visitor identifier' });
       return;
     }
     const body = bookmarkSchema.parse(req.body);

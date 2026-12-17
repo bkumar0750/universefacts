@@ -1,3 +1,4 @@
+import { apiUrl } from '../runtime';
 import { EVOLUTION_ERAS_DATA } from '../../data/evolutionEras';
 import { EVOLUTION_CHAPTERS_DATA } from '../../data/evolutionChapters';
 import type { EvolutionChapter, EvolutionEra, LocalEvolutionProgress } from '../../types/evolution';
@@ -125,7 +126,7 @@ export async function getEvolutionStoryOverview(era = 'all', q = ''): Promise<Ev
     const sp = new URLSearchParams();
     if (era && era !== 'all') sp.set('era', era);
     if (q.trim()) sp.set('q', q.trim());
-    const res = await fetch(`/api/public/evolution-of-everything/overview?${sp.toString()}`);
+    const res = await fetch(apiUrl(`/api/public/evolution-of-everything/overview?${sp.toString()}`));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = (await res.json()) as EvolutionStoryOverviewResponse;
     if (!Array.isArray(data.eras) || data.eras.length === 0) {
@@ -139,7 +140,7 @@ export async function getEvolutionStoryOverview(era = 'all', q = ''): Promise<Ev
 
 export async function getEvolutionChapterDetail(slug: string): Promise<EvolutionChapterDetailResponse | null> {
   try {
-    const res = await fetch(`/api/public/evolution-of-everything/chapters/${encodeURIComponent(slug)}`);
+    const res = await fetch(apiUrl(`/api/public/evolution-of-everything/chapters/${encodeURIComponent(slug)}`));
     if (res.status === 404) {
       // Check static dataset cleanly only if API didn't know it, otherwise null
       const staticMatch = EVOLUTION_CHAPTERS_DATA.find(
@@ -178,7 +179,7 @@ export async function getEvolutionChapterDetail(slug: string): Promise<Evolution
 export async function getRandomEvolutionChapter(excludeSlugs: string[] = []): Promise<EvolutionChapter> {
   try {
     const sp = excludeSlugs.length > 0 ? `?exclude=${encodeURIComponent(excludeSlugs.join(','))}` : '';
-    const res = await fetch(`/api/public/evolution-of-everything/random${sp}`);
+    const res = await fetch(apiUrl(`/api/public/evolution-of-everything/random${sp}`));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = (await res.json()) as { chapter: EvolutionChapter };
     return data.chapter;
@@ -192,7 +193,7 @@ export async function getRandomEvolutionChapter(excludeSlugs: string[] = []): Pr
 
 export async function trackChapterEngagement(slug: string, action: 'view' | 'complete'): Promise<void> {
   try {
-    await fetch(`/api/public/evolution-of-everything/chapters/${encodeURIComponent(slug)}/track`, {
+    await fetch(apiUrl(`/api/public/evolution-of-everything/chapters/${encodeURIComponent(slug)}/track`), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action }),
@@ -209,7 +210,7 @@ export async function syncRemoteChapterProgress(
   completed: boolean,
 ): Promise<void> {
   try {
-    await fetch('/api/public/evolution-of-everything/progress', {
+    await fetch(apiUrl('/api/public/evolution-of-everything/progress'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

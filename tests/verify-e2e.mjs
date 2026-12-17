@@ -111,6 +111,80 @@ try {
   });
   assert.equal(noCsrfFact.status, 403);
 
+  // 5b. Security Hardening Checks: Malformed JSON -> 400, XSS URL rejection, Partial Settings PATCH, Password change revokes old sessions
+  const badJsonRes = await fetch(`${baseUrl}/api/public/contact`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{invalid-json',
+  });
+  assert.equal(badJsonRes.status, 400, 'Malformed JSON must return 400');
+
+  const xssFactRes = await req('/api/admin/facts', {
+    method: 'POST',
+    headers: {
+      Cookie: cookieHeader,
+      'X-CSRF-Token': csrfToken,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      fact: 'XSS URL rejection verification test fact.',
+      category: 'Universe',
+      sourceName: 'NASA',
+      sourceUrl: 'javascript:alert(1)',
+    }),
+  });
+  assert.equal(xssFactRes.status, 400, 'Must reject javascript: URLs');
+
+  const partialSettingsRes = await req('/api/admin/settings', {
+    method: 'PUT',
+    headers: {
+      Cookie: cookieHeader,
+      'X-CSRF-Token': csrfToken,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      evolutionInfographicUrl: '/images/diversity-of-life-evolution.jpg',
+    }),
+  });
+  assert.equal(partialSettingsRes.status, 200, 'Partial settings update should succeed and merge cleanly');
+
+  // Login second session, then change password on first session -> second session must be revoked
+  const secondLogin = await req('/api/admin/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ identifier: 'universefactcontrol', password: testPassword }),
+  });
+  assert.equal(secondLogin.status, 200);
+  const secondCookie = secondLogin.headers.get('set-cookie').split(';')[0];
+
+  const newPass = `${testPassword}!New`;
+  const pwdChangeRes = await req('/api/admin/auth/profile', {
+    method: 'PUT',
+    headers: {
+      Cookie: cookieHeader,
+      'X-CSRF-Token': csrfToken,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ currentPassword: testPassword, newPassword: newPass }),
+  });
+  assert.equal(pwdChangeRes.status, 200);
+
+  const secondAfterPwdChange = await req('/api/admin/auth/me', {
+    headers: { Cookie: secondCookie },
+  });
+  assert.equal(secondAfterPwdChange.status, 401, 'Changing password must revoke other active sessions');
+
+  // Restore original testPassword for subsequent login tests
+  await req('/api/admin/auth/profile', {
+    method: 'PUT',
+    headers: {
+      Cookie: cookieHeader,
+      'X-CSRF-Token': csrfToken,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ currentPassword: newPass, newPassword: testPassword }),
+  });
+
   // 6. CMS CRUD: Draft -> Public Hidden -> Publish -> Public Visible -> Delete
   const draftFact = await req('/api/admin/facts', {
     method: 'POST',
@@ -532,6 +606,7 @@ try {
     body: JSON.stringify({ identifier: 'imbhuvi@gmail.com', password: testPassword }),
   });
   assert.equal(lockedRes.status, 429, 'Expected lockout after 5 failed login attempts');
+  assert.ok(lockedRes.headers.get('retry-after'), 'Expected Retry-After header on 429 lockout');
 
   // 11. Species Explorer Catalog & Detail Endpoints
   const speciesList = await req('/api/public/species?limit=50');

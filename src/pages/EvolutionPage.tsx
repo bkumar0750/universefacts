@@ -206,16 +206,18 @@ export const EvolutionPage: React.FC = () => {
 
   useEffect(() => {
     let active = true;
-    getPublicEvolution().then((res) => {
-      if (!active) return;
-      if (res.epochs.length > 0) {
-        setEpochs(res.epochs);
-        setSelectedEpochId((prev) => (res.epochs.some((e) => e.id === prev) ? prev : res.epochs[0].id));
-      }
-      if (res.infographicUrl) {
-        setInfographicUrl(res.infographicUrl);
-      }
-    });
+    getPublicEvolution()
+      .then((res) => {
+        if (!active) return;
+        if (res.epochs.length > 0) {
+          setEpochs(res.epochs);
+          setSelectedEpochId((prev) => (res.epochs.some((e) => e.id === prev) ? prev : res.epochs[0].id));
+        }
+        if (res.infographicUrl) {
+          setInfographicUrl(res.infographicUrl);
+        }
+      })
+      .catch(() => { });
     return () => {
       active = false;
     };
@@ -259,7 +261,7 @@ export const EvolutionPage: React.FC = () => {
             <strong className="font-semibold text-slate-900 dark:text-white">8.7 million living eukaryotic species</strong>—plus trillions of microbial lineages.
           </p>
 
-          <div className="grid grid-cols-3 gap-2.5 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
             <div className="p-3 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
               <span className="font-mono font-bold text-sm text-sky-700 dark:text-sky-300 block">~3.8–4.0 BYA</span>
               <span className="text-[11px] text-slate-500 dark:text-slate-400">Earliest Life</span>
@@ -411,7 +413,7 @@ export const EvolutionPage: React.FC = () => {
                     : 'bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-sky-500/35 text-slate-700 dark:text-slate-300'
                     }`}
                 >
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
                     <span className={active ? 'text-sky-700 dark:text-sky-300 font-semibold' : 'text-slate-500 dark:text-slate-400'}>
                       0{idx + 1} · {epoch.timeAgo}
                     </span>

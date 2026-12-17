@@ -1,3 +1,5 @@
+import { apiUrl } from '../../lib/runtime';
+
 export class AdminApiError extends Error {
   status: number;
   code: string;
@@ -26,7 +28,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     headers.set('X-CSRF-Token', csrfTokenStore);
   }
 
-  const res = await fetch(path, {
+  const res = await fetch(apiUrl(path), {
     ...init,
     headers,
     credentials: 'include',

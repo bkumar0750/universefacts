@@ -57,7 +57,7 @@ export const GalaxiesPage: React.FC = () => {
 
         {/* Live Published Galaxies Directory (Database-Backed) */}
         <section className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-widest">
                 GALAXY PROFILES

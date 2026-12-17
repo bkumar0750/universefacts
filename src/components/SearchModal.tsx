@@ -200,9 +200,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
     >
       <div className="hidden sm:block absolute inset-0 bg-slate-950/75 dark:bg-[#020408]/85 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative w-full h-full sm:h-auto sm:max-w-2xl bg-white dark:bg-[#070b14] sm:border border-slate-200 dark:border-white/10 sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div className="relative w-full h-full sm:h-auto sm:max-w-2xl bg-white dark:bg-[#070b14] sm:border border-slate-200 dark:border-white/10 sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] sm:pt-0 sm:pb-0">
         {/* Search Input Header */}
-        <div className="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-white/10">
+        <div className="flex items-center gap-2.5 sm:gap-3 px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-white/10">
           <Search className="w-4 h-4 text-sky-600 dark:text-sky-400 flex-shrink-0" />
           <input
             ref={inputRef}
@@ -211,7 +211,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search pages, planets, moons, species, galaxies, stars, missions, facts…"
             aria-label="Search UniverseFacts catalog"
-            className="flex-1 bg-transparent text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 outline-none font-sans"
+            className="flex-1 min-w-0 bg-transparent text-base sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 outline-none font-sans"
           />
           {loading && <Loader2 className="w-4 h-4 text-sky-500 animate-spin shrink-0" />}
           {query && (
@@ -221,7 +221,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
                 setQuery('');
                 inputRef.current?.focus();
               }}
-              className="text-[11px] font-mono font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800"
+              className="text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 shrink-0"
             >
               Clear
             </button>
@@ -229,7 +229,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+            className="p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors shrink-0"
             aria-label="Close search"
           >
             <X className="w-4 h-4" />

@@ -227,7 +227,7 @@ const FALLBACK_EXOPLANETS = {
 };
 
 export async function getExoplanetsData(limit = 40) {
-  const safeLimit = Math.min(Math.max(limit, 1), 100);
+  const safeLimit = Math.min(Math.max(Math.floor(limit) || 40, 1), 100);
   const cacheKey = `nasa:exoplanets:${safeLimit}`;
   const cached = getCached<typeof FALLBACK_EXOPLANETS>(cacheKey);
   if (cached && !cached.expired) {

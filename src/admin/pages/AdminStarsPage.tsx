@@ -187,7 +187,7 @@ export const AdminStarsPage: React.FC = () => {
                 <option value="archived">Archived</option>
               </select>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <input required placeholder="Constellation *" value={form.constellation} onChange={(e) => setForm({ ...form, constellation: e.target.value })} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
               <input required placeholder="Distance *" value={form.distanceFromEarth} onChange={(e) => setForm({ ...form, distanceFromEarth: e.target.value })} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
               <input required placeholder="Mass *" value={form.mass} onChange={(e) => setForm({ ...form, mass: e.target.value })} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
@@ -197,9 +197,9 @@ export const AdminStarsPage: React.FC = () => {
             </div>
             <input required placeholder="Evolution Stage *" value={form.evolutionStage} onChange={(e) => setForm({ ...form, evolutionStage: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
             <textarea required rows={3} placeholder="Description *" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
-            <div className="flex gap-2">
-              <input required placeholder="Image URL *" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className="flex-1 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
-              <button type="button" onClick={() => setMediaOpen(true)} className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold flex items-center gap-1">
+            <div className="flex flex-wrap sm:flex-nowrap gap-2">
+              <input required placeholder="Image URL *" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className="w-full sm:flex-1 min-w-0 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+              <button type="button" onClick={() => setMediaOpen(true)} className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold flex items-center gap-1 shrink-0">
                 <ImageIcon className="w-4 h-4 text-cyan-500" />
                 <span>Library</span>
               </button>

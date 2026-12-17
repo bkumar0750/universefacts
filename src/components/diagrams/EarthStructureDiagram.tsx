@@ -263,7 +263,7 @@ export const EarthStructureDiagram: React.FC = () => {
 
         {/* Right: Atmospheric Shells Vertical Profile */}
         <div className="lg:col-span-6 space-y-3">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-display font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
               <Wind className="w-4 h-4 text-sky-600 dark:text-sky-400" />
               <span>Atmospheric Shells Profile (0 → 10,000 km)</span>
@@ -288,7 +288,7 @@ export const EarthStructureDiagram: React.FC = () => {
                       : 'bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-sky-500/35'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="font-display font-bold text-slate-900 dark:text-white">{layer.name}</span>
                     <span className="font-mono text-[11px] text-sky-700 dark:text-sky-300 font-semibold">
                       {layer.depthOrAltitude}

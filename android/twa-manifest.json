@@ -1,0 +1,71 @@
+{
+  "packageId": "space.universefacts.app",
+  "host": "www.universefacts.space",
+  "name": "Universe Facts",
+  "launcherName": "Universe Facts",
+  "display": "standalone",
+  "themeColor": "#03060D",
+  "themeColorDark": "#03060D",
+  "navigationColor": "#020408",
+  "navigationColorDark": "#020408",
+  "navigationDividerColor": "#0F172A",
+  "navigationDividerColorDark": "#0F172A",
+  "backgroundColor": "#020408",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://www.universefacts.space/icons/icon-512x512.png",
+  "maskableIconUrl": "https://www.universefacts.space/icons/icon-maskable-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "C:\\Users\\bhune\\.bubblewrap\\keystores\\universefacts-upload.keystore",
+    "alias": "universefacts"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Explore Cosmos",
+      "shortName": "Planets",
+      "url": "https://www.universefacts.space/planets",
+      "chosenIconUrl": "https://www.universefacts.space/icons/icon-192x192.png"
+    },
+    {
+      "name": "Evolution Story",
+      "shortName": "Evolution",
+      "url": "https://www.universefacts.space/evolution-of-everything",
+      "chosenIconUrl": "https://www.universefacts.space/icons/icon-192x192.png"
+    },
+    {
+      "name": "Space Missions",
+      "shortName": "Missions",
+      "url": "https://www.universefacts.space/missions",
+      "chosenIconUrl": "https://www.universefacts.space/icons/icon-192x192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://www.universefacts.space/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://www.universefacts.space/",
+  "minSdkVersion": 24,
+  "orientation": "portrait-primary",
+  "fingerprints": [
+    {
+      "name": "upload-key",
+      "value": "37:1C:C8:BE:02:C2:3E:90:0B:0F:08:D3:90:66:67:2D:74:19:18:72:7F:B2:5F:1A:BD:C7:56:4D:38:87:63:5B"
+    }
+  ],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "displayOverride": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "appVersion": "1.0.0"
+}

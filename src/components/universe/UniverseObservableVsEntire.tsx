@@ -137,7 +137,7 @@ export const UniverseObservableVsEntire: React.FC = () => {
           </div>
 
           {/* Known vs Inferred vs Unknown Badges System */}
-          <div className="grid grid-cols-3 gap-2 font-mono text-center text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-center text-xs">
             <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-500/30">
               <span className="text-emerald-700 dark:text-emerald-400 font-bold block text-[10px] uppercase">KNOWN</span>
               <span className="text-slate-800 dark:text-slate-200 font-sans text-[11px]">Observable Horizon ~93B LY</span>

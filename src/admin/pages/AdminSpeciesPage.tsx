@@ -1005,7 +1005,7 @@ export const AdminSpeciesPage: React.FC = () => {
             Manage taxonomy, physical specs, sensory biology, habitat distribution, IUCN status, and verified facts shown on /species.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2 overflow-x-auto md:flex-wrap mobile-touch-scroll pb-1 md:pb-0">
           <button
             type="button"
             onClick={() => setShowDailyAnimalsConsole((prev) => !prev)}
@@ -2662,7 +2662,53 @@ export const AdminSpeciesPage: React.FC = () => {
         </div>
       ) : viewMode === 'table' ? (
         <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 overflow-hidden shadow-sm">
-          <div className="overflow-x-auto">
+          {/* Mobile Card View (< md) */}
+          <div className="md:hidden divide-y divide-slate-100 dark:divide-white/5 text-xs">
+            {filteredSpecies.map((sp) => {
+              const recordId = sp.id || sp.slug;
+              return (
+                <div key={recordId} className="p-4 space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-slate-900 dark:text-white">{sp.commonName}</p>
+                      <p className="font-mono italic text-[11px] text-sky-700 dark:text-sky-300">{sp.scientificName}</p>
+                      <p className="text-[11px] text-slate-500">{sp.category}{sp.taxonomy?.family ? ` · ${sp.taxonomy.family}` : ''}</p>
+                    </div>
+                    <div className="flex flex-col items-end gap-1 shrink-0">
+                      <StatusBadge status={sp.status || 'published'} />
+                      <span className="font-mono text-[10px] text-amber-700 dark:text-amber-300">{sp.conservation?.code || 'LC'}</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-end gap-1.5 pt-1">
+                    <a
+                      href={`/species/${sp.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                      title="View public detail page"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                    <button
+                      onClick={() => openEdit(sp)}
+                      className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+                      title="Edit species"
+                    >
+                      <Edit3 className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      onClick={() => setDeleteId(recordId)}
+                      className="p-2 rounded-lg bg-rose-500/10 text-rose-500"
+                      title="Delete species"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-white/10 font-mono text-[11px] uppercase text-slate-500">
                 <tr>
@@ -2813,7 +2859,7 @@ export const AdminSpeciesPage: React.FC = () => {
             </div>
 
             {/* Modal Section Tabs */}
-            <div className="flex flex-wrap gap-1.5 border-b border-slate-200 dark:border-white/10 pb-3">
+            <div className="flex items-center gap-1.5 overflow-x-auto md:flex-wrap mobile-touch-scroll border-b border-slate-200 dark:border-white/10 pb-3">
               {([
                 ['core', 'A. Core & Taxonomy'],
                 ['physical', 'B. Physical Specs'],
@@ -3067,8 +3113,8 @@ export const AdminSpeciesPage: React.FC = () => {
 
                 <div className="space-y-1">
                   <label className="text-xs font-semibold">Primary Photograph URL</label>
-                  <div className="flex gap-2">
-                    <input value={form.primaryImageUrl} onChange={(e) => setForm({ ...form, primaryImageUrl: e.target.value })} className="flex-1 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono" />
+                  <div className="flex flex-wrap sm:flex-nowrap gap-2">
+                    <input value={form.primaryImageUrl} onChange={(e) => setForm({ ...form, primaryImageUrl: e.target.value })} className="w-full sm:flex-1 min-w-0 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono" />
                     <button
                       type="button"
                       onClick={() => setMediaOpen(true)}

@@ -31,18 +31,26 @@ export function hashSessionToken(rawToken: string): string {
 }
 
 export function getClientIp(req: Request): string {
-  const forwarded = req.headers['x-forwarded-for'];
-  if (config.trustProxy && typeof forwarded === 'string' && forwarded.length > 0) {
-    return forwarded.split(',')[0].trim();
-  }
   return req.ip || req.socket.remoteAddress || 'unknown';
 }
 
+function isRequestHttps(req: Request | undefined): boolean {
+  if (!req) return false;
+  if (req.secure) return true;
+  if (config.trustProxy) {
+    const proto = req.headers['x-forwarded-proto'];
+    if (typeof proto === 'string') {
+      return proto.split(',')[0].trim() === 'https';
+    }
+  }
+  return false;
+}
+
 export function setAdminSessionCookie(res: Response, rawToken: string, expiresAt: Date): void {
-  const isHttps = res.req?.secure || res.req?.headers['x-forwarded-proto'] === 'https';
+  const isHttps = isRequestHttps(res.req);
   res.cookie(ADMIN_COOKIE_NAME, rawToken, {
     httpOnly: true,
-    secure: Boolean(isHttps),
+    secure: isHttps,
     sameSite: 'lax',
     path: '/',
     expires: expiresAt,
@@ -50,18 +58,26 @@ export function setAdminSessionCookie(res: Response, rawToken: string, expiresAt
 }
 
 export function clearAdminSessionCookie(res: Response): void {
-  const isHttps = res.req?.secure || res.req?.headers['x-forwarded-proto'] === 'https';
+  const isHttps = isRequestHttps(res.req);
   res.clearCookie(ADMIN_COOKIE_NAME, {
     httpOnly: true,
-    secure: Boolean(isHttps),
+    secure: isHttps,
     sameSite: 'lax',
     path: '/',
   });
 }
 
+function extractSessionToken(req: Request): string | null {
+  const cookieToken = req.cookies?.[ADMIN_COOKIE_NAME];
+  if (typeof cookieToken === 'string' && cookieToken.length > 0) {
+    return cookieToken;
+  }
+  return null;
+}
+
 export function requireAdmin(req: Request, res: Response, next: NextFunction): void {
-  const rawToken = req.cookies?.[ADMIN_COOKIE_NAME];
-  if (!rawToken || typeof rawToken !== 'string') {
+  const rawToken = extractSessionToken(req);
+  if (!rawToken) {
     res.status(401).json({ error: 'Authentication required', code: 'UNAUTHORIZED' });
     return;
   }

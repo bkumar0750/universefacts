@@ -307,7 +307,7 @@ export const SolarSystemMysteriesAndFacts: React.FC = () => {
           </button>
 
           <button
-            onClick={() => navigate('/galaxy')}
+            onClick={() => navigate('/galaxies')}
             className="px-8 py-3.5 rounded-2xl text-xs sm:text-sm font-mono font-bold bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition-all shadow-xl hover:scale-105 flex items-center gap-2"
           >
             <span>EXPLORE THE GALAXY →</span>

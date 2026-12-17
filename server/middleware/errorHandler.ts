@@ -41,6 +41,16 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
     return;
   }
 
+  if (err instanceof SyntaxError && (err as { status?: number }).status === 400 && 'body' in err) {
+    res.status(400).json({ error: 'Malformed JSON request body.', code: 'INVALID_JSON' });
+    return;
+  }
+
+  if (err instanceof Error && err.message === 'Origin not allowed by CORS policy') {
+    res.status(403).json({ error: 'Origin not allowed by CORS policy.', code: 'CORS_FORBIDDEN' });
+    return;
+  }
+
   if (!config.isProd) {
     console.error('[SERVER ERROR]', err);
   } else {

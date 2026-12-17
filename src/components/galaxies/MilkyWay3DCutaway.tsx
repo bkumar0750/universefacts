@@ -206,8 +206,8 @@ export const MilkyWay3DCutaway: React.FC = () => {
           </div>
 
           {/* Orbit Canvas */}
-          <div className="relative w-full h-52 bg-slate-950 rounded-2xl border border-cyan-500/30 flex items-center justify-center overflow-hidden">
-            <canvas ref={canvasRef} width={300} height={200} className="w-full h-full" />
+          <div className="relative w-full aspect-[3/2] bg-slate-950 rounded-2xl border border-cyan-500/30 flex items-center justify-center overflow-hidden">
+            <canvas ref={canvasRef} width={300} height={200} className="w-full h-full object-contain" />
             <div className="absolute bottom-2 left-2 text-[10px] font-mono text-cyan-400 bg-slate-900/80 px-2 py-0.5 rounded border border-white/10">
               Live Canvas: S2 Star Orbit Simulation around Sgr A*
             </div>

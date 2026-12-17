@@ -55,7 +55,7 @@ export const UniverseBigBangAndInflation: React.FC = () => {
           </div>
 
           {/* Controls */}
-          <div className="flex items-center justify-between gap-2 font-mono text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
             <span className="text-slate-400 text-[10px]">Drag slider to expand space grid:</span>
             <input
               type="range"
@@ -63,7 +63,7 @@ export const UniverseBigBangAndInflation: React.FC = () => {
               max={5}
               value={gridScale}
               onChange={(e) => setGridScale(parseInt(e.target.value))}
-              className="w-1/2 h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-purple-500"
+              className="w-full sm:w-1/2 h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-purple-500"
             />
           </div>
         </div>

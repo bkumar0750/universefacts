@@ -34,8 +34,8 @@ export const ApodWidget: React.FC = () => {
     return (
       <div className="glass-panel rounded-3xl p-6 md:p-8 animate-pulse space-y-4">
         <div className="h-4 w-32 bg-cyan-500/20 rounded-full" />
-        <div className="h-8 w-3/4 bg-white/10 rounded-xl" />
-        <div className="h-64 bg-slate-800/40 rounded-2xl" />
+        <div className="h-8 w-3/4 bg-slate-200 dark:bg-white/10 rounded-xl" />
+        <div className="h-64 bg-slate-200 dark:bg-slate-800/40 rounded-2xl" />
       </div>
     );
   }
@@ -43,8 +43,8 @@ export const ApodWidget: React.FC = () => {
   if (error || !apod) {
     return (
       <div className="glass-panel rounded-3xl p-6 text-center space-y-3">
-        <AlertCircle className="w-6 h-6 text-amber-400 mx-auto" />
-        <p className="text-xs font-mono text-slate-400">Cosmic data temporarily unavailable from NASA APOD API</p>
+        <AlertCircle className="w-6 h-6 text-amber-500 dark:text-amber-400 mx-auto" />
+        <p className="text-xs font-mono text-slate-600 dark:text-slate-400">Cosmic data temporarily unavailable from NASA APOD API</p>
         <p className="text-[10px] font-mono text-slate-500">Last verified: 27 Aug 2026</p>
       </div>
     );

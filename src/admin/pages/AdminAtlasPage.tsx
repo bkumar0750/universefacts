@@ -284,7 +284,7 @@ export const AdminAtlasPage: React.FC = () => {
             Manage all remaining Cosmic Atlas directories published on /moons, /nebulae, /black-holes, and /timeline.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <a
             href={activeMeta.publicPath}
             target="_blank"
@@ -554,11 +554,11 @@ export const AdminAtlasPage: React.FC = () => {
             {form.itemType !== 'timeline' && (
               <div className="space-y-1">
                 <label className="text-xs font-semibold">Image URL</label>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap sm:flex-nowrap gap-2">
                   <input
                     value={form.image}
                     onChange={(e) => setForm({ ...form, image: e.target.value })}
-                    className="flex-1 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono"
+                    className="flex-1 min-w-0 w-full sm:w-auto p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono"
                   />
                   <button
                     type="button"

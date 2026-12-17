@@ -64,23 +64,23 @@ export const EarthOrbitSimulation: React.FC = () => {
       </div>
 
       {/* Interactive Orbit Graphic */}
-      <div className="relative w-full h-[320px] bg-[#030612] rounded-xl border border-white/10 flex items-center justify-center overflow-hidden">
+      <div className="relative w-full h-[280px] sm:h-[320px] bg-[#030612] rounded-xl border border-white/10 flex items-center justify-center overflow-hidden">
         
         {/* Sun in center */}
-        <div className="relative z-10 w-14 h-14 rounded-full bg-amber-400 glow-gold animate-pulse flex items-center justify-center font-mono text-[10px] font-bold text-black">
+        <div className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-amber-400 glow-gold animate-pulse flex items-center justify-center font-mono text-[10px] font-bold text-black">
           SUN
         </div>
 
         {/* Elliptic Orbit Ring */}
-        <div className="absolute w-[440px] h-[220px] rounded-full border border-cyan-500/30 border-dashed pointer-events-none" />
+        <div className="absolute w-[min(86%,440px)] aspect-[2/1] rounded-full border border-cyan-500/30 border-dashed pointer-events-none" />
 
         {/* Orbiting Earth */}
         <div
-          className="absolute w-[440px] h-[220px] pointer-events-none flex items-center justify-center"
+          className="absolute w-[min(86%,440px)] aspect-[2/1] pointer-events-none flex items-center justify-center"
           style={{ transform: `rotate(${angle}deg)` }}
         >
           <div
-            className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-cyan-400 glow-cyan border border-white/40 flex items-center justify-center"
+            className="absolute top-0 left-1/2 -translate-x-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-cyan-400 glow-cyan border border-white/40 flex items-center justify-center"
             style={{ transform: `rotate(-${angle}deg) rotate(23.44deg)` }}
           >
             {/* Axis Line */}
@@ -90,12 +90,14 @@ export const EarthOrbitSimulation: React.FC = () => {
         </div>
 
         {/* Current Position Tag */}
-        <div className="absolute bottom-4 left-4 bg-slate-950/90 px-3 py-1.5 rounded-xl text-xs font-mono text-cyan-300 border border-cyan-500/30">
-          Season: <span className="font-bold text-white">{getSeason(angle)}</span>
-        </div>
+        <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+          <div className="bg-slate-950/90 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-mono text-cyan-300 border border-cyan-500/30">
+            Season: <span className="font-bold text-white">{getSeason(angle)}</span>
+          </div>
 
-        <div className="absolute bottom-4 right-4 bg-slate-950/90 px-3 py-1.5 rounded-xl text-xs font-mono text-slate-300 border border-white/10">
-          Axial Tilt: <span className="font-bold text-cyan-400">23.44°</span>
+          <div className="bg-slate-950/90 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-mono text-slate-300 border border-white/10">
+            Axial Tilt: <span className="font-bold text-cyan-400">23.44°</span>
+          </div>
         </div>
       </div>
 

@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { config } from '../config.js';
 import { execute, queryAll, queryOne, transaction } from '../db/database.js';
 import { getClientIp, logAdminAudit, requireAdmin, requireCsrf } from '../middleware/auth.js';
+import { adminMutationLimiter, uploadLimiter } from '../middleware/rateLimit.js';
 import {
   safeJsonParse,
   serializeAtlasItem,
@@ -37,10 +38,39 @@ import {
 
 export const adminCmsRouter = Router();
 
+adminCmsRouter.use((_req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store, private');
+  next();
+});
 adminCmsRouter.use(requireAdmin);
 adminCmsRouter.use(requireCsrf);
+adminCmsRouter.use(adminMutationLimiter);
 
 const statusEnum = z.enum(['draft', 'published', 'archived']);
+
+function isSafeHttpUrl(val: string): boolean {
+  try {
+    const parsed = new URL(val);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+const httpUrlSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(1000)
+  .refine(isSafeHttpUrl, 'URL must use https:// or http://');
+
+const optionalHttpUrlSchema = z
+  .string()
+  .trim()
+  .max(1000)
+  .default('')
+  .refine((val) => val === '' || isSafeHttpUrl(val), 'URL must use https:// or http://');
+
 const imageUrlSchema = z
   .string()
   .trim()
@@ -48,8 +78,7 @@ const imageUrlSchema = z
   .max(1000)
   .refine(
     (val) =>
-      val.startsWith('https://') ||
-      val.startsWith('http://') ||
+      isSafeHttpUrl(val) ||
       val.startsWith('/uploads/') ||
       val.startsWith('/images/'),
     'Image URL must be an https://, http://, /uploads/, or /images/ path',
@@ -57,34 +86,43 @@ const imageUrlSchema = z
 
 // ── DASHBOARD OVERVIEW ────────────────────────────────────────────────────────
 adminCmsRouter.get('/dashboard', (_req, res) => {
+  const tableStats = (table: string) =>
+    queryOne<{ total: number; published: number; draft: number; archived: number }>(
+      `SELECT COUNT(*) AS total,
+              COALESCE(SUM(CASE WHEN status = 'published' THEN 1 ELSE 0 END), 0) AS published,
+              COALESCE(SUM(CASE WHEN status = 'draft' THEN 1 ELSE 0 END), 0) AS draft,
+              COALESCE(SUM(CASE WHEN status = 'archived' THEN 1 ELSE 0 END), 0) AS archived
+       FROM ${table}`,
+    ) ?? { total: 0, published: 0, draft: 0, archived: 0 };
+
+  const factsStats = tableStats('facts');
+  const planetsStats = tableStats('planets');
+  const galaxiesStats = tableStats('galaxies');
+  const starsStats = tableStats('stars');
+  const missionsStats = tableStats('missions');
+  const speciesStats = tableStats('species');
+  const evoStats = tableStats('evolution_epochs');
+  const atlasStats = tableStats('atlas_items');
+
   const counts = {
-    facts: queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM facts')?.cnt ?? 0,
-    planets: queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM planets')?.cnt ?? 0,
-    galaxies: queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM galaxies')?.cnt ?? 0,
-    stars: queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM stars')?.cnt ?? 0,
-    missions: queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM missions')?.cnt ?? 0,
-    species: queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM species')?.cnt ?? 0,
-    evolutionEpochs: queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM evolution_epochs')?.cnt ?? 0,
-    atlasItems: queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM atlas_items')?.cnt ?? 0,
+    facts: factsStats.total,
+    planets: planetsStats.total,
+    galaxies: galaxiesStats.total,
+    stars: starsStats.total,
+    missions: missionsStats.total,
+    species: speciesStats.total,
+    evolutionEpochs: evoStats.total,
+    atlasItems: atlasStats.total,
     media: queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM media')?.cnt ?? 0,
     categories: queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM categories')?.cnt ?? 0,
     inquiriesNew: queryOne<{ cnt: number }>("SELECT COUNT(*) as cnt FROM contact_inquiries WHERE status = 'new'")?.cnt ?? 0,
   };
 
-  const countByStatus = (status: 'published' | 'draft' | 'archived') =>
-    (queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM facts WHERE status = ?', [status])?.cnt ?? 0) +
-    (queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM planets WHERE status = ?', [status])?.cnt ?? 0) +
-    (queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM galaxies WHERE status = ?', [status])?.cnt ?? 0) +
-    (queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM stars WHERE status = ?', [status])?.cnt ?? 0) +
-    (queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM missions WHERE status = ?', [status])?.cnt ?? 0) +
-    (queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM species WHERE status = ?', [status])?.cnt ?? 0) +
-    (queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM evolution_epochs WHERE status = ?', [status])?.cnt ?? 0) +
-    (queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM atlas_items WHERE status = ?', [status])?.cnt ?? 0);
-
+  const allStats = [factsStats, planetsStats, galaxiesStats, starsStats, missionsStats, speciesStats, evoStats, atlasStats];
   const statusBreakdown = {
-    published: countByStatus('published'),
-    draft: countByStatus('draft'),
-    archived: countByStatus('archived'),
+    published: allStats.reduce((sum, s) => sum + Number(s.published || 0), 0),
+    draft: allStats.reduce((sum, s) => sum + Number(s.draft || 0), 0),
+    archived: allStats.reduce((sum, s) => sum + Number(s.archived || 0), 0),
   };
 
   const todayIso = new Date().toISOString().slice(0, 10);
@@ -291,7 +329,7 @@ const factSchema = z.object({
   fact: z.string().trim().min(10, 'Fact must be at least 10 characters').max(1500),
   category: z.string().trim().min(2).max(80),
   sourceName: z.string().trim().min(2).max(100),
-  sourceUrl: z.string().trim().url('Valid source URL is required').max(500),
+  sourceUrl: httpUrlSchema,
   articleTitle: z.string().trim().max(250).optional().nullable(),
   status: statusEnum.default('published'),
   featured: z.boolean().default(false),
@@ -301,8 +339,8 @@ adminCmsRouter.get('/facts', (req, res) => {
   const status = typeof req.query.status === 'string' ? req.query.status : 'all';
   const category = typeof req.query.category === 'string' ? req.query.category : 'All';
   const q = typeof req.query.q === 'string' ? req.query.q.trim().toLowerCase() : '';
-  const page = Math.max(1, Number(req.query.page || 1));
-  const limit = Math.min(100, Math.max(1, Number(req.query.limit || 25)));
+  const page = Math.max(1, Math.floor(Number(req.query.page) || 1));
+  const limit = Math.min(100, Math.max(1, Math.floor(Number(req.query.limit) || 25)));
 
   let where = 'WHERE 1=1';
   const params: (string | number)[] = [];
@@ -493,7 +531,7 @@ const planetSchema = z.object({
     .array(
       z.object({
         name: z.string().trim().min(1),
-        url: z.string().trim().url(),
+        url: httpUrlSchema,
         articleTitle: z.string().optional(),
       }),
     )
@@ -627,7 +665,7 @@ const galaxySchema = z.object({
   constellation: z.string().trim().max(100).optional().nullable(),
   centralBlackHole: z.string().trim().max(150).optional().nullable(),
   sources: z
-    .array(z.object({ name: z.string().trim().min(1), url: z.string().trim().url() }))
+    .array(z.object({ name: z.string().trim().min(1), url: httpUrlSchema }))
     .default([]),
   status: statusEnum.default('published'),
 });
@@ -747,7 +785,7 @@ const starSchema = z.object({
   evolutionStage: z.string().trim().min(2).max(250),
   image: imageUrlSchema,
   sources: z
-    .array(z.object({ name: z.string().trim().min(1), url: z.string().trim().url() }))
+    .array(z.object({ name: z.string().trim().min(1), url: httpUrlSchema }))
     .default([]),
   status: statusEnum.default('published'),
 });
@@ -874,7 +912,7 @@ const missionSchema = z.object({
     .enum(['REAL IMAGE', 'SCIENTIFIC DATA VISUALIZATION', 'SIMULATION', 'ARTIST CONCEPT'])
     .default('REAL IMAGE'),
   imageCredit: z.string().trim().min(1).max(150).default('NASA / ISRO / ESA'),
-  officialUrl: z.string().trim().url('Valid official reference URL required').max(500),
+  officialUrl: httpUrlSchema,
   riskLevel: z.string().trim().max(100).default('MODERATE'),
   scienceScore: z.number().int().min(1).max(10).default(9),
   discoveriesCount: z.number().int().min(0).default(0),
@@ -1124,7 +1162,7 @@ adminCmsRouter.get('/media', (_req, res) => {
   });
 });
 
-adminCmsRouter.post('/media', upload.single('file'), (req, res, next) => {
+adminCmsRouter.post('/media', uploadLimiter, upload.single('file'), (req, res, next) => {
   try {
     if (!req.file) {
       res.status(400).json({ error: 'No image file provided.' });
@@ -1243,11 +1281,18 @@ adminCmsRouter.delete('/media/:id', (req, res) => {
 
   const force = req.query.force === 'true';
   if (!force) {
+    const urlLike = `%${existing.url.replace(/[\\%_]/g, '\\$&')}%`;
     const inPlanets = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM planets WHERE image = ? OR hero_image = ?', [existing.url, existing.url])?.cnt ?? 0;
     const inGalaxies = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM galaxies WHERE image = ?', [existing.url])?.cnt ?? 0;
     const inStars = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM stars WHERE image = ?', [existing.url])?.cnt ?? 0;
     const inMissions = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM missions WHERE image = ?', [existing.url])?.cnt ?? 0;
-    const totalRefs = inPlanets + inGalaxies + inStars + inMissions;
+    const inAtlas = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM atlas_items WHERE image = ?', [existing.url])?.cnt ?? 0;
+    const inEras = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM evolution_eras WHERE hero_image = ?', [existing.url])?.cnt ?? 0;
+    const inChapters = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM evolution_chapters WHERE hero_image = ?', [existing.url])?.cnt ?? 0;
+    const inSpecies = queryOne<{ cnt: number }>("SELECT COUNT(*) as cnt FROM species WHERE media_json LIKE ? ESCAPE '\\'", [urlLike])?.cnt ?? 0;
+    const inBlocks = queryOne<{ cnt: number }>("SELECT COUNT(*) as cnt FROM chapter_content_blocks WHERE payload_json LIKE ? ESCAPE '\\'", [urlLike])?.cnt ?? 0;
+    const inSettings = queryOne<{ cnt: number }>("SELECT COUNT(*) as cnt FROM site_settings WHERE value_json LIKE ? ESCAPE '\\'", [urlLike])?.cnt ?? 0;
+    const totalRefs = inPlanets + inGalaxies + inStars + inMissions + inAtlas + inEras + inChapters + inSpecies + inBlocks + inSettings;
     if (totalRefs > 0) {
       res.status(409).json({
         error: `This image is currently referenced by ${totalRefs} content record(s). Pass ?force=true to delete anyway.`,
@@ -1256,8 +1301,9 @@ adminCmsRouter.delete('/media/:id', (req, res) => {
     }
   }
 
+  const uploadRoot = config.uploadDir.endsWith(path.sep) ? config.uploadDir : `${config.uploadDir}${path.sep}`;
   const filePath = path.resolve(config.uploadDir, path.basename(existing.filename));
-  if (filePath.startsWith(config.uploadDir) && fs.existsSync(filePath)) {
+  if (filePath.startsWith(uploadRoot) && fs.existsSync(filePath)) {
     fs.unlinkSync(filePath);
   }
 
@@ -1364,26 +1410,41 @@ adminCmsRouter.get('/settings', (_req, res) => {
   res.json({ settings });
 });
 
+const settingsImageUrlSchema = z
+  .string()
+  .trim()
+  .max(500)
+  .refine(
+    (val) => val === '' || isSafeHttpUrl(val) || val.startsWith('/uploads/') || val.startsWith('/images/'),
+    'Image URL must be https://, http://, /uploads/..., or /images/...',
+  );
+
+const settingsPatchSchema = z.object({
+  siteName: z.string().trim().min(2).max(80).optional(),
+  brandSubtitle: z.string().trim().min(2).max(120).optional(),
+  heroHeadline: z.string().trim().min(3).max(150).optional(),
+  heroDescription: z.string().trim().min(10).max(500).optional(),
+  contactEmail: z.string().trim().email().max(150).optional(),
+  nasaApodEnabled: z.boolean().optional(),
+  nasaNeoEnabled: z.boolean().optional(),
+  exoplanetLiveEnabled: z.boolean().optional(),
+  announcementBanner: z.string().trim().max(300).optional(),
+  analyticsEnabled: z.boolean().optional(),
+  evolutionInfographicUrl: settingsImageUrlSchema.optional(),
+});
+
 adminCmsRouter.put('/settings', (req, res, next) => {
   try {
-    const schema = z.object({
-      siteName: z.string().trim().min(2).max(80),
-      brandSubtitle: z.string().trim().min(2).max(120),
-      heroHeadline: z.string().trim().min(3).max(150),
-      heroDescription: z.string().trim().min(10).max(500),
-      contactEmail: z.string().trim().email().max(150),
-      nasaApodEnabled: z.boolean(),
-      nasaNeoEnabled: z.boolean(),
-      exoplanetLiveEnabled: z.boolean(),
-      announcementBanner: z.string().trim().max(300).default(''),
-      analyticsEnabled: z.boolean(),
-      evolutionInfographicUrl: z.string().trim().max(500).default('/images/diversity-of-life-evolution.jpg'),
-    });
-    const parsed = schema.parse(req.body);
+    const parsed = settingsPatchSchema.parse(req.body);
+    if (Object.keys(parsed).length === 0) {
+      res.status(400).json({ error: 'No valid settings fields provided.' });
+      return;
+    }
     const now = new Date().toISOString();
 
     transaction(() => {
       for (const [key, val] of Object.entries(parsed)) {
+        if (val === undefined) continue;
         execute(
           `INSERT INTO site_settings (key, value_json, updated_at, updated_by)
            VALUES (?, ?, ?, ?)
@@ -1396,8 +1457,14 @@ adminCmsRouter.put('/settings', (req, res, next) => {
       }
     });
 
+    const rows = queryAll<{ key: string; value_json: string }>('SELECT key, value_json FROM site_settings');
+    const merged: Record<string, unknown> = {};
+    for (const r of rows) {
+      merged[r.key] = safeJsonParse(r.value_json, r.value_json);
+    }
+
     logAdminAudit(req.admin!, 'UPDATE_SETTINGS', 'settings', 'global', 'Updated platform configuration', getClientIp(req));
-    res.json({ settings: parsed });
+    res.json({ settings: merged });
   } catch (err) {
     next(err);
   }
@@ -1410,6 +1477,11 @@ adminCmsRouter.get('/inquiries', (_req, res) => {
 
 adminCmsRouter.patch('/inquiries/:id', (req, res, next) => {
   try {
+    const existing = queryOne<{ id: string }>('SELECT id FROM contact_inquiries WHERE id = ?', [req.params.id]);
+    if (!existing) {
+      res.status(404).json({ error: 'Inquiry not found' });
+      return;
+    }
     const { status } = z.object({ status: z.enum(['new', 'reviewed', 'resolved']) }).parse(req.body);
     execute('UPDATE contact_inquiries SET status = ? WHERE id = ?', [status, req.params.id]);
     logAdminAudit(req.admin!, 'UPDATE_INQUIRY', 'inquiry', req.params.id, `Marked inquiry as ${status}`, getClientIp(req));
@@ -1707,15 +1779,38 @@ adminCmsRouter.delete('/evolution/:id', (req, res) => {
 });
 
 // ── ATLAS ITEMS (MOONS, NEBULAE, BLACK HOLES, TIMELINE) CRUD ──────────────────
+const optionalImageSchema = z
+  .string()
+  .trim()
+  .max(1000)
+  .default('')
+  .refine(
+    (val) =>
+      val === '' ||
+      isSafeHttpUrl(val) ||
+      val.startsWith('/uploads/') ||
+      val.startsWith('/images/'),
+    'Image URL must be https://, http://, /uploads/..., or /images/...',
+  );
+
 const atlasItemSchema = z.object({
   itemType: z.enum(['moon', 'nebula', 'black-hole', 'timeline']),
   title: z.string().trim().min(2).max(160),
   subtitle: z.string().trim().max(200).default(''),
   category: z.string().trim().max(120).default(''),
   description: z.string().trim().min(10).max(3000),
-  image: z.string().trim().max(1000).default(''),
+  image: optionalImageSchema,
   metadata: z.record(z.string(), z.unknown()).default({}),
-  sources: z.array(z.record(z.string(), z.unknown())).default([]),
+  sources: z
+    .array(
+      z
+        .object({
+          name: z.string().trim().min(1).max(150).optional(),
+          url: httpUrlSchema.optional(),
+        })
+        .passthrough(),
+    )
+    .default([]),
   sortOrder: z.number().int().min(0).max(999).default(1),
   status: statusEnum.default('published'),
 });
@@ -1826,20 +1921,6 @@ adminCmsRouter.delete('/atlas/:id', (req, res) => {
 
 // ── EVOLUTION OF EVERYTHING (ERAS, CHAPTERS, BLOCKS, QUIZZES, ANALYTICS) ──────
 const evolutionMediaTypeEnum = z.enum(['scientific-photo', 'educational-illustration']);
-const optionalImageSchema = z
-  .string()
-  .trim()
-  .max(1000)
-  .default('')
-  .refine(
-    (val) =>
-      val === '' ||
-      val.startsWith('https://') ||
-      val.startsWith('http://') ||
-      val.startsWith('/uploads/') ||
-      val.startsWith('/images/'),
-    'Image URL must be https://, http://, /uploads/..., or /images/...',
-  );
 
 const evolutionEraSchema = z.object({
   eraNumber: z.number().int().min(1).max(999).default(1),
@@ -1853,7 +1934,7 @@ const evolutionEraSchema = z.object({
   heroImageCredit: z.string().trim().max(240).default(''),
   heroImageType: evolutionMediaTypeEnum.default('scientific-photo'),
   heroImageLicense: z.string().trim().max(160).default(''),
-  heroImageSourceUrl: z.string().trim().max(500).default(''),
+  heroImageSourceUrl: optionalHttpUrlSchema,
   accentColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).default('#0ea5e9'),
   status: statusEnum.default('published'),
 });
@@ -1877,6 +1958,9 @@ const contentBlockSchema = z
       'reference',
     ]),
     sortOrder: z.number().int().min(0).max(999).default(0),
+    imageUrl: optionalImageSchema.optional(),
+    videoUrl: optionalHttpUrlSchema.optional(),
+    url: optionalHttpUrlSchema.optional(),
   })
   .passthrough();
 
@@ -1884,7 +1968,7 @@ const chapterReferenceSchema = z.object({
   id: z.string().trim().max(120).optional(),
   title: z.string().trim().min(2).max(260),
   source: z.string().trim().min(1).max(180),
-  url: z.string().trim().min(1).max(600),
+  url: httpUrlSchema,
   year: z.string().trim().max(40).optional().default(''),
   evidenceType: z.enum(['observation', 'fossil-record', 'peer-reviewed', 'synthesis']).default('peer-reviewed'),
 });
@@ -1909,7 +1993,7 @@ const evolutionChapterSchema = z.object({
   heroImage: optionalImageSchema,
   heroImageAlt: z.string().trim().max(260).default(''),
   heroImageCredit: z.string().trim().max(240).default(''),
-  heroImageSourceUrl: z.string().trim().max(600).default(''),
+  heroImageSourceUrl: optionalHttpUrlSchema,
   heroImageLicense: z.string().trim().max(180).default(''),
   heroImageType: evolutionMediaTypeEnum.default('scientific-photo'),
   introduction: z.string().trim().max(5000).default(''),
@@ -2178,9 +2262,34 @@ adminCmsRouter.get('/evolution/chapters', (req, res) => {
     return true;
   });
 
+  // Batch-load relations in 3 queries instead of 3*N queries
+  const blocksByChap = new Map<string, ChapterContentBlockRow[]>();
+  for (const b of queryAll<ChapterContentBlockRow>('SELECT * FROM chapter_content_blocks ORDER BY sort_order ASC')) {
+    const arr = blocksByChap.get(b.chapter_id) || [];
+    arr.push(b);
+    blocksByChap.set(b.chapter_id, arr);
+  }
+  const refsByChap = new Map<string, ChapterReferenceRow[]>();
+  for (const r of queryAll<ChapterReferenceRow>('SELECT * FROM chapter_references ORDER BY sort_order ASC')) {
+    const arr = refsByChap.get(r.chapter_id) || [];
+    arr.push(r);
+    refsByChap.set(r.chapter_id, arr);
+  }
+  const quizzesByChap = new Map<string, ChapterQuizRow[]>();
+  for (const qz of queryAll<ChapterQuizRow>('SELECT * FROM chapter_quizzes ORDER BY sort_order ASC')) {
+    const arr = quizzesByChap.get(qz.chapter_id) || [];
+    arr.push(qz);
+    quizzesByChap.set(qz.chapter_id, arr);
+  }
+
   res.json({
     chapters: filtered.map((r) => ({
-      ...hydrateAdminChapter(r),
+      ...serializeEvolutionChapter(
+        r,
+        blocksByChap.get(r.id) || [],
+        refsByChap.get(r.id) || [],
+        quizzesByChap.get(r.id) || [],
+      ),
       eraTitle: eraMap.get(r.era_id)?.title || '',
       eraNumber: eraMap.get(r.era_id)?.era_number ?? 1,
     })),

@@ -48,6 +48,19 @@ export const MissionsPage: React.FC = () => {
       if (categoryFilter === 'PLANETS' && !destUpper.includes('MARS') && !destUpper.includes('JUPITER') && !destUpper.includes('SATURN')) return false;
       if (categoryFilter === 'TELESCOPE' && !typeUpper.includes('TELESCOPE') && !typeUpper.includes('OBSERVATORY')) return false;
       if (categoryFilter === 'OUTER_SOLAR' && !destUpper.includes('INTERSTELLAR') && !destUpper.includes('JUPITER') && !destUpper.includes('SATURN')) return false;
+      if (
+        categoryFilter === 'HUMAN' &&
+        !typeUpper.includes('HUMAN') &&
+        !typeUpper.includes('CREW') &&
+        !typeUpper.includes('SPACE STATION') &&
+        !destUpper.includes('LOW EARTH ORBIT') &&
+        !m.name.toLowerCase().includes('apollo') &&
+        !m.name.toLowerCase().includes('iss') &&
+        !m.name.toLowerCase().includes('artemis') &&
+        !m.name.toLowerCase().includes('gaganyaan')
+      ) {
+        return false;
+      }
     }
 
     // Search Query

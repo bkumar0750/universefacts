@@ -141,12 +141,12 @@ export const StatRow: React.FC<StatRowProps> = ({
   confidence,
   className = '',
 }) => (
-  <div className={`flex items-start justify-between py-2.5 border-b border-white/5 gap-4 ${className}`}>
+  <div className={`flex flex-wrap items-start justify-between py-2.5 border-b border-slate-200 dark:border-white/5 gap-2 sm:gap-4 ${className}`}>
     <div className="flex items-center gap-2 flex-wrap">
       <span className="hud-label uppercase tracking-wider">{label}</span>
       {confidence && <ConfidenceBadge status={confidence} />}
     </div>
-    <div className="flex items-center gap-2 text-right">
+    <div className="flex items-center gap-2 text-right ml-auto">
       <div>
         <span className="hud-value">{value}</span>
         {unit && <span className="text-xs text-slate-500 ml-1">{unit}</span>}
@@ -156,7 +156,7 @@ export const StatRow: React.FC<StatRowProps> = ({
           href={sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[9px] font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-0.5 flex-shrink-0 transition-colors"
+          className="text-[9px] font-mono text-cyan-700 dark:text-cyan-400 hover:text-cyan-600 dark:hover:text-cyan-300 flex items-center gap-0.5 flex-shrink-0 transition-colors"
         >
           {sourceName}
           <ExternalLink className="w-2.5 h-2.5" />
@@ -183,27 +183,27 @@ export const SourcesPanel: React.FC<SourcesPanelProps> = ({
 }) => (
   <div className="glass-panel rounded-2xl p-5 space-y-4">
     <div className="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 pb-3">
-      <span className="text-xs font-mono font-semibold text-slate-400 uppercase tracking-wider">
-        Data & Sources
+      <span className="text-xs font-mono font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+        Data &amp; Sources
       </span>
     </div>
     <div className="space-y-2">
       {primaryData && (
-        <div className="flex items-center justify-between text-xs font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <span className="text-slate-500">Primary data</span>
-          <span className="text-slate-300">{primaryData}</span>
+          <span className="text-slate-800 dark:text-slate-300">{primaryData}</span>
         </div>
       )}
       {imageCredit && (
-        <div className="flex items-center justify-between text-xs font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <span className="text-slate-500">Image credit</span>
-          <span className="text-slate-300 text-right">{imageCredit}</span>
+          <span className="text-slate-800 dark:text-slate-300 text-right">{imageCredit}</span>
         </div>
       )}
       {lastUpdated && (
-        <div className="flex items-center justify-between text-xs font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <span className="text-slate-500">Last verified</span>
-          <span className="text-slate-300">{lastUpdated}</span>
+          <span className="text-slate-800 dark:text-slate-300">{lastUpdated}</span>
         </div>
       )}
     </div>

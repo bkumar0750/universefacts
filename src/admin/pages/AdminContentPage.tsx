@@ -94,9 +94,46 @@ export const AdminContentPage: React.FC = () => {
         </select>
       </div>
 
-      {/* Table */}
+      {/* Mobile Cards + Desktop Table */}
       <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 overflow-hidden">
-        <div className="overflow-x-auto">
+        {/* Mobile Card View (< md) */}
+        <div className="md:hidden divide-y divide-slate-100 dark:divide-white/5 text-xs">
+          {loading ? (
+            <div className="p-8 text-center text-slate-500">Loading content index…</div>
+          ) : items.length === 0 ? (
+            <div className="p-8 text-center text-slate-500">No content records match your filters.</div>
+          ) : (
+            items.map((item) => (
+              <div key={`${item.entityType}-${item.id}`} className="p-4 space-y-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <span className="font-mono uppercase text-[10px] font-bold text-cyan-600 dark:text-cyan-400">
+                      {item.entityType}
+                    </span>
+                    <p className="font-semibold text-slate-900 dark:text-white mt-0.5 break-words">{item.title}</p>
+                    <p className="text-[11px] text-slate-500 break-words">{item.subtitle}</p>
+                  </div>
+                  <StatusBadge status={item.status} />
+                </div>
+                <div className="flex items-center justify-between pt-1 text-[11px]">
+                  <span className="font-mono text-slate-500">
+                    Updated {new Date(item.updatedAt).toLocaleDateString()}
+                  </span>
+                  <Link
+                    to={ROUTE_MAP[item.entityType] || '/admin/dashboard'}
+                    className="inline-flex items-center gap-1 text-cyan-600 dark:text-cyan-400 font-semibold py-1"
+                  >
+                    <span>Open Editor</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Table View (md+) */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-white/10 text-[11px] font-mono uppercase text-slate-500">
               <tr>

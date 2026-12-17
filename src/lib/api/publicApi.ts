@@ -1,3 +1,4 @@
+import { apiUrl } from '../runtime';
 import { planetsData } from '../../data/planetsData';
 import { galaxiesData } from '../../data/galaxiesData';
 import { starsData } from '../../data/starsData';
@@ -30,7 +31,7 @@ export interface SearchGroup {
 }
 
 async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, init);
+  const res = await fetch(apiUrl(url), init);
   if (!res.ok) {
     throw new Error(`API error ${res.status}`);
   }
@@ -286,7 +287,7 @@ export async function submitContactInquiry(payload: {
   subject: string;
   message: string;
 }) {
-  const res = await fetch('/api/public/contact', {
+  const res = await fetch(apiUrl('/api/public/contact'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -308,7 +309,7 @@ export function trackPublicEvent(payload: {
   const width = window.innerWidth;
   const deviceType = width < 768 ? 'mobile' : width < 1024 ? 'tablet' : 'desktop';
 
-  fetch('/api/public/analytics/track', {
+  fetch(apiUrl('/api/public/analytics/track'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({

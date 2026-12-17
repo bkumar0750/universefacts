@@ -90,7 +90,7 @@ export const TimelinePage: React.FC = () => {
         {/* Selected Event Detail View */}
         <div className="lg:col-span-7">
           <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4 sticky top-24">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 pb-3">
               <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">
                 {selectedEvent.category} • Status: {selectedEvent.status}
               </span>

@@ -175,7 +175,7 @@ export const SpeciesDetailPage: React.FC = () => {
             </div>
             <dl className="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs">
               {taxonomyRows.map(([rank, val]) => (
-                <div key={rank} className="px-4 py-2 flex items-center justify-between gap-4">
+                <div key={rank} className="px-4 py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
                   <dt className="font-mono text-slate-500 dark:text-slate-400">{rank}</dt>
                   <dd
                     className={`font-medium text-slate-900 dark:text-white ${rank === 'Genus' || rank === 'Species' ? 'italic font-mono' : ''
@@ -412,8 +412,8 @@ export const SpeciesDetailPage: React.FC = () => {
       {/* ── F. DIET & BEHAVIOR + G. CONSERVATION ─────────────────────────── */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Diet & Behaviour */}
-        <div className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
             <h2 className="font-display font-bold text-xl text-slate-900 dark:text-white flex items-center gap-2">
               <Utensils className="w-5 h-5 text-sky-600 dark:text-sky-400" strokeWidth={1.75} />
               <span>Diet & Behaviour</span>
@@ -452,8 +452,8 @@ export const SpeciesDetailPage: React.FC = () => {
         </div>
 
         {/* Conservation */}
-        <div className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
             <h2 className="font-display font-bold text-xl text-slate-900 dark:text-white flex items-center gap-2">
               <HeartPulse className="w-5 h-5 text-rose-500" strokeWidth={1.75} />
               <span>Conservation Status</span>

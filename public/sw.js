@@ -1,11 +1,25 @@
-// ─── UNIVERSEFACTS SERVICE WORKER v2.0 ─────────────────────────────────────────
-// Network-first for HTML documents so Vercel deploys update immediately;
-// static hashed assets use Stale-While-Revalidate.
+// ─── UNIVERSE FACTS SERVICE WORKER v2.3 (TWA-READY) ────────────────────────────
+// Network-first for HTML documents so deploys update immediately;
+// static hashed assets use Stale-While-Revalidate; offline navigation falls
+// back honestly to cached app shell or /offline.html without mocking live APIs.
 
-const CACHE_NAME = 'universefact-v2.2';
+const CACHE_NAME = 'universefact-v2.3';
+const PRECACHE_URLS = [
+  '/',
+  '/index.html',
+  '/offline.html',
+  '/manifest.json',
+  '/icons/icon-192x192.png',
+];
 
-self.addEventListener('install', () => {
-  self.skipWaiting();
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .catch(() => {})
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener('activate', (event) => {
@@ -32,11 +46,16 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (!url.protocol.startsWith('http')) return;
 
-  // Never cache API calls or dynamic backend telemetry
-  if (url.pathname.startsWith('/api/')) return;
+  // Never cache dynamic backend API responses, auth endpoints, or Digital Asset Links
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/.well-known/')) return;
 
   // Network-first for HTML page navigations so updated index.html loads immediately after deploy
-  if (event.request.mode === 'navigate' || event.request.destination === 'document' || url.pathname === '/' || url.pathname === '/index.html') {
+  if (
+    event.request.mode === 'navigate' ||
+    event.request.destination === 'document' ||
+    url.pathname === '/' ||
+    url.pathname === '/index.html'
+  ) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
@@ -46,12 +65,18 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(event.request)),
+        .catch(async () => {
+          return (
+            (await caches.match(event.request)) ||
+            (await caches.match('/')) ||
+            (await caches.match('/offline.html'))
+          );
+        }),
     );
     return;
   }
 
-  // Only cache immutable hashed build assets, fonts, and images
+  // Only cache same-origin/static hashed build assets, fonts, and images
   if (
     event.request.destination === 'script' ||
     event.request.destination === 'style' ||

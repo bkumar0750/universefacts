@@ -190,7 +190,7 @@ export const MissionCards: React.FC<Props> = ({ missions }) => {
                 )}
 
                 {/* Footer Controls: Compare & Source */}
-                <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex items-center justify-between font-mono text-xs">
+                <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                   <button
                     onClick={() => toggleCompare(mission.id)}
                     className={`px-3 py-1 rounded-xl border text-[11px] font-bold transition-all cursor-pointer ${

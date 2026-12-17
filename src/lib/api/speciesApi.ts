@@ -1,3 +1,4 @@
+import { apiUrl } from '../runtime';
 import { getSpeciesBySlug, speciesData } from '../../data/speciesData';
 import type {
   LiveSpeciesEnrichment,
@@ -117,7 +118,7 @@ export async function getPublicSpeciesList(params: SpeciesQueryParams = {}): Pro
     if (params.page) sp.set('page', String(params.page));
     if (params.limit) sp.set('limit', String(params.limit));
 
-    const res = await fetch(`/api/public/species?${sp.toString()}`);
+    const res = await fetch(apiUrl(`/api/public/species?${sp.toString()}`));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return (await res.json()) as SpeciesListResponse;
   } catch {
@@ -127,7 +128,7 @@ export async function getPublicSpeciesList(params: SpeciesQueryParams = {}): Pro
 
 export async function getPublicSpeciesBySlug(slug: string): Promise<SpeciesRecord | null> {
   try {
-    const res = await fetch(`/api/public/species/${encodeURIComponent(slug)}`);
+    const res = await fetch(apiUrl(`/api/public/species/${encodeURIComponent(slug)}`));
     if (res.status === 404) return null;
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = (await res.json()) as { species: SpeciesRecord };
@@ -142,7 +143,7 @@ export async function getRandomSpecies(category = 'All', excludeSlugs: string[] 
     const sp = new URLSearchParams();
     if (category && category !== 'All') sp.set('category', category);
     if (excludeSlugs.length > 0) sp.set('exclude', excludeSlugs.join(','));
-    const res = await fetch(`/api/public/species/random?${sp.toString()}`);
+    const res = await fetch(apiUrl(`/api/public/species/random?${sp.toString()}`));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = (await res.json()) as { species: SpeciesRecord };
     return data.species;
@@ -169,7 +170,7 @@ export async function searchLiveGlobalSpecies(
     return { results: [], cached: false, degraded: false };
   }
   const sp = new URLSearchParams({ q: clean, limit: String(limit) });
-  const res = await fetch(`/api/public/species/live/search?${sp.toString()}`);
+  const res = await fetch(apiUrl(`/api/public/species/live/search?${sp.toString()}`));
   if (!res.ok) {
     throw new Error(`Live biodiversity lookup failed (${res.status})`);
   }
@@ -178,7 +179,7 @@ export async function searchLiveGlobalSpecies(
 
 export async function getSpeciesLiveEnrichment(slug: string): Promise<LiveSpeciesEnrichment | null> {
   try {
-    const res = await fetch(`/api/public/species/${encodeURIComponent(slug)}/live`);
+    const res = await fetch(apiUrl(`/api/public/species/${encodeURIComponent(slug)}/live`));
     if (!res.ok) return null;
     return (await res.json()) as LiveSpeciesEnrichment;
   } catch {

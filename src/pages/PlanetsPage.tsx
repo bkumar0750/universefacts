@@ -68,6 +68,20 @@ export const PlanetsPage: React.FC = () => {
       </div>
 
       {/* Planet Tiles Grid */}
+      {filteredPlanets.length === 0 ? (
+        <div className="glass-panel rounded-2xl p-8 text-center space-y-3 border border-slate-200 dark:border-white/10">
+          <p className="text-sm font-semibold text-slate-900 dark:text-white">
+            No planets matched "{filterType}".
+          </p>
+          <button
+            type="button"
+            onClick={() => setFilterType('All')}
+            className="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-600 text-white hover:bg-sky-500"
+          >
+            Show All Planets
+          </button>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {filteredPlanets.map((planet) => (
           <Link
@@ -137,6 +151,7 @@ export const PlanetsPage: React.FC = () => {
           </Link>
         ))}
       </div>
+      )}
 
       {/* Comparative Planetary Interiors & Orbital Motion Diagram */}
       <SolarSystemScaleDiagram />

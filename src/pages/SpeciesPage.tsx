@@ -131,31 +131,29 @@ export const SpeciesPage: React.FC = () => {
 
   useEffect(() => {
     let cancelled = false;
-    const safeSet = (
-      params: Parameters<typeof getPublicSpeciesList>[0],
-      setter: React.Dispatch<React.SetStateAction<SpeciesRecord[]>>,
-    ) => {
-      getPublicSpeciesList(params)
-        .then((res) => {
-          if (!cancelled) setter(res.items || []);
-        })
-        .catch(() => {
-          // Ignore secondary directory fetch error; main catalog handles feedback
-        });
-    };
+    getPublicSpeciesList({ sort: 'name-asc', page: 1, limit: 250 })
+      .then((res) => {
+        if (cancelled) return;
+        const all = res.items || [];
+        const hasCat = (s: SpeciesRecord, cat: string) =>
+          s.category === cat || Boolean(s.secondaryCategories?.includes(cat as SpeciesRecord['category']));
 
-    safeSet({ tag: 'spice', sort: 'name-asc', page: 1, limit: 100 }, setSpiceDirectory);
-    safeSet({ category: 'Reptiles', sort: 'name-asc', page: 1, limit: 60 }, setReptileDirectory);
-    safeSet({ category: 'Amphibians', sort: 'name-asc', page: 1, limit: 60 }, setAmphibianDirectory);
-    safeSet({ category: 'Birds', sort: 'name-asc', page: 1, limit: 60 }, setBirdDirectory);
-    safeSet({ category: 'Fish', sort: 'name-asc', page: 1, limit: 60 }, setFishDirectory);
-    safeSet({ category: 'Microorganisms', sort: 'name-asc', page: 1, limit: 60 }, setMicrobeDirectory);
-    safeSet({ category: 'Fungi', sort: 'name-asc', page: 1, limit: 60 }, setFungiDirectory);
-    safeSet({ category: 'Marine Animals', sort: 'name-asc', page: 1, limit: 60 }, setMarineDirectory);
-    safeSet({ category: 'Insects', sort: 'name-asc', page: 1, limit: 60 }, setInsectDirectory);
-    safeSet({ category: 'Arachnids', sort: 'name-asc', page: 1, limit: 60 }, setArachnidDirectory);
-    safeSet({ category: 'Plants', sort: 'name-asc', page: 1, limit: 120 }, setPlantDirectory);
-    safeSet({ category: 'Mammals', sort: 'name-asc', page: 1, limit: 60 }, setMammalDirectory);
+        setSpiceDirectory(all.filter((s) => s.tags.includes('spice')));
+        setReptileDirectory(all.filter((s) => hasCat(s, 'Reptiles')));
+        setAmphibianDirectory(all.filter((s) => hasCat(s, 'Amphibians')));
+        setBirdDirectory(all.filter((s) => hasCat(s, 'Birds')));
+        setFishDirectory(all.filter((s) => hasCat(s, 'Fish')));
+        setMicrobeDirectory(all.filter((s) => hasCat(s, 'Microorganisms')));
+        setFungiDirectory(all.filter((s) => hasCat(s, 'Fungi')));
+        setMarineDirectory(all.filter((s) => hasCat(s, 'Marine Animals')));
+        setInsectDirectory(all.filter((s) => hasCat(s, 'Insects')));
+        setArachnidDirectory(all.filter((s) => hasCat(s, 'Arachnids')));
+        setPlantDirectory(all.filter((s) => hasCat(s, 'Plants')));
+        setMammalDirectory(all.filter((s) => hasCat(s, 'Mammals')));
+      })
+      .catch(() => {
+        // Ignore secondary directory fetch error; main catalog handles feedback
+      });
 
     return () => {
       cancelled = true;
@@ -532,7 +530,7 @@ export const SpeciesPage: React.FC = () => {
                       key={n}
                       type="button"
                       onClick={() => setPage(n)}
-                      className={`w-7 h-7 rounded-lg text-xs font-mono font-semibold border transition-colors ${page === n
+                      className={`w-9 h-9 rounded-lg text-xs font-mono font-semibold border transition-colors ${page === n
                         ? 'bg-sky-600 text-white border-sky-600'
                         : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-500/40'
                         }`}

@@ -39,7 +39,7 @@ export const AsteroidTrackerWidget: React.FC = () => {
         <div className="h-4 w-40 bg-cyan-500/20 rounded-full" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {[1, 2, 3].map((n) => (
-            <div key={n} className="h-28 bg-slate-800/40 rounded-2xl" />
+            <div key={n} className="h-28 bg-slate-200 dark:bg-slate-800/40 rounded-2xl" />
           ))}
         </div>
       </div>
@@ -49,8 +49,8 @@ export const AsteroidTrackerWidget: React.FC = () => {
   if (error || asteroids.length === 0) {
     return (
       <div className="glass-panel rounded-3xl p-5 text-center space-y-2">
-        <AlertTriangle className="w-5 h-5 text-amber-400 mx-auto" />
-        <p className="text-xs font-mono text-slate-400">JPL NeoWs live asteroid data temporarily offline</p>
+        <AlertTriangle className="w-5 h-5 text-amber-500 dark:text-amber-400 mx-auto" />
+        <p className="text-xs font-mono text-slate-600 dark:text-slate-400">JPL NeoWs live asteroid data temporarily offline</p>
         <p className="text-[10px] font-mono text-slate-500">Last verified: 27 Aug 2026</p>
       </div>
     );

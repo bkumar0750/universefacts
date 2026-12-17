@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
@@ -15,17 +16,18 @@ export function createApp() {
   const app = express();
 
   if (config.trustProxy) {
-    app.set('trust proxy', 1);
+    app.set('trust proxy', config.trustProxy);
   }
 
   app.disable('x-powered-by');
+  app.use(compression());
 
   app.use(
     helmet({
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
-          scriptSrc: ["'self'", "'unsafe-inline'"],
+          scriptSrc: ["'self'", "'unsafe-inline'", 'https://va.vercel-scripts.com'],
           styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
           fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
           imgSrc: [
@@ -42,6 +44,7 @@ export function createApp() {
             'https://epic.gsfc.nasa.gov',
             'https://www.nasa.gov',
             'https://science.nasa.gov',
+            'https://assets.science.nasa.gov',
             'https://www.esa.int',
             'https://www.isro.gov.in',
           ],
@@ -50,6 +53,8 @@ export function createApp() {
             'https://api.nasa.gov',
             'https://images-api.nasa.gov',
             'https://exoplanetarchive.ipac.caltech.edu',
+            'https://va.vercel-scripts.com',
+            'https://vitals.vercel-insights.com',
           ],
           frameSrc: [
             "'self'",
@@ -70,32 +75,30 @@ export function createApp() {
     }),
   );
 
-  app.use((req, res, next) => {
-    cors({
-      origin(origin, callback) {
-        if (!origin) {
-          callback(null, true);
+  app.use(
+    cors((req, callback) => {
+      const origin = req.header('Origin');
+      if (!origin) {
+        callback(null, { origin: true, credentials: true });
+        return;
+      }
+      try {
+        const originHost = new URL(origin).host;
+        const requestHost = req.get('host');
+        if (requestHost && originHost === requestHost) {
+          callback(null, { origin: true, credentials: true });
           return;
         }
-        try {
-          const originHost = new URL(origin).host;
-          const requestHost = req.get('host');
-          if (requestHost && originHost === requestHost) {
-            callback(null, true);
-            return;
-          }
-        } catch {
-          // ignore invalid origin URL
-        }
-        if (config.allowedOrigins.includes(origin)) {
-          callback(null, true);
-          return;
-        }
-        callback(new Error('Origin not allowed by CORS policy'));
-      },
-      credentials: true,
-    })(req, res, next);
-  });
+      } catch {
+        // ignore invalid origin URL
+      }
+      if (config.allowedOrigins.includes(origin)) {
+        callback(null, { origin: true, credentials: true });
+        return;
+      }
+      callback(new Error('Origin not allowed by CORS policy'));
+    }),
+  );
 
   app.use(cookieParser());
   app.use(express.json({ limit: '1mb' }));
@@ -118,19 +121,49 @@ export function createApp() {
   );
 
   // API routes
-  app.use('/api', publicApiLimiter, publicRouter);
   app.use('/api/admin/auth', adminAuthRouter);
   app.use('/api/admin', adminCmsRouter);
+  app.use('/api', publicApiLimiter, publicRouter);
 
   // Serve built Vite SPA in production when dist/ exists
   const distDir = path.resolve(process.cwd(), 'dist');
   if (config.isProd && fs.existsSync(distDir)) {
-    app.use(express.static(distDir, { maxAge: '1d' }));
+    // Serve Digital Asset Links with strict JSON content-type and zero redirects
+    app.get('/.well-known/assetlinks.json', (req, res, next) => {
+      const distAssetLinks = path.join(distDir, '.well-known', 'assetlinks.json');
+      const publicAssetLinks = path.resolve(process.cwd(), 'public', '.well-known', 'assetlinks.json');
+      const target = fs.existsSync(distAssetLinks) ? distAssetLinks : publicAssetLinks;
+      if (!fs.existsSync(target)) {
+        next();
+        return;
+      }
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.sendFile(target, { dotfiles: 'allow' });
+    });
+    app.use(
+      '/assets',
+      express.static(path.join(distDir, 'assets'), {
+        maxAge: '365d',
+        immutable: true,
+      }),
+    );
+    app.use(
+      express.static(distDir, {
+        maxAge: '1h',
+        setHeaders(res, filePath) {
+          if (filePath.endsWith('.html')) {
+            res.setHeader('Cache-Control', 'no-cache');
+          }
+        },
+      }),
+    );
     app.get('/{*splat}', (req, res, next) => {
       if (req.path.startsWith('/api/') || req.path.startsWith('/uploads/')) {
         next();
         return;
       }
+      res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }

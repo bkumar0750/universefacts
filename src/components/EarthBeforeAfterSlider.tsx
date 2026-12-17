@@ -201,7 +201,7 @@ export const EarthBeforeAfterSlider: React.FC = () => {
           </div>
 
           <div className="glass-panel p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 space-y-2">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-display font-extrabold text-lg text-slate-900 dark:text-white">
                 {currentItem.title} ({currentItem.location})
               </h3>
@@ -262,7 +262,7 @@ export const EarthBeforeAfterSlider: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex items-center justify-between text-xs font-mono">
+              <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
                 <span className="font-extrabold text-emerald-600 dark:text-emerald-400 font-sans text-xs">
                   Result: {item.result}
                 </span>

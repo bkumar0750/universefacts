@@ -279,16 +279,16 @@ export const AdminPlanetsPage: React.FC = () => {
 
             <div className="space-y-1">
               <label className="text-xs font-semibold">Planet Image URL *</label>
-              <div className="flex gap-2">
-                <input required value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className="flex-1 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
-                <button type="button" onClick={() => setMediaOpen(true)} className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold flex items-center gap-1.5">
+              <div className="flex flex-wrap sm:flex-nowrap gap-2">
+                <input required value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className="w-full sm:flex-1 min-w-0 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                <button type="button" onClick={() => setMediaOpen(true)} className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 shrink-0">
                   <ImageIcon className="w-4 h-4 text-cyan-500" />
                   <span>Library</span>
                 </button>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
               <div className="space-y-1">
                 <label className="text-xs font-semibold">Diameter *</label>
                 <input required value={form.diameter} onChange={(e) => setForm({ ...form, diameter: e.target.value })} placeholder="12,742 km" className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
@@ -307,7 +307,7 @@ export const AdminPlanetsPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
               <div className="space-y-1">
                 <label className="text-xs font-semibold">Distance from Sun</label>
                 <input value={form.distanceFromSun} onChange={(e) => setForm({ ...form, distanceFromSun: e.target.value })} placeholder="149.6M km" className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />

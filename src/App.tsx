@@ -9,6 +9,7 @@ import { RandomFactDrawer } from './components/RandomFactDrawer';
 import { BackToTopButton } from './components/BackToTopButton';
 import { Breadcrumbs } from './components/Breadcrumbs';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { NetworkStatusBanner } from './components/NetworkStatusBanner';
 import { trackPublicEvent } from './lib/api/publicApi';
 
 // Code-split pages for fast initial load
@@ -156,7 +157,7 @@ function PublicAppShell() {
         setMobileMenuOpen={setMobileMenuOpen}
       />
 
-      <main className={isHome ? 'relative z-10 w-full overflow-x-hidden' : 'relative z-10 atlas-container pt-20 sm:pt-24 pb-8 overflow-x-hidden'}>
+      <main className={isHome ? 'relative z-10 w-full overflow-x-hidden' : 'relative z-10 atlas-container pt-[calc(5rem+env(safe-area-inset-top))] sm:pt-[calc(6rem+env(safe-area-inset-top))] pb-8 overflow-x-hidden'}>
         {!isHome && <Breadcrumbs />}
         <ErrorBoundary>
           <Suspense fallback={<PageSkeleton />}>
@@ -217,6 +218,7 @@ function PublicAppShell() {
         onClose={() => setIsSearchOpen(false)}
       />
       <RandomFactDrawer isOpen={isRandomFactOpen} onClose={() => setIsRandomFactOpen(false)} />
+      <NetworkStatusBanner />
     </div>
   );
 }
@@ -234,6 +236,7 @@ function RootRouter() {
         <Suspense fallback={<PageSkeleton />}>
           <AdminRouter />
         </Suspense>
+        <NetworkStatusBanner />
       </ErrorBoundary>
     );
   }

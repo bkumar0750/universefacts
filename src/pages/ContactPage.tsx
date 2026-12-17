@@ -201,7 +201,7 @@ export const ContactPage: React.FC = () => {
                       placeholder="e.g. Dr. Alex Vance"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-white/10 text-xs font-sans text-slate-900 dark:text-white focus:border-cyan-500 focus:outline-none transition-colors"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-white/10 text-base sm:text-sm font-sans text-slate-900 dark:text-white focus:border-cyan-500 focus:outline-none transition-colors"
                     />
                   </div>
 
@@ -213,7 +213,7 @@ export const ContactPage: React.FC = () => {
                       placeholder="you@example.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-white/10 text-xs font-sans text-slate-900 dark:text-white focus:border-cyan-500 focus:outline-none transition-colors"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-white/10 text-base sm:text-sm font-sans text-slate-900 dark:text-white focus:border-cyan-500 focus:outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -223,7 +223,7 @@ export const ContactPage: React.FC = () => {
                   <select
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-white/10 text-xs font-sans text-slate-900 dark:text-white focus:border-cyan-500 focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-white/10 text-base sm:text-sm font-sans text-slate-900 dark:text-white focus:border-cyan-500 focus:outline-none transition-colors"
                   >
                     <option value="General Inquiry">General Inquiry</option>
                     <option value="Scientific Data Correction">Scientific Data Correction / Update</option>
@@ -240,7 +240,7 @@ export const ContactPage: React.FC = () => {
                     placeholder="Type your question or query here..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-white/10 text-xs font-sans text-slate-900 dark:text-white focus:border-cyan-500 focus:outline-none transition-colors resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-white/10 text-base sm:text-sm font-sans text-slate-900 dark:text-white focus:border-cyan-500 focus:outline-none transition-colors resize-none"
                   />
                 </div>
 

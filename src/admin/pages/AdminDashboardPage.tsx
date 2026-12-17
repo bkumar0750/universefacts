@@ -113,46 +113,46 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* Security Alert */}
       {data.security.failedLogins24h > 0 && (
-        <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">
-          <div className="flex items-center gap-2.5 text-amber-800 dark:text-amber-300">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">
+          <div className="flex items-center gap-2.5 text-amber-800 dark:text-amber-300 min-w-0">
             <ShieldAlert className="w-4 h-4 shrink-0" strokeWidth={1.75} />
             <span>
               <strong>{data.security.failedLogins24h}</strong> failed login attempt(s) recorded in the last 24 hours.
             </span>
           </div>
-          <Link to="/admin/profile" className="font-mono font-semibold text-amber-700 dark:text-amber-300 hover:underline">
+          <Link to="/admin/profile" className="font-mono font-semibold text-amber-700 dark:text-amber-300 hover:underline shrink-0">
             Review Logs →
           </Link>
         </div>
       )}
 
       {/* Primary KPI Summary Strip (Grouped single surface) */}
-      <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
-        <div className="p-5">
+      <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 grid grid-cols-2 lg:grid-cols-5 divide-slate-200 dark:divide-slate-800 lg:divide-x">
+        <div className="p-4 sm:p-5 border-b border-r lg:border-b-0 lg:border-r-0 border-slate-200 dark:border-slate-800">
           <span className="text-[11px] font-mono text-slate-500 uppercase">Published Records</span>
           <p className="font-display text-2xl font-bold text-slate-900 dark:text-white mt-1">
             {data.statusBreakdown.published.toLocaleString()}
           </p>
         </div>
-        <div className="p-5">
+        <div className="p-4 sm:p-5 border-b lg:border-b-0 border-slate-200 dark:border-slate-800">
           <span className="text-[11px] font-mono text-slate-500 uppercase">Draft Queue</span>
           <p className="font-display text-2xl font-bold text-amber-600 dark:text-amber-400 mt-1">
             {data.statusBreakdown.draft.toLocaleString()}
           </p>
         </div>
-        <div className="p-5">
+        <div className="p-4 sm:p-5 border-b border-r lg:border-b-0 lg:border-r-0 border-slate-200 dark:border-slate-800">
           <span className="text-[11px] font-mono text-slate-500 uppercase">30-Day Pageviews</span>
           <p className="font-display text-2xl font-bold text-sky-600 dark:text-sky-400 mt-1">
             {data.visits.thirtyDayPageviews.toLocaleString()}
           </p>
         </div>
-        <div className="p-5">
+        <div className="p-4 sm:p-5 border-b lg:border-b-0 border-slate-200 dark:border-slate-800">
           <span className="text-[11px] font-mono text-slate-500 uppercase">Today Visitors</span>
           <p className="font-display text-2xl font-bold text-slate-900 dark:text-white mt-1">
             {data.visits.todayVisitors.toLocaleString()}
           </p>
         </div>
-        <div className="p-5 col-span-2 lg:col-span-1">
+        <div className="p-4 sm:p-5 col-span-2 lg:col-span-1">
           <span className="text-[11px] font-mono text-slate-500 uppercase">New Inquiries</span>
           <p className="font-display text-2xl font-bold text-slate-900 dark:text-white mt-1">
             {(data.counts.inquiriesNew ?? 0).toLocaleString()}

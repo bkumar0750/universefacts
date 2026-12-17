@@ -555,5 +555,12 @@ function createSchema(database: Database): void {
     CREATE INDEX IF NOT EXISTS idx_atlas_type_status ON atlas_items(item_type, status, sort_order);
     CREATE INDEX IF NOT EXISTS idx_analytics_created ON analytics_events(created_at);
     CREATE INDEX IF NOT EXISTS idx_analytics_event_type ON analytics_events(event_type, path);
+    CREATE INDEX IF NOT EXISTS idx_analytics_event_created ON analytics_events(event_type, created_at);
+    CREATE INDEX IF NOT EXISTS idx_analytics_created_visitor ON analytics_events(created_at, visitor_hash);
+    CREATE INDEX IF NOT EXISTS idx_inquiries_status_created ON contact_inquiries(status, created_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_facts_status_featured ON facts(status, featured, updated_at);
+    CREATE INDEX IF NOT EXISTS idx_missions_status_updated ON missions(status, updated_at);
+    CREATE INDEX IF NOT EXISTS idx_media_created ON media(created_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_external_cache_expires ON external_api_cache(expires_at);
   `);
 }

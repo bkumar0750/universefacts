@@ -381,6 +381,26 @@ export const Universal3DPlanetViewer: React.FC<Universal3DPlanetViewerProps> = (
     isDragging.current = false;
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length !== 1) return;
+    isDragging.current = true;
+    previousMousePosition.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!isDragging.current || !planetMeshRef.current || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const deltaX = t.clientX - previousMousePosition.current.x;
+    const deltaY = t.clientY - previousMousePosition.current.y;
+    planetMeshRef.current.rotation.y += deltaX * 0.008;
+    planetMeshRef.current.rotation.x += deltaY * 0.008;
+    previousMousePosition.current = { x: t.clientX, y: t.clientY };
+  };
+
+  const handleTouchEnd = () => {
+    isDragging.current = false;
+  };
+
   const handleZoom = (direction: 'in' | 'out') => {
     if (!cameraRef.current) return;
     if (direction === 'in') {
@@ -400,16 +420,16 @@ export const Universal3DPlanetViewer: React.FC<Universal3DPlanetViewerProps> = (
     <div className={`glass-panel rounded-3xl overflow-hidden border border-slate-200 dark:border-cyan-500/20 shadow-2xl relative ${className}`}>
       
       {/* Header Bar */}
-      <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-white/10 bg-white/60 dark:bg-slate-900/60 z-10 relative">
-        <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-white/10 bg-white/60 dark:bg-slate-900/60 z-10 relative">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-7 h-7 rounded-lg bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0">
             <Globe className="w-4 h-4" />
           </div>
-          <div>
-            <h4 className="font-mono text-xs font-bold text-slate-800 dark:text-cyan-300 uppercase tracking-wider">
+          <div className="min-w-0">
+            <h4 className="font-mono text-xs font-bold text-slate-800 dark:text-cyan-300 uppercase tracking-wider truncate">
               Interactive 3D WebGL Model — {title}
             </h4>
-            <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400">Real-Time High-Detail Surface & Lighting Engine</p>
+            <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate">Real-Time High-Detail Surface &amp; Lighting Engine</p>
           </div>
         </div>
 
@@ -461,10 +481,10 @@ export const Universal3DPlanetViewer: React.FC<Universal3DPlanetViewerProps> = (
 
       {/* Details Telemetry Overlay Card */}
       {showInfoOverlay && (
-        <div className="absolute top-16 right-4 z-20 w-72 glass-panel p-4 rounded-2xl border border-cyan-500/30 bg-slate-950/90 text-xs font-mono text-slate-300 space-y-2 animate-fade-in-up">
+        <div className="absolute top-20 sm:top-16 left-4 right-4 sm:left-auto sm:right-4 z-20 sm:w-72 glass-panel p-4 rounded-2xl border border-cyan-500/30 bg-slate-950/90 text-xs font-mono text-slate-300 space-y-2 animate-fade-in-up">
           <div className="flex items-center justify-between font-bold text-cyan-300 border-b border-white/10 pb-1">
             <span>{title} Telemetry</span>
-            <button onClick={() => setShowInfoOverlay(false)} className="text-slate-400 hover:text-white">✕</button>
+            <button onClick={() => setShowInfoOverlay(false)} className="text-slate-400 hover:text-white p-1">✕</button>
           </div>
           <p className="text-[11px] font-sans text-slate-200">
             3D rendering calibrated to NASA JPL Ephemeris data. Surface features show true-scale polar orientation and axial tilt.
@@ -480,14 +500,17 @@ export const Universal3DPlanetViewer: React.FC<Universal3DPlanetViewerProps> = (
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
-        className={`w-full ${height} bg-slate-950 cursor-grab active:cursor-grabbing relative overflow-hidden`}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        className={`w-full ${height} bg-slate-950 cursor-grab active:cursor-grabbing relative overflow-hidden touch-none`}
       />
 
       {/* Footer Info */}
-      <div className="flex items-center justify-between px-5 py-2.5 border-t border-slate-200 dark:border-white/10 bg-white/40 dark:bg-slate-900/40 text-[10px] font-mono text-slate-500 dark:text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-2.5 border-t border-slate-200 dark:border-white/10 bg-white/40 dark:bg-slate-900/40 text-[10px] font-mono text-slate-500 dark:text-slate-400">
         <span className="flex items-center gap-1">
-          <Box className="w-3 h-3 text-cyan-500" />
-          Drag mouse to rotate 360° • Click buttons to Zoom / Inspect
+          <Box className="w-3 h-3 text-cyan-500 shrink-0" />
+          Drag to rotate 360° • Tap buttons to Zoom / Inspect
         </span>
         <span className="text-cyan-600 dark:text-cyan-400 font-bold">100% Client WebGL 60FPS</span>
       </div>

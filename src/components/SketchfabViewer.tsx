@@ -25,7 +25,7 @@ export const SketchfabViewer: React.FC<SketchfabViewerProps> = ({
   title,
   description,
   credit,
-  height = 'h-[480px] sm:h-[560px]',
+  height = 'h-[320px] sm:h-[480px] md:h-[540px]',
   className = '',
   showAttribution = true,
   autostart = true,
@@ -148,7 +148,7 @@ export const SketchfabViewer: React.FC<SketchfabViewerProps> = ({
 
       {/* Footer Attribution */}
       {showAttribution && (
-        <div className="flex items-center justify-between px-5 py-2.5 border-t border-slate-200 dark:border-white/10 bg-white/30 dark:bg-slate-900/30 text-[10px] font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-2.5 border-t border-slate-200 dark:border-white/10 bg-white/30 dark:bg-slate-900/30 text-[10px] font-mono">
           <span className="text-slate-500 dark:text-slate-500 flex items-center gap-1.5">
             <RotateCcw className="w-3 h-3" />
             Drag to rotate · Scroll to zoom · Right-drag to pan

@@ -121,12 +121,12 @@ export const AdminProfilePage: React.FC = () => {
                 <p className="text-slate-500 py-4">No login attempts recorded yet.</p>
               ) : (
                 loginAttempts.map((a) => (
-                  <div key={a.id} className="py-2 flex items-center justify-between gap-2">
-                    <div>
-                      <span className="font-mono font-semibold">{a.identifier}</span>
+                  <div key={a.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2 min-w-0">
+                    <div className="min-w-0">
+                      <span className="font-mono font-semibold break-all">{a.identifier}</span>
                       <span className="text-slate-500 ml-2 font-mono text-[10px]">({a.ip_address})</span>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${a.success ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'}`}>
                         {a.success ? 'SUCCESS' : a.failure_reason || 'FAILED'}
                       </span>

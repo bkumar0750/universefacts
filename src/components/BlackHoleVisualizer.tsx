@@ -28,15 +28,15 @@ export const BlackHoleVisualizer: React.FC = () => {
   };
 
   return (
-    <div className="rounded-2xl glass-panel border border-white/10 p-6 space-y-6">
+    <div className="rounded-2xl glass-panel bg-slate-950 text-white border border-slate-200 dark:border-white/10 p-4 sm:p-6 space-y-6">
       
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-display font-bold text-white flex items-center gap-2">
-            <Flame className="w-5 h-5 text-amber-400" />
-            <span>Interactive Black Hole Structure & Gravitational Lensing</span>
+          <h3 className="text-base sm:text-lg font-display font-bold text-white flex items-center gap-2">
+            <Flame className="w-5 h-5 text-amber-400 shrink-0" />
+            <span>Interactive Black Hole Structure &amp; Gravitational Lensing</span>
           </h3>
-          <p className="text-xs text-slate-400 font-sans mt-0.5">
+          <p className="text-xs text-slate-300 font-sans mt-0.5">
             Click layers to inspect physical boundaries. Note: Event Horizon is a boundary in spacetime, not a solid object surface!
           </p>
         </div>
@@ -48,10 +48,10 @@ export const BlackHoleVisualizer: React.FC = () => {
           <button
             key={layer}
             onClick={() => setActiveLayer(layer)}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-mono font-semibold transition-all ${
               activeLayer === layer
                 ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-lg'
-                : 'text-slate-400 hover:text-white bg-white/5 border border-transparent'
+                : 'text-slate-300 hover:text-white bg-white/5 border border-transparent'
             }`}
           >
             {layer.toUpperCase()}
@@ -60,30 +60,28 @@ export const BlackHoleVisualizer: React.FC = () => {
       </div>
 
       {/* Visual Canvas Rendering */}
-      <div className="relative w-full h-[320px] bg-[#020308] rounded-xl border border-white/10 flex items-center justify-center overflow-hidden">
+      <div className="relative w-full h-[300px] sm:h-[320px] bg-[#020308] rounded-xl border border-white/10 flex items-center justify-center overflow-hidden">
         
         {/* Accretion Disk Lensing Ring */}
         <div
-          className={`absolute rounded-full border-4 border-amber-500/80 glow-gold transition-all duration-300 ${
+          className={`absolute w-[min(78%,280px)] h-[88px] sm:h-[100px] rounded-full border-4 border-amber-500/80 glow-gold transition-all duration-300 ${
             activeLayer === 'disk' ? 'scale-110 shadow-[0_0_80px_rgba(245,158,11,0.8)]' : 'opacity-60'
           }`}
-          style={{ width: 280, height: 100, transform: 'rotateX(75deg)' }}
+          style={{ transform: 'rotateX(75deg)' }}
         />
 
         {/* Photon Sphere Ring */}
         <div
-          className={`absolute rounded-full border-2 border-cyan-400/90 border-dashed transition-all duration-300 ${
+          className={`absolute w-40 h-40 sm:w-[190px] sm:h-[190px] rounded-full border-2 border-cyan-400/90 border-dashed transition-all duration-300 ${
             activeLayer === 'photon' ? 'scale-110 shadow-[0_0_50px_rgba(56,189,248,0.9)]' : 'opacity-40'
           }`}
-          style={{ width: 190, height: 190 }}
         />
 
         {/* Event Horizon Black Sphere */}
         <div
-          className={`relative z-20 rounded-full bg-black border-2 border-white/20 transition-all duration-300 flex items-center justify-center ${
+          className={`relative z-20 w-28 h-28 sm:w-[130px] sm:h-[130px] rounded-full bg-black border-2 border-white/20 transition-all duration-300 flex items-center justify-center ${
             activeLayer === 'horizon' ? 'border-violet-400 shadow-[0_0_40px_rgba(139,92,246,0.9)]' : ''
           }`}
-          style={{ width: 130, height: 130 }}
         >
           {/* Singularity Core */}
           <div
@@ -94,12 +92,12 @@ export const BlackHoleVisualizer: React.FC = () => {
         </div>
 
         {/* Selected Layer Info Overlay */}
-        <div className="absolute bottom-3 left-3 right-3 glass-panel p-3 rounded-xl border border-white/10 bg-slate-900/90">
+        <div className="absolute bottom-3 left-3 right-3 glass-panel p-3 rounded-xl border border-white/10 bg-slate-900/95">
           <div className="flex items-center gap-2 text-xs font-mono font-bold text-cyan-300">
-            <Info className="w-4 h-4 text-cyan-400" />
+            <Info className="w-4 h-4 text-cyan-400 shrink-0" />
             <span>{layerInfo[activeLayer].title}</span>
           </div>
-          <p className="text-xs text-slate-300 mt-1 font-sans">
+          <p className="text-xs text-slate-200 mt-1 font-sans">
             {layerInfo[activeLayer].desc}
           </p>
         </div>

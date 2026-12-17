@@ -42,7 +42,7 @@ export const UniversePage: React.FC = () => {
 
       {/* Filter Status Active Banner */}
       {activeKnowledgeFilter !== 'ALL' && (
-        <div className="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-300 text-center animate-fade-in">
+        <div className="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-800 dark:text-cyan-300 text-center animate-fade-in">
           Showing topics filtered by Scientific Confidence: <strong>{activeKnowledgeFilter}</strong>
         </div>
       )}

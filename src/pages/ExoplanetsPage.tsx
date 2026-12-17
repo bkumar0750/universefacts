@@ -96,8 +96,8 @@ export const ExoplanetsPage: React.FC = () => {
       </div>
 
       {/* 🧪 INTERACTIVE EARTH SIMILARITY INDEX (ESI) CALCULATOR */}
-      <section className="glass-panel p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex items-center justify-between">
+      <section className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Sliders className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
             <span>Interactive Earth Similarity Index (ESI) Simulator</span>
@@ -197,8 +197,25 @@ export const ExoplanetsPage: React.FC = () => {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse">
           {[1, 2, 3, 4, 5, 6].map((n) => (
-            <div key={n} className="h-56 glass-panel rounded-2xl bg-slate-900/40" />
+            <div key={n} className="h-56 glass-panel rounded-2xl bg-slate-200 dark:bg-slate-900/40" />
           ))}
+        </div>
+      ) : filtered.length === 0 ? (
+        <div className="glass-panel rounded-2xl p-8 text-center space-y-3 border border-slate-200 dark:border-white/10">
+          <p className="text-sm font-semibold text-slate-900 dark:text-white">
+            No exoplanets matched your current search or filter.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSearchQuery('');
+              setMethodFilter('All');
+              setHabitableOnly(false);
+            }}
+            className="px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-600 text-white hover:bg-cyan-500"
+          >
+            Show All Exoplanets
+          </button>
         </div>
       ) : (
         /* Exoplanets Grid */

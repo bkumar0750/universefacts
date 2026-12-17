@@ -334,36 +334,46 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
   const currentEra = eras.find((e) => e.id === form.eraId) || null;
 
   return (
-    <div className="fixed inset-0 z-[105] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-      <div className="w-full max-w-6xl h-[92vh] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-2xl flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-[105] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-0 sm:p-4">
+      <div className="w-full max-w-6xl h-[100dvh] sm:h-[92vh] rounded-none sm:rounded-2xl bg-white dark:bg-slate-900 border-0 sm:border border-slate-200 dark:border-white/10 shadow-2xl flex flex-col overflow-hidden">
         {/* Top Editor Header */}
-        <div className="px-4 sm:px-6 py-3.5 border-b border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-950">
-          <div className="min-w-0">
-            <h2 className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white truncate">
-              {isEditing ? `Edit Chapter ${form.chapterNumber}: ${form.title || 'Untitled'}` : 'Create New Chapter'}
-            </h2>
-            {autosaveStatus && <p className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">{autosaveStatus}</p>}
+        <div className="px-3 sm:px-6 py-3 border-b border-slate-200 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-slate-50 dark:bg-slate-950 shrink-0">
+          <div className="flex items-start justify-between gap-2 min-w-0">
+            <div className="min-w-0">
+              <h2 className="font-display font-bold text-sm sm:text-lg text-slate-900 dark:text-white truncate">
+                {isEditing ? `Edit Chapter ${form.chapterNumber}: ${form.title || 'Untitled'}` : 'Create New Chapter'}
+              </h2>
+              {autosaveStatus && <p className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">{autosaveStatus}</p>}
+            </div>
+            <button
+              type="button"
+              onClick={handleRequestClose}
+              className="sm:hidden p-2 -mr-1 -mt-1 rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white shrink-0"
+              aria-label="Close chapter editor"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setPreviewMode((p) => !p)}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-semibold border transition-colors ${
                 previewMode
                   ? 'bg-amber-500 text-white border-amber-500'
                   : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200'
               }`}
             >
               <Eye className="w-3.5 h-3.5" />
-              <span>{previewMode ? 'Back to Editor' : 'Preview Mode'}</span>
+              <span>{previewMode ? 'Editor' : 'Preview'}</span>
             </button>
 
             <button
               type="button"
               disabled={saving}
               onClick={() => handleSave('draft')}
-              className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-slate-900 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-white/5 disabled:opacity-50"
+              className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-slate-900 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-white/5 disabled:opacity-50"
             >
               Save Draft
             </button>
@@ -372,16 +382,16 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
               type="button"
               disabled={saving}
               onClick={() => handleSave('published')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-md disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-md disabled:opacity-50"
             >
               <Save className="w-3.5 h-3.5" />
-              <span>{saving ? 'Saving…' : form.status === 'published' ? 'Save & Keep Published' : 'Publish Chapter'}</span>
+              <span>{saving ? 'Saving…' : form.status === 'published' ? 'Save Published' : 'Publish'}</span>
             </button>
 
             <button
               type="button"
               onClick={handleRequestClose}
-              className="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white"
+              className="hidden sm:inline-flex p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white"
               aria-label="Close chapter editor"
             >
               <X className="w-5 h-5" />
@@ -400,19 +410,19 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
         ) : (
           <div className="flex-1 flex flex-col overflow-hidden">
             {/* Section Sub-Nav */}
-            <div className="px-4 sm:px-6 py-2.5 border-b border-slate-200 dark:border-white/10 flex flex-wrap items-center gap-1.5 bg-white dark:bg-slate-900">
+            <div className="px-3 sm:px-6 py-2 border-b border-slate-200 dark:border-white/10 flex items-center gap-1.5 overflow-x-auto md:flex-wrap mobile-touch-scroll bg-white dark:bg-slate-900 shrink-0">
               {[
                 { id: 'core', label: '1. Metadata & Hero' },
-                { id: 'blocks', label: `2. Story Blocks (${form.blocks.length})` },
-                { id: 'science', label: '3. Timeline, Discoveries & Facts' },
+                { id: 'blocks', label: `2. Blocks (${form.blocks.length})` },
+                { id: 'science', label: '3. Timeline & Facts' },
                 { id: 'quiz', label: `4. Quiz (${form.quiz.length}) & Refs (${form.references.length})` },
-                { id: 'seo', label: '5. Next Hook & SEO' },
+                { id: 'seo', label: '5. Hook & SEO' },
               ].map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => setSectionTab(t.id as any)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                     sectionTab === t.id
                       ? 'bg-sky-600 text-white'
                       : 'bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-300 hover:text-slate-900'
@@ -504,7 +514,7 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
                           value={form.timePeriod}
                           onChange={(e) => updateField('timePeriod', e.target.value)}
                           placeholder="~315 kya – Present"
-                          className="flex-1 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono"
+                          className="flex-1 min-w-0 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono"
                         />
                         <input
                           type="number"
@@ -611,11 +621,11 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
                       <Layers className="w-4 h-4 text-sky-500" />
                       Add Documentary Content Block (13 Types Supported)
                     </span>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                       <select
                         value={newBlockType}
                         onChange={(e) => setNewBlockType(e.target.value as ChapterContentBlockType)}
-                        className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs"
+                        className="flex-1 min-w-0 sm:flex-none p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs"
                       >
                         {BLOCK_TYPE_OPTIONS.map((opt) => (
                           <option key={opt.type} value={opt.type}>
@@ -628,7 +638,7 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
                         onClick={() =>
                           setBlocks((prev) => [...prev, createEmptyBlock(newBlockType, prev.length + 1)])
                         }
-                        className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold"
+                        className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shrink-0"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Add Block</span>
@@ -661,7 +671,7 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
                               type="button"
                               disabled={bIdx === 0}
                               onClick={() => moveBlock(bIdx, bIdx - 1)}
-                              className="p-1 rounded hover:bg-slate-200 dark:hover:bg-white/10 disabled:opacity-30"
+                              className="p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 disabled:opacity-30"
                               title="Move block up"
                             >
                               <ArrowUp className="w-3.5 h-3.5" />
@@ -670,7 +680,7 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
                               type="button"
                               disabled={bIdx === form.blocks.length - 1}
                               onClick={() => moveBlock(bIdx, bIdx + 1)}
-                              className="p-1 rounded hover:bg-slate-200 dark:hover:bg-white/10 disabled:opacity-30"
+                              className="p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 disabled:opacity-30"
                               title="Move block down"
                             >
                               <ArrowDown className="w-3.5 h-3.5" />
@@ -678,7 +688,7 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
                             <button
                               type="button"
                               onClick={() => setBlocks((prev) => prev.filter((_, i) => i !== bIdx))}
-                              className="p-1 rounded text-rose-500 hover:bg-rose-500/15"
+                              className="p-2 rounded-lg text-rose-500 hover:bg-rose-500/15"
                               title="Delete block"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -687,14 +697,14 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
                         </div>
 
                         {blk.type === 'heading' && (
-                          <div className="flex gap-2">
+                          <div className="flex flex-col sm:flex-row gap-2">
                             <input
                               value={blk.heading || ''}
                               onChange={(e) =>
                                 setBlocks((p) => p.map((x, i) => (i === bIdx ? { ...x, heading: e.target.value } : x)))
                               }
                               placeholder="Heading text"
-                              className="flex-1 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs font-bold"
+                              className="flex-1 min-w-0 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs font-bold"
                             />
                             <select
                               value={blk.headingLevel || 2}
@@ -703,7 +713,7 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
                                   p.map((x, i) => (i === bIdx ? { ...x, headingLevel: Number(e.target.value) as 2 | 3 } : x)),
                                 )
                               }
-                              className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs"
+                              className="w-full sm:w-auto p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs"
                             >
                               <option value={2}>H2 Major</option>
                               <option value={3}>H3 Sub</option>
@@ -732,7 +742,7 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
                                   setBlocks((p) => p.map((x, i) => (i === bIdx ? { ...x, imageUrl: e.target.value } : x)))
                                 }
                                 placeholder="Image URL"
-                                className="flex-1 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs font-mono"
+                                className="flex-1 min-w-0 w-full sm:w-auto p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs font-mono"
                               />
                               <button
                                 type="button"
@@ -803,7 +813,7 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
 
                         {blk.type === 'science' && (
                           <div className="space-y-2">
-                            <div className="flex gap-2">
+                            <div className="flex flex-col sm:flex-row gap-2">
                               <input
                                 value={blk.scienceTitle || ''}
                                 onChange={(e) =>
@@ -812,7 +822,7 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
                                   )
                                 }
                                 placeholder="Scientific Explanation Heading"
-                                className="flex-1 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs font-semibold"
+                                className="flex-1 min-w-0 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs font-semibold"
                               />
                               <select
                                 value={blk.evidenceLevel || 'established'}
@@ -821,7 +831,7 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
                                     p.map((x, i) => (i === bIdx ? { ...x, evidenceLevel: e.target.value as any } : x)),
                                   )
                                 }
-                                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs"
+                                className="w-full sm:w-auto p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs"
                               >
                                 <option value="established">Established Science</option>
                                 <option value="mixed">Evidence + Open Frontier</option>
@@ -1071,12 +1081,12 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
                               updateField('quiz', next);
                             }}
                             placeholder={`Question ${qi + 1}`}
-                            className="flex-1 p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-semibold"
+                            className="flex-1 min-w-0 p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-semibold"
                           />
                           <button
                             type="button"
                             onClick={() => updateField('quiz', form.quiz.filter((_, i) => i !== qi))}
-                            className="p-2 text-rose-500"
+                            className="p-2 text-rose-500 shrink-0"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -1102,7 +1112,7 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
                               next[qi] = { ...q, correctIndex: Number(e.target.value) };
                               updateField('quiz', next);
                             }}
-                            className="w-28 p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono"
+                            className="w-24 sm:w-28 p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono shrink-0"
                             title="0-based correct option index"
                           />
                           <input
@@ -1113,7 +1123,7 @@ export const EvolutionChapterEditorModal: React.FC<EvolutionChapterEditorModalPr
                               updateField('quiz', next);
                             }}
                             placeholder="Explanation shown after answering"
-                            className="flex-1 p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
+                            className="flex-1 min-w-0 p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs"
                           />
                         </div>
                       </div>

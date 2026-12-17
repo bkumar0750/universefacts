@@ -14,9 +14,14 @@ import {
   requireCsrf,
   setAdminSessionCookie,
 } from '../middleware/auth.js';
-import { checkLoginLockout, loginIpLimiter } from '../middleware/rateLimit.js';
+import { checkLoginLockout, loginIpLimiter, profileSecurityLimiter } from '../middleware/rateLimit.js';
 
 export const adminAuthRouter = Router();
+
+adminAuthRouter.use((_req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store, private');
+  next();
+});
 
 const loginSchema = z.object({
   identifier: z.string().trim().min(2, 'Username or email is required').max(150),
@@ -187,7 +192,7 @@ adminAuthRouter.post('/logout', requireAdmin, requireCsrf, (req, res) => {
   res.json({ ok: true });
 });
 
-adminAuthRouter.put('/profile', requireAdmin, requireCsrf, async (req, res, next) => {
+adminAuthRouter.put('/profile', profileSecurityLimiter, requireAdmin, requireCsrf, async (req, res, next) => {
   try {
     const admin = req.admin!;
     const ip = getClientIp(req);
@@ -228,6 +233,14 @@ adminAuthRouter.put('/profile', requireAdmin, requireCsrf, async (req, res, next
       `UPDATE admins SET display_name = ?, email = ?, password_hash = ?, updated_at = ? WHERE id = ?`,
       [nextDisplayName, nextEmail, nextPasswordHash, now, admin.id],
     );
+
+    if (body.newPassword) {
+      // Revoke all other active sessions for this admin when password changes
+      execute(
+        `UPDATE admin_sessions SET revoked_at = ? WHERE admin_id = ? AND id != ? AND revoked_at IS NULL`,
+        [now, admin.id, admin.sessionId],
+      );
+    }
 
     logAdminAudit(
       admin,

@@ -252,7 +252,82 @@ export const AdminFactsPage: React.FC = () => {
 
       {/* Facts List */}
       <div className="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 overflow-hidden">
-        <div className="overflow-x-auto">
+        {/* Mobile Card View (< md) */}
+        <div className="md:hidden divide-y divide-slate-100 dark:divide-white/5 text-xs">
+          {loading ? (
+            <div className="p-8 text-center text-slate-500">Loading astronomy facts…</div>
+          ) : facts.length === 0 ? (
+            <div className="p-8 text-center text-slate-500">No facts found. Click "Add Astronomy Fact" to publish one.</div>
+          ) : (
+            facts.map((item) => {
+              const checked = selectedIds.includes(item.id);
+              return (
+                <div key={item.id} className="p-4 space-y-2.5">
+                  <div className="flex items-start gap-2.5">
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() =>
+                        setSelectedIds((prev) =>
+                          checked ? prev.filter((x) => x !== item.id) : [...prev, item.id],
+                        )
+                      }
+                      className="mt-1 w-4 h-4 shrink-0"
+                      aria-label={`Select fact ${item.id}`}
+                    />
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                          {item.category}
+                        </span>
+                        <StatusBadge status={item.status} />
+                      </div>
+                      <p className="text-slate-900 dark:text-slate-100 leading-relaxed">{item.fact}</p>
+                      {item.featured && (
+                        <span className="inline-block text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400">
+                          ★ FEATURED
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pl-6 pt-1">
+                    <a
+                      href={item.source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-[11px] text-cyan-600 dark:text-cyan-400 hover:underline"
+                    >
+                      {item.source.name}
+                    </a>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => openEdit(item)}
+                        className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+                        title="Edit fact"
+                        aria-label="Edit fact"
+                      >
+                        <Edit3 className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDelete({ id: item.id })}
+                        className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg bg-rose-500/10 text-rose-500"
+                        title="Delete fact"
+                        aria-label="Delete fact"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        {/* Desktop Table View (md+) */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-white/10 text-[11px] font-mono uppercase text-slate-500">
               <tr>

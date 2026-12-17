@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef } from 'react';
 import {
   EARTH_51_FACTS,
   EARTH_CATEGORIES,
@@ -6,7 +6,7 @@ import {
   OFFICIAL_SOURCE_LIBRARY,
   type EarthCategory,
 } from '../data/earthFacts';
-import { Earth3DCanvas } from '../components/Earth3DCanvas';
+const Earth3DCanvas = lazy(() => import('../components/Earth3DCanvas').then((m) => ({ default: m.Earth3DCanvas })));
 import { EarthGeographicMap } from '../components/EarthGeographicMap';
 import { EarthOrbitSimulation } from '../components/EarthOrbitSimulation';
 import { EarthMoonPhases } from '../components/EarthMoonPhases';
@@ -194,7 +194,15 @@ export const EarthPage: React.FC = () => {
         </div>
 
         {/* 3D Photorealistic Interactive Earth Globe */}
-        <Earth3DCanvas interactiveControls={true} className="w-full h-[520px] sm:h-[640px]" />
+        <Suspense
+          fallback={
+            <div className="w-full h-[380px] sm:h-[520px] md:h-[640px] rounded-3xl bg-slate-950 border border-slate-200 dark:border-cyan-500/20 animate-pulse flex items-center justify-center text-xs font-mono text-cyan-400">
+              Initializing 3D Earth WebGL Engine…
+            </div>
+          }
+        >
+          <Earth3DCanvas interactiveControls={true} className="w-full h-[380px] sm:h-[520px] md:h-[640px]" />
+        </Suspense>
 
         {/* Live Planetary Telemetry Counters Bar */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 font-mono text-xs relative z-10 pt-2 border-t border-slate-200 dark:border-white/10">
@@ -347,7 +355,7 @@ export const EarthPage: React.FC = () => {
             <div
               key={idx}
               onClick={() => setSpotlightIndex(idx)}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${spotlightIndex === idx ? 'w-10 bg-cyan-400' : 'w-3 bg-white/20 hover:bg-white/40'
+              className={`h-1.5 rounded-full transition-all cursor-pointer ${spotlightIndex === idx ? 'w-10 bg-cyan-500 dark:bg-cyan-400' : 'w-3 bg-slate-300 dark:bg-white/20 hover:bg-slate-400 dark:hover:bg-white/40'
                 }`}
             />
           ))}
@@ -495,7 +503,7 @@ export const EarthPage: React.FC = () => {
 
           <div className="lg:col-span-7">
             <div className="glass-panel p-6 rounded-2xl border border-slate-200 dark:border-white/15 bg-white/90 dark:bg-slate-900/90 space-y-4 shadow-xl">
-              <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 pb-3">
                 <h3 className="text-2xl font-display font-extrabold text-slate-900 dark:text-white">
                   {interiorLayers[selectedInteriorLayer].name}
                 </h3>
@@ -762,8 +770,8 @@ export const EarthPage: React.FC = () => {
         </div>
 
         {showPlanetStacking ? (
-          <div className="glass-panel p-6 rounded-xl border border-purple-500/40 bg-purple-500/10 dark:bg-purple-950/40 text-slate-900 dark:text-white space-y-4 animate-fade-in-up">
-            <div className="flex items-center justify-between">
+          <div className="glass-panel p-5 sm:p-6 rounded-xl border border-purple-500/40 bg-purple-500/10 dark:bg-purple-950/40 text-slate-900 dark:text-white space-y-4 animate-fade-in-up">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-display font-bold text-lg text-purple-700 dark:text-purple-300">
                 Yes! All 7 Other Planets Fit in the Earth-Moon Gap
               </h3>
@@ -785,8 +793,8 @@ export const EarthPage: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="glass-panel p-6 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-950 text-white space-y-4">
-            <div className="flex items-center justify-between text-xs font-mono">
+          <div className="glass-panel p-5 sm:p-6 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-950 text-white space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
               <span className="text-cyan-300 font-bold">Earth (12,742 km)</span>
               <span className="text-amber-400 font-bold">Lunar Recession: ~3.8–4 cm / year</span>
               <span className="text-slate-300 font-bold">Moon (3,474 km)</span>
@@ -872,11 +880,9 @@ export const EarthPage: React.FC = () => {
 
           <div className="space-y-2 flex flex-col items-center">
             <div
-              className="rounded-full bg-amber-400 shadow-xl shadow-amber-500/50 transition-all duration-500"
-              style={{
-                width: scaleMode === 'trueRelative' ? '280px' : '120px',
-                height: scaleMode === 'trueRelative' ? '280px' : '120px',
-              }}
+              className={`rounded-full bg-amber-400 shadow-xl shadow-amber-500/50 transition-all duration-500 ${
+                scaleMode === 'trueRelative' ? 'w-[220px] h-[220px] sm:w-[280px] sm:h-[280px]' : 'w-[120px] h-[120px]'
+              }`}
             />
             <span className="text-xs font-bold text-amber-300">Sun</span>
             <span className="text-[10px] text-slate-400 block">Diameter: 1,392,700 km (109x Earth)</span>
@@ -941,6 +947,23 @@ export const EarthPage: React.FC = () => {
         </div>
 
         {/* Facts Grid */}
+        {filtered51Facts.length === 0 ? (
+          <div className="glass-panel rounded-2xl p-8 text-center space-y-3 border border-slate-200 dark:border-white/10">
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">
+              No Earth facts matched "{searchQuery}"
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setActiveCategoryFilter('All');
+              }}
+              className="px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-600 text-white hover:bg-cyan-500"
+            >
+              Reset Earth Filters
+            </button>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filtered51Facts.map((fact) => (
             <div
@@ -1022,6 +1045,7 @@ export const EarthPage: React.FC = () => {
             </div>
           ))}
         </div>
+        )}
 
       </section>
 
