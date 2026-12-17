@@ -1,5 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "tsc -b && vite build && npx tsx scripts/generate-seo.ts",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
@@ -41,8 +43,8 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!\\.well-known/).*)",
-      "destination": "/index.html"
+      "source": "/((?!\\.well-known/|assets/|icons/|images/|.*\\.[A-Za-z0-9]+$).*)",
+      "destination": "/"
     }
   ]
 }

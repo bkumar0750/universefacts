@@ -1,9 +1,9 @@
-// ─── UNIVERSE FACTS SERVICE WORKER v2.3 (TWA-READY) ────────────────────────────
+// ─── UNIVERSE FACTS SERVICE WORKER v2.4 (TWA-READY) ────────────────────────────
 // Network-first for HTML documents so deploys update immediately;
 // static hashed assets use Stale-While-Revalidate; offline navigation falls
 // back honestly to cached app shell or /offline.html without mocking live APIs.
 
-const CACHE_NAME = 'universefact-v2.3';
+const CACHE_NAME = 'universefact-v2.4';
 const PRECACHE_URLS = [
   '/',
   '/index.html',

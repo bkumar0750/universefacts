@@ -388,6 +388,8 @@ try {
   const seoRoutesToVerify = [
     { path: '/', canonical: 'https://www.universefacts.space/' },
     { path: '/earth', canonical: 'https://www.universefacts.space/earth' },
+    { path: '/planet-compare', canonical: 'https://www.universefacts.space/planet-compare' },
+    { path: '/contact', canonical: 'https://www.universefacts.space/contact' },
     { path: '/planets/mars', canonical: 'https://www.universefacts.space/planets/mars' },
     { path: '/galaxies/milky-way', canonical: 'https://www.universefacts.space/galaxies/milky-way' },
     { path: '/missions/james-webb', canonical: 'https://www.universefacts.space/missions/james-webb' },
@@ -396,6 +398,15 @@ try {
     { path: '/about', canonical: 'https://www.universefacts.space/about' },
     { path: '/sources', canonical: 'https://www.universefacts.space/sources' },
   ];
+
+  const icoRes = await fetch(`${baseUrl}/favicon.ico`);
+  assert.equal(icoRes.status, 200, 'Expected /favicon.ico to return 200');
+  const fav48Res = await fetch(`${baseUrl}/favicon-48x48.png`);
+  assert.equal(fav48Res.status, 200, 'Expected /favicon-48x48.png to return 200');
+  const favSvgRes = await fetch(`${baseUrl}/favicon.svg`);
+  assert.equal(favSvgRes.status, 200, 'Expected /favicon.svg to return 200');
+  const favSvgText = await favSvgRes.text();
+  assert.ok(!favSvgText.includes('#863bff'), 'favicon.svg must not contain old template lightning bolt');
 
   const seenTitles = new Set();
   for (const item of seoRoutesToVerify) {

@@ -10,7 +10,7 @@ export const BRAND_NAME = 'Universe Facts';
 export const BRAND_ALTERNATE_NAME = 'UniverseFacts';
 export const CONTACT_EMAIL = 'imbhuvi91@gmail.com';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/universefacts-app-icon.jpg`;
-export const BRAND_LOGO_URL = `${SITE_URL}/icons/icon-512x512.png`;
+export const BRAND_LOGO_URL = `${SITE_URL}/brand-logo.png`;
 export const SEO_LASTMOD = '2026-12-17';
 
 export interface BreadcrumbItem {
