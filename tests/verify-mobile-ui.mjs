@@ -289,6 +289,55 @@ try {
   assert.ok(thumbBounds.count >= 2, 'Expected multiple species gallery thumbnails');
   assert.equal(thumbBounds.clippedCount, 0, 'All species gallery thumbnails must fit within mobile viewport width');
 
+  // Verify Planets & Dwarf Worlds (13 unique /images/planets/*.webp images, filters, 3D modal, Haumea detail & Compare Lab)
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${baseUrl}/planets`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('article img[src*="/images/planets/"]', { timeout: 10000 });
+  const planetCardStats = await page.evaluate(() => {
+    const cards = Array.from(document.querySelectorAll('article'));
+    const imgs = cards.map((c) => c.querySelector('img')?.getAttribute('src') || '');
+    const brokenFallback = imgs.filter((s) => !s.includes('/images/planets/'));
+    const unloaded = Array.from(document.querySelectorAll('article img')).filter(
+      (i) => i.complete && i.naturalWidth === 0,
+    ).length;
+    return {
+      cardCount: cards.length,
+      uniqueSrcCount: new Set(imgs).size,
+      brokenFallback,
+      unloaded,
+    };
+  });
+  assert.equal(planetCardStats.cardCount, 13, `Expected 13 planet/dwarf cards, got ${planetCardStats.cardCount}`);
+  assert.equal(planetCardStats.uniqueSrcCount, 13, 'Every planet must have its own unique planetary image');
+  assert.deepEqual(planetCardStats.brokenFallback, [], 'No planet card may fall back to galaxy backdrop');
+  assert.equal(planetCardStats.unloaded, 0, 'All 13 planet images must load properly');
+
+  await page.getByRole('tab', { name: /Dwarf Planet \(5\)/ }).click();
+  await page.waitForTimeout(150);
+  const dwarfCount = await page.locator('article').count();
+  assert.equal(dwarfCount, 5, 'Dwarf Planet filter must return all 5 dwarf planets');
+  await page.getByRole('tab', { name: /Terrestrial \(4\)/ }).click();
+  await page.waitForTimeout(150);
+  assert.equal(await page.locator('article').count(), 4, 'Terrestrial filter must return 4 planets');
+  await page.getByRole('tab', { name: /All \(13\)/ }).click();
+  await page.waitForTimeout(150);
+
+  await page.locator('button[aria-label="Open 3D model of Haumea"]').click();
+  await page.waitForSelector('[role="dialog"]', { timeout: 10000 });
+  await page.locator('button[aria-label="Close 3D model"]').click();
+
+  await inspectRoute('/planets/haumea', KEY_VIEWPORTS, true);
+  await page.goto(`${baseUrl}/planets/haumea`, { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => document.body.innerText.includes('Interior Structure'), { timeout: 10000 });
+  const haumeaBody = await page.evaluate(() => document.body.innerText);
+  assert.ok(haumeaBody.includes('2,100'), 'Haumea profile should display triaxial dimensions');
+  assert.ok(haumeaBody.includes('Interior Structure'), 'Haumea profile should display Interior Structure section');
+
+  await page.goto(`${baseUrl}/planet-compare`, { waitUntil: 'networkidle' });
+  await page.waitForFunction(() => document.body.innerText.includes('Visual Relative Diameter Scale'), { timeout: 10000 });
+  const compareText = await page.evaluate(() => document.body.innerText);
+  assert.ok(compareText.includes('Haumea') && compareText.includes('Ceres') && compareText.includes('Visual Relative Diameter Scale'));
+
   console.log('[4/4] Authenticating Admin Portal & verifying admin pages on mobile & desktop...');
   await page.setViewportSize({ width: 360, height: 800 });
   expectInitialAdmin401 = true;
@@ -324,6 +373,17 @@ try {
       { name: 'desktop-1280', width: 1280, height: 800 },
     ]);
   }
+
+  // Verify AdminPlanetsPage renders all 13 worlds & opens upgraded edit modal cleanly
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`${baseUrl}/admin/planets`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('button[title="Edit world"]', { timeout: 10000 });
+  const adminPlanetsText = await page.evaluate(() => document.body.innerText);
+  assert.ok(adminPlanetsText.includes('All (13)'), 'Admin Planets must show All (13)');
+  assert.ok(adminPlanetsText.includes('Haumea') && adminPlanetsText.includes('Eris'));
+  await page.locator('button[title="Edit world"]').first().click();
+  await page.waitForSelector('input[placeholder="12,742 km"]', { timeout: 5000 });
+  await page.locator('button:has-text("Cancel")').click();
 
   // 5. TWA Infrastructure Verification (Digital Asset Links, Manifest, Offline fallback & NetworkStatusBanner)
   const assetLinksRes = await fetch(`${baseUrl}/.well-known/assetlinks.json`, { redirect: 'manual' });

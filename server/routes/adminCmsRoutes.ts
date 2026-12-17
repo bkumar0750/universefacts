@@ -501,6 +501,7 @@ const planetSchema = z.object({
     density: z.string().optional(),
     escapeVelocity: z.string().optional(),
     radius: z.string().optional(),
+    axialDimensions: z.string().optional(),
   }),
   orbit: z.object({
     distanceFromSun: z.string().optional(),
@@ -510,6 +511,7 @@ const planetSchema = z.object({
     eccentricity: z.string().optional(),
     axialTilt: z.string().optional(),
     dayLength: z.string().trim().min(1),
+    solarDayLength: z.string().optional(),
   }),
   atmosphere: z
     .object({
@@ -524,6 +526,35 @@ const planetSchema = z.object({
       features: z.array(z.string()).default([]),
     })
     .default({ geology: '', features: [] }),
+  solarOrder: z.number().int().min(1).max(200).optional(),
+  mediaKind: z.string().trim().max(120).optional(),
+  mediaCredit: z.string().trim().max(250).optional(),
+  discoveryInfo: z.string().trim().max(1000).optional(),
+  ringsInfo: z.string().trim().max(1000).optional(),
+  interiorConfidence: z.string().trim().max(120).optional(),
+  moonsUpdatedAt: z.string().trim().max(80).optional(),
+  compositionLayers: z
+    .array(
+      z.object({
+        name: z.string(),
+        depth: z.string(),
+        description: z.string(),
+        color: z.string(),
+      }),
+    )
+    .optional(),
+  verifiedFacts: z
+    .array(
+      z.object({
+        fact: z.string(),
+        source: z.object({
+          name: z.string(),
+          url: httpUrlSchema,
+          articleTitle: z.string().optional(),
+        }),
+      }),
+    )
+    .optional(),
   moonCount: z.number().int().min(0).max(1000).default(0),
   moons: z.array(z.string()).default([]),
   notableMissions: z.array(z.string()).default([]),
@@ -541,7 +572,8 @@ const planetSchema = z.object({
 
 adminCmsRouter.get('/planets', (_req, res) => {
   const rows = queryAll<PlanetRow>('SELECT * FROM planets ORDER BY created_at ASC');
-  res.json({ planets: rows.map(serializePlanet) });
+  const planets = rows.map(serializePlanet).sort((a, b) => (a.solarOrder ?? 99) - (b.solarOrder ?? 99));
+  res.json({ planets });
 });
 
 adminCmsRouter.post('/planets', (req, res, next) => {
@@ -555,13 +587,25 @@ adminCmsRouter.post('/planets', (req, res, next) => {
     }
 
     const now = new Date().toISOString();
+    const surfacePayload = {
+      ...body.surface,
+      __meta: {
+        solarOrder: body.solarOrder,
+        mediaKind: body.mediaKind,
+        mediaCredit: body.mediaCredit,
+        discoveryInfo: body.discoveryInfo,
+        ringsInfo: body.ringsInfo,
+        interiorConfidence: body.interiorConfidence,
+        moonsUpdatedAt: body.moonsUpdatedAt,
+      },
+    };
     execute(
       `INSERT INTO planets (
         id, slug, name, type, subtitle, summary, image, hero_image,
         physical_json, orbit_json, atmosphere_json, surface_json,
         composition_layers_json, moon_count, moons_json, notable_missions_json,
         verified_facts_json, sources_json, status, last_updated, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '[]', ?, ?, ?, '[]', ?, ?, ?, ?, ?)`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         id,
         id,
@@ -574,10 +618,12 @@ adminCmsRouter.post('/planets', (req, res, next) => {
         JSON.stringify(body.physical),
         JSON.stringify(body.orbit),
         JSON.stringify(body.atmosphere),
-        JSON.stringify(body.surface),
+        JSON.stringify(surfacePayload),
+        JSON.stringify(body.compositionLayers || []),
         body.moonCount,
         JSON.stringify(body.moons),
         JSON.stringify(body.notableMissions),
+        JSON.stringify(body.verifiedFacts || []),
         JSON.stringify(body.sources),
         body.status,
         now.slice(0, 10),
@@ -603,13 +649,29 @@ adminCmsRouter.put('/planets/:id', (req, res, next) => {
     }
     const body = planetSchema.parse(req.body);
     const now = new Date().toISOString();
+    const prevSerialized = serializePlanet(existing);
+
+    const surfacePayload = {
+      ...body.surface,
+      __meta: {
+        solarOrder: body.solarOrder ?? prevSerialized.solarOrder,
+        mediaKind: body.mediaKind ?? prevSerialized.mediaKind,
+        mediaCredit: body.mediaCredit ?? prevSerialized.mediaCredit,
+        discoveryInfo: body.discoveryInfo ?? prevSerialized.discoveryInfo,
+        ringsInfo: body.ringsInfo ?? prevSerialized.ringsInfo,
+        interiorConfidence: body.interiorConfidence ?? prevSerialized.interiorConfidence,
+        moonsUpdatedAt: body.moonsUpdatedAt ?? prevSerialized.moonsUpdatedAt,
+      },
+    };
+    const nextLayers = body.compositionLayers ?? prevSerialized.compositionLayers ?? [];
+    const nextFacts = body.verifiedFacts ?? prevSerialized.verifiedFacts ?? [];
 
     execute(
       `UPDATE planets
        SET name = ?, type = ?, subtitle = ?, summary = ?, image = ?, hero_image = ?,
            physical_json = ?, orbit_json = ?, atmosphere_json = ?, surface_json = ?,
-           moon_count = ?, moons_json = ?, notable_missions_json = ?, sources_json = ?,
-           status = ?, last_updated = ?, updated_at = ?
+           composition_layers_json = ?, moon_count = ?, moons_json = ?, notable_missions_json = ?,
+           verified_facts_json = ?, sources_json = ?, status = ?, last_updated = ?, updated_at = ?
        WHERE id = ?`,
       [
         body.name,
@@ -621,10 +683,12 @@ adminCmsRouter.put('/planets/:id', (req, res, next) => {
         JSON.stringify(body.physical),
         JSON.stringify(body.orbit),
         JSON.stringify(body.atmosphere),
-        JSON.stringify(body.surface),
+        JSON.stringify(surfacePayload),
+        JSON.stringify(nextLayers),
         body.moonCount,
         JSON.stringify(body.moons),
         JSON.stringify(body.notableMissions),
+        JSON.stringify(nextFacts),
         JSON.stringify(body.sources),
         body.status,
         now.slice(0, 10),

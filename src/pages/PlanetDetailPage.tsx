@@ -1,14 +1,74 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { planetsData } from '../data/planetsData';
+import { PLANET_IMAGES } from '../data/sources';
 import { getPublicPlanet } from '../lib/api/publicApi';
 import type { Planet } from '../types';
 import { SourceBadge, ConfidenceBadge } from '../components/ImageWithAttribution';
+import { ScienceMediaBadge, type ScienceMediaKind } from '../components/ScienceMediaBadge';
 import { NASA3DViewer } from '../components/NASA3DViewer';
 import { RelatedContentSection } from '../components/RelatedContentSection';
 import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../components/SafeImage';
 import { useCosmosObject } from '../lib/api/cosmos';
-import { ArrowLeft, Globe, ShieldCheck, Camera, ExternalLink } from 'lucide-react';
+import {
+  ArrowLeft,
+  Camera,
+  Compass,
+  Disc,
+  ExternalLink,
+  Globe,
+  Layers,
+  Moon,
+  Rocket,
+  ShieldCheck,
+} from 'lucide-react';
+
+function mapDetailMediaBadge(planet: Planet): { kind: ScienceMediaKind; label: string } {
+  if (planet.mediaKind === 'Artist Impression') {
+    return { kind: "Artist's Concept", label: planet.mediaCredit || 'Scientific Artist Impression' };
+  }
+  if (planet.mediaKind === 'Real Spacecraft Photo') {
+    return { kind: 'Real Photograph', label: planet.mediaCredit || 'NASA/JPL' };
+  }
+  if (planet.mediaKind === 'Telescope Photograph') {
+    return { kind: 'Real Photograph', label: planet.mediaCredit || 'NASA/ESA Hubble' };
+  }
+  return { kind: 'Scientific Observation', label: planet.mediaCredit || 'NASA/JPL' };
+}
+
+function mergeWithBaseline(remote: Planet, baseline: Planet | null): Planet {
+  if (!baseline) return remote;
+  return {
+    ...baseline,
+    ...remote,
+    image: remote.image?.startsWith('/images/planets/') ? remote.image : baseline.image,
+    heroImage: remote.heroImage?.startsWith('/images/planets/') ? remote.heroImage : baseline.heroImage,
+    solarOrder: remote.solarOrder ?? baseline.solarOrder,
+    mediaKind: remote.mediaKind || baseline.mediaKind,
+    mediaCredit: remote.mediaCredit || baseline.mediaCredit,
+    discoveryInfo: remote.discoveryInfo || baseline.discoveryInfo,
+    ringsInfo: remote.ringsInfo || baseline.ringsInfo,
+    interiorConfidence: remote.interiorConfidence || baseline.interiorConfidence,
+    moonsUpdatedAt: remote.moonsUpdatedAt || baseline.moonsUpdatedAt,
+    compositionLayers: remote.compositionLayers?.length ? remote.compositionLayers : baseline.compositionLayers,
+    moons: remote.moons?.length ? remote.moons : baseline.moons,
+    notableMissions: remote.notableMissions?.length ? remote.notableMissions : baseline.notableMissions,
+    verifiedFacts: remote.verifiedFacts?.length ? remote.verifiedFacts : baseline.verifiedFacts,
+    sources: remote.sources?.length ? remote.sources : baseline.sources,
+    physical: { ...baseline.physical, ...remote.physical },
+    orbit: { ...baseline.orbit, ...remote.orbit },
+    atmosphere: {
+      ...baseline.atmosphere,
+      ...remote.atmosphere,
+      composition: remote.atmosphere?.composition?.length ? remote.atmosphere.composition : baseline.atmosphere.composition,
+    },
+    surface: {
+      ...baseline.surface,
+      ...remote.surface,
+      features: remote.surface?.features?.length ? remote.surface.features : baseline.surface.features,
+    },
+  };
+}
 
 export const PlanetDetailPage: React.FC = () => {
   const { planetId } = useParams<{ planetId: string }>();
@@ -21,10 +81,13 @@ export const PlanetDetailPage: React.FC = () => {
   const { data: cosmosData } = useCosmosObject('planet', id);
 
   useEffect(() => {
+    const nextBaseline = planetsData.find((p) => p.id.toLowerCase() === id.toLowerCase()) || null;
+    setPlanet(nextBaseline);
+    setLoading(!nextBaseline);
     let active = true;
     getPublicPlanet(id)
       .then((res) => {
-        if (active && res) setPlanet(res);
+        if (active && res) setPlanet(mergeWithBaseline(res, nextBaseline));
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -45,9 +108,10 @@ export const PlanetDetailPage: React.FC = () => {
   if (!planet) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center space-y-4">
-        <h1 className="text-3xl font-display font-bold text-slate-900 dark:text-white">Object Not Found</h1>
-        <p className="text-slate-600 dark:text-slate-400 text-sm font-sans">We couldn't retrieve this cosmic object right now.</p>
+        <h1 className="text-3xl font-display font-bold text-slate-900 dark:text-white">World Not Found</h1>
+        <p className="text-slate-600 dark:text-slate-400 text-sm font-sans">We couldn't retrieve this cosmic world right now.</p>
         <button
+          type="button"
           onClick={() => navigate('/planets')}
           className="px-6 py-2.5 rounded-full bg-cyan-500 text-slate-950 font-bold text-xs"
         >
@@ -57,110 +121,155 @@ export const PlanetDetailPage: React.FC = () => {
     );
   }
 
-  return (
-    <div className="space-y-10 pb-12">
+  const imageRegistryEntry = PLANET_IMAGES[planet.id.toLowerCase()];
+  const mediaBadge = mapDetailMediaBadge(planet);
+  const layers = planet.compositionLayers || [];
+  const isInferredInterior =
+    planet.interiorConfidence === 'Inferred Interior Model' ||
+    planet.interiorConfidence === 'Gravity & Magnetic Models';
 
+  return (
+    <div className="space-y-8 sm:space-y-10 pb-12">
       {/* Back Button */}
       <button
-        onClick={() => navigate(-1)}
+        type="button"
+        onClick={() => navigate('/planets')}
         className="inline-flex items-center gap-2 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
-        <span>Back to Solar System</span>
+        <span>Back to Planets &amp; Dwarf Worlds</span>
       </button>
 
       {/* Hero Banner */}
-      <div className="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800 p-8 min-h-[300px] flex flex-col justify-end">
+      <div className="relative rounded-2xl overflow-hidden bg-black border border-slate-200 dark:border-slate-800 p-6 sm:p-8 min-h-[310px] flex flex-col justify-end">
         <SafeImage
           src={planet.heroImage || planet.image}
           fallbackSrc={DEFAULT_COSMIC_FALLBACK}
-          alt={planet.name}
-          className="absolute inset-0 w-full h-full object-cover opacity-40 pointer-events-none"
+          alt={`${planet.name} — ${mediaBadge.label}`}
+          className="absolute inset-0 w-full h-full object-contain sm:object-right p-4 opacity-55 pointer-events-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#020408] via-[#020408]/70 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#020408] via-[#020408]/75 to-transparent sm:bg-gradient-to-r sm:from-[#020408] sm:via-[#020408]/75 sm:to-transparent pointer-events-none" />
 
-        <div className="relative z-10 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/20 border border-cyan-500/40 text-cyan-300">
-                {planet.type} • SOLAR SYSTEM
-              </span>
-              <span className="text-[10px] font-mono text-slate-400">
-                Data verified: {planet.lastUpdated || '27 Aug 2026'}
-              </span>
-            </div>
-            <div className="flex gap-2">
-              {planet.sources.map((s) => (
-                <SourceBadge key={s.url} name={s.name} url={s.url} />
-              ))}
-            </div>
+        <div className="relative z-10 space-y-3 max-w-3xl">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/20 border border-cyan-500/40 text-cyan-300">
+              {planet.type}
+              {planet.type !== 'Dwarf Planet' && planet.solarOrder ? ` · Planet #${planet.solarOrder}` : ' · IAU Dwarf Planet'}
+            </span>
+            <ScienceMediaBadge kind={mediaBadge.kind} source={mediaBadge.label} compact />
+            <span className="text-[10px] font-mono text-slate-400">
+              Verified: {planet.lastUpdated || '2026-12-17'}
+            </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-display font-extrabold text-white">
+          <h1 className="text-4xl sm:text-6xl font-display font-extrabold text-white tracking-tight">
             {planet.name}
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-300 font-sans max-w-3xl leading-relaxed">
+          <p className="text-sm sm:text-lg text-slate-200 font-sans leading-relaxed">
             {planet.subtitle}
           </p>
+
+          <div className="flex flex-wrap gap-2 pt-1">
+            {planet.sources.map((s) => (
+              <SourceBadge key={s.url} name={s.name} url={s.url} />
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Official NASA 3D Interactive Model Embed */}
-      <NASA3DViewer planetId={id} title={planet.name} />
+      {/* Interactive 3D WebGL Model */}
+      <NASA3DViewer planetId={planet.id} title={planet.name} />
 
-      {/* OVERVIEW SUMMARY */}
-      <section className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-3">
-        <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <Globe className="w-5 h-5 text-cyan-500" />
-          <span>Overview &amp; Key Characteristics</span>
-        </h2>
+      {/* 1. OVERVIEW & DISCOVERY */}
+      <section className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <Globe className="w-5 h-5 text-cyan-500" />
+            <span>Overview &amp; Discovery Context</span>
+          </h2>
+          {planet.solarOrder && planet.type !== 'Dwarf Planet' && (
+            <span className="text-xs font-mono text-sky-700 dark:text-sky-300 bg-sky-500/10 px-2.5 py-1 rounded-lg border border-sky-500/20">
+              Position {planet.solarOrder} from the Sun
+            </span>
+          )}
+        </div>
         <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-sans leading-relaxed">
           {planet.summary}
         </p>
+        {planet.discoveryInfo && (
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
+            <Compass className="w-4 h-4 text-cyan-500 shrink-0 mt-0.5" />
+            <div>
+              <span className="font-mono font-bold text-slate-900 dark:text-white block mb-0.5">
+                Observation &amp; Discovery Record
+              </span>
+              <span>{planet.discoveryInfo}</span>
+            </div>
+          </div>
+        )}
       </section>
 
-      {/* PHYSICAL & ORBITAL DYNAMICS WITH CONFIDENCE BADGES */}
+      {/* 2 & 3. PHYSICAL & ORBITAL DYNAMICS */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-        {/* Physical Properties */}
+        {/* Physical Characteristics */}
         <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 pb-2">
-            <h3 className="text-lg font-display font-bold text-slate-900 dark:text-white">Physical Properties</h3>
-            <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">Source: NASA JPL SBDB</span>
+            <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white">Physical Characteristics</h2>
+            <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">NASA Fact Sheets / JPL</span>
           </div>
 
           <div className="space-y-3 text-xs font-mono">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
                 <span className="text-slate-500 dark:text-slate-400">Mean Diameter</span>
-                <ConfidenceBadge status="Measured" />
+                <ConfidenceBadge status={planet.id === 'haumea' || planet.id === 'makemake' ? 'Estimated' : 'Measured'} />
               </div>
-              <strong className="text-slate-900 dark:text-white text-sm">{planet.physical.diameter}</strong>
+              <strong className="text-slate-900 dark:text-white text-sm text-right">{planet.physical.diameter}</strong>
             </div>
+
+            {planet.physical.axialDimensions && (
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-slate-500 dark:text-slate-400">Triaxial Axes</span>
+                  <ConfidenceBadge status="Estimated" />
+                </div>
+                <strong className="text-indigo-700 dark:text-indigo-300 text-xs text-right">{planet.physical.axialDimensions}</strong>
+              </div>
+            )}
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
                 <span className="text-slate-500 dark:text-slate-400">Mass</span>
-                <ConfidenceBadge status="Measured" />
+                <ConfidenceBadge status={planet.id === 'makemake' ? 'Estimated' : 'Measured'} />
               </div>
-              <strong className="text-cyan-700 dark:text-cyan-300 text-sm">{planet.physical.mass}</strong>
+              <strong className="text-cyan-700 dark:text-cyan-300 text-sm text-right">{planet.physical.mass}</strong>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
                 <span className="text-slate-500 dark:text-slate-400">Surface Gravity</span>
-                <ConfidenceBadge status="Measured" />
+                <ConfidenceBadge status={planet.type === 'Dwarf Planet' && planet.id !== 'pluto' && planet.id !== 'ceres' ? 'Estimated' : 'Measured'} />
               </div>
-              <strong className="text-emerald-700 dark:text-emerald-300 text-sm">{planet.physical.gravity}</strong>
+              <strong className="text-emerald-700 dark:text-emerald-300 text-sm text-right">{planet.physical.gravity}</strong>
             </div>
+
+            {planet.physical.density && (
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-slate-500 dark:text-slate-400">Mean Density</span>
+                  <ConfidenceBadge status={planet.id === 'makemake' || planet.id === 'haumea' ? 'Estimated' : 'Measured'} />
+                </div>
+                <strong className="text-slate-900 dark:text-white text-sm text-right">{planet.physical.density}</strong>
+              </div>
+            )}
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <span className="text-slate-500 dark:text-slate-400">Average Temperature</span>
+                <span className="text-slate-500 dark:text-slate-400">Temperature</span>
                 <ConfidenceBadge status="Observed" />
               </div>
-              <strong className="text-amber-700 dark:text-amber-300 text-sm">{planet.physical.averageTemp}</strong>
+              <strong className="text-amber-700 dark:text-amber-300 text-xs sm:text-sm text-right">{planet.physical.averageTemp}</strong>
             </div>
 
             {planet.physical.escapeVelocity && (
@@ -169,67 +278,249 @@ export const PlanetDetailPage: React.FC = () => {
                   <span className="text-slate-500 dark:text-slate-400">Escape Velocity</span>
                   <ConfidenceBadge status="Measured" />
                 </div>
-                <strong className="text-purple-700 dark:text-purple-300 text-sm">{planet.physical.escapeVelocity}</strong>
+                <strong className="text-purple-700 dark:text-purple-300 text-sm text-right">{planet.physical.escapeVelocity}</strong>
               </div>
             )}
           </div>
         </div>
 
-        {/* Orbit & Rotation */}
+        {/* Orbital & Rotational Characteristics */}
         <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 pb-2">
-            <h3 className="text-lg font-display font-bold text-slate-900 dark:text-white">Orbit &amp; Rotation Dynamics</h3>
-            <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">Source: NASA Solar System</span>
+            <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white">Orbital &amp; Rotational Dynamics</h2>
+            <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">Mean Solar Ephemeris</span>
           </div>
 
           <div className="space-y-3 text-xs font-mono">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <span className="text-slate-500 dark:text-slate-400">Distance from Sun</span>
+                <span className="text-slate-500 dark:text-slate-400">Mean Solar Distance</span>
                 <ConfidenceBadge status="Measured" />
               </div>
-              <strong className="text-slate-900 dark:text-white text-sm">{planet.orbit.distanceFromSun}</strong>
+              <strong className="text-slate-900 dark:text-white text-sm text-right">{planet.orbit.distanceFromSun}</strong>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <span className="text-slate-500 dark:text-slate-400">Orbital Period</span>
+                <span className="text-slate-500 dark:text-slate-400">Orbital Period (Year)</span>
                 <ConfidenceBadge status="Measured" />
               </div>
-              <strong className="text-cyan-700 dark:text-cyan-300 text-sm">{planet.orbit.orbitalPeriod}</strong>
+              <strong className="text-cyan-700 dark:text-cyan-300 text-sm text-right">{planet.orbit.orbitalPeriod}</strong>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <span className="text-slate-500 dark:text-slate-400">Length of Day</span>
+                <span className="text-slate-500 dark:text-slate-400">Sidereal Rotation</span>
                 <ConfidenceBadge status="Measured" />
               </div>
-              <strong className="text-emerald-700 dark:text-emerald-300 text-sm">{planet.orbit.dayLength}</strong>
+              <strong className="text-emerald-700 dark:text-emerald-300 text-sm text-right">{planet.orbit.dayLength}</strong>
             </div>
+
+            {planet.orbit.solarDayLength && (
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-slate-500 dark:text-slate-400">Mean Solar Day</span>
+                  <ConfidenceBadge status="Measured" />
+                </div>
+                <strong className="text-emerald-600 dark:text-emerald-200 text-xs text-right">{planet.orbit.solarDayLength}</strong>
+              </div>
+            )}
+
+            {planet.orbit.orbitalSpeed && (
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
+                <span className="text-slate-500 dark:text-slate-400">Mean Orbital Speed</span>
+                <strong className="text-slate-900 dark:text-white text-sm text-right">{planet.orbit.orbitalSpeed}</strong>
+              </div>
+            )}
+
+            {planet.orbit.eccentricity && (
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
+                <span className="text-slate-500 dark:text-slate-400">Orbital Eccentricity</span>
+                <strong className="text-slate-900 dark:text-white text-sm text-right">{planet.orbit.eccentricity}</strong>
+              </div>
+            )}
 
             {planet.orbit.axialTilt && (
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-slate-500 dark:text-slate-400">Axial Tilt</span>
-                  <ConfidenceBadge status="Measured" />
-                </div>
-                <strong className="text-amber-700 dark:text-amber-300 text-sm">{planet.orbit.axialTilt}</strong>
+                <span className="text-slate-500 dark:text-slate-400">Axial Tilt</span>
+                <strong className="text-amber-700 dark:text-amber-300 text-sm text-right">{planet.orbit.axialTilt}</strong>
               </div>
             )}
           </div>
         </div>
-
       </section>
 
-      {/* LIVE NASA IMAGE GALLERY */}
+      {/* 4 & 5. ATMOSPHERE & SURFACE GEOLOGY */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-3">
+          <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white">Atmosphere &amp; Pressure</h2>
+          {planet.atmosphere.pressure && (
+            <p className="text-[11px] font-mono text-sky-700 dark:text-sky-300">
+              Pressure Context: {planet.atmosphere.pressure}
+            </p>
+          )}
+          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-sans leading-relaxed">
+            {planet.atmosphere.description}
+          </p>
+          <div className="space-y-1.5 pt-2">
+            {planet.atmosphere.composition.map((gas, i) => (
+              <div key={i} className="text-xs font-mono text-cyan-700 dark:text-cyan-300 bg-cyan-500/10 px-3 py-1.5 rounded-lg border border-cyan-500/20">
+                {gas}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-3">
+          <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white">Surface &amp; Geological Features</h2>
+          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-sans leading-relaxed">
+            {planet.surface.geology}
+          </p>
+          <div className="space-y-1.5 pt-2">
+            {planet.surface.features.map((feat, i) => (
+              <div key={i} className="text-xs font-mono text-purple-700 dark:text-purple-300 bg-purple-500/10 px-3 py-1.5 rounded-lg border border-purple-500/20">
+                {feat}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. INTERIOR CROSS-SECTION */}
+      {layers.length > 0 && (
+        <section className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-white/10 pb-3">
+            <div>
+              <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Layers className="w-5 h-5 text-cyan-500" />
+                <span>Interior Structure &amp; Cross-Section</span>
+              </h2>
+              <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                {isInferredInterior
+                  ? 'Layers below represent best-supported geophysical interior models inferred from gravity harmonics, density, and magnetic telemetry—not direct drilling.'
+                  : 'Constrained by seismic wave inversions, orbital gravity moments, and crustal observations.'}
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <ConfidenceBadge status={planet.interiorConfidence === 'Direct / Seismic & Gravity' ? 'Measured' : 'Modelled'} />
+              <ScienceMediaBadge kind="Scientific Illustration" source={planet.interiorConfidence || 'Planetary Model'} compact />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            {/* Concentric SVG Cross-Section */}
+            <div className="lg:col-span-4 rounded-2xl bg-slate-950 border border-slate-800 p-6 flex flex-col items-center justify-center">
+              <svg
+                viewBox="0 0 200 200"
+                className="w-44 h-44 sm:w-48 sm:h-48"
+                role="img"
+                aria-label={`${planet.name} interior cross-section illustration`}
+              >
+                {layers.map((layer, index) => {
+                  const maxRadius = 86;
+                  const step = (maxRadius - 24) / Math.max(1, layers.length - 1 || 1);
+                  const r = Math.max(20, maxRadius - index * step);
+                  return (
+                    <circle
+                      key={layer.name}
+                      cx="100"
+                      cy="100"
+                      r={r}
+                      fill={layer.color}
+                      stroke="#0f172a"
+                      strokeWidth="2"
+                    />
+                  );
+                })}
+              </svg>
+              <span className="text-[11px] font-mono text-slate-400 mt-3 text-center">
+                {planet.interiorConfidence || 'Inferred Interior Model'}
+              </span>
+            </div>
+
+            {/* Layer Breakdown Cards */}
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {layers.map((layer) => (
+                <div
+                  key={layer.name}
+                  className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/75 border border-slate-200 dark:border-white/10 space-y-1.5"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="w-3 h-3 rounded-full shrink-0 border border-white/20" style={{ backgroundColor: layer.color }} />
+                    <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white">{layer.name}</h3>
+                  </div>
+                  <p className="text-[11px] font-mono text-sky-700 dark:text-sky-300">{layer.depth}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{layer.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 7, 8 & 9. MOONS, RINGS & EXPLORATION MISSIONS */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="glass-panel p-5 rounded-2xl border border-slate-200 dark:border-white/10 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-base font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Moon className="w-4 h-4 text-emerald-500" />
+              <span>Natural Satellites ({planet.moonCount})</span>
+            </h2>
+            {planet.moonsUpdatedAt && (
+              <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">{planet.moonsUpdatedAt}</span>
+            )}
+          </div>
+          {planet.moons.length > 0 ? (
+            <div className="flex flex-wrap gap-1.5">
+              {planet.moons.map((m) => (
+                <span key={m} className="px-2.5 py-1 rounded-lg text-xs font-mono bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300">
+                  {m}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-slate-500 dark:text-slate-400">No known natural satellites confirmed.</p>
+          )}
+        </div>
+
+        <div className="glass-panel p-5 rounded-2xl border border-slate-200 dark:border-white/10 space-y-3">
+          <h2 className="text-base font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <Disc className="w-4 h-4 text-amber-500" />
+            <span>Planetary Ring System</span>
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            {planet.ringsInfo || 'No planetary ring system detected.'}
+          </p>
+        </div>
+
+        <div className="glass-panel p-5 rounded-2xl border border-slate-200 dark:border-white/10 space-y-3">
+          <h2 className="text-base font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <Rocket className="w-4 h-4 text-cyan-500" />
+            <span>Exploration &amp; Spacecraft</span>
+          </h2>
+          {planet.notableMissions.length > 0 ? (
+            <div className="flex flex-wrap gap-1.5">
+              {planet.notableMissions.map((mission) => (
+                <span key={mission} className="px-2.5 py-1 rounded-lg text-xs font-mono bg-cyan-500/10 border border-cyan-500/20 text-cyan-700 dark:text-cyan-300">
+                  {mission}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-slate-500 dark:text-slate-400">Observed remotely via Earth/space observatories and stellar occultations.</p>
+          )}
+        </div>
+      </section>
+
+      {/* 10. LIVE NASA IMAGE GALLERY */}
       {cosmosData && cosmosData.nasaLibraryImages.length > 0 && (
         <section className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 pb-3">
             <div className="flex items-center gap-2">
               <Camera className="w-5 h-5 text-cyan-500" />
-              <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white">
-                Official NASA Spacecraft Imagery ({planet.name})
-              </h3>
+              <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white">
+                Official NASA Imagery Archive ({planet.name})
+              </h2>
             </div>
             <a
               href={`https://images.nasa.gov/search-results?q=${encodeURIComponent(planet.name)}`}
@@ -258,7 +549,7 @@ export const PlanetDetailPage: React.FC = () => {
                 </div>
 
                 <div className="p-3 space-y-2 flex-1 flex flex-col justify-between">
-                  <h4 className="font-display font-semibold text-xs text-slate-900 dark:text-white line-clamp-1">{img.title}</h4>
+                  <h3 className="font-display font-semibold text-xs text-slate-900 dark:text-white line-clamp-1">{img.title}</h3>
 
                   <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-white/10">
                     <span>Credit: {img.sourceName}</span>
@@ -278,45 +569,18 @@ export const PlanetDetailPage: React.FC = () => {
         </section>
       )}
 
-      {/* ATMOSPHERE & GEOLOGY */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-3">
-          <h3 className="text-lg font-display font-bold text-slate-900 dark:text-white">Atmospheric Composition</h3>
-          <p className="text-xs text-slate-700 dark:text-slate-300 font-sans">{planet.atmosphere.description}</p>
-          <div className="space-y-1.5 pt-2">
-            {planet.atmosphere.composition.map((gas, i) => (
-              <div key={i} className="text-xs font-mono text-cyan-700 dark:text-cyan-300 bg-cyan-500/10 px-3 py-1 rounded-lg border border-cyan-500/20">
-                {gas}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-3">
-          <h3 className="text-lg font-display font-bold text-slate-900 dark:text-white">Surface Geology &amp; Features</h3>
-          <p className="text-xs text-slate-700 dark:text-slate-300 font-sans">{planet.surface.geology}</p>
-          <div className="space-y-1.5 pt-2">
-            {planet.surface.features.map((feat, i) => (
-              <div key={i} className="text-xs font-mono text-purple-700 dark:text-purple-300 bg-purple-500/10 px-3 py-1 rounded-lg border border-purple-500/20">
-                {feat}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* VERIFIED SCIENTIFIC FACTS */}
+      {/* 11 & 12. SCIENTIFIC DISCOVERIES, FACTS & REFERENCES */}
       <section className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4">
         <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-cyan-500" />
-          <span>Scientifically Verified Facts ({planet.verifiedFacts.length})</span>
+          <span>Verified Scientific Discoveries &amp; Facts ({planet.verifiedFacts.length})</span>
         </h2>
 
         <div className="space-y-3">
           {planet.verifiedFacts.map((vf, idx) => (
             <div key={idx} className="glass-panel p-4 rounded-xl border border-slate-200 dark:border-white/10 flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-4">
-              <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-sans">
-                "{vf.fact}"
+              <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-sans leading-relaxed">
+                {vf.fact}
               </p>
               <a
                 href={vf.source.url}
@@ -329,6 +593,26 @@ export const PlanetDetailPage: React.FC = () => {
             </div>
           ))}
         </div>
+
+        {/* Image Credit & Primary References */}
+        <div className="pt-4 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+          <div>
+            <span className="font-semibold text-slate-700 dark:text-slate-300">Primary Image Credit: </span>
+            <span>{imageRegistryEntry?.credit || planet.mediaCredit || 'NASA/JPL-Caltech'}</span>
+            {imageRegistryEntry?.license ? ` (${imageRegistryEntry.license})` : ''}
+          </div>
+          {imageRegistryEntry?.originalUrl && (
+            <a
+              href={imageRegistryEntry.originalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-cyan-600 dark:text-cyan-400 hover:underline inline-flex items-center gap-1"
+            >
+              <span>Original Agency Record</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
+        </div>
       </section>
 
       {(() => {
@@ -339,12 +623,11 @@ export const PlanetDetailPage: React.FC = () => {
           <RelatedContentSection
             prev={prevItem ? { label: prevItem.name, sub: prevItem.type, path: prevItem.id === 'earth' ? '/earth' : `/planets/${prevItem.id}` } : null}
             next={nextItem ? { label: nextItem.name, sub: nextItem.type, path: nextItem.id === 'earth' ? '/earth' : `/planets/${nextItem.id}` } : null}
-            relatedPaths={['/solar-system', '/moons', '/planet-compare']}
+            relatedPaths={['/planets', '/solar-system', '/planet-compare']}
             heading="Continue Exploring the Solar System"
           />
         );
       })()}
-
     </div>
   );
 };

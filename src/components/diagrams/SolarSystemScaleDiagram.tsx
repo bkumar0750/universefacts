@@ -6,6 +6,7 @@ interface InteriorModel {
   id: 'terrestrial' | 'gas' | 'ice' | 'dwarf';
   title: string;
   examples: string;
+  evidenceNote: string;
   layers: { name: string; color: string; r: number; note: string }[];
 }
 
@@ -14,40 +15,44 @@ const INTERIOR_MODELS: InteriorModel[] = [
     id: 'terrestrial',
     title: 'Terrestrial Rocky Worlds',
     examples: 'Mercury, Venus, Earth, Mars',
+    evidenceNote: 'Direct seismic constraints on Earth & Mars (InSight); gravity/spin models on Mercury & Venus.',
     layers: [
       { name: 'Silicate Crust', color: '#38bdf8', r: 72, note: 'Rigid rocky crust (basalt / granite)' },
-      { name: 'Silicate Mantle', color: '#ea580c', r: 58, note: 'Magnesium-iron silicate convection mantle' },
-      { name: 'Iron-Nickel Core', color: '#facc15', r: 30, note: 'High-density metallic Fe-Ni core (partially molten)' },
+      { name: 'Silicate Mantle', color: '#ea580c', r: 58, note: 'Magnesium-iron silicate convection mantle (thin on Mercury)' },
+      { name: 'Iron-Nickel Core', color: '#facc15', r: 30, note: 'Metallic Fe-Ni core (~85% of Mercury radius; liquid on Mars)' },
     ],
   },
   {
     id: 'gas',
     title: 'Gas Giants',
     examples: 'Jupiter, Saturn',
+    evidenceNote: 'Gravity harmonics & magnetic models from Juno and Cassini ring seismology (fuzzy/dilute deep cores).',
     layers: [
       { name: 'Molecular H₂ / He Atmosphere', color: '#fdba74', r: 72, note: 'Banded ammonia clouds & supersonic jet streams' },
       { name: 'Liquid Metallic Hydrogen', color: '#60a5fa', r: 54, note: 'Ionized conductive hydrogen generating colossal magnetic fields' },
-      { name: 'Dilute Rock-Ice Core', color: '#e2e8f0', r: 20, note: 'Dense high-pressure mixture of silicates, metals & ices' },
+      { name: 'Dilute Rock-Ice Core (Inferred)', color: '#e2e8f0', r: 20, note: 'Extended high-pressure mixture of heavy elements, metals & ices' },
     ],
   },
   {
     id: 'ice',
     title: 'Ice Giants',
     examples: 'Uranus, Neptune',
+    evidenceNote: 'Inferred from Voyager 2 gravitational moments & offset magnetic fields (few direct deep measurements).',
     layers: [
       { name: 'H₂, He, Methane Envelope', color: '#22d3ee', r: 72, note: 'Methane absorbs red wavelengths creating cyan-blue hue' },
-      { name: 'Water-Ammonia-Methane Mantle', color: '#0284c7', r: 52, note: 'Hot superionic "ice" fluid driving offset magnetic dynamos' },
-      { name: 'Silicate-Iron Core', color: '#94a3b8', r: 22, note: 'Earth-sized rocky core compressed under extreme pressure' },
+      { name: 'Water-Ammonia-Methane Mantle', color: '#0284c7', r: 52, note: 'Hot superionic fluid mantle driving tilted, off-center magnetic dynamos' },
+      { name: 'Silicate-Iron Core (Inferred)', color: '#94a3b8', r: 22, note: 'Dense rocky interior compressed under megabar pressure' },
     ],
   },
   {
     id: 'dwarf',
-    title: 'Kuiper Belt & Dwarf Worlds',
-    examples: 'Pluto, Ceres, Eris',
+    title: 'Kuiper & Asteroid Dwarf Worlds',
+    examples: 'Ceres, Pluto, Haumea, Makemake, Eris',
+    evidenceNote: 'Inferred models from density, New Horizons/Dawn gravity; outer dwarf interiors remain largely unvisited.',
     layers: [
-      { name: 'Nitrogen / Water-Ice Crust', color: '#e2e8f0', r: 72, note: 'Volatile CH₄ / CO / N₂ glacial plains & cryogenic ridges' },
-      { name: 'Water-Ice / Brine Mantle', color: '#38bdf8', r: 54, note: 'Suspected subsurface briny ocean or hydrated clay layer' },
-      { name: 'Differentiated Rocky Core', color: '#64748b', r: 34, note: 'Silicate mineral interior supplying radiogenic warmth' },
+      { name: 'Nitrogen / Water-Ice Crust', color: '#e2e8f0', r: 72, note: 'Volatile frosts, glaciers, or clay-ice shell (Ceres)' },
+      { name: 'Ice / Brine Mantle (Modelled)', color: '#38bdf8', r: 54, note: 'Possible subsurface brine/water-ammonia ocean in Pluto/Ceres' },
+      { name: 'Rocky Silicate Core (Inferred)', color: '#64748b', r: 34, note: 'Hydrated rock or dense silicate core supplying radiogenic heat' },
     ],
   },
 ];
@@ -57,8 +62,12 @@ const KEPLER_RATES = [
   { name: 'Venus', au: '0.72 AU', speed: '35.0 km/s', period: '225 d', dur: 3.4, color: '#f59e0b' },
   { name: 'Earth', au: '1.00 AU', speed: '29.8 km/s', period: '365 d', dur: 4.5, color: '#38bdf8' },
   { name: 'Mars', au: '1.52 AU', speed: '24.1 km/s', period: '687 d', dur: 6.2, color: '#ef4444' },
+  { name: 'Ceres', au: '2.77 AU', speed: '17.9 km/s', period: '4.6 y', dur: 8.4, color: '#a3a3a3' },
   { name: 'Jupiter', au: '5.20 AU', speed: '13.1 km/s', period: '11.9 y', dur: 11.5, color: '#fb923c' },
-  { name: 'Saturn', au: '9.58 AU', speed: '9.7 km/s', period: '29.4 y', dur: 17, color: '#fcd34d' },
+  { name: 'Saturn', au: '9.58 AU', speed: '9.7 km/s', period: '29.5 y', dur: 15.5, color: '#fcd34d' },
+  { name: 'Uranus', au: '19.2 AU', speed: '6.8 km/s', period: '84.0 y', dur: 20, color: '#22d3ee' },
+  { name: 'Neptune', au: '30.0 AU', speed: '5.4 km/s', period: '164.8 y', dur: 24, color: '#3b82f6' },
+  { name: 'Pluto', au: '39.5 AU', speed: '4.7 km/s', period: '247.9 y', dur: 28, color: '#cbd5e1' },
 ];
 
 export const SolarSystemScaleDiagram: React.FC = () => {
@@ -113,6 +122,7 @@ export const SolarSystemScaleDiagram: React.FC = () => {
               <div>
                 <h3 className="font-display font-bold text-white text-sm">{model.title}</h3>
                 <p className="text-[11px] font-mono text-sky-300">{model.examples}</p>
+                <p className="text-[10px] text-amber-300/90 mt-1">{model.evidenceNote}</p>
               </div>
               <div className="space-y-1.5">
                 {model.layers.map((layer) => (

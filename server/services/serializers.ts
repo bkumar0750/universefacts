@@ -72,16 +72,53 @@ export interface PlanetRow extends Record<string, unknown> {
   updated_at: string;
 }
 
+const PLANET_SOLAR_ORDER: Record<string, number> = {
+  mercury: 1,
+  venus: 2,
+  earth: 3,
+  mars: 4,
+  jupiter: 5,
+  saturn: 6,
+  uranus: 7,
+  neptune: 8,
+  ceres: 9,
+  pluto: 10,
+  haumea: 11,
+  makemake: 12,
+  eris: 13,
+};
+
 export function serializePlanet(row: PlanetRow) {
+  const rawSurface = safeJsonParse<{
+    geology?: string;
+    features?: string[];
+    __meta?: {
+      solarOrder?: number;
+      mediaKind?: string;
+      mediaCredit?: string;
+      discoveryInfo?: string;
+      ringsInfo?: string;
+      interiorConfidence?: string;
+      moonsUpdatedAt?: string;
+    };
+  }>(row.surface_json, { geology: '', features: [] });
+  const meta = rawSurface.__meta || {};
   return {
     id: row.id,
     slug: row.slug,
+    solarOrder: meta.solarOrder ?? PLANET_SOLAR_ORDER[row.id.toLowerCase()] ?? 99,
     name: row.name,
     type: row.type,
     subtitle: row.subtitle,
     summary: row.summary,
     image: row.image,
     heroImage: row.hero_image || row.image,
+    mediaKind: meta.mediaKind,
+    mediaCredit: meta.mediaCredit,
+    discoveryInfo: meta.discoveryInfo,
+    ringsInfo: meta.ringsInfo,
+    interiorConfidence: meta.interiorConfidence,
+    moonsUpdatedAt: meta.moonsUpdatedAt,
     physical: safeJsonParse(row.physical_json, {
       diameter: '',
       mass: '',
@@ -97,10 +134,10 @@ export function serializePlanet(row: PlanetRow) {
       composition: [],
       description: '',
     }),
-    surface: safeJsonParse(row.surface_json, {
-      geology: '',
-      features: [],
-    }),
+    surface: {
+      geology: rawSurface.geology || '',
+      features: Array.isArray(rawSurface.features) ? rawSurface.features : [],
+    },
     compositionLayers: safeJsonParse(row.composition_layers_json, []),
     moonCount: Number(row.moon_count || 0),
     moons: safeJsonParse<string[]>(row.moons_json, []),

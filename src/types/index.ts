@@ -15,6 +15,7 @@ export type PhysicalProperties = {
   density?: string;
   escapeVelocity?: string;
   radius?: string;
+  axialDimensions?: string;
 };
 
 export type OrbitalProperties = {
@@ -24,17 +25,31 @@ export type OrbitalProperties = {
   orbitalSpeed?: string;
   eccentricity?: string;
   axialTilt?: string;
-  dayLength: string; // e.g. "23.9 hours"
+  dayLength: string; // Sidereal rotation period
+  solarDayLength?: string; // Mean solar day where distinct
 };
+
+export type PlanetMediaKind =
+  | 'Real Spacecraft Photo'
+  | 'Processed Spacecraft Image'
+  | 'Radar-Derived Image'
+  | 'Telescope Photograph'
+  | 'Artist Impression';
 
 export type Planet = {
   id: string;
+  solarOrder?: number;
   name: string;
   type: 'Terrestrial' | 'Gas Giant' | 'Ice Giant' | 'Dwarf Planet';
   subtitle: string;
   summary: string;
   image: string;
   heroImage?: string;
+  mediaKind?: PlanetMediaKind;
+  mediaCredit?: string;
+  discoveryInfo?: string;
+  ringsInfo?: string;
+  interiorConfidence?: 'Direct / Seismic & Gravity' | 'Gravity & Magnetic Models' | 'Inferred Interior Model';
   physical: PhysicalProperties;
   orbit: OrbitalProperties;
   atmosphere: {
@@ -53,6 +68,7 @@ export type Planet = {
     color: string;
   }[];
   moonCount: number;
+  moonsUpdatedAt?: string;
   moons: string[];
   notableMissions: string[];
   verifiedFacts: {

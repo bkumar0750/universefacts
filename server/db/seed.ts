@@ -165,6 +165,20 @@ export async function seedDatabase(): Promise<void> {
 
     // 3. Planets
     const planetsCount = queryOne<{ cnt: number }>('SELECT COUNT(*) as cnt FROM planets');
+    const buildPlanetSurfaceJson = (p: (typeof planetsData)[number]) =>
+      JSON.stringify({
+        ...p.surface,
+        __meta: {
+          solarOrder: p.solarOrder,
+          mediaKind: p.mediaKind,
+          mediaCredit: p.mediaCredit,
+          discoveryInfo: p.discoveryInfo,
+          ringsInfo: p.ringsInfo,
+          interiorConfidence: p.interiorConfidence,
+          moonsUpdatedAt: p.moonsUpdatedAt,
+        },
+      });
+
     if (!planetsCount || planetsCount.cnt === 0) {
       for (const p of planetsData) {
         execute(
@@ -186,7 +200,7 @@ export async function seedDatabase(): Promise<void> {
             JSON.stringify(p.physical),
             JSON.stringify(p.orbit),
             JSON.stringify(p.atmosphere),
-            JSON.stringify(p.surface),
+            buildPlanetSurfaceJson(p),
             JSON.stringify(p.compositionLayers || []),
             p.moonCount,
             JSON.stringify(p.moons || []),
@@ -199,6 +213,83 @@ export async function seedDatabase(): Promise<void> {
           ],
         );
       }
+    }
+
+    const planetsUpgradeFlag = queryOne<{ key: string }>(
+      "SELECT key FROM site_settings WHERE key = 'seed_planets_scientific_upgrade_v1'",
+    );
+    if (!planetsUpgradeFlag) {
+      for (const p of planetsData) {
+        const exists = queryOne<{ id: string }>('SELECT id FROM planets WHERE id = ?', [p.id]);
+        if (exists) {
+          execute(
+            `UPDATE planets
+             SET name = ?, type = ?, subtitle = ?, summary = ?, image = ?, hero_image = ?,
+                 physical_json = ?, orbit_json = ?, atmosphere_json = ?, surface_json = ?,
+                 composition_layers_json = ?, moon_count = ?, moons_json = ?, notable_missions_json = ?,
+                 verified_facts_json = ?, sources_json = ?, last_updated = ?, updated_at = ?
+             WHERE id = ?`,
+            [
+              p.name,
+              p.type,
+              p.subtitle,
+              p.summary,
+              p.image,
+              p.heroImage || p.image,
+              JSON.stringify(p.physical),
+              JSON.stringify(p.orbit),
+              JSON.stringify(p.atmosphere),
+              buildPlanetSurfaceJson(p),
+              JSON.stringify(p.compositionLayers || []),
+              p.moonCount,
+              JSON.stringify(p.moons || []),
+              JSON.stringify(p.notableMissions || []),
+              JSON.stringify(p.verifiedFacts || []),
+              JSON.stringify(p.sources || []),
+              p.lastUpdated || now.slice(0, 10),
+              now,
+              p.id,
+            ],
+          );
+        } else {
+          execute(
+            `INSERT OR IGNORE INTO planets (
+              id, slug, name, type, subtitle, summary, image, hero_image,
+              physical_json, orbit_json, atmosphere_json, surface_json,
+              composition_layers_json, moon_count, moons_json, notable_missions_json,
+              verified_facts_json, sources_json, status, last_updated, created_at, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?, ?)`,
+            [
+              p.id,
+              p.id,
+              p.name,
+              p.type,
+              p.subtitle,
+              p.summary,
+              p.image,
+              p.heroImage || p.image,
+              JSON.stringify(p.physical),
+              JSON.stringify(p.orbit),
+              JSON.stringify(p.atmosphere),
+              buildPlanetSurfaceJson(p),
+              JSON.stringify(p.compositionLayers || []),
+              p.moonCount,
+              JSON.stringify(p.moons || []),
+              JSON.stringify(p.notableMissions || []),
+              JSON.stringify(p.verifiedFacts || []),
+              JSON.stringify(p.sources || []),
+              p.lastUpdated || now.slice(0, 10),
+              now,
+              now,
+            ],
+          );
+        }
+      }
+      execute(
+        `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
+         VALUES ('seed_planets_scientific_upgrade_v1', 'true', ?, 'system')`,
+        [now],
+      );
     }
 
     // 4. Galaxies

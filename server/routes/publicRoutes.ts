@@ -177,7 +177,8 @@ publicRouter.get('/public/planets', (req, res) => {
   }
   sql += ' ORDER BY created_at ASC';
   const rows = queryAll<PlanetRow>(sql, params);
-  res.json({ planets: rows.map(serializePlanet) });
+  const planets = rows.map(serializePlanet).sort((a, b) => (a.solarOrder ?? 99) - (b.solarOrder ?? 99));
+  res.json({ planets });
 });
 
 publicRouter.get('/public/planets/:slug', (req, res) => {
