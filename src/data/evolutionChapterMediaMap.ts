@@ -63,11 +63,11 @@ export const EVOLUTION_CHAPTER_MEDIA_BY_NUM: Record<number, MediaAssetPreset> = 
   },
   22: {
     url: "/images/evolution/ch22-solar-nebula-planetary-ingredients.jpg",
-    alt: "ALMA millimeter observation of concentric dust rings inside the HL Tauri protoplanetary disk",
-    credit: "Wikipedia / Wikimedia Archive (HL Tauri)",
-    sourceUrl: "https://en.wikipedia.org/wiki/HL_Tauri",
-    license: "Public Domain / Open Archive",
-    mediaType: "scientific-photo",
+    alt: "Flared Solar Nebula visualization showing scorching >1,500 K inner disk separated by the shimmering ~2.7 AU icy snow line from a frozen <170 K outer disk",
+    credit: "UniverseFacts Scientific Illustration",
+    sourceUrl: "https://science.nasa.gov/solar-system/",
+    license: "UniverseFacts Educational Plate",
+    mediaType: "educational-illustration",
   },
   23: {
     url: "/images/evolution/ch23-dust-to-planetesimals-building-planets.jpg",
