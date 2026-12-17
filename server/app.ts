@@ -53,6 +53,8 @@ export function createApp() {
             'https://api.nasa.gov',
             'https://images-api.nasa.gov',
             'https://exoplanetarchive.ipac.caltech.edu',
+            'https://api.inaturalist.org',
+            'https://api.gbif.org',
             'https://va.vercel-scripts.com',
             'https://vitals.vercel-insights.com',
           ],
