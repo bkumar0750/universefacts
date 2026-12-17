@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { SpeciesCard } from '../components/species/SpeciesCard';
 import { SpeciesFilters } from '../components/species/SpeciesFilters';
+import { SafeImage } from '../components/SafeImage';
 import { getConservationBadgeStyle } from '../components/species/SpeciesBadgeHelpers';
 import { SpeciesReferenceAtlases, type AtlasTabId } from '../components/species/SpeciesReferenceAtlases';
 import {
@@ -366,8 +367,9 @@ export const SpeciesPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             {spotlight.media[0] && (
               <div className="md:col-span-4 h-40 rounded-xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <img
+                <SafeImage
                   src={spotlight.media[0].thumbnailUrl || spotlight.media[0].url}
+                  fallbackSrc={spotlight.media[0].url}
                   alt={spotlight.commonName}
                   className="w-full h-full object-cover"
                 />
@@ -643,11 +645,16 @@ export const SpeciesPage: React.FC = () => {
               >
                 <div className="flex items-start gap-2.5">
                   {item.imageUrl ? (
-                    <img
+                    <SafeImage
                       src={item.imageUrl}
                       alt={item.commonName}
                       loading="lazy"
                       className="w-14 h-14 rounded-lg object-cover bg-slate-900 shrink-0"
+                      renderFallback={() => (
+                        <div className="w-14 h-14 rounded-lg bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-500 shrink-0">
+                          <Globe className="w-5 h-5" />
+                        </div>
+                      )}
                     />
                   ) : (
                     <div className="w-14 h-14 rounded-lg bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-500 shrink-0">

@@ -23,6 +23,7 @@ import { GalaxyLabSuite } from '../components/galaxies/GalaxyLabSuite';
 import { HugeFactCards } from '../components/galaxies/HugeFactCards';
 import { GalaxyDiscoveryHistory } from '../components/galaxies/GalaxyDiscoveryHistory';
 import { GalaxyQuizAndMissions } from '../components/galaxies/GalaxyQuizAndMissions';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../components/SafeImage';
 import { GalaxySearchAndDatabase } from '../components/galaxies/GalaxySearchAndDatabase';
 import { CosmicZoomOutFooter } from '../components/galaxies/CosmicZoomOutFooter';
 
@@ -77,7 +78,7 @@ export const GalaxiesPage: React.FC = () => {
                 className="glass-panel group rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 hover:border-cyan-500/40 transition-all flex flex-col justify-between"
               >
                 <div className="relative h-44 bg-slate-950 overflow-hidden">
-                  <img src={g.image} alt={g.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" />
+                  <SafeImage src={g.image} fallbackSrc={DEFAULT_COSMIC_FALLBACK} alt={g.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
                   <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-950/80 text-cyan-300 border border-cyan-500/30">
                     {g.type}

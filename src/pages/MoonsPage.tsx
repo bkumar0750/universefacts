@@ -6,6 +6,7 @@ import { Moon as MoonIcon } from 'lucide-react';
 import { SourceBadge } from '../components/SourceBadge';
 import { MoonScaleDiagram } from '../components/diagrams/CosmicAstrophysicsVisuals';
 import { ScienceMediaBadge } from '../components/ScienceMediaBadge';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../components/SafeImage';
 
 export const MoonsPage: React.FC = () => {
   const [moons, setMoons] = useState<Moon[]>(moonsData);
@@ -79,13 +80,11 @@ export const MoonsPage: React.FC = () => {
           >
             {moon.image && (
               <div className="relative h-40 bg-slate-950 overflow-hidden">
-                <img
+                <SafeImage
                   src={moon.image}
+                  fallbackSrc={DEFAULT_COSMIC_FALLBACK}
                   alt={`${moon.name} — natural satellite of ${moon.parentPlanet}`}
                   loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
                   className="w-full h-full object-cover opacity-90"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />

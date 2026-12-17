@@ -24,6 +24,7 @@ import type {
   EvolutionEra,
   ScientificEvidenceCategory,
 } from '../../types/evolution';
+import { SafeImage } from '../SafeImage';
 
 const FALLBACK_EVOLUTION_IMG = '/images/diversity-of-life-evolution.jpg';
 
@@ -288,13 +289,11 @@ export const EvolutionChapterRenderer: React.FC<EvolutionChapterRendererProps> =
             className="my-6 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950"
           >
             <div className="relative">
-              <img
+              <SafeImage
                 src={block.imageUrl || FALLBACK_EVOLUTION_IMG}
+                fallbackSrc={FALLBACK_EVOLUTION_IMG}
                 alt={block.imageAlt || chapter.title}
                 loading="lazy"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = FALLBACK_EVOLUTION_IMG;
-                }}
                 className="w-full max-h-[460px] object-cover"
               />
               <div className="absolute top-3 left-3">
@@ -324,13 +323,11 @@ export const EvolutionChapterRenderer: React.FC<EvolutionChapterRendererProps> =
                 className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
               >
                 <div className="relative h-52 bg-slate-950">
-                  <img
+                  <SafeImage
                     src={item.url || FALLBACK_EVOLUTION_IMG}
+                    fallbackSrc={FALLBACK_EVOLUTION_IMG}
                     alt={item.alt || item.caption}
                     loading="lazy"
-                    onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = FALLBACK_EVOLUTION_IMG;
-                    }}
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute top-2.5 left-2.5">
@@ -539,10 +536,10 @@ export const EvolutionChapterRenderer: React.FC<EvolutionChapterRendererProps> =
       {/* Editorial Split Chapter Hero — Zero Overlapping Badges on Mobile & Desktop */}
       <header className="rounded-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/95 shadow-sm">
         <div className="relative aspect-[16/9] sm:aspect-[21/9] lg:max-h-[400px] w-full bg-slate-100 dark:bg-slate-950 overflow-hidden">
-          <img
+          <SafeImage
             src={heroSrc}
+            fallbackSrc={FALLBACK_EVOLUTION_IMG}
             alt={chapter.heroImageAlt || chapter.title}
-            onError={() => setHeroSrc(FALLBACK_EVOLUTION_IMG)}
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-slate-950/30 pointer-events-none" />

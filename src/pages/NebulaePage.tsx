@@ -6,6 +6,7 @@ import { Sparkles } from 'lucide-react';
 import { SourceBadge } from '../components/SourceBadge';
 import { NebulaSpectroscopyDiagram } from '../components/diagrams/CosmicAstrophysicsVisuals';
 import { ScienceMediaBadge } from '../components/ScienceMediaBadge';
+import { SafeImage } from '../components/SafeImage';
 
 export const NebulaePage: React.FC = () => {
   const [nebulae, setNebulae] = useState<Nebula[]>(nebulaeData);
@@ -79,13 +80,11 @@ export const NebulaePage: React.FC = () => {
           >
             {nebula.image && (
               <div className="h-44 w-full relative overflow-hidden bg-slate-950">
-                <img
+                <SafeImage
                   src={nebula.image}
+                  fallbackSrc="/images/evolution/ch04-orion-hydrogen-helium.jpg"
                   alt={nebula.name}
                   loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
                   className="w-full h-full object-cover opacity-90"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />

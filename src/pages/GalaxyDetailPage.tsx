@@ -6,6 +6,7 @@ import type { Galaxy } from '../types';
 import { ArrowLeft, ZoomIn } from 'lucide-react';
 import { SourceBadge } from '../components/SourceBadge';
 import { RelatedContentSection } from '../components/RelatedContentSection';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../components/SafeImage';
 
 export const GalaxyDetailPage: React.FC = () => {
   const { galaxyId } = useParams<{ galaxyId: string }>();
@@ -74,7 +75,7 @@ export const GalaxyDetailPage: React.FC = () => {
       <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 space-y-5 relative overflow-hidden">
         {galaxy.image && (
           <div className="h-56 sm:h-72 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 relative overflow-hidden bg-slate-950">
-            <img src={galaxy.image} alt={galaxy.name} className="w-full h-full object-cover opacity-85" />
+            <SafeImage src={galaxy.image} fallbackSrc={DEFAULT_COSMIC_FALLBACK} alt={galaxy.name} className="w-full h-full object-cover opacity-85" />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent" />
           </div>
         )}

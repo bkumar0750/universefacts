@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Activity, Scale, Camera, ArrowRight } from 'lucide-react';
 import { SourceBadge } from '../SourceBadge';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../SafeImage';
 import type { ExtendedMission } from '../../types';
 
 export type { ExtendedMission };
@@ -101,9 +102,11 @@ export const MissionCards: React.FC<Props> = ({ missions }) => {
             >
               {/* REAL MISSION IMAGE BANNER WITH MANDATORY CLASSIFICATION BADGE */}
               <div className="relative w-full h-48 bg-slate-950 overflow-hidden">
-                <img
+                <SafeImage
                   src={mission.image}
+                  fallbackSrc={DEFAULT_COSMIC_FALLBACK}
                   alt={mission.name}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
                 />
                 

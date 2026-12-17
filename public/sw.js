@@ -46,6 +46,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (!url.protocol.startsWith('http')) return;
 
+  // Only intercept same-origin HTTP GET requests so external scientific CDNs
+  // (NASA, Wikimedia Commons, iNaturalist, Unsplash) load natively without SW CORS/opaque issues.
+  if (url.origin !== self.location.origin) return;
+
   // Never cache dynamic backend API responses, auth endpoints, or Digital Asset Links
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/.well-known/')) return;
 

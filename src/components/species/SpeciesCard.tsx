@@ -1,15 +1,15 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin } from 'lucide-react';
 import type { SpeciesRecord } from '../../types/species';
 import { CATEGORY_ICONS, getConservationBadgeStyle } from './SpeciesBadgeHelpers';
+import { SafeImage } from '../SafeImage';
 
 interface SpeciesCardProps {
   species: SpeciesRecord;
 }
 
 export const SpeciesCard: React.FC<SpeciesCardProps> = ({ species }) => {
-  const [imgFailed, setImgFailed] = useState(false);
   const heroMedia = species.media[0];
   const CategoryIcon = CATEGORY_ICONS[species.category];
 
@@ -20,20 +20,19 @@ export const SpeciesCard: React.FC<SpeciesCardProps> = ({ species }) => {
     >
       {/* Compact Species Photograph Container */}
       <div className="relative h-40 sm:h-42 bg-slate-900 overflow-hidden shrink-0">
-        {!imgFailed && heroMedia ? (
-          <img
-            src={heroMedia.thumbnailUrl || heroMedia.url}
-            alt={`${species.commonName} (${species.scientificName})`}
-            loading="lazy"
-            onError={() => setImgFailed(true)}
-            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-          />
-        ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 bg-slate-900 text-slate-400 px-2 text-center">
-            <CategoryIcon className="w-7 h-7 text-sky-400" strokeWidth={1.5} />
-            <span className="text-[10px] font-mono truncate max-w-full">{species.scientificName}</span>
-          </div>
-        )}
+        <SafeImage
+          src={heroMedia?.thumbnailUrl || heroMedia?.url}
+          fallbackSrc={heroMedia?.url}
+          alt={`${species.commonName} (${species.scientificName})`}
+          loading="lazy"
+          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+          renderFallback={() => (
+            <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 bg-slate-900 text-slate-400 px-2 text-center">
+              <CategoryIcon className="w-7 h-7 text-sky-400" strokeWidth={1.5} />
+              <span className="text-[10px] font-mono truncate max-w-full">{species.scientificName}</span>
+            </div>
+          )}
+        />
 
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent pointer-events-none" />
 

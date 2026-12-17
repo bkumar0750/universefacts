@@ -6,6 +6,7 @@ import { Clock, Sun } from 'lucide-react';
 import { SourceBadge } from '../components/SourceBadge';
 import { StellarHREvolutionDiagram } from '../components/diagrams/StellarHREvolutionDiagram';
 import { ScienceMediaBadge } from '../components/ScienceMediaBadge';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../components/SafeImage';
 
 export const StarsPage: React.FC = () => {
   const [stars, setStars] = useState<Star[]>(starsData);
@@ -124,13 +125,11 @@ export const StarsPage: React.FC = () => {
           >
             {star.image && (
               <div className="h-44 w-full relative overflow-hidden bg-slate-950">
-                <img
+                <SafeImage
                   src={star.image}
+                  fallbackSrc={DEFAULT_COSMIC_FALLBACK}
                   alt={star.name}
                   loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
                   className="w-full h-full object-cover opacity-90"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />

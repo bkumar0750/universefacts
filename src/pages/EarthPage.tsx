@@ -11,6 +11,7 @@ import { EarthGeographicMap } from '../components/EarthGeographicMap';
 import { EarthOrbitSimulation } from '../components/EarthOrbitSimulation';
 import { EarthMoonPhases } from '../components/EarthMoonPhases';
 import { SourceBadge } from '../components/SourceBadge';
+import { SafeImage } from '../components/SafeImage';
 import { planetsData } from '../data/planetsData';
 import { EarthSatelliteControlRoom } from '../components/EarthSatelliteControlRoom';
 import { EarthStructureDiagram } from '../components/diagrams/EarthStructureDiagram';
@@ -334,8 +335,9 @@ export const EarthPage: React.FC = () => {
 
           <div className="lg:col-span-5">
             <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl group">
-              <img
+              <SafeImage
                 src={TOP_15_FEATURED_WOW_FACTS[spotlightIndex].imageUrl}
+                fallbackSrc="/images/evolution/ch100-earth-horizon.jpg"
                 alt={TOP_15_FEATURED_WOW_FACTS[spotlightIndex].title}
                 className="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-500"
               />
@@ -384,9 +386,11 @@ export const EarthPage: React.FC = () => {
               className="glass-panel rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col justify-between bg-white/80 dark:bg-slate-900/60 shadow-md hover:border-amber-500/50 transition-all"
             >
               <div className="relative h-44 overflow-hidden">
-                <img
+                <SafeImage
                   src={fact.imageUrl}
+                  fallbackSrc="/images/evolution/ch100-earth-horizon.jpg"
                   alt={fact.title}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
@@ -973,9 +977,11 @@ export const EarthPage: React.FC = () => {
 
               {/* Card Image Banner */}
               <div className="relative h-44 overflow-hidden">
-                <img
+                <SafeImage
                   src={fact.imageUrl}
+                  fallbackSrc="/images/evolution/ch100-earth-horizon.jpg"
                   alt={fact.title}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />

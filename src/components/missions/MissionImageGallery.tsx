@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Camera } from 'lucide-react';
 import { SourceBadge } from '../SourceBadge';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../SafeImage';
 
 interface GalleryItem {
   id: string;
@@ -170,9 +171,11 @@ export const MissionImageGallery: React.FC = () => {
           >
             {/* Image Frame */}
             <div className="relative w-full h-52 rounded-2xl overflow-hidden bg-slate-900">
-              <img
+              <SafeImage
                 src={item.image}
+                fallbackSrc={DEFAULT_COSMIC_FALLBACK}
                 alt={item.title}
+                loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
 

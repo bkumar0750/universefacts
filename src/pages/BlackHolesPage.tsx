@@ -7,6 +7,7 @@ import { BlackHoleLensingDiagram } from '../components/diagrams/CosmicAstrophysi
 import { Flame } from 'lucide-react';
 import { SourceBadge } from '../components/SourceBadge';
 import { ScienceMediaBadge } from '../components/ScienceMediaBadge';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../components/SafeImage';
 
 export const BlackHolesPage: React.FC = () => {
   const [blackHoles, setBlackHoles] = useState<BlackHole[]>(blackHolesData);
@@ -53,13 +54,11 @@ export const BlackHolesPage: React.FC = () => {
               >
                 {bh.image && (
                   <div className="h-44 w-full relative overflow-hidden bg-slate-950">
-                    <img
+                    <SafeImage
                       src={bh.image}
+                      fallbackSrc={DEFAULT_COSMIC_FALLBACK}
                       alt={`${bh.name} — ${bh.type} black hole`}
                       loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
                       className="w-full h-full object-cover opacity-90"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />

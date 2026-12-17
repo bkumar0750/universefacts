@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Camera, Filter } from 'lucide-react';
 import { COMPREHENSIVE_GALAXIES_DATABASE } from '../../data/galaxiesAtlasData';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../SafeImage';
 
 export const GalaxyGalleryExplorer: React.FC = () => {
   const [selectedTelescope, setSelectedTelescope] = useState<string>('ALL');
@@ -94,9 +95,11 @@ export const GalaxyGalleryExplorer: React.FC = () => {
               return (
                 <div key={galaxy.id} className="glass-panel p-4 rounded-2xl border border-white/10 space-y-3 bg-slate-950/80 flex flex-col justify-between">
                   <div className="relative h-48 rounded-xl overflow-hidden border border-white/10 group">
-                    <img
+                    <SafeImage
                       src={img.imageUrl}
+                      fallbackSrc={DEFAULT_COSMIC_FALLBACK}
                       alt={galaxy.name}
+                      loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     {/* Mandatory Rule 68 Badge */}
@@ -132,7 +135,7 @@ export const GalaxyGalleryExplorer: React.FC = () => {
           {INTERACTION_ITEMS.map((item, idx) => (
             <div key={idx} className="glass-panel p-4 rounded-2xl border border-pink-500/30 bg-slate-950/80 space-y-3 flex flex-col justify-between">
               <div className="relative h-48 rounded-xl overflow-hidden border border-white/10">
-                <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                <SafeImage src={item.image} fallbackSrc={DEFAULT_COSMIC_FALLBACK} alt={item.name} loading="lazy" className="w-full h-full object-cover" />
                 <span className="absolute top-2 left-2 px-2.5 py-1 rounded-full text-[9px] font-mono font-bold bg-pink-500/20 border border-pink-500/40 text-pink-300 backdrop-blur-md">
                   GRAVITATIONAL INTERACTION
                 </span>

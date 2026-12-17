@@ -6,6 +6,7 @@ import type { Planet } from '../types';
 import { SourceBadge, ConfidenceBadge } from '../components/ImageWithAttribution';
 import { NASA3DViewer } from '../components/NASA3DViewer';
 import { RelatedContentSection } from '../components/RelatedContentSection';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../components/SafeImage';
 import { useCosmosObject } from '../lib/api/cosmos';
 import { ArrowLeft, Globe, ShieldCheck, Camera, ExternalLink } from 'lucide-react';
 
@@ -70,12 +71,10 @@ export const PlanetDetailPage: React.FC = () => {
 
       {/* Hero Banner */}
       <div className="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800 p-8 min-h-[300px] flex flex-col justify-end">
-        <img
+        <SafeImage
           src={planet.heroImage || planet.image}
+          fallbackSrc={DEFAULT_COSMIC_FALLBACK}
           alt={planet.name}
-          onError={(e) => {
-            e.currentTarget.style.display = 'none';
-          }}
           className="absolute inset-0 w-full h-full object-cover opacity-40 pointer-events-none"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#020408] via-[#020408]/70 to-transparent pointer-events-none" />
@@ -246,9 +245,11 @@ export const PlanetDetailPage: React.FC = () => {
             {cosmosData.nasaLibraryImages.map((img) => (
               <div key={img.id} className="glass-card rounded-xl overflow-hidden flex flex-col group border border-slate-200 dark:border-white/10">
                 <div className="aspect-video relative overflow-hidden bg-slate-950">
-                  <img
+                  <SafeImage
                     src={img.imageUrl}
+                    fallbackSrc={DEFAULT_COSMIC_FALLBACK}
                     alt={img.title}
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-3 flex items-end">

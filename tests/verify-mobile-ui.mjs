@@ -275,6 +275,20 @@ try {
   assert.ok(firstSpeciesHref, 'Expected a species link on /species');
   await inspectRoute(firstSpeciesHref, KEY_VIEWPORTS, true);
 
+  // Verify every species gallery thumbnail stays visible within mobile viewport width (no horizontal clipping)
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(`${baseUrl}${firstSpeciesHref}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('button[aria-label^="View gallery media"]', { timeout: 10000 });
+  const thumbBounds = await page.evaluate(() => {
+    const buttons = Array.from(document.querySelectorAll('button[aria-label^="View gallery media"]'));
+    return {
+      count: buttons.length,
+      clippedCount: buttons.filter((btn) => btn.getBoundingClientRect().right > window.innerWidth + 1).length,
+    };
+  });
+  assert.ok(thumbBounds.count >= 2, 'Expected multiple species gallery thumbnails');
+  assert.equal(thumbBounds.clippedCount, 0, 'All species gallery thumbnails must fit within mobile viewport width');
+
   console.log('[4/4] Authenticating Admin Portal & verifying admin pages on mobile & desktop...');
   await page.setViewportSize({ width: 360, height: 800 });
   expectInitialAdmin401 = true;

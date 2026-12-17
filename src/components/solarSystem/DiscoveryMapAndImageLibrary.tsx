@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Compass, Database, Search, ExternalLink, Image as ImageIcon } from 'lucide-react';
 import { SOLAR_SYSTEM_RECORDS, OFFICIAL_NASA_IMAGES } from '../../data/solarSystemExtendedData';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../SafeImage';
 
 export const DiscoveryMapAndImageLibrary: React.FC = () => {
   const [recordSearch, setRecordSearch] = useState<string>('');
@@ -198,7 +199,7 @@ export const DiscoveryMapAndImageLibrary: React.FC = () => {
             <div key={img.id} className="glass-panel rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden bg-white/80 dark:bg-slate-950/80 space-y-3 p-4 flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="h-44 rounded-xl overflow-hidden bg-slate-950 relative">
-                  <img src={img.url} alt={img.title} className="w-full h-full object-cover" />
+                  <SafeImage src={img.url} fallbackSrc={DEFAULT_COSMIC_FALLBACK} alt={img.title} loading="lazy" className="w-full h-full object-cover" />
                   <span className="absolute top-2 left-2 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-slate-950/80 text-cyan-300 border border-white/10">
                     {img.imageType}
                   </span>

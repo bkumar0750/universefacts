@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { EVOLUTION_100_ROADMAP_OUTLINE } from '../data/evolutionChapters';
+import { SafeImage } from '../components/SafeImage';
 import {
   getEvolutionStoryOverview,
   getRandomEvolutionChapter,
@@ -69,14 +70,11 @@ const CompactChapterGridCard: React.FC<ChapterItemProps> = ({
     className="group rounded-xl overflow-hidden bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 hover:border-sky-500/60 dark:hover:border-sky-500/50 shadow-2xs hover:shadow-md transition-all motion-reduce:transition-none flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 min-w-0"
   >
     <div className="relative aspect-[16/10] bg-slate-100 dark:bg-slate-950 overflow-hidden shrink-0">
-      <img
+      <SafeImage
         src={chapter.heroImage || FALLBACK_IMG}
+        fallbackSrc={FALLBACK_IMG}
         alt={chapter.heroImageAlt || chapter.title}
         loading="lazy"
-        decoding="async"
-        onError={(e) => {
-          (e.currentTarget as HTMLImageElement).src = FALLBACK_IMG;
-        }}
         className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transition-none"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-slate-950/35 pointer-events-none" />
@@ -140,14 +138,11 @@ const CompactChapterListRow: React.FC<ChapterItemProps> = ({
     className="group rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 hover:border-sky-500/60 dark:hover:border-sky-500/50 p-2.5 sm:p-3 transition-colors flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 min-w-0"
   >
     <div className="relative w-24 sm:w-28 aspect-[16/10] rounded-lg bg-slate-100 dark:bg-slate-950 overflow-hidden shrink-0 border border-slate-200/70 dark:border-slate-800">
-      <img
+      <SafeImage
         src={chapter.heroImage || FALLBACK_IMG}
+        fallbackSrc={FALLBACK_IMG}
         alt={chapter.heroImageAlt || chapter.title}
         loading="lazy"
-        decoding="async"
-        onError={(e) => {
-          (e.currentTarget as HTMLImageElement).src = FALLBACK_IMG;
-        }}
         className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transition-none"
       />
       <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-600 text-white">
@@ -731,14 +726,11 @@ export const EvolutionOfEverythingPage: React.FC = () => {
                 {/* Compact Era Divider Header */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/80 dark:border-slate-800">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <img
+                    <SafeImage
                       src={era.heroImage || FALLBACK_IMG}
+                      fallbackSrc={FALLBACK_IMG}
                       alt={era.title}
                       loading="lazy"
-                      decoding="async"
-                      onError={(e) => {
-                        (e.currentTarget as HTMLImageElement).src = FALLBACK_IMG;
-                      }}
                       className="w-9 h-9 rounded-lg object-cover border border-slate-200 dark:border-slate-700 shrink-0"
                     />
                     <div className="min-w-0">

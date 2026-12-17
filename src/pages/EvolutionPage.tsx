@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { EVOLUTION_EPOCHS_DATA, type EvolutionaryEpoch } from '../data/evolutionData';
+import { SafeImage } from '../components/SafeImage';
 import { getPublicEvolution } from '../lib/api/publicApi';
 
 interface ScaleBandItem {
@@ -319,8 +320,9 @@ export const EvolutionPage: React.FC = () => {
         {/* Uploaded Visual Plate */}
         <figure className="lg:col-span-7 min-w-0 rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-lg">
           <div className="relative group">
-            <img
+            <SafeImage
               src={infographicUrl}
+              fallbackSrc="/images/diversity-of-life-evolution.jpg"
               alt="The Incredible Diversity of Life on Earth — scale chart from quantum particles, DNA, and microbes up to blue whales, giant redwoods, Earth, and galaxies"
               className="w-full h-auto object-cover block"
             />
@@ -737,8 +739,9 @@ export const EvolutionPage: React.FC = () => {
               </button>
             </div>
             <div className="max-h-[82vh] overflow-auto bg-black flex items-center justify-center">
-              <img
+              <SafeImage
                 src={infographicUrl}
+                fallbackSrc="/images/diversity-of-life-evolution.jpg"
                 alt="The Incredible Diversity of Life on Earth full-resolution chart"
                 className="w-full h-auto object-contain"
               />

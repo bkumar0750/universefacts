@@ -6,6 +6,7 @@ import type { Planet } from '../types';
 import { ArrowRight, Box, Disc, GitCompare } from 'lucide-react';
 import { SolarSystemScaleDiagram } from '../components/diagrams/SolarSystemScaleDiagram';
 import { ScienceMediaBadge } from '../components/ScienceMediaBadge';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../components/SafeImage';
 
 export const PlanetsPage: React.FC = () => {
   const [planets, setPlanets] = useState<Planet[]>(planetsData);
@@ -90,8 +91,9 @@ export const PlanetsPage: React.FC = () => {
             className="glass-panel group rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 hover:border-sky-500/50 flex flex-col justify-between transition-colors"
           >
             <div className="relative h-44 overflow-hidden bg-slate-950">
-              <img
+              <SafeImage
                 src={planet.image}
+                fallbackSrc={DEFAULT_COSMIC_FALLBACK}
                 alt={`${planet.name} planetary view`}
                 loading="lazy"
                 className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-300"

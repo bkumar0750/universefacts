@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ExternalLink, ShieldCheck, Compass, Eye } from 'lucide-react';
+import { SafeImage } from './SafeImage';
 
 interface OceanGalleryItem {
   id: string;
@@ -266,9 +267,11 @@ export const EarthDeepOceanGallery: React.FC = () => {
               className="glass-panel rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col justify-between bg-white/80 dark:bg-slate-900/60 shadow-md hover:border-cyan-500/40 transition-all"
             >
               <div className="relative h-48 overflow-hidden">
-                <img
+                <SafeImage
                   src={item.imageUrl}
+                  fallbackSrc="/images/evolution/ch100-earth-horizon.jpg"
                   alt={item.title}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />

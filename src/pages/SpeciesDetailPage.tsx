@@ -200,6 +200,7 @@ export const SpeciesDetailPage: React.FC = () => {
         {/* Multi-Photo Gallery */}
         <div className="lg:col-span-7 min-w-0">
           <SpeciesGallery
+            key={species.slug}
             commonName={species.commonName}
             scientificName={species.scientificName}
             curatedMedia={species.media}

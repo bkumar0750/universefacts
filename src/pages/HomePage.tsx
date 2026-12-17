@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { SafeImage } from '../components/SafeImage';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -359,12 +360,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSearch, onOpenRandomFa
                     background: 'radial-gradient(circle at 32% 32%, #38bdf8 0%, #0284c7 45%, #0c4a6e 78%, #020617 100%)',
                   }}
                 >
-                  <img
+                  <SafeImage
                     src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=600&auto=format&fit=crop"
+                    fallbackSrc="/images/evolution/ch100-earth-horizon.jpg"
                     alt="Real orbital photograph of Planet Earth"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none';
-                    }}
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -385,12 +384,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSearch, onOpenRandomFa
                       background: 'radial-gradient(circle at 35% 35%, #e2e8f0 0%, #94a3b8 65%, #334155 100%)',
                     }}
                   >
-                    <img
+                    <SafeImage
                       src="https://images.unsplash.com/photo-1532693322450-2cb5c511067d?q=80&w=200&auto=format&fit=crop"
                       alt="Lunar satellite orbiter view"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -483,13 +479,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSearch, onOpenRandomFa
               to={card.path}
               className="group rounded-2xl overflow-hidden relative border border-slate-200 dark:border-slate-800 flex flex-col h-52 bg-slate-950 transition-colors hover:border-sky-500/60 shadow-sm"
             >
-              <img
+              <SafeImage
                 src={card.img}
+                fallbackSrc="/images/evolution/ch10-hubble-deep-field.jpg"
                 alt={card.title}
                 loading="lazy"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
                 className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-85 transition-opacity duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/55 to-slate-950/15" />

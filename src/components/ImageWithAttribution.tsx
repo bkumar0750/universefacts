@@ -50,6 +50,8 @@ export const ImageWithAttribution: React.FC<ImageWithAttributionProps> = ({
         <img
           src={imgSrc}
           alt={alt}
+          referrerPolicy="no-referrer"
+          decoding="async"
           onError={handleError}
           className="w-full h-full object-cover"
         />
