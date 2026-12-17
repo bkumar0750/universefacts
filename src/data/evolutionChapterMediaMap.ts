@@ -71,11 +71,11 @@ export const EVOLUTION_CHAPTER_MEDIA_BY_NUM: Record<number, MediaAssetPreset> = 
   },
   23: {
     url: "/images/evolution/ch23-dust-to-planetesimals-building-planets.jpg",
-    alt: "Giant protoplanet remnant asteroid 4 Vesta photographed by NASA Dawn spacecraft",
-    credit: "Wikipedia / Wikimedia Archive (4 Vesta)",
-    sourceUrl: "https://en.wikipedia.org/wiki/4_Vesta",
-    license: "Public Domain / Open Archive",
-    mediaType: "scientific-photo",
+    alt: "Runaway accretion visualization showing a glowing molten planetary embryo sweeping surrounding rocky planetesimals and pebble streams inside a cleared disk lane",
+    credit: "UniverseFacts Scientific Illustration",
+    sourceUrl: "https://science.nasa.gov/mission/new-horizons/",
+    license: "UniverseFacts Educational Plate",
+    mediaType: "educational-illustration",
   },
   25: {
     url: "/images/evolution/ch25-earths-interior-core-mantle-magnetic-field.png",

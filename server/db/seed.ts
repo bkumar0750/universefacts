@@ -915,6 +915,7 @@ export async function seedDatabase(): Promise<void> {
       { flag: 'seed_evolution_ch20_upgrade_v1', chapterId: 'ch-20-structure-of-solar-neighbourhood' },
       { flag: 'seed_evolution_ch21_upgrade_v1', chapterId: 'ch-21-birth-of-the-sun' },
       { flag: 'seed_evolution_ch22_upgrade_v1', chapterId: 'ch-22-solar-nebula-planetary-ingredients' },
+      { flag: 'seed_evolution_ch23_upgrade_v1', chapterId: 'ch-23-dust-to-planetesimals-building-planets' },
     ];
     for (const upgrade of chapterUpgrades) {
       const upgraded = queryOne<{ key: string }>(
