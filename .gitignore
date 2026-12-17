@@ -38,6 +38,7 @@ dist-ssr
 *.keystore
 *.apk
 *.aab
+*.idsig
 android/local.properties
 android/.gradle/
 android/build/
