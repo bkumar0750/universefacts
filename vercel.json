@@ -49,7 +49,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api/index.mjs"
+      "destination": "/api/index"
     },
     {
       "source": "/((?!\\.well-known/|api/|assets/|icons/|images/|.*\\.[A-Za-z0-9]+$).*)",
