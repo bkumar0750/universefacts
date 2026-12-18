@@ -44,7 +44,7 @@ export const MissionImageGallery: React.FC = () => {
       agency: 'ISRO',
       date: '23 August 2023',
       camera: 'Pragyan Rover Navigation Camera (NavCam)',
-      image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Chandrayaan-3_Lander_Vikram.jpg/1024px-Chandrayaan-3_Lander_Vikram.jpg',
+      image: '/images/missions/chandrayaan-3.webp',
       imageType: 'REAL IMAGE',
       credit: 'ISRO / Department of Space',
       sourceUrl: 'https://www.isro.gov.in/Chandrayaan3_Details.html',

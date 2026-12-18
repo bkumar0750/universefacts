@@ -48,7 +48,7 @@ export const EXTENDED_MISSIONS_DATA: ExtendedMission[] = [
       'First direct thermal conductivity profile measurement of topsoil near south pole via ChaSTE',
       'Successful hop experiment of Vikram lander proving lunar sample return launch capability'
     ],
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Chandrayaan-3_Lander_Vikram.jpg/1024px-Chandrayaan-3_Lander_Vikram.jpg',
+    image: '/images/missions/chandrayaan-3.webp',
     imageType: 'REAL IMAGE',
     imageCredit: 'ISRO / Pragyan Rover Camera',
     sourceUrl: 'https://www.isro.gov.in/Chandrayaan3_New.html',

@@ -34,7 +34,7 @@ export const ISRO_MISSIONS: ISROMission[] = [
       'Unambiguous detection of elemental Sulfur (S) near the south pole by Pragyan rover\'s LIBS payload.',
       'Detection of iron, calcium, titanium, chromium, manganese, and aluminum in lunar regolith.',
     ],
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Chandrayaan-3_Lander_Vikram.jpg/1024px-Chandrayaan-3_Lander_Vikram.jpg',
+    image: '/images/missions/chandrayaan-3.webp',
     sourceUrl: 'https://www.isro.gov.in/Chandrayaan3_New.html',
     officialGalleryUrl: 'https://www.isro.gov.in/ISRO_EN/chandrayaan3_gallery.html',
     lastVerified: '27 Aug 2026',

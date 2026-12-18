@@ -299,6 +299,29 @@ export async function submitContactInquiry(payload: {
   return json;
 }
 
+let analyticsAvailability: 'unknown' | 'available' | 'unavailable' = 'unknown';
+let analyticsCheckPromise: Promise<boolean> | null = null;
+
+async function ensureAnalyticsEndpointAvailable(): Promise<boolean> {
+  if (analyticsAvailability === 'available') return true;
+  if (analyticsAvailability === 'unavailable') return false;
+  if (analyticsCheckPromise) return analyticsCheckPromise;
+
+  analyticsCheckPromise = fetch(apiUrl('/api/health'), { method: 'GET' })
+    .then((res) => {
+      const ct = res.headers.get('content-type') || '';
+      const ok = res.ok && ct.includes('application/json');
+      analyticsAvailability = ok ? 'available' : 'unavailable';
+      return ok;
+    })
+    .catch(() => {
+      analyticsAvailability = 'unavailable';
+      return false;
+    });
+
+  return analyticsCheckPromise;
+}
+
 export function trackPublicEvent(payload: {
   eventType: 'pageview' | 'search' | 'fact_view' | 'interaction';
   path: string;
@@ -309,14 +332,23 @@ export function trackPublicEvent(payload: {
   const width = window.innerWidth;
   const deviceType = width < 768 ? 'mobile' : width < 1024 ? 'tablet' : 'desktop';
 
-  fetch(apiUrl('/api/public/analytics/track'), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      ...payload,
-      referrer: document.referrer || undefined,
-      deviceType,
-    }),
-    keepalive: true,
-  }).catch(() => {});
+  void ensureAnalyticsEndpointAvailable().then((available) => {
+    if (!available) return;
+    fetch(apiUrl('/api/public/analytics/track'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ...payload,
+        referrer: document.referrer || undefined,
+        deviceType,
+      }),
+      keepalive: true,
+    })
+      .then((res) => {
+        if (res.status === 404 || res.status === 405) {
+          analyticsAvailability = 'unavailable';
+        }
+      })
+      .catch(() => {});
+  });
 }

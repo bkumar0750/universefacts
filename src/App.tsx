@@ -168,6 +168,7 @@ function PublicAppShell() {
               <Route path="/sources" element={<SourcesPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy" element={<LegalPage section="privacy" />} />
+              <Route path="/privacy-policy" element={<LegalPage section="privacy" />} />
               <Route path="/terms" element={<LegalPage section="terms" />} />
               <Route path="/disclaimer" element={<LegalPage section="disclaimer" />} />
               <Route path="/credits" element={<LegalPage section="credits" />} />

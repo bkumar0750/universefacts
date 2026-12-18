@@ -291,7 +291,7 @@ try {
 
   // Verify Planets & Dwarf Worlds (13 unique /images/planets/*.webp images, filters, 3D modal, Haumea detail & Compare Lab)
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`${baseUrl}/planets`, { waitUntil: 'networkidle' });
+  await page.goto(`${baseUrl}/planets`, { waitUntil: 'load' });
   await page.waitForSelector('article img[src*="/images/planets/"]', { timeout: 10000 });
   const planetCardStats = await page.evaluate(() => {
     const cards = Array.from(document.querySelectorAll('article'));
@@ -327,13 +327,13 @@ try {
   await page.locator('button[aria-label="Close 3D model"]').click();
 
   await inspectRoute('/planets/haumea', KEY_VIEWPORTS, true);
-  await page.goto(`${baseUrl}/planets/haumea`, { waitUntil: 'networkidle' });
+  await page.goto(`${baseUrl}/planets/haumea`, { waitUntil: 'load' });
   await page.waitForFunction(() => document.body.innerText.includes('Interior Structure'), { timeout: 10000 });
   const haumeaBody = await page.evaluate(() => document.body.innerText);
   assert.ok(haumeaBody.includes('2,100'), 'Haumea profile should display triaxial dimensions');
   assert.ok(haumeaBody.includes('Interior Structure'), 'Haumea profile should display Interior Structure section');
 
-  await page.goto(`${baseUrl}/planet-compare`, { waitUntil: 'networkidle' });
+  await page.goto(`${baseUrl}/planet-compare`, { waitUntil: 'load' });
   await page.waitForFunction(() => document.body.innerText.includes('Visual Relative Diameter Scale'), { timeout: 10000 });
   const compareText = await page.evaluate(() => document.body.innerText);
   assert.ok(compareText.includes('Haumea') && compareText.includes('Ceres') && compareText.includes('Visual Relative Diameter Scale'));
@@ -376,7 +376,7 @@ try {
 
   // Verify AdminPlanetsPage renders all 13 worlds & opens upgraded edit modal cleanly
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto(`${baseUrl}/admin/planets`, { waitUntil: 'networkidle' });
+  await page.goto(`${baseUrl}/admin/planets`, { waitUntil: 'load' });
   await page.waitForSelector('button[title="Edit world"]', { timeout: 10000 });
   const adminPlanetsText = await page.evaluate(() => document.body.innerText);
   assert.ok(adminPlanetsText.includes('All (13)'), 'Admin Planets must show All (13)');

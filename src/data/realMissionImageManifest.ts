@@ -82,7 +82,7 @@ export const REAL_MISSION_IMAGE_MANIFEST: RealMissionManifestEntry[] = [
     hardwareImage: {
       title: 'Vikram Lander Module on Integration Stand',
       imageType: 'REAL_HARDWARE_IMAGE',
-      imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Chandrayaan-3_Lander_Vikram.jpg/1024px-Chandrayaan-3_Lander_Vikram.jpg',
+      imageUrl: '/images/missions/chandrayaan-3.webp',
       credit: 'ISRO / Department of Space',
       sourceName: 'ISRO Official Chandrayaan-3 Details',
       sourceUrl: 'https://www.isro.gov.in/Chandrayaan3_Details.html',
