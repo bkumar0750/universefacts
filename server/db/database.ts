@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import initSqlJs, { type Database, type SqlJsStatic } from 'sql.js';
 import { config } from '../config.js';
@@ -61,10 +62,17 @@ export async function initDatabase(customPath?: string): Promise<Database> {
     config.databasePath = path.resolve(customPath);
   }
   if (!SQL) {
-    const wasmCandidate = path.resolve(process.cwd(), 'node_modules/sql.js/dist/sql-wasm.wasm');
-    SQL = await initSqlJs(
-      fs.existsSync(wasmCandidate) ? { locateFile: () => wasmCandidate } : undefined,
-    );
+    const candidates = [
+      path.resolve(process.cwd(), 'node_modules/sql.js/dist/sql-wasm.wasm'),
+    ];
+    try {
+      const req = createRequire(import.meta.url);
+      candidates.push(req.resolve('sql.js/dist/sql-wasm.wasm'));
+    } catch {
+      // ignore resolve failures
+    }
+    const wasmFile = candidates.find((p) => fs.existsSync(p));
+    SQL = await initSqlJs(wasmFile ? { locateFile: () => wasmFile } : undefined);
   }
 
   ensureDir(config.databasePath);

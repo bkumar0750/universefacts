@@ -1,12 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "tsc -b && vite build && npx tsx scripts/generate-seo.ts",
+  "buildCommand": "tsc -b && vite build && npx tsx scripts/generate-seo.ts && tsc -p tsconfig.server.json && esbuild server/vercelHandler.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/vercel-handler.mjs",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
-    "api/index.ts": {
-      "includeFiles": "node_modules/sql.js/dist/**"
+    "api/index.mjs": {
+      "includeFiles": "{dist-server/vercel-handler.mjs,node_modules/sql.js/dist/**}"
     }
   },
   "redirects": [
@@ -49,7 +49,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api/index"
+      "destination": "/api/index.mjs"
     },
     {
       "source": "/((?!\\.well-known/|api/|assets/|icons/|images/|.*\\.[A-Za-z0-9]+$).*)",
