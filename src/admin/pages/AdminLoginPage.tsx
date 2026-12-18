@@ -24,6 +24,11 @@ export const AdminLoginPage: React.FC = () => {
           setApiStatus('offline');
           return;
         }
+        const contentType = res.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) {
+          setApiStatus('offline');
+          return;
+        }
         const data = (await res.json().catch(() => null)) as { status?: string; adminProvisioned?: boolean } | null;
         if (data && data.status === 'healthy') {
           setApiStatus(data.adminProvisioned === false ? 'unprovisioned' : 'online');
@@ -99,7 +104,13 @@ export const AdminLoginPage: React.FC = () => {
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>
-                Backend API server is not reachable. Start the full-stack server with <code className="font-mono font-bold">npm run dev</code> (or <code className="font-mono font-bold">npm start</code>).
+                {import.meta.env.DEV ? (
+                  <>
+                    Backend API server is not reachable. Start the full-stack server with <code className="font-mono font-bold">npm run dev</code> (or <code className="font-mono font-bold">npm start</code>).
+                  </>
+                ) : (
+                  'Backend API server is not reachable from this deployment. Verify the /api serverless handler or configure VITE_API_BASE_URL for your backend service.'
+                )}
               </span>
             </div>
           )}
@@ -111,7 +122,15 @@ export const AdminLoginPage: React.FC = () => {
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>
-                Administrator account is not provisioned yet. Set <code className="font-mono font-bold">ADMIN_INITIAL_PASSWORD</code> in <code className="font-mono font-bold">.env</code> and restart, or run <code className="font-mono font-bold">npm run admin:setup</code>.
+                {import.meta.env.DEV ? (
+                  <>
+                    Administrator account is not provisioned yet. Set <code className="font-mono font-bold">ADMIN_INITIAL_PASSWORD</code> in <code className="font-mono font-bold">.env</code> and restart, or run <code className="font-mono font-bold">npm run admin:setup</code>.
+                  </>
+                ) : (
+                  <>
+                    Administrator account is not provisioned in production yet. Add <code className="font-mono font-bold">ADMIN_INITIAL_PASSWORD</code> (12+ chars) and <code className="font-mono font-bold">SESSION_SECRET</code> (32+ chars) in your hosting Environment Variables and redeploy.
+                  </>
+                )}
               </span>
             </div>
           )}

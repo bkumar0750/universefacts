@@ -61,7 +61,10 @@ export async function initDatabase(customPath?: string): Promise<Database> {
     config.databasePath = path.resolve(customPath);
   }
   if (!SQL) {
-    SQL = await initSqlJs();
+    const wasmCandidate = path.resolve(process.cwd(), 'node_modules/sql.js/dist/sql-wasm.wasm');
+    SQL = await initSqlJs(
+      fs.existsSync(wasmCandidate) ? { locateFile: () => wasmCandidate } : undefined,
+    );
   }
 
   ensureDir(config.databasePath);

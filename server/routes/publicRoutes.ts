@@ -61,15 +61,14 @@ publicRouter.get('/health', async (_req, res) => {
   try {
     await ensureAdminProvisionedFromEnv();
     const row = queryOne<{ ok: number }>('SELECT 1 AS ok');
+    const adminRow = queryOne<{ cnt: number }>('SELECT COUNT(*) AS cnt FROM admins');
     const payload: Record<string, unknown> = {
       status: row?.ok === 1 ? 'healthy' : 'degraded',
       service: 'UniverseFacts API',
       timestamp: new Date().toISOString(),
+      adminProvisioned: (adminRow?.cnt ?? 0) > 0,
+      ephemeralStorage: config.isVercel,
     };
-    if (!config.isProd) {
-      const adminRow = queryOne<{ cnt: number }>('SELECT COUNT(*) AS cnt FROM admins');
-      payload.adminProvisioned = (adminRow?.cnt ?? 0) > 0;
-    }
     res.json(payload);
   } catch {
     res.status(503).json({ status: 'unhealthy' });

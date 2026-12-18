@@ -127,9 +127,9 @@ export function createApp() {
   app.use('/api/admin', adminCmsRouter);
   app.use('/api', publicApiLimiter, publicRouter);
 
-  // Serve built Vite SPA in production when dist/ exists
+  // Serve built Vite SPA in production on dedicated Node servers (Vercel serves dist/ at the edge)
   const distDir = path.resolve(process.cwd(), 'dist');
-  if (config.isProd && fs.existsSync(distDir)) {
+  if (config.isProd && !config.isVercel && fs.existsSync(distDir)) {
     // Serve Digital Asset Links with strict JSON content-type and zero redirects
     app.get('/.well-known/assetlinks.json', (req, res, next) => {
       const distAssetLinks = path.join(distDir, '.well-known', 'assetlinks.json');

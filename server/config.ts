@@ -1,10 +1,12 @@
 import dotenv from 'dotenv';
 import crypto from 'node:crypto';
+import os from 'node:os';
 import path from 'node:path';
 
 dotenv.config();
 
 const isProd = process.env.NODE_ENV === 'production';
+const isVercel = Boolean(process.env.VERCEL);
 
 let ephemeralSessionSecret: string | null = null;
 function resolveSessionSecret(): string {
@@ -31,23 +33,39 @@ const defaultAllowedOrigins = [
 ];
 
 function parseTrustProxy(raw: string | undefined): boolean | number {
-  if (!raw || raw === 'false' || raw === '0') return false;
+  if (raw === undefined) {
+    return isVercel ? 1 : false;
+  }
+  if (raw === 'false' || raw === '0') return false;
   if (raw === 'true') return 1;
   const num = Number(raw);
   return Number.isInteger(num) && num >= 0 ? num : false;
 }
 
+const defaultDbPath = isVercel
+  ? path.join(os.tmpdir(), 'universefacts', 'universefacts.db')
+  : './data/universefacts.db';
+const defaultUploadDir = isVercel
+  ? path.join(os.tmpdir(), 'universefacts', 'uploads')
+  : './uploads';
+
 export const config = {
   port: Number(process.env.PORT || 3001),
   nodeEnv: process.env.NODE_ENV || 'development',
   isProd,
-  databasePath: path.resolve(process.cwd(), process.env.DATABASE_PATH || './data/universefacts.db'),
-  uploadDir: path.resolve(process.cwd(), process.env.UPLOAD_DIR || './uploads'),
+  isVercel,
+  databasePath: path.resolve(process.cwd(), process.env.DATABASE_PATH || defaultDbPath),
+  uploadDir: path.resolve(process.cwd(), process.env.UPLOAD_DIR || defaultUploadDir),
   nasaApiKey: process.env.NASA_API_KEY?.trim() || process.env.VITE_NASA_API_KEY?.trim() || 'DEMO_KEY',
   adminUsername: (process.env.ADMIN_USERNAME?.trim() || 'universefactcontrol').toLowerCase(),
   adminEmail: (process.env.ADMIN_EMAIL?.trim() || 'imbhuvi@gmail.com').toLowerCase(),
   adminInitialPassword: process.env.ADMIN_INITIAL_PASSWORD || '',
   sessionSecret: resolveSessionSecret(),
+  hasConfiguredSessionSecret: Boolean(
+    process.env.SESSION_SECRET?.trim() &&
+      process.env.SESSION_SECRET.trim().length >= 32 &&
+      !process.env.SESSION_SECRET.trim().startsWith('CHANGE_ME'),
+  ),
   sessionTtlMs: 8 * 60 * 60 * 1000, // 8 hours
   allowedOrigins: Array.from(
     new Set([

@@ -4,6 +4,11 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "node_modules/sql.js/dist/**"
+    }
+  },
   "redirects": [
     {
       "source": "/(.*)",
@@ -43,7 +48,11 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!\\.well-known/|assets/|icons/|images/|.*\\.[A-Za-z0-9]+$).*)",
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/((?!\\.well-known/|api/|assets/|icons/|images/|.*\\.[A-Za-z0-9]+$).*)",
       "destination": "/"
     }
   ]

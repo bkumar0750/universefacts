@@ -7,6 +7,7 @@ import { execute, queryOne } from '../db/database.js';
 import { ensureAdminProvisionedFromEnv } from '../db/seed.js';
 import {
   clearAdminSessionCookie,
+  createStatelessSessionEnvelope,
   getClientIp,
   hashSessionToken,
   logAdminAudit,
@@ -113,12 +114,22 @@ adminAuthRouter.post('/login', loginIpLimiter, async (req, res, next) => {
       return;
     }
 
-    // Create secure session
-    const rawToken = crypto.randomBytes(32).toString('hex');
-    const sessionId = hashSessionToken(rawToken);
-    const csrfToken = crypto.randomBytes(32).toString('hex');
+    // Create secure session (with HMAC envelope support for cross-lambda Vercel serverless)
     const now = new Date();
     const expiresAt = new Date(now.getTime() + config.sessionTtlMs);
+    const csrfToken = crypto.randomBytes(32).toString('hex');
+    const rawToken =
+      config.isVercel && config.hasConfiguredSessionSecret
+        ? createStatelessSessionEnvelope({
+            id: admin.id,
+            username: admin.username,
+            email: admin.email,
+            displayName: admin.display_name,
+            csrfToken,
+            expiresAt: expiresAt.toISOString(),
+          })
+        : crypto.randomBytes(32).toString('hex');
+    const sessionId = hashSessionToken(rawToken);
 
     execute(
       `INSERT INTO admin_sessions (id, admin_id, csrf_token, ip_address, user_agent, expires_at, created_at, last_active_at)

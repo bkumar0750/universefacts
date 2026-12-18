@@ -75,6 +75,53 @@ function extractSessionToken(req: Request): string | null {
   return null;
 }
 
+export function createStatelessSessionEnvelope(payload: {
+  id: string;
+  username: string;
+  email: string;
+  displayName: string;
+  csrfToken: string;
+  expiresAt: string;
+}): string {
+  const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+  const sig = crypto.createHmac('sha256', config.sessionSecret).update(encoded).digest('hex');
+  return `sv1.${encoded}.${sig}`;
+}
+
+function verifyStatelessSessionEnvelope(rawToken: string): {
+  id: string;
+  username: string;
+  email: string;
+  displayName: string;
+  csrfToken: string;
+  expiresAt: string;
+} | null {
+  if (!rawToken.startsWith('sv1.')) return null;
+  const parts = rawToken.split('.');
+  if (parts.length !== 3) return null;
+  const [, encoded, sig] = parts;
+  const expectedSig = crypto.createHmac('sha256', config.sessionSecret).update(encoded).digest('hex');
+  if (sig.length !== expectedSig.length) return null;
+  if (!crypto.timingSafeEqual(Buffer.from(sig, 'utf8'), Buffer.from(expectedSig, 'utf8'))) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8')) as {
+      id: string;
+      username: string;
+      email: string;
+      displayName: string;
+      csrfToken: string;
+      expiresAt: string;
+    };
+    if (!parsed?.id || !parsed?.username || !parsed?.csrfToken || !parsed?.expiresAt) return null;
+    if (new Date(parsed.expiresAt).getTime() <= Date.now()) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 export function requireAdmin(req: Request, res: Response, next: NextFunction): void {
   const rawToken = extractSessionToken(req);
   if (!rawToken) {
@@ -104,7 +151,29 @@ export function requireAdmin(req: Request, res: Response, next: NextFunction): v
     [sessionId],
   );
 
-  if (!row || row.revoked_at) {
+  if (row?.revoked_at) {
+    clearAdminSessionCookie(res);
+    res.status(401).json({ error: 'Invalid or expired session', code: 'SESSION_INVALID' });
+    return;
+  }
+
+  if (!row) {
+    if (config.isVercel && config.hasConfiguredSessionSecret) {
+      const envPayload = verifyStatelessSessionEnvelope(rawToken);
+      if (envPayload) {
+        req.admin = {
+          id: envPayload.id,
+          username: envPayload.username,
+          email: envPayload.email,
+          displayName: envPayload.displayName,
+          role: 'admin',
+          sessionId,
+          csrfToken: envPayload.csrfToken,
+        };
+        next();
+        return;
+      }
+    }
     clearAdminSessionCookie(res);
     res.status(401).json({ error: 'Invalid or expired session', code: 'SESSION_INVALID' });
     return;
