@@ -57,6 +57,14 @@
   "orientation": "portrait-primary",
   "fingerprints": [
     {
+      "name": "play-app-signing",
+      "value": "C8:FB:C0:AE:31:6D:B4:96:53:AC:A0:2A:13:67:97:78:28:14:15:5C:D7:B6:2C:EC:13:D3:13:A9:6A:0D:72:B1"
+    },
+    {
+      "name": "play-classical-signing",
+      "value": "D5:E3:FB:98:4F:44:34:2B:C6:AC:79:61:F4:4B:90:9A:0D:30:59:ED:5C:BC:9B:3C:CD:B7:99:B8:DB:3E:8B:0F"
+    },
+    {
       "name": "upload-key",
       "value": "37:1C:C8:BE:02:C2:3E:90:0B:0F:08:D3:90:66:67:2D:74:19:18:72:7F:B2:5F:1A:BD:C7:56:4D:38:87:63:5B"
     }
