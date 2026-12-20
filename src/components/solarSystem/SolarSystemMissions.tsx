@@ -82,7 +82,7 @@ export const SolarSystemMissions: React.FC = () => {
           <span className="text-xs font-mono font-bold text-purple-700 dark:text-purple-300 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/30">
             HISTORICAL RECONSTRUCTION · VOYAGER 1 (FEB 14, 1990)
           </span>
-          <span className="text-xs font-mono text-slate-400">Distance: 40 AU (6 Billion km)</span>
+          <span className="text-xs font-mono text-slate-600 dark:text-slate-400">Distance: 40 AU (6 Billion km)</span>
         </div>
 
         <h4 className="text-2xl font-display font-bold text-slate-900 dark:text-white">
@@ -94,7 +94,7 @@ export const SolarSystemMissions: React.FC = () => {
       </div>
 
       {/* ❓ 51. WHERE DOES THE SOLAR SYSTEM END? DEBATE SIMULATOR */}
-      <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-cyan-500/40 bg-slate-950 text-white space-y-6 shadow-2xl">
+      <div className="p-5 sm:p-8 rounded-2xl border border-cyan-500/40 bg-slate-950 text-white space-y-6 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
           <div>
             <span className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider block">

@@ -1,0 +1,53 @@
+{
+  "eyebrow": "ORÍGENES CÓSMICOS Y BIOLÓGICOS",
+  "title": "Evolución y Biodiversidad",
+  "subtitle": "Recorre 13.800 millones de años desde la nucleosíntesis estelar hasta LUCA, la complejidad eucariota y el Homo sapiens moderno.",
+  "scaleTitle": "Escalas de la vida y evolución cósmica",
+  "mechanismsTitle": "Motores del cambio evolutivo",
+  "epochsTitle": "Épocas evolutivas y registro paleontológico",
+  "exploreStoryCta": "Abrir Evolución de Todo (100 Capítulos)",
+  "eraFilterAll": "Todas las eras",
+  "story": {
+    "eyebrow": "DOCUMENTAL INTERACTIVO DE 100 CAPÍTULOS",
+    "title": "Evolución de Todo",
+    "subtitle": "Crónica interactiva en 10 eras y 100 capítulos desde el Big Bang hasta la IA y la civilización interplanetaria.",
+    "searchPlaceholder": "Buscar 100 capítulos, eras, científicos o temas…",
+    "viewGrid": "Cuadrícula",
+    "viewList": "Lista",
+    "viewRoadmap": "Ruta",
+    "allChaptersBtn": "Ver los 100 capítulos",
+    "randomChapterBtn": "Capítulo aleatorio",
+    "resetProgressBtn": "Reiniciar progreso",
+    "bookmarkAdd": "Guardar",
+    "bookmarkRemove": "Guardado",
+    "readBadge": "Leído",
+    "chapterShort": "Cap. {{number}}",
+    "progressSummary": "{{completed}} / {{total}} capítulos completados",
+    "eras": {
+      "1": "01. Inicio de todo",
+      "2": "02. Estrellas y galaxias",
+      "3": "03. Sistema Solar y Tierra",
+      "4": "04. Origen de la vida",
+      "5": "05. Evolución de la vida",
+      "6": "06. Era de los dinosaurios",
+      "7": "07. Evolución humana",
+      "8": "08. Auge de civilizaciones",
+      "9": "09. Ciencia e industria",
+      "10": "10. Mundo moderno y futuro",
+      "all": "Las 10 eras"
+    },
+    "empty": "Ningún capítulo coincide con tu búsqueda o era seleccionada.",
+    "detail": {
+      "backToStory": "Volver a Evolución de Todo",
+      "previousChapter": "Capítulo anterior",
+      "nextChapter": "Siguiente capítulo",
+      "markRead": "Marcar como completado",
+      "completed": "Completado",
+      "keyTakeaways": "Puntos clave",
+      "quizTitle": "Comprobación rápida de conocimientos",
+      "scientificSources": "Referencias científicas primarias",
+      "notFound": "Capítulo no encontrado.",
+      "loading": "Cargando capítulo documental…"
+    }
+  }
+}

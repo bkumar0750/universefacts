@@ -14,6 +14,7 @@ export const SolarSystemMysteriesAndFacts: React.FC = () => {
   // Fact Filters State
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [showAllFacts, setShowAllFacts] = useState<boolean>(false);
 
   // Exploration Game State
   const [completedMissionIds, setCompletedMissionIds] = useState<number[]>([]);
@@ -29,6 +30,9 @@ export const SolarSystemMysteriesAndFacts: React.FC = () => {
     return matchesCategory && matchesSearch;
   });
 
+  const isFilteredView = selectedCategory !== 'All' || searchQuery.trim().length > 0;
+  const visibleFacts = isFilteredView || showAllFacts ? filteredFacts : filteredFacts.slice(0, 6);
+
   const handleGameAnswer = (missionId: number, targetId: string) => {
     if (targetId === SOLAR_SYSTEM_GAME_MISSIONS.find((m) => m.id === missionId)?.targetId) {
       if (!completedMissionIds.includes(missionId)) {
@@ -38,7 +42,7 @@ export const SolarSystemMysteriesAndFacts: React.FC = () => {
   };
 
   return (
-    <section id="mysteries-and-facts" className="glass-panel p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-cyan-500/20 bg-white/90 dark:bg-slate-900/80 space-y-12 shadow-xl">
+    <section id="mysteries-and-facts" className="glass-panel p-4 sm:p-8 rounded-3xl border border-slate-200 dark:border-cyan-500/20 bg-white/90 dark:bg-slate-900/80 space-y-8 shadow-xl">
       
       {/* 🧪 1. ASTROBIOLOGY: KNOWN VS UNKNOWN CARDS */}
       <div className="space-y-6">
@@ -100,7 +104,7 @@ export const SolarSystemMysteriesAndFacts: React.FC = () => {
                 </div>
 
                 <div className="space-y-1 border-t border-slate-200 dark:border-white/10 pt-2">
-                  <span className="text-[10px] text-amber-600 dark:text-amber-400 font-bold uppercase block">
+                  <span className="text-[10px] text-amber-700 dark:text-amber-400 font-bold uppercase block">
                     🧪 SCIENTIFIC HYPOTHESES (SUSPECTED):
                   </span>
                   <ul className="list-disc pl-4 space-y-1 text-slate-700 dark:text-slate-300 font-sans text-[11px]">
@@ -200,7 +204,7 @@ export const SolarSystemMysteriesAndFacts: React.FC = () => {
 
         {/* Facts Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredFacts.map((fact) => (
+          {visibleFacts.map((fact) => (
             <div
               key={fact.id}
               className="glass-panel p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-950/80 space-y-3 shadow-sm flex flex-col justify-between"
@@ -237,10 +241,24 @@ export const SolarSystemMysteriesAndFacts: React.FC = () => {
             </div>
           ))}
         </div>
+
+        {!isFilteredView && filteredFacts.length > 6 && (
+          <div className="flex justify-center pt-1">
+            <button
+              type="button"
+              onClick={() => setShowAllFacts((v) => !v)}
+              className="px-5 py-2.5 rounded-xl text-xs font-mono font-bold bg-sky-600 hover:bg-sky-500 text-white transition-colors shadow-sm"
+            >
+              {showAllFacts
+                ? 'Collapse Fact Archive (Show 6)'
+                : `Show All ${filteredFacts.length} Verified Solar System Facts`}
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* 🎮 4. SOLAR SYSTEM EXPLORATION GAME */}
-      <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-purple-500/40 bg-slate-950 text-white space-y-6 shadow-2xl">
+      {/* 🎮 4. SOLAR SYSTEM EXPLORATION GAME (pure dark container—no glass-panel) */}
+      <div className="p-5 sm:p-8 rounded-2xl border border-purple-500/40 bg-slate-950 text-white space-y-5 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
@@ -289,8 +307,8 @@ export const SolarSystemMysteriesAndFacts: React.FC = () => {
         </div>
       </div>
 
-      {/* 🌌 5. CINEMATIC FINALE & EXPEDITION CONTINUATION */}
-      <div className="glass-panel p-8 sm:p-12 rounded-3xl border border-cyan-500/40 bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950 text-white text-center space-y-6 shadow-2xl">
+      {/* 🌌 5. CINEMATIC FINALE & EXPEDITION CONTINUATION (pure dark gradient—no glass-panel) */}
+      <div className="p-6 sm:p-10 rounded-3xl border border-cyan-500/40 bg-slate-950 bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950 text-white text-center space-y-5 shadow-2xl">
         <h2 className="text-3xl sm:text-6xl font-display font-black tracking-tight text-white">
           THIS IS ONLY OUR BACKYARD.
         </h2>

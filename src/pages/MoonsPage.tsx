@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { moonsData } from '../data/moonsData';
 import { getPublicMoons } from '../lib/api/publicApi';
 import type { Moon } from '../types';
@@ -9,6 +10,7 @@ import { ScienceMediaBadge } from '../components/ScienceMediaBadge';
 import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../components/SafeImage';
 
 export const MoonsPage: React.FC = () => {
+  const { t } = useTranslation('deep-space');
   const [moons, setMoons] = useState<Moon[]>(moonsData);
   const [selectedParent, setSelectedParent] = useState<string>('All');
 
@@ -28,13 +30,13 @@ export const MoonsPage: React.FC = () => {
       <div className="space-y-2">
         <div className="eyebrow">
           <MoonIcon className="w-3.5 h-3.5" />
-          <span>NATURAL SATELLITES CATALOG</span>
+          <span>{t('moons.eyebrow')}</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Moons of the Solar System
+          {t('moons.title')}
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans max-w-3xl leading-relaxed">
-          Over 290 natural satellites orbit major planets and dwarf worlds—from volcanically active Io to hydrocarbon lakes on Titan and subsurface liquid water oceans beneath Europa and Enceladus.
+          {t('moons.subtitle')}
         </p>
       </div>
 
@@ -52,7 +54,7 @@ export const MoonsPage: React.FC = () => {
               : 'bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-sky-500/40'
               }`}
           >
-            {parent} {parent === 'All' ? `(${moons.length})` : ''}
+            {t(`moons.parents.${parent}`, { defaultValue: parent })} {parent === 'All' ? `(${moons.length})` : ''}
           </button>
         ))}
       </div>
@@ -61,14 +63,14 @@ export const MoonsPage: React.FC = () => {
       {filteredMoons.length === 0 ? (
         <div className="glass-panel rounded-2xl p-8 text-center space-y-3 border border-slate-200 dark:border-white/10">
           <p className="text-sm font-semibold text-slate-900 dark:text-white">
-            No moons listed for {selectedParent}.
+            {t('moons.emptyFilter', { filter: t(`moons.parents.${selectedParent}`, { defaultValue: selectedParent }) })}
           </p>
           <button
             type="button"
             onClick={() => setSelectedParent('All')}
             className="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-600 text-white hover:bg-sky-500"
           >
-            Show All Moons
+            {t('moons.showAllMoons')}
           </button>
         </div>
       ) : (
@@ -83,14 +85,14 @@ export const MoonsPage: React.FC = () => {
                 <SafeImage
                   src={moon.image}
                   fallbackSrc={DEFAULT_COSMIC_FALLBACK}
-                  alt={`${moon.name} — natural satellite of ${moon.parentPlanet}`}
+                  alt={`${moon.name} — ${moon.parentPlanet}`}
                   loading="lazy"
                   className="w-full h-full object-cover opacity-90"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
-                <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <div className="absolute top-3 start-3 end-3 flex items-center justify-between gap-2">
                   <span className="text-[10px] font-mono text-sky-300 font-bold bg-slate-950/85 px-2.5 py-0.5 rounded-md border border-sky-500/35">
-                    {moon.parentPlanet}
+                    {t(`moons.parents.${moon.parentPlanet}`, { defaultValue: moon.parentPlanet })}
                   </span>
                   <ScienceMediaBadge kind="Real Photograph" source="NASA JPL" compact />
                 </div>
@@ -101,7 +103,7 @@ export const MoonsPage: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white">{moon.name}</h3>
-                  <span className="text-xs font-mono text-sky-700 dark:text-sky-300 font-semibold">{moon.diameter}</span>
+                  <span dir="ltr" className="text-xs font-mono text-sky-700 dark:text-sky-300 font-semibold">{moon.diameter}</span>
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-300 font-sans mt-1.5 leading-relaxed">
                   {moon.description}
@@ -111,12 +113,12 @@ export const MoonsPage: React.FC = () => {
               {(moon.orbitalPeriod || moon.distanceFromParent) && (
                 <div className="grid grid-cols-2 gap-2 text-[11px] font-mono p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                   <div>
-                    <span className="text-slate-500 block text-[10px]">Orbit Period</span>
-                    <strong className="text-slate-900 dark:text-white">{moon.orbitalPeriod || 'Measured'}</strong>
+                    <span className="text-slate-500 block text-[10px]">{t('moons.orbitPeriod')}</span>
+                    <strong dir="ltr" className="text-slate-900 dark:text-white">{moon.orbitalPeriod || t('moons.measuredFallback')}</strong>
                   </div>
                   <div>
-                    <span className="text-slate-500 block text-[10px]">Orbit Radius</span>
-                    <strong className="text-slate-900 dark:text-white">{moon.distanceFromParent || 'Measured'}</strong>
+                    <span className="text-slate-500 block text-[10px]">{t('moons.orbitRadius')}</span>
+                    <strong dir="ltr" className="text-slate-900 dark:text-white">{moon.distanceFromParent || t('moons.measuredFallback')}</strong>
                   </div>
                 </div>
               )}

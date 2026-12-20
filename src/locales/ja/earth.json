@@ -1,0 +1,50 @@
+{
+  "eyebrow": "惑星科学 & 3D エクスプローラー",
+  "title": "惑星地球 — 青い小さな点",
+  "subtitle": "NASA・NOAA・USGSの検証済みデータによる地球3Dモデル。大気構造、地磁気シールド、プレートテクトニクス、深海、軌道力学を網羅。",
+  "ctaControlRoom": "衛星管制室へ",
+  "ctaTimeline": "地球史タイムライン",
+  "spotlight": {
+    "eyebrow": "地球トリビアスポットライト",
+    "pause": "自動再生停止",
+    "resume": "自動再生",
+    "prev": "前のトリビア",
+    "next": "次のトリビア"
+  },
+  "motion": {
+    "eyebrow": "運動の相対性",
+    "title": "今この瞬間、あなたはどれほど速く動いていますか？",
+    "subtitle": "地球の自転、太陽公転、銀河系周回、宇宙マイクロ波背景放射基準の速度を比較。"
+  },
+  "cosmicAddress": {
+    "title": "あなたの完全な宇宙の住所"
+  },
+  "sunTravel": {
+    "title": "太陽光が地球に届くまでの時間",
+    "average": "平均 (1 AU)",
+    "perihelion": "近日点 (1月)",
+    "aphelion": "遠日点 (7月)",
+    "distance": "距離",
+    "travelTime": "光の到達時間"
+  },
+  "facts": {
+    "title": "検証済み地球科学ファクト51選",
+    "searchPlaceholder": "地球の豆知識を検索…",
+    "allCategories": "すべて",
+    "noMatches": "条件に一致する地球ファクトがありません。"
+  },
+  "sections": {
+    "globe3d": "インタラクティブ 3D 地球デジタルツイン",
+    "geoMap": "惑星地理とテクトニクス",
+    "orbit": "年間公転・季節・地軸の傾き (23.44°)",
+    "moonPhases": "月の満ち欠けと潮汐",
+    "satellites": "NASA & NOAA 衛星管制室",
+    "interior": "内核・マントル・磁気圏構造",
+    "deepOcean": "NOAA 深海探査ギャラリー",
+    "tectonics": "大陸移動とプレート境界",
+    "timeline": "45億年の地球史スライダー",
+    "beforeAfter": "衛星画像ビフォー・アフター",
+    "discoveryGame": "地球システムクイズ",
+    "sourcesWall": "公的地球科学データアーカイブ"
+  }
+}

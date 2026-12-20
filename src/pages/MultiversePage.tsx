@@ -1,23 +1,25 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { multiverseData } from '../data/multiverseData';
 import { AlertTriangle, Layers } from 'lucide-react';
 import { SourceBadge } from '../components/SourceBadge';
 import { ScienceMediaBadge } from '../components/ScienceMediaBadge';
 
 export const MultiversePage: React.FC = () => {
+  const { t } = useTranslation('deep-space');
   return (
     <div className="space-y-8 pb-8">
       {/* Header */}
       <div className="space-y-2">
         <div className="eyebrow">
           <Layers className="w-3.5 h-3.5" />
-          <span>THEORETICAL HIGH-ENERGY COSMOLOGY</span>
+          <span>{t('multiverse.eyebrow')}</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white">
-          Multiverse Hypotheses
+          {t('multiverse.title')}
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans max-w-3xl leading-relaxed">
-          Explorations into mathematical and theoretical cosmology proposals emerging from eternal cosmic inflation, string landscape vacua, and quantum decoherence.
+          {t('multiverse.subtitle')}
         </p>
       </div>
 
@@ -26,10 +28,10 @@ export const MultiversePage: React.FC = () => {
         <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
         <div className="space-y-1">
           <h2 className="font-display font-bold text-sm text-amber-900 dark:text-amber-300">
-            Scientific Rigor Notice: Hypothetical Models Only
+            {t('multiverse.disclaimerTitle')}
           </h2>
           <p className="text-xs font-sans text-slate-700 dark:text-slate-200 leading-relaxed">
-            These proposals are active subjects of mathematical physics and theoretical debate—NOT direct empirical observations of causally disconnected universes outside our observable horizon.
+            {t('multiverse.disclaimerBody')}
           </p>
         </div>
       </div>
@@ -38,7 +40,7 @@ export const MultiversePage: React.FC = () => {
       <section className="glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
           <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white">
-            Observable Hubble Volume vs Theoretical Eternal Inflation Model
+            {t('multiverse.diagramTitle')}
           </h2>
           <ScienceMediaBadge kind="Scientific Illustration" source="Theoretical Cosmology" className="!bg-slate-900 text-sky-200" />
         </div>
@@ -74,7 +76,7 @@ export const MultiversePage: React.FC = () => {
 
               <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white">{item.name}</h3>
               <div className="text-xs font-mono text-sky-700 dark:text-sky-400 font-semibold">
-                Proponent(s): {item.proponent}
+                {t('multiverse.proponents')}: {item.proponent}
               </div>
 
               <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-sans leading-relaxed pt-1">
@@ -85,7 +87,7 @@ export const MultiversePage: React.FC = () => {
             <div className="space-y-3 pt-3 border-t border-slate-200 dark:border-white/10 text-xs font-sans">
               <div>
                 <strong className="text-emerald-700 dark:text-emerald-400 font-mono block text-[11px] uppercase">
-                  Key Theoretical Arguments
+                  {t('multiverse.keyArguments')}
                 </strong>
                 <ul className="list-disc list-inside text-slate-700 dark:text-slate-300 space-y-1 mt-1">
                   {item.keyArguments.map((arg, i) => (
@@ -96,7 +98,7 @@ export const MultiversePage: React.FC = () => {
 
               <div>
                 <strong className="text-amber-700 dark:text-amber-400 font-mono block text-[11px] uppercase">
-                  Scientific Critiques
+                  {t('multiverse.scientificCritiques')}
                 </strong>
                 <ul className="list-disc list-inside text-slate-700 dark:text-slate-300 space-y-1 mt-1">
                   {item.scientificCritiques.map((crit, i) => (

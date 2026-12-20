@@ -1,0 +1,32 @@
+{
+  "eyebrow": "ATLAS HELIOCÊNTRICO INTERATIVO",
+  "title": "O Sistema Solar",
+  "subtitle": "Explore nossa estrela tipo G, os oito planetas principais, mundos anões, pontos de Lagrange, ressonâncias orbitais, asteroides e luas oceânicas.",
+  "ctaExploreOrbits": "Explorar Mundos",
+  "ctaInspectSun": "Inspecionar o Sol",
+  "ctaRandomWorld": "Destino Aleatório",
+  "modelSelectorTitle": "Modelos 3D Interativos do Sistema Solar",
+  "sections": {
+    "architecture": "Mapa da arquitetura do sistema",
+    "zoomOut": "Perspectiva logarítmica de afastamento",
+    "scaleSim": "Simulador escala real vs visual",
+    "sun": "O Sol — Física Solar",
+    "planetaryJourney": "Jornada pelos 8 planetas principais",
+    "worldComparator": "Comparador lado a lado",
+    "interstellarNeo": "Visitantes interestelares e objetos próximos",
+    "dwarfPlanets": "Planetas anões e cinturão de Kuiper",
+    "cometsAsteroids": "Cometas, asteroides e ressonâncias",
+    "lagrangeEclipses": "Pontos de Lagrange e eclipses",
+    "meteors": "Fluxo de meteoros e anéis planetários",
+    "resonanceLab": "Laboratório de ressonância orbital",
+    "galacticJourney": "Velocidade solar na Via Láctea",
+    "spaceAudio": "Telemetria e sonificação espacial",
+    "spaceWeather": "Clima espacial e magnetosferas",
+    "oceanWorlds": "Mundos com oceanos subterrâneos",
+    "thermalGravity": "Perfil térmico e poços gravitacionais",
+    "missions": "Missões ao Sistema Solar",
+    "calculators": "Calculadoras do Sistema Solar",
+    "discoveryMap": "Linha do tempo de descobertas e imagens",
+    "mysteries": "Mistérios planetários não resolvidos"
+  }
+}

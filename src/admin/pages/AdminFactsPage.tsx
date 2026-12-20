@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Check, Edit3, Plus, Search, Sparkles, Trash2, X } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Check, Edit3, ExternalLink, Globe, Plus, Search, Sparkles, Trash2, X } from 'lucide-react';
 import { adminApi } from '../api/adminClient';
 import { ConfirmDialog, StatusBadge, useAdminToast } from '../components/AdminUI';
 
@@ -25,10 +26,12 @@ const EMPTY_FORM = {
 
 export const AdminFactsPage: React.FC = () => {
   const { notify } = useAdminToast();
+  const [searchParams] = useSearchParams();
+  const initialCategory = searchParams.get('category');
   const [facts, setFacts] = useState<FactItem[]>([]);
   const [categories, setCategories] = useState<string[]>(['Planets', 'Stars', 'Galaxies', 'ISRO & Missions', 'Earth & Moon', 'Universe']);
   const [statusFilter, setStatusFilter] = useState('all');
-  const [categoryFilter, setCategoryFilter] = useState('All');
+  const [categoryFilter, setCategoryFilter] = useState(initialCategory || 'All');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -170,13 +173,30 @@ export const AdminFactsPage: React.FC = () => {
           </p>
         </div>
 
-        <button
-          onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold shadow-md"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add Astronomy Fact</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to="/admin/planets"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold"
+          >
+            <Globe className="w-3.5 h-3.5 text-cyan-500" />
+            <span>Planets &amp; Earth</span>
+          </Link>
+          <Link
+            to="/earth"
+            target="_blank"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold"
+          >
+            <span>View /earth</span>
+            <ExternalLink className="w-3 h-3" />
+          </Link>
+          <button
+            onClick={openCreate}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold shadow-md"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add Astronomy Fact</span>
+          </button>
+        </div>
       </div>
 
       {/* Filters */}

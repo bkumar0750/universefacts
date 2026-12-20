@@ -1,0 +1,32 @@
+{
+  "eyebrow": "ATLAS HÉLIOCENTRIQUE INTERACTIF",
+  "title": "Le Système Solaire",
+  "subtitle": "Explorez notre étoile de type G, les huit planètes, les mondes nains, points de Lagrange, résonances orbitales, astéroïdes et lunes océaniques.",
+  "ctaExploreOrbits": "Explorer les mondes",
+  "ctaInspectSun": "Inspecter le Soleil",
+  "ctaRandomWorld": "Destination surprise",
+  "modelSelectorTitle": "Modèles 3D Interactifs du Système Solaire",
+  "sections": {
+    "architecture": "Carte d’architecture du système",
+    "zoomOut": "Perspective logarithmique d’éloignement",
+    "scaleSim": "Simulateur échelle réelle vs visuelle",
+    "sun": "Le Soleil — Physique solaire",
+    "planetaryJourney": "Voyage à travers les 8 planètes",
+    "worldComparator": "Comparateur de mondes côte à côte",
+    "interstellarNeo": "Visiteurs interstellaires et géocroiseurs",
+    "dwarfPlanets": "Planètes naines et ceinture de Kuiper",
+    "cometsAsteroids": "Comètes, astéroïdes et résonances",
+    "lagrangeEclipses": "Points de Lagrange et éclipses",
+    "meteors": "Essaims météoritiques et anneaux",
+    "resonanceLab": "Laboratoire de résonance orbitale",
+    "galacticJourney": "Vitesse solaire dans la Voie lactée",
+    "spaceAudio": "Télémétrie et sonification spatiale",
+    "spaceWeather": "Météorologie spatiale et magnétosphères",
+    "oceanWorlds": "Mondes à océans souterrains",
+    "thermalGravity": "Profils thermiques et puits gravitationnels",
+    "missions": "Missions dans le Système solaire",
+    "calculators": "Calculateurs du Système solaire",
+    "discoveryMap": "Chronologie des découvertes et galerie",
+    "mysteries": "Mystères planétaires non résolus"
+  }
+}

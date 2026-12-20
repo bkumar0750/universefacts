@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { planetsData } from '../data/planetsData';
 import { getPublicPlanets } from '../lib/api/publicApi';
 import type { Planet } from '../types';
@@ -56,6 +57,7 @@ function mergePlanetWithBaseline(remote: Planet): Planet {
 }
 
 export const PlanetsPage: React.FC = () => {
+  const { t } = useTranslation(['planets', 'common']);
   const [planets, setPlanets] = useState<Planet[]>(planetsData);
   const [filterType, setFilterType] = useState<string>('All');
   const [active3DPlanet, setActive3DPlanet] = useState<Planet | null>(null);
@@ -101,13 +103,13 @@ export const PlanetsPage: React.FC = () => {
         <div className="space-y-2">
           <div className="eyebrow">
             <Disc className="w-3.5 h-3.5" />
-            <span>SOLAR SYSTEM CATALOG &amp; PLANETARY PROFILES</span>
+            <span>{t('planets:eyebrow')}</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white leading-tight">
-            Planets &amp; Dwarf Worlds
+            {t('planets:title')}
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans max-w-3xl leading-relaxed">
-            Explore all 8 planets in heliocentric order plus all 5 IAU-recognized dwarf planets—with verified NASA/ESA/ESO imagery, interior cutaways, and interactive 3D WebGL models.
+            {t('planets:subtitle')}
           </p>
         </div>
 
@@ -116,12 +118,12 @@ export const PlanetsPage: React.FC = () => {
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors shadow-sm self-start md:self-auto shrink-0"
         >
           <GitCompare className="w-4 h-4" />
-          <span>Compare Worlds Lab</span>
+          <span>{t('planets:compareCta')}</span>
         </Link>
       </div>
 
       {/* Category Filter Pills */}
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter Solar System worlds">
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label={t('planets:title')}>
         {categories.map((cat) => (
           <button
             key={cat.id}
@@ -135,7 +137,7 @@ export const PlanetsPage: React.FC = () => {
                 : 'glass-button text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            {cat.id} ({cat.count})
+            {t(`planets:filters.${cat.id}`, { defaultValue: cat.id })} ({cat.count})
           </button>
         ))}
       </div>
@@ -144,24 +146,28 @@ export const PlanetsPage: React.FC = () => {
       {filteredPlanets.length === 0 ? (
         <div className="glass-panel rounded-2xl p-8 text-center space-y-3 border border-slate-200 dark:border-white/10">
           <p className="text-sm font-semibold text-slate-900 dark:text-white">
-            No worlds matched "{filterType}".
+            {t('planets:emptyFilter', { filter: filterType })}
           </p>
           <button
             type="button"
             onClick={() => setFilterType('All')}
             className="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-600 text-white hover:bg-sky-500"
           >
-            Show All Worlds
+            {t('planets:showAllWorlds')}
           </button>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredPlanets.map((planet) => {
             const profilePath = planet.id === 'earth' ? '/earth' : `/planets/${planet.id}`;
+            const localizedName = t(`planets:worlds.${planet.id}.name`, { defaultValue: planet.name });
+            const localizedSub = t(`planets:worlds.${planet.id}.subtitle`, { defaultValue: planet.subtitle });
+            const localizedDesc = t(`planets:worlds.${planet.id}.description`, { defaultValue: planet.summary });
+            const localizedType = t(`planets:filters.${planet.type}`, { defaultValue: planet.type });
             const orderLabel =
               planet.type !== 'Dwarf Planet' && planet.solarOrder && planet.solarOrder <= 8
-                ? `#${planet.solarOrder} from Sun`
-                : 'Dwarf World';
+                ? t('planets:card.solarOrder', { order: planet.solarOrder })
+                : t('planets:filters.Dwarf Planet');
             return (
               <article
                 key={planet.id}
@@ -173,14 +179,14 @@ export const PlanetsPage: React.FC = () => {
                     <SafeImage
                       src={planet.image}
                       fallbackSrc={DEFAULT_COSMIC_FALLBACK}
-                      alt={`${planet.name} (${planet.type}) — ${planet.mediaCredit || 'NASA/ESA'}`}
+                      alt={`${localizedName} (${localizedType}) — ${planet.mediaCredit || 'NASA/ESA'}`}
                       loading="lazy"
                       className="w-full h-full object-contain p-3 sm:p-4 group-hover:scale-105 transition-transform duration-300"
                     />
                   </Link>
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent pointer-events-none" />
 
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
+                  <div className="absolute top-3 start-3 end-3 flex items-center justify-between gap-2 z-10">
                     <ScienceMediaBadge
                       kind={mapMediaBadgeKind(planet)}
                       source={getMediaBadgeSourceLabel(planet)}
@@ -190,64 +196,64 @@ export const PlanetsPage: React.FC = () => {
                       type="button"
                       onClick={() => setActive3DPlanet(planet)}
                       className="flex items-center gap-1 text-[10px] font-mono font-bold text-emerald-300 hover:text-white bg-slate-950/90 hover:bg-emerald-600 px-2.5 py-1 rounded-md border border-emerald-500/40 transition-colors min-h-[28px]"
-                      aria-label={`Open 3D model of ${planet.name}`}
+                      aria-label={t('planets:modal3d.title', { name: localizedName })}
                     >
                       <Box className="w-3 h-3 text-emerald-400" />
-                      <span>3D</span>
+                      <span>{t('planets:card.open3D')}</span>
                     </button>
                   </div>
 
-                  <div className="absolute bottom-3 left-4 right-4 z-10 pointer-events-none">
+                  <div className="absolute bottom-3 start-4 end-4 z-10 pointer-events-none">
                     <div className="flex items-center justify-between gap-2">
                       <h2 className="text-xl sm:text-2xl font-display font-bold text-white group-hover:text-sky-300 transition-colors">
-                        {planet.name}
+                        {localizedName}
                       </h2>
                       <div className="flex items-center gap-1.5 shrink-0">
                         <span className="text-[10px] font-mono text-slate-300 px-2 py-0.5 rounded bg-slate-950/80 border border-white/15 hidden sm:inline">
                           {orderLabel}
                         </span>
                         <span className="text-[10px] font-mono text-sky-300 px-2 py-0.5 rounded bg-slate-950/85 border border-sky-500/35">
-                          {planet.type}
+                          {localizedType}
                         </span>
                       </div>
                     </div>
-                    <p className="text-xs text-slate-300 font-sans line-clamp-1 mt-0.5">{planet.subtitle}</p>
+                    <p className="text-xs text-slate-300 font-sans line-clamp-1 mt-0.5">{localizedSub}</p>
                   </div>
                 </div>
 
                 {/* Telemetry & Actions */}
                 <div className="p-5 space-y-3.5 flex-1 flex flex-col justify-between">
                   <p className="text-xs text-slate-600 dark:text-slate-300 font-sans leading-relaxed line-clamp-2">
-                    {planet.summary}
+                    {localizedDesc}
                   </p>
 
                   <div className="grid grid-cols-2 gap-2.5 text-xs font-mono p-3 rounded-xl bg-slate-50 dark:bg-slate-900/75 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400">
                     <div className="min-w-0">
                       <span className="block text-[10px] text-slate-500 uppercase">
-                        {planet.physical.axialDimensions ? 'Dimensions' : 'Mean Diameter'}
+                        {t('planets:card.diameter')}
                       </span>
-                      <strong className="text-slate-900 dark:text-white break-words text-[11px] sm:text-xs">
+                      <strong dir="ltr" className="text-slate-900 dark:text-white break-words text-[11px] sm:text-xs">
                         {planet.physical.diameter}
                       </strong>
                     </div>
                     <div className="min-w-0">
-                      <span className="block text-[10px] text-slate-500 uppercase">Mean Distance</span>
-                      <strong className="text-sky-700 dark:text-sky-300 break-words text-[11px] sm:text-xs">
+                      <span className="block text-[10px] text-slate-500 uppercase">{t('planets:card.distance')}</span>
+                      <strong dir="ltr" className="text-sky-700 dark:text-sky-300 break-words text-[11px] sm:text-xs">
                         {planet.orbit.distanceFromSun}
                       </strong>
                     </div>
                     <div className="min-w-0">
-                      <span className="block text-[10px] text-slate-500 uppercase">Rotation</span>
-                      <strong className="text-slate-900 dark:text-white break-words text-[11px] sm:text-xs">
+                      <span className="block text-[10px] text-slate-500 uppercase">{t('planets:card.dayLength')}</span>
+                      <strong dir="ltr" className="text-slate-900 dark:text-white break-words text-[11px] sm:text-xs">
                         {planet.orbit.dayLength}
                       </strong>
                     </div>
                     <div className="min-w-0">
-                      <span className="block text-[10px] text-slate-500 uppercase">Known Moons</span>
+                      <span className="block text-[10px] text-slate-500 uppercase">{t('planets:card.moons')}</span>
                       <strong className="text-emerald-700 dark:text-emerald-300 text-[11px] sm:text-xs">
                         {planet.moonCount}
                         {planet.moonsUpdatedAt ? (
-                          <span className="block text-[9px] font-normal text-slate-500 dark:text-slate-400">
+                          <span dir="ltr" className="block text-[9px] font-normal text-slate-500 dark:text-slate-400">
                             {planet.moonsUpdatedAt}
                           </span>
                         ) : null}
@@ -260,8 +266,8 @@ export const PlanetsPage: React.FC = () => {
                       to={profilePath}
                       className="inline-flex items-center gap-1.5 text-xs font-mono text-sky-600 dark:text-sky-400 hover:text-sky-500 font-semibold py-1"
                     >
-                      <span>View Detailed Profile</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                      <span>{t('planets:card.inspectProfile')}</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform rtl:rotate-180" />
                     </Link>
 
                     <button
@@ -270,7 +276,7 @@ export const PlanetsPage: React.FC = () => {
                       className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 transition-colors"
                     >
                       <Box className="w-3 h-3" />
-                      <span>Open 3D</span>
+                      <span>{t('common:actions.inspect3D')}</span>
                     </button>
                   </div>
                 </div>
@@ -289,7 +295,9 @@ export const PlanetsPage: React.FC = () => {
           className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-6 bg-slate-950/85 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
-          aria-label={`Interactive 3D view of ${active3DPlanet.name}`}
+          aria-label={t('planets:modal3d.title', {
+            name: t(`planets:worlds.${active3DPlanet.id}.name`, { defaultValue: active3DPlanet.name }),
+          })}
           onClick={() => setActive3DPlanet(null)}
         >
           <div
@@ -299,11 +307,11 @@ export const PlanetsPage: React.FC = () => {
             <div className="flex items-center justify-between gap-3 px-2">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-mono uppercase tracking-wider text-cyan-300">
-                  {active3DPlanet.type}
+                  {t(`planets:filters.${active3DPlanet.type}`, { defaultValue: active3DPlanet.type })}
                 </span>
                 <span className="text-slate-500">•</span>
                 <h3 className="text-lg font-display font-bold text-white">
-                  {active3DPlanet.name}
+                  {t(`planets:worlds.${active3DPlanet.id}.name`, { defaultValue: active3DPlanet.name })}
                 </h3>
               </div>
               <div className="flex items-center gap-2">
@@ -312,20 +320,23 @@ export const PlanetsPage: React.FC = () => {
                   onClick={() => setActive3DPlanet(null)}
                   className="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-sky-600 hover:bg-sky-500 text-white"
                 >
-                  Full Profile
+                  {t('common:actions.viewProfile')}
                 </Link>
                 <button
                   type="button"
                   onClick={() => setActive3DPlanet(null)}
                   className="p-2 rounded-lg bg-slate-900 border border-white/15 text-slate-300 hover:text-white"
-                  aria-label="Close 3D model"
+                  aria-label={t('planets:modal3d.close')}
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            <NASA3DViewer planetId={active3DPlanet.id} title={active3DPlanet.name} />
+            <NASA3DViewer
+              planetId={active3DPlanet.id}
+              title={t(`planets:worlds.${active3DPlanet.id}.name`, { defaultValue: active3DPlanet.name })}
+            />
           </div>
         </div>
       )}

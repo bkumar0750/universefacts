@@ -1,0 +1,171 @@
+{
+  "universe": {
+    "eyebrow": "KOSMOLOGIE & BEOBACHTBARES UNIVERSUM",
+    "title": "Das Beobachtbare Universum",
+    "subtitle": "Erforschen Sie kosmische Expansion, Hintergrundstrahlung, Superhaufen, Dunkle Materie und Dunkle Energie.",
+    "filterBanner": "Themen gefiltert nach wissenschaftlicher Sicherheit:",
+    "confidence": {
+      "ALL": "Alle Evidenzstufen",
+      "MEASURED": "Gemessen",
+      "OBSERVED": "Beobachtet",
+      "ESTIMATED": "Geschätzt",
+      "HYPOTHESIS": "Hypothese"
+    }
+  },
+  "galaxies": {
+    "eyebrow": "EXTRAGALAKTISCHE ASTROPHYSIK",
+    "title": "Galaxien & Kosmisches Netz",
+    "subtitle": "Untersuchen Sie die Milchstraße in 3D, Andromeda, Rotationskurven und Galaxienverschmelzungen.",
+    "profilesEyebrow": "GALAXIEN-PROFILE",
+    "profilesTitle": "Galaxien-Detailseiten entdecken",
+    "countSuffix": "{{count}} Galaxien",
+    "backToGalaxies": "Zurück zum Galaxienkatalog",
+    "notFound": "Galaxie nicht gefunden",
+    "loading": "Extragalaktisches Profil wird geladen…",
+    "metrics": {
+      "distance": "ENTFERNUNG",
+      "diameter": "DURCHMESSER",
+      "stars": "GESCH. STERNE",
+      "constellation": "STERNBILD",
+      "centralBlackHole": "ZENTRALES SCHWARZES LOCH"
+    }
+  },
+  "stars": {
+    "eyebrow": "STERNENASTROPHYSIK & ENTWICKLUNG",
+    "title": "Sterne & Sternentwicklung",
+    "subtitle": "Von langlebigen Roten Zwergen bis zu Blauen Überriesen, die schwere Elemente schmieden und als Supernova enden.",
+    "lifecycleTitle": "Fünf Phasen eines Sternenlebens",
+    "stages": {
+      "1": {
+        "title": "1. Sternwiege / Protostern",
+        "desc": "Gravitationskollaps einer interstellaren Wasserstoffwolke erzeugt einen heißen, dichten protostellaren Kern."
+      },
+      "2": {
+        "title": "2. Hauptreihenfusion",
+        "desc": "Im Kern verschmilzt Wasserstoff über 10 Millionen Kelvin zu Helium."
+      },
+      "3": {
+        "title": "3. Roter Riese / Überriese",
+        "desc": "Die äußeren Schichten dehnen sich stark aus, während Helium zu Kohlenstoff und Sauerstoff fusioniert."
+      },
+      "4": {
+        "title": "4. Supernova oder Planetarischer Nebel",
+        "desc": "Massereiche Sterne explodieren als Supernova; sonnenähnliche stoßen ihre Hüllen ab."
+      },
+      "5": {
+        "title": "5. Sternüberrest",
+        "desc": "Der entartete Kern bleibt als Weißer Zwerg, Neutronenstern (Pulsar) oder Schwarzes Loch zurück."
+      }
+    },
+    "filters": {
+      "All": "Alle",
+      "Yellow Star": "Gelber Stern",
+      "Red Dwarf": "Roter Zwerg",
+      "Supergiant": "Überriese",
+      "Blue Giant": "Blauer Riese",
+      "White Dwarf": "Weißer Zwerg",
+      "Neutron Star": "Neutronenstern"
+    },
+    "emptyFilter": "Keine Sterne für „{{filter}}“ gefunden.",
+    "showAllStars": "Alle Sterne anzeigen",
+    "metrics": {
+      "spectralClass": "Spektralklasse",
+      "mass": "Masse",
+      "temperature": "Oberflächentemp.",
+      "luminosity": "Leuchtkraft"
+    }
+  },
+  "nebulae": {
+    "eyebrow": "INTERSTELLARE STERNENWIEGEN",
+    "title": "Nebel-Galerie",
+    "subtitle": "Riesige Wolken aus ionisiertem Wasserstoff, molekularem Gas und kosmischem Staub.",
+    "filters": {
+      "All": "Alle",
+      "Emission": "Emission",
+      "Planetary": "Planetarisch",
+      "Supernova Remnant": "Supernova-Überrest"
+    },
+    "emptyFilter": "Keine Nebel für „{{filter}}“.",
+    "showAllNebulae": "Alle Nebel anzeigen",
+    "constellation": "Sternbild",
+    "physicalSpan": "Ausdehnung"
+  },
+  "exoplanets": {
+    "eyebrow": "NASA EXOPLANET ARCHIVE API STREAM",
+    "title": "Bestätigte Exoplaneten",
+    "subtitle": "Verifizierte Welten ferner Sterne, entdeckt durch Kepler, TESS, Spitzer und das James-Webb-Teleskop.",
+    "archiveLink": "NASA Exoplanet Archive",
+    "confirmedLabel": "Bestätigte Exoplaneten",
+    "lastUpdated": "Stand: {{date}}",
+    "esiTitle": "Interaktiver Erdähnlichkeitsindex-Simulator (ESI)",
+    "esiRange": "ESI-Wertebereich: 0,00 bis 1,00",
+    "esiRadius": "Planetenradius",
+    "esiTemp": "Gleichgewichtstemp.",
+    "esiScore": "Berechneter ESI-Wert",
+    "methods": {
+      "All": "Alle",
+      "Transit": "Transit",
+      "Radial Velocity": "Radialgeschwindigkeit",
+      "Direct Imaging": "Direkte Abbildung",
+      "Microlensing": "Mikrolinseneffekt"
+    },
+    "habitableOnly": "Nur habitable Zone",
+    "searchPlaceholder": "Exoplaneten oder Sterne suchen…",
+    "loading": "Exoplaneten-Archiv wird geladen…",
+    "noMatches": "Keine passenden Exoplaneten gefunden."
+  },
+  "moons": {
+    "eyebrow": "KATALOG NATÜRLICHER SATELLITEN",
+    "title": "Monde des Sonnensystems",
+    "subtitle": "Über 290 natürliche Monde umkreisen Planeten und Zwergwelten—vom vulkanischen Io bis zu Europa und Enceladus.",
+    "parents": {
+      "All": "Alle",
+      "Earth": "Erde",
+      "Jupiter": "Jupiter",
+      "Saturn": "Saturn",
+      "Neptune": "Neptun",
+      "Mars": "Mars",
+      "Pluto": "Pluto"
+    },
+    "emptyFilter": "Keine Monde für {{filter}} verzeichnet.",
+    "showAllMoons": "Alle Monde anzeigen",
+    "orbitPeriod": "Umlaufzeit",
+    "orbitRadius": "Bahnradius",
+    "measuredFallback": "Gemessen"
+  },
+  "multiverse": {
+    "eyebrow": "THEORETISCHE HOCHENERGIE-KOSMOLOGIE",
+    "title": "Multiversum-Hypothesen",
+    "subtitle": "Mathematische Konzepte aus ewiger kosmischer Inflation, Stringtheorie und Quantendekohärenz.",
+    "disclaimerTitle": "Wissenschaftlicher Hinweis: Nur theoretische Modelle",
+    "disclaimerBody": "Dies sind Gegenstände der theoretischen Physik und KEINE direkten Beobachtungen außerhalb unseres kausalen Horizonts.",
+    "diagramTitle": "Beobachtbares Hubble-Volumen vs. Ewige Inflation",
+    "proponents": "Vertreter",
+    "keyArguments": "Theoretische Hauptargumente",
+    "scientificCritiques": "Wissenschaftliche Kritik"
+  },
+  "timeline": {
+    "eyebrow": "CHRONOLOGIE DES KOSMOS",
+    "title": "Der Kosmische Zeitstrahl",
+    "subtitle": "Durchschreiten Sie 13,8 Milliarden Jahre von der primordialen Nukleosynthese bis zur modernen Raumfahrt.",
+    "categories": {
+      "All": "Alle",
+      "Cosmic": "Kosmisch",
+      "Stellar": "Stellar",
+      "Planetary": "Planetar",
+      "Biological": "Biologisch",
+      "Human Spaceflight": "Bemannte Raumfahrt"
+    },
+    "statusLabel": "Status",
+    "significance": "Kosmische Bedeutung",
+    "playTour": "Auto-Tour",
+    "pauseTour": "Pause",
+    "prevMilestone": "Zurück",
+    "nextMilestone": "Weiter",
+    "milestonesTitle": "Chronologische Phasen & Meilensteine",
+    "evidenceTitle": "Beobachtungs- & radiometrische Belege",
+    "constraintLabel": "Eingrenzung",
+    "eraLabel": "Epoche",
+    "stepCounter": "{{current}} / {{total}}"
+  }
+}

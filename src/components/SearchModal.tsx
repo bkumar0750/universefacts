@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowRight, History, Loader2, Search, Shield, Trash2, X } from 'lucide-react';
 import { searchPublicCatalog, trackPublicEvent, type SearchGroup, type SearchGroupItem } from '../lib/api/publicApi';
 
@@ -45,6 +46,7 @@ function loadRecentSearches(): string[] {
 }
 
 export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery = '', onClose }) => {
+  const { t } = useTranslation('common');
   const [query, setQuery] = useState(initialQuery);
   const [categoryType, setCategoryType] = useState('all');
   const [groups, setGroups] = useState<SearchGroup[]>([]);
@@ -196,7 +198,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
       className="fixed inset-0 z-[100] flex items-stretch sm:items-start justify-center sm:pt-[8vh] sm:px-4"
       role="dialog"
       aria-modal="true"
-      aria-label="Universal Cosmic Atlas Search"
+      aria-label={t('searchModal.title')}
     >
       <div className="hidden sm:block absolute inset-0 bg-slate-950/75 dark:bg-[#020408]/85 backdrop-blur-sm" onClick={onClose} />
 
@@ -209,8 +211,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search pages, planets, moons, species, galaxies, stars, missions, facts…"
-            aria-label="Search UniverseFacts catalog"
+            placeholder={t('searchModal.placeholder')}
+            aria-label={t('searchModal.title')}
             className="flex-1 min-w-0 bg-transparent text-base sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 outline-none font-sans"
           />
           {loading && <Loader2 className="w-4 h-4 text-sky-500 animate-spin shrink-0" />}
@@ -223,14 +225,14 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
               }}
               className="text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 shrink-0"
             >
-              Clear
+              {t('searchModal.clearRecent')}
             </button>
           )}
           <button
             type="button"
             onClick={onClose}
             className="p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors shrink-0"
-            aria-label="Close search"
+            aria-label={t('actions.close')}
           >
             <X className="w-4 h-4" />
           </button>
@@ -250,7 +252,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
                   : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800'
                   }`}
               >
-                {tab.label}
+                {t(`searchModal.tabs.${tab.id}`, { defaultValue: tab.label })}
               </button>
             );
           })}
@@ -260,7 +262,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
         {!query.trim() && (
           <div className="px-4 py-3 border-b border-slate-100 dark:border-white/5 space-y-2.5 bg-slate-50/70 dark:bg-slate-900/40">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mr-1">Try:</span>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 me-1">{t('searchModal.suggestedTopics')}:</span>
               {SUGGESTED_CHIPS.map((chip) => (
                 <button
                   key={chip}
@@ -277,7 +279,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
               <div className="flex items-center gap-1.5 flex-wrap">
                 <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
                   <Shield className="w-3 h-3" />
-                  <span>Device-only history:</span>
+                  <span>{t('searchModal.recentSearches')}:</span>
                 </span>
                 {recentEnabled && recentSearches.length > 0 ? (
                   recentSearches.map((term) => (
@@ -292,7 +294,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
                     </button>
                   ))
                 ) : (
-                  <span>{recentEnabled ? 'None yet' : 'Disabled'}</span>
+                  <span>—</span>
                 )}
               </div>
               <div className="flex items-center gap-2">
@@ -303,7 +305,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
                     className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 hover:underline"
                   >
                     <Trash2 className="w-3 h-3" />
-                    <span>Clear</span>
+                    <span>{t('searchModal.clearRecent')}</span>
                   </button>
                 )}
                 <button
@@ -311,7 +313,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
                   onClick={toggleRecentStorage}
                   className="text-slate-600 dark:text-slate-400 hover:underline"
                 >
-                  {recentEnabled ? 'Turn Off' : 'Enable'}
+                  {recentEnabled ? t('actions.close') : t('searchModal.rememberRecent')}
                 </button>
               </div>
             </div>
@@ -323,10 +325,10 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
           {!loading && groups.length === 0 && (
             <div className="text-center py-10 space-y-2">
               <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                No cosmic records matched "{query}"
+                {t('searchModal.noMatchesTitle')}
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Try another keyword like Mars, Titan, Tiger, Orion, Andromeda, or switch category filters above.
+                {t('searchModal.noMatchesDesc')}
               </p>
             </div>
           )}
@@ -357,7 +359,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
                       : 'hover:bg-slate-100 dark:hover:bg-white/10 border border-transparent'
                       }`}
                   >
-                    <div className="min-w-0 pr-3">
+                    <div className="min-w-0 pe-3">
                       <div className="flex items-center gap-2">
                         <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">{item.name}</p>
                         <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
@@ -367,7 +369,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
                       <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 line-clamp-1">{item.sub}</p>
                     </div>
                     <ArrowRight
-                      className={`w-3.5 h-3.5 shrink-0 transition-all ${isSelected
+                      className={`w-3.5 h-3.5 shrink-0 transition-all rtl:rotate-180 ${isSelected
                         ? 'text-sky-600 dark:text-sky-400 opacity-100 translate-x-0.5'
                         : 'text-slate-400 opacity-0'
                         }`}
@@ -380,10 +382,10 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, initialQuery =
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-t border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-[10px] font-mono text-slate-600 dark:text-slate-400">
-          <span>↑↓ Navigate • Enter Open • Esc Close</span>
-          <Link to="/facts" onClick={onClose} className="text-sky-600 dark:text-sky-400 font-bold hover:underline">
-            Browse All Facts →
+        <div className="flex items-center justify-between gap-2 px-4 sm:px-5 py-3 border-t border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-[10px] font-mono text-slate-600 dark:text-slate-400">
+          <span className="truncate">{t('searchModal.navigateHint')}</span>
+          <Link to="/facts" onClick={onClose} className="text-sky-600 dark:text-sky-400 font-bold hover:underline shrink-0">
+            {t('actions.viewAll')} →
           </Link>
         </div>
       </div>

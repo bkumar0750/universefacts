@@ -1,0 +1,160 @@
+{
+  "eyebrow": "太陽系カタログ & 惑星プロフィール",
+  "title": "惑星と準惑星",
+  "subtitle": "太陽に近い順の8惑星とIAU認定の5つの準惑星を探索。NASA/ESA/ESOの認証画像、内部断面図、対話型3D WebGLモデルを搭載。",
+  "compareCta": "惑星比較ラボ",
+  "filters": {
+    "All": "すべて",
+    "Terrestrial": "地球型惑星",
+    "Gas Giant": "巨大ガス惑星",
+    "Ice Giant": "巨大氷惑星",
+    "Dwarf Planet": "準惑星"
+  },
+  "emptyFilter": "「{{filter}}」に一致する天体はありません。",
+  "showAllWorlds": "すべて表示",
+  "card": {
+    "diameter": "直径",
+    "distance": "太陽距離",
+    "dayLength": "1日の長さ",
+    "moons": "衛星数",
+    "inspectProfile": "3Dモデル & 詳細",
+    "open3D": "3D",
+    "solarOrder": "第{{order}}天体"
+  },
+  "badgeLabels": {
+    "artistHaumea": "想像図 · NASA",
+    "artistEso": "想像図 · ESO",
+    "realNasaJpl": "実写 · NASA/JPL",
+    "hubble": "ハッブル撮影 · NASA/ESA",
+    "processedNasa": "画像処理 · NASA"
+  },
+  "modal3d": {
+    "title": "インタラクティブ 3D モデル — {{name}}",
+    "dragHint": "ドラッグで回転 · スクロールで拡大縮小",
+    "close": "3Dビューを閉じる"
+  },
+  "detail": {
+    "backToPlanets": "惑星カタログへ戻る",
+    "notFound": "惑星データが見つかりません。",
+    "overview": "概要",
+    "physical": "物理特性",
+    "orbital": "軌道特性",
+    "atmosphere": "大気と組成",
+    "interior": "内部構造断面図",
+    "surface": "表面と地質学的特徴",
+    "moons": "衛星系",
+    "rings": "環系",
+    "missions": "探査ミッション",
+    "discoveries": "主な科学的発見",
+    "verifiedFacts": "検証済みファクト",
+    "references": "参考文献と画像クレジット",
+    "labels": {
+      "mass": "質量",
+      "diameter": "平均直径",
+      "gravity": "表面重力",
+      "temperature": "平均気温",
+      "escapeVelocity": "脱出速度",
+      "density": "平均密度",
+      "orbitalPeriod": "公転周期 (年)",
+      "rotationPeriod": "恒星自転周期",
+      "solarDay": "太陽日の長さ",
+      "axialTilt": "赤道傾斜角",
+      "distanceFromSun": "太陽からの平均距離",
+      "eccentricity": "軌道離心率",
+      "knownMoons": "既知の衛星",
+      "moonsUpdated": "データ確認日 {{date}}",
+      "pressure": "表面気圧",
+      "discovery": "発見情報",
+      "classification": "分類",
+      "view3DModel": "対話型3Dモデルを見る",
+      "compareWorld": "比較ラボで比較"
+    }
+  },
+  "compare": {
+    "eyebrow": "天体力学アナライザー",
+    "title": "天体を比較する",
+    "subtitle": "惑星と準惑星の質量、表面重力、温度、自転・公転周期を並べて定量比較できます。",
+    "labTitle": "ワールド比較ラボ（全13天体）",
+    "labSubtitle": "2〜4個の惑星や準惑星を選択し、サイズ、質量、重力、太陽距離、自転、公転、傾斜角、衛星数を比較。",
+    "selectedCount": "{{count}} / 4 選択中",
+    "metrics": {
+      "diameter": "直径",
+      "gravity": "表面重力",
+      "distance": "太陽距離 (AU)",
+      "mass": "質量",
+      "orbitalPeriod": "公転周期",
+      "rotationPeriod": "自転周期",
+      "temperature": "気温",
+      "moons": "衛星数",
+      "axialTilt": "赤道傾斜角"
+    },
+    "sizeChartTitle": "視覚的サイズ比較"
+  },
+  "worlds": {
+    "mercury": {
+      "name": "水星",
+      "subtitle": "太陽に最も近い灼熱の高速惑星",
+      "description": "太陽系最小かつ最内の惑星。無数のクレーターと極端な昼夜の温度差が特徴です。"
+    },
+    "venus": {
+      "name": "金星",
+      "subtitle": "暴走温室効果に覆われた惑星",
+      "description": "二酸化炭素と硫酸の厚い雲に包まれ、超高圧と逆行自転を示します。"
+    },
+    "earth": {
+      "name": "地球",
+      "subtitle": "生命を育む青い惑星",
+      "description": "太陽第3惑星であり、表面に液体の海と生態系の存在が確認されている唯一の天体です。"
+    },
+    "mars": {
+      "name": "火星",
+      "subtitle": "酸化鉄の赤い惑星と古代の湖跡",
+      "description": "オリンポス山やマリネリス峡谷、極冠を有し、NASA探査車が古代河川跡を調査しています。"
+    },
+    "jupiter": {
+      "name": "木星",
+      "subtitle": "太陽系最大のガス惑星",
+      "description": "他の全惑星を合わせたより重く、大赤斑と95個の確認済み衛星を持ちます。"
+    },
+    "saturn": {
+      "name": "土星",
+      "subtitle": "氷の環を持つ低密度ガス惑星",
+      "description": "幅282,000kmの壮大な氷の環と、タイタンや海を持つエンケラドゥスを従えています。"
+    },
+    "uranus": {
+      "name": "天王星",
+      "subtitle": "横倒しに自転するシアン色の氷惑星",
+      "description": "地軸が97.77度傾き、メタンを含む冷たい大気をまとって84年で太陽を公転します。"
+    },
+    "neptune": {
+      "name": "海王星",
+      "subtitle": "超音速の風が吹くコバルトブルーの氷惑星",
+      "description": "太陽系最外縁の主惑星で、太陽系最速の嵐と間欠泉を持つ衛星トリトンがあります。"
+    },
+    "ceres": {
+      "name": "ケレス",
+      "subtitle": "小惑星帯最大の天体・準惑星",
+      "description": "主小惑星帯に位置し、オッカトル・クレーターの明るい炭酸ナトリウム堆積物で知られます。"
+    },
+    "pluto": {
+      "name": "冥王星",
+      "subtitle": "ハート型の窒素氷河を持つ準惑星",
+      "description": "ニュー・ホライズンズが明らかにした、トンボー地域の窒素氷原と水氷の山々を持つカイパーベルト天体。"
+    },
+    "haumea": {
+      "name": "ハウメア",
+      "subtitle": "高速自転する楕円体・環を持つ準惑星",
+      "description": "約3.9時間の高速自転により三軸不等楕円体となり、2つの衛星と薄い環を持ちます。"
+    },
+    "makemake": {
+      "name": "マケマケ",
+      "subtitle": "赤褐色のメタン氷に覆われた準惑星",
+      "description": "ソリンで赤みを帯びた固体メタンやエタンに覆われたカイパーベルトの準惑星です。"
+    },
+    "eris": {
+      "name": "エリス",
+      "subtitle": "散乱円盤の大質量氷準惑星",
+      "description": "既知で最も重い準惑星の1つ。2005年の発見が現代の惑星定義見直しにつながりました。"
+    }
+  }
+}

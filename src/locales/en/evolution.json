@@ -1,0 +1,53 @@
+{
+  "eyebrow": "COSMIC & BIOLOGICAL ORIGINS",
+  "title": "Evolution & Biodiversity",
+  "subtitle": "Trace 13.8 billion years from stellar nucleosynthesis of biogenic elements through LUCA, eukaryotic complexity, ecosystems, and modern Homo sapiens.",
+  "scaleTitle": "Scales of Life & Cosmic Evolution",
+  "mechanismsTitle": "Core Drivers of Evolutionary Change",
+  "epochsTitle": "Evolutionary Epochs & Paleontological Record",
+  "exploreStoryCta": "Launch Evolution of Everything (100 Chapters)",
+  "eraFilterAll": "All Eras",
+  "story": {
+    "eyebrow": "100-CHAPTER INTERACTIVE DOCUMENTARY",
+    "title": "Evolution of Everything",
+    "subtitle": "An interactive 10-era, 100-chapter chronicle from the Big Bang to artificial intelligence and interplanetary civilization.",
+    "searchPlaceholder": "Search 100 chapters, eras, scientists, or topics…",
+    "viewGrid": "Grid",
+    "viewList": "List",
+    "viewRoadmap": "Roadmap",
+    "allChaptersBtn": "View All 100 Chapters",
+    "randomChapterBtn": "Random Chapter",
+    "resetProgressBtn": "Reset Progress",
+    "bookmarkAdd": "Bookmark",
+    "bookmarkRemove": "Bookmarked",
+    "readBadge": "Read",
+    "chapterShort": "Ch. {{number}}",
+    "progressSummary": "{{completed}} / {{total}} Chapters Completed",
+    "eras": {
+      "all": "All 10 Eras",
+      "1": "01. Beginning of Everything",
+      "2": "02. Stars & Galaxies",
+      "3": "03. Solar System & Earth",
+      "4": "04. Origin of Life",
+      "5": "05. Evolution of Life",
+      "6": "06. Age of Dinosaurs",
+      "7": "07. Human Evolution",
+      "8": "08. Rise of Civilizations",
+      "9": "09. Science & Industry",
+      "10": "10. Modern World & Beyond"
+    },
+    "empty": "No chapters matched your search or selected era.",
+    "detail": {
+      "backToStory": "Back to Evolution of Everything",
+      "previousChapter": "Previous Chapter",
+      "nextChapter": "Next Chapter",
+      "markRead": "Mark Chapter Complete",
+      "completed": "Completed",
+      "keyTakeaways": "Key Takeaways",
+      "quizTitle": "Quick Knowledge Check",
+      "scientificSources": "Primary Scientific References",
+      "notFound": "Chapter not found.",
+      "loading": "Loading documentary chapter…"
+    }
+  }
+}

@@ -69,7 +69,7 @@ export const SolarSystemArchitecture: React.FC = () => {
             <div className="space-y-2">
               <div className="flex items-center justify-between font-mono text-[10px]">
                 <span className="font-bold text-cyan-600 dark:text-cyan-400">ZONE #{i + 1}</span>
-                <span className="text-slate-400">{node.dist}</span>
+                <span className="text-slate-600 dark:text-slate-400">{node.dist}</span>
               </div>
               <h3 className="text-base font-display font-bold text-slate-900 dark:text-white">{node.title}</h3>
               <p className="text-xs font-sans text-slate-600 dark:text-slate-300 leading-snug">{node.detail}</p>

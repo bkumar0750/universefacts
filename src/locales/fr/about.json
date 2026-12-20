@@ -1,0 +1,110 @@
+{
+  "eyebrow": "MISSION & MÉTHODOLOGIE SCIENTIFIQUE",
+  "title": "À propos d’Universe Facts",
+  "introPrefix": "Universe Facts (également stylisé UniverseFacts sur",
+  "introSuffix": ") est une plateforme éducative indépendante dédiée à l’astronomie et aux sciences de la nature, associant mesures vérifiées, modèles 3D et données de biodiversité.",
+  "cards": {
+    "zeroFabrication": {
+      "title": "Zéro Fabrication",
+      "desc": "Chaque donnée renvoie à des publications officielles ou indique explicitement Inconnu si aucune étude n’existe."
+    },
+    "visualScience": {
+      "title": "Vulgarisation Visuelle",
+      "desc": "Coupes planétaires, diagrammes H–R, globes WebGL et cartes rendent la physique immédiatement intuitive."
+    },
+    "liveFeeds": {
+      "title": "Flux Agences en Direct",
+      "desc": "Intègre NASA APOD, astéroïdes JPL NeoWs, exoplanètes Caltech, GBIF et mises à jour éditoriales."
+    }
+  },
+  "rigor": {
+    "title": "Traçabilité et niveaux de preuve",
+    "desc": "Les constantes et mesures distinguent rigoureusement observation directe, estimation statistique et hypothèse théorique.",
+    "badges": {
+      "observed": {
+        "label": "Observé",
+        "desc": "Imagerie directe ou détection in situ par sonde spatiale."
+      },
+      "measured": {
+        "label": "Mesuré",
+        "desc": "Télémétrie radiométrique, spectroscopique ou gravitationnelle quantitative."
+      },
+      "estimated": {
+        "label": "Estimé",
+        "desc": "Calculé dans des marges de confiance statistiques publiées."
+      },
+      "hypothesis": {
+        "label": "Hypothèse",
+        "desc": "Modèle mathématique théorique en attente de confirmation."
+      }
+    }
+  },
+  "hierarchy": {
+    "title": "Hiérarchie des sources institutionnelles",
+    "sources": {
+      "nasa": {
+        "agency": "NASA (National Aeronautics and Space Administration)",
+        "role": "Éphémérides, exoplanètes, télémétrie de missions et imagerie."
+      },
+      "isro": {
+        "agency": "ISRO (Organisation indienne de recherche spatiale)",
+        "role": "Données lunaires Chandrayaan-3, observations solaires Aditya-L1, Mars."
+      },
+      "esa": {
+        "agency": "ESA (Agence spatiale européenne)",
+        "role": "Données Planck CMB, catalogue astrométrique Gaia, missions JUICE et Euclid."
+      },
+      "jaxa": {
+        "agency": "JAXA (Agence spatiale japonaise)",
+        "role": "Astrophysique Hayabusa2 et expériences de voile solaire."
+      },
+      "noaa": {
+        "agency": "NOAA, USGS, GBIF, iNaturalist & UICN",
+        "role": "Géomagnétisme terrestre, bathymétrie, biodiversité et conservation."
+      },
+      "literature": {
+        "agency": "Littérature scientifique à comité de lecture",
+        "role": "Nature Astronomy, Astrophysical Journal, Physical Review Letters."
+      }
+    }
+  },
+  "editorial": {
+    "title": "Politique éditoriale, révision et corrections",
+    "authorship": {
+      "title": "Rédaction & Curation",
+      "desc": "Compilé par l’équipe scientifique Universe Facts en croisant NASA, JPL, ESA et UICN."
+    },
+    "telemetry": {
+      "title": "Télémétrie & Mises à jour",
+      "desc": "Les flux dynamiques affichent les relevés récents avec repli vérifié hors ligne."
+    },
+    "corrections": {
+      "title": "Corrections transparentes",
+      "desc": "Les errata sont vérifiés sous 24–48 h par rapport aux archives officielles via notre",
+      "linkLabel": "Répertoire des Sources"
+    }
+  },
+  "contactCallout": {
+    "eyebrow": "RETOURS SCIENTIFIQUES",
+    "title": "Questions ou corrections de données ?",
+    "desc": "Soumettez vos retours à",
+    "descSuffix": "ou via notre page Contact.",
+    "cta": "Nous contacter"
+  },
+  "sourcesPage": {
+    "eyebrow": "Transparence scientifique",
+    "title": "Répertoire des Données & Sources",
+    "subtitle": "Chaque donnée, coordonnée et fiche technique sur Universe Facts provient d’institutions scientifiques reconnues.",
+    "attributionNotice": "Les médias suivent la licence de chaque organisation. Les contenus NASA sont généralement publics ; ESA/Hubble et EHT mentionnent leur crédit.",
+    "searchPlaceholder": "Rechercher une source institutionnelle…",
+    "usedFor": "Utilisé pour",
+    "categories": {
+      "All": "Tout",
+      "Space Agency": "Agence spatiale",
+      "Astronomy Database": "Base astronomique",
+      "Earth Data": "Données terrestres",
+      "Observatory": "Observatoire",
+      "Scientific Authority": "Autorité scientifique"
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Clock, Sparkles } from 'lucide-react';
+import { SafeImage } from './SafeImage';
 
 interface TimelineStage {
   id: string;
@@ -17,14 +18,14 @@ interface TimelineStage {
 const TIMELINE_STAGES: TimelineStage[] = [
   {
     id: 't-1',
-    time: '4.54 BYA',
-    title: 'Earth Formation & Giant Impact',
+    time: '~4.54–4.50 BYA',
+    title: 'Earth Formation & Theia Giant Impact',
     badge: 'HADEAN EON',
-    image: 'https://images.unsplash.com/photo-1541845157-a6d2d100c931?auto=format&fit=crop&w=800&q=80',
-    description: 'Accretion of dust and rocky planetesimals in the solar nebula. A Mars-sized body (Theia) collides with early Earth, launching debris that coalesces to form the Moon.',
+    image: '/images/evolution/ch24-theia-giant-impact-nasa.jpg',
+    description: 'Accretion of dust and rocky planetesimals in the solar nebula (~4.54 BYA). A Mars-sized protoplanet (Theia) collides with proto-Earth (~40–90 Myr later), ejecting debris that coalesces into the Moon.',
     atmosphere: 'Methane, Carbon Dioxide, Water Vapor, Nitrogen (No Free Oxygen)',
     temperature: '>1,200°C (Molten Magma Surface)',
-    lifeStatus: 'Prebiotic Organic Compounds',
+    lifeStatus: 'Prebiotic Chemistry Stage',
     sourceUrl: 'https://pubs.usgs.gov/gip/geotime/age.html'
   },
   {
@@ -32,34 +33,34 @@ const TIMELINE_STAGES: TimelineStage[] = [
     time: '4.40 BYA',
     title: 'Magma Crust Cooling & Zircon Formation',
     badge: 'HADEAN EON',
-    image: 'https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=800&q=80',
-    description: 'The molten magma surface cools into a solid granitic crust. Ancient zircon crystals (Jack Hills, Australia) begin forming in the presence of liquid water.',
+    image: '/images/evolution/ch27-earths-first-crust-geological-capsule.jpg',
+    description: 'The molten magma surface cools into solid crust. Ancient zircon crystals (Jack Hills, Australia) form in the presence of sustained liquid water.',
     atmosphere: 'Dense CO₂ Steam Envelope',
     temperature: '~200°C to 400°C',
-    lifeStatus: 'None',
+    lifeStatus: 'Abiogenesis Window Opens',
     sourceUrl: 'https://pubs.usgs.gov/gip/geotime/age.html'
   },
   {
     id: 't-3',
     time: '3.80 BYA',
-    title: 'Condensation of Earth First Oceans',
+    title: 'Early Oceans & Organic Signature',
     badge: 'ARCHEAN EON',
-    image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80',
-    description: 'Torrential rains rain down from cooling atmospheric steam over millions of years, condensing Earth global liquid oceans.',
-    atmosphere: 'Carbon Dioxide, Ammonia, Methane',
-    temperature: '~70°C to 100°C',
-    lifeStatus: 'Hydrothermal Pre-RNA Chemistry',
+    image: '/images/evolution/ch28-hadean-oceans.jpg',
+    description: 'Dense atmospheric water vapor condenses into global liquid oceans; isotopic signatures in Eoarchean rocks preserve early biological chemistry.',
+    atmosphere: 'Carbon Dioxide, Nitrogen, Methane',
+    temperature: '~55°C to 85°C',
+    lifeStatus: 'Hydrothermal Prebiotic Systems',
     sourceUrl: 'https://science.nasa.gov/earth/earth-observatory/the-water-planet-46209/'
   },
   {
     id: 't-4',
     time: '3.50 BYA',
-    title: 'Emergence of Microscopic Microbial Life',
+    title: 'Oldest Uncontested Microbial Fossils',
     badge: 'ARCHEAN EON',
-    image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80',
-    description: 'Chemoautotrophic bacteria and stromatolite colonies colonize shallow hydrothermal ocean margins, leaving fossilized bio-mats.',
-    atmosphere: 'Anoxic High-Methane Haze',
-    temperature: '~50°C to 70°C',
+    image: '/images/evolution/ch35-stromatolites.jpg',
+    description: 'Stromatolite microbial mats and anaerobic bacteria flourish along shallow coastal margins, leaving the oldest uncontested fossil record on Earth.',
+    atmosphere: 'Anoxic Nitrogen-Rich Atmosphere',
+    temperature: '~40°C to 70°C',
     lifeStatus: 'Single-Celled Anaerobic Microbes',
     sourceUrl: 'https://pubs.usgs.gov/gip/geotime/age.html'
   },
@@ -68,34 +69,34 @@ const TIMELINE_STAGES: TimelineStage[] = [
     time: '2.40 BYA',
     title: 'The Great Oxygenation Event (GOE)',
     badge: 'PROTEROZOIC EON',
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-    description: 'Photosynthetic cyanobacteria flood oceans with free oxygen ($O_2$). Dissolved iron precipitates out into global Banded Iron Formations, forming Earth ozone shield.',
+    image: '/images/evolution/ch38-banded-iron.jpg',
+    description: 'Photosynthetic cyanobacteria release free oxygen (O₂). Dissolved ocean iron precipitates into Banded Iron Formations before O₂ accumulates in air and builds Earth ozone shield.',
     atmosphere: 'Rising Free Oxygen (1% to 5%)',
-    temperature: 'Cooling Glacial Snowball Earth Intervals',
+    temperature: 'Glacial Snowball Earth Intervals',
     lifeStatus: 'Photosynthetic Cyanobacteria',
     sourceUrl: 'https://science.nasa.gov/earth/earth-atmosphere/'
   },
   {
     id: 't-6',
-    time: '540 MYA',
-    title: 'Cambrian Explosion of Complex Ocean Life',
+    time: '~540–530 MYA',
+    title: 'Cambrian Explosion of Animal Phyla',
     badge: 'PALEOZOIC ERA',
-    image: 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=800&q=80',
-    description: 'An explosion of complex marine animal body plans occurs. Trilobites, hard shells, eyes, and early marine predators fill shallow seas.',
+    image: '/images/evolution/ch44-cambrian-explosion-animal-diversity.jpg',
+    description: 'Rapid diversification of complex marine animal body plans: arthropods, mollusks, echinoderms, and early chordates populate shallow Cambrian seas.',
     atmosphere: 'Oxygen Reaches ~15%',
     temperature: '~20°C Warm Tropical Seas',
-    lifeStatus: 'Multicellular Invertebrates & Fish',
+    lifeStatus: 'Multicellular Marine Animals',
     sourceUrl: 'https://pubs.usgs.gov/gip/geotime/age.html'
   },
   {
     id: 't-7',
-    time: '230 MYA',
-    title: 'Pangaea Supercontinent & Dinosaurs',
+    time: '~250–230 MYA',
+    title: 'Pangaea Supercontinent & Mesozoic Dawn',
     badge: 'MESOZOIC ERA',
-    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
-    description: 'All Earth continents assemble into supercontinent Pangaea. Dinosaurs, early mammals, and vast gymnosperm forests dominate.',
-    atmosphere: 'High CO₂ (~1,000 ppm), 21% O₂',
-    temperature: 'Warm Greenhouse (+5°C warmer than today)',
+    image: '/images/evolution/ch50-permian-world-great-dying.jpg',
+    description: 'Continents assemble into supercontinent Pangaea surrounded by global ocean Panthalassa, transitioning into the age of dinosaurs and early mammals.',
+    atmosphere: 'Elevated CO₂ (~1,000 ppm), ~21% O₂',
+    temperature: 'Warm Greenhouse (+5°C vs today)',
     lifeStatus: 'Dinosaurs & Early Mammals',
     sourceUrl: 'https://pubs.usgs.gov/gip/geotime/age.html'
   },
@@ -104,11 +105,11 @@ const TIMELINE_STAGES: TimelineStage[] = [
     time: '66 MYA',
     title: 'Chicxulub Asteroid Mass Extinction',
     badge: 'K-Pg BOUNDARY',
-    image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=800&q=80',
-    description: 'A 10 km asteroid strikes Chicxulub, Mexico, triggering global wildfires, acid rain, and a decade-long impact winter that wipes out 75% of species including non-avian dinosaurs.',
+    image: '/images/evolution/ch58-chicxulub-crater.jpg',
+    description: 'A ~10 km asteroid strikes Chicxulub, Mexico, triggering global wildfires and an impact winter that extinguishes ~75% of species including non-avian dinosaurs.',
     atmosphere: 'Sulfate Aerosol Dark Haze',
-    temperature: 'Rapid Global Cooling then Severe Thermal Pulse',
-    lifeStatus: '75% Species Extinct',
+    temperature: 'Rapid Cooling then Thermal Pulse',
+    lifeStatus: 'Mammalian Radiation Begins',
     sourceUrl: 'https://science.nasa.gov/earth/facts/'
   },
   {
@@ -116,35 +117,35 @@ const TIMELINE_STAGES: TimelineStage[] = [
     time: '50 MYA',
     title: 'Cenozoic Mammalian Diversification',
     badge: 'CENOZOIC ERA',
-    image: 'https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=800&q=80',
-    description: 'Mammals adaptive radiation fills vacant ecological niches across grasslands, forests, and oceans (whales evolve from terrestrial ungulates).',
+    image: '/images/evolution/ch39-oxygen-revolution-impact-ancient-life.jpg',
+    description: 'Mammals rapidly diversify into vacant terrestrial, aerial, and marine ecological niches while flowering angiosperm ecosystems expand globally.',
     atmosphere: 'Modern Atmospheric Composition',
-    temperature: 'Thermal Peak then Slow Glacial Cooling',
-    lifeStatus: 'Mammals & Flowering Plants',
+    temperature: 'Eocene Optimum to Gradual Cooling',
+    lifeStatus: 'Diverse Mammals & Flowering Plants',
     sourceUrl: 'https://pubs.usgs.gov/gip/geotime/age.html'
   },
   {
     id: 't-10',
     time: '300 KYA',
-    title: 'Emergence of Anatomically Modern Humans',
+    title: 'Emergence of Homo sapiens',
     badge: 'PLEISTOCENE EPOCH',
-    image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80',
-    description: 'Homo sapiens evolves in Africa during Quaternary glacial cycles, utilizing language, toolmaking, and fire.',
+    image: '/images/evolution/ch70-ice-age-ends-changing-human-world.jpg',
+    description: 'Anatomically modern Homo sapiens emerges in Africa at least ~300,000 years ago during Pleistocene glacial-interglacial cycles.',
     atmosphere: '78% N₂, 21% O₂, 0.03% CO₂',
-    temperature: 'Glacial-Interglacial Cycles',
-    lifeStatus: 'Homo Sapiens & Ice Age Megafauna',
+    temperature: 'Glacial–Interglacial Cycles',
+    lifeStatus: 'Homo sapiens & Megafauna',
     sourceUrl: 'https://pubs.usgs.gov/gip/geotime/age.html'
   },
   {
     id: 't-11',
     time: 'TODAY',
-    title: 'Modern Anthropocene Technological Era',
+    title: 'Modern Satellite-Monitored Earth',
     badge: 'HOLOCENE / ANTHROPOCENE',
-    image: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80',
-    description: '8 billion humans inhabit a globally connected biosphere monitored by space satellites and digital observation networks.',
+    image: '/images/planets/earth.webp',
+    description: 'Over 8 billion humans inhabit a connected biosphere continuously observed by international Earth-observing satellite constellations.',
     atmosphere: '78% N₂, 21% O₂, 0.042% CO₂',
-    temperature: 'Mean Global Temp ~15°C',
-    lifeStatus: 'Global Biosphere & Human Civilization',
+    temperature: 'Mean Surface Temp ~15°C',
+    lifeStatus: 'Global Biosphere & Space Age',
     sourceUrl: 'https://science.nasa.gov/earth/facts/'
   }
 ];
@@ -155,10 +156,10 @@ export const EarthTimelineSlider: React.FC = () => {
   const currentStage = TIMELINE_STAGES[activeStageIndex];
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6 sm:space-y-8">
       
       {/* 🕰️ SECTION 1: MOVE EARTH THROUGH TIME SLIDER */}
-      <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 space-y-6">
+      <section className="glass-panel p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-white/10 space-y-4 sm:space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-purple-500/10 border border-purple-500/30 text-purple-700 dark:text-purple-300">
@@ -172,14 +173,14 @@ export const EarthTimelineSlider: React.FC = () => {
               Drag the timeline slider to travel from molten Hadean protoplanet formation to modern satellite Earth.
             </p>
           </div>
-          <span className="text-xs font-mono text-purple-400 font-bold bg-purple-500/10 px-3 py-1.5 rounded-xl border border-purple-500/30">
+          <span className="text-xs font-mono text-purple-700 dark:text-purple-300 font-bold bg-purple-500/10 px-3 py-1.5 rounded-xl border border-purple-500/30">
             Selected Era: {currentStage.time}
           </span>
         </div>
 
         {/* Range Slider */}
         <div className="space-y-3 font-mono text-xs">
-          <div className="flex items-center justify-between text-purple-400 font-bold">
+          <div className="flex items-center justify-between text-purple-700 dark:text-purple-300 font-bold">
             <span>4.54 Billion Years Ago</span>
             <span>{currentStage.time}</span>
             <span>Today</span>
@@ -202,7 +203,7 @@ export const EarthTimelineSlider: React.FC = () => {
                 className={`px-2.5 py-1 rounded-lg text-[10px] font-mono transition-all ${
                   activeStageIndex === i
                     ? 'bg-purple-600 text-white font-bold shadow-md'
-                    : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-white'
+                    : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {st.time}
@@ -212,8 +213,8 @@ export const EarthTimelineSlider: React.FC = () => {
         </div>
 
         {/* Selected Stage Detail Display */}
-        <div className="glass-panel p-6 rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-950 text-white space-y-6 shadow-2xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="p-4 sm:p-6 rounded-2xl border border-slate-800 dark:border-white/15 bg-slate-950 text-white space-y-4 sm:space-y-5 shadow-2xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
             
             <div className="lg:col-span-7 space-y-4">
               <div className="flex items-center gap-2">
@@ -249,14 +250,15 @@ export const EarthTimelineSlider: React.FC = () => {
 
             <div className="lg:col-span-5">
               <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl group">
-                <img
+                <SafeImage
                   src={currentStage.image}
+                  fallbackSrc="/images/planets/earth.webp"
                   alt={currentStage.title}
-                  className="w-full h-60 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-44 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
                 <span className="absolute bottom-3 left-3 right-3 text-[11px] font-mono text-slate-300 bg-slate-950/80 p-2 rounded-lg border border-white/10 truncate">
-                  📷 NASA Paleoclimate Reconstruction
+                  Scientific Paleoclimate &amp; Geological Visualization
                 </span>
               </div>
             </div>
@@ -266,14 +268,14 @@ export const EarthTimelineSlider: React.FC = () => {
       </section>
 
       {/* 🦖 SECTION 2: EARTH HAS CHANGED COMPLETELY SPLIT-SCREEN */}
-      <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="glass-panel p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-white/10 space-y-4 sm:space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               <span>THE 4.5-BILLION-YEAR STORY</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
+            <h2 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
               Earth Has Changed Completely
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans mt-0.5">
@@ -282,34 +284,34 @@ export const EarthTimelineSlider: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 font-mono text-xs">
           
-          <div className="glass-panel p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-950 text-white space-y-3">
-            <span className="text-amber-400 font-bold block text-sm">4.5 BILLION YRS AGO</span>
+          <div className="p-3.5 sm:p-5 rounded-2xl border border-slate-800 dark:border-white/10 bg-slate-950 text-white space-y-2 shadow-lg">
+            <span className="text-amber-400 font-bold block text-xs sm:text-sm">4.5 BILLION YRS AGO</span>
             <div className="text-xs font-bold text-amber-300 font-display">Molten Magma Surface</div>
             <p className="text-[11px] text-slate-300 font-sans leading-relaxed">
               No liquid oceans, constant asteroid bombardments, and incandescent magma lava oceans.
             </p>
           </div>
 
-          <div className="glass-panel p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-950 text-white space-y-3">
-            <span className="text-cyan-400 font-bold block text-sm">3.8 BILLION YRS AGO</span>
+          <div className="p-3.5 sm:p-5 rounded-2xl border border-slate-800 dark:border-white/10 bg-slate-950 text-white space-y-2 shadow-lg">
+            <span className="text-cyan-400 font-bold block text-xs sm:text-sm">3.8 BILLION YRS AGO</span>
             <div className="text-xs font-bold text-cyan-300 font-display">Early Oceans & Life</div>
             <p className="text-[11px] text-slate-300 font-sans leading-relaxed">
               Steam condenses into early hot oceans; hydrothermal vents host first anaerobic microbes.
             </p>
           </div>
 
-          <div className="glass-panel p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-950 text-white space-y-3">
-            <span className="text-purple-400 font-bold block text-sm">250 MILLION YRS AGO</span>
+          <div className="p-3.5 sm:p-5 rounded-2xl border border-slate-800 dark:border-white/10 bg-slate-950 text-white space-y-2 shadow-lg">
+            <span className="text-purple-400 font-bold block text-xs sm:text-sm">250 MILLION YRS AGO</span>
             <div className="text-xs font-bold text-purple-300 font-display">Pangaea Supercontinent</div>
             <p className="text-[11px] text-slate-300 font-sans leading-relaxed">
               All landmasses assembled into Pangaea surrounded by single ocean Panthalassa.
             </p>
           </div>
 
-          <div className="glass-panel p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-950 text-white space-y-3">
-            <span className="text-emerald-400 font-bold block text-sm">TODAY</span>
+          <div className="p-3.5 sm:p-5 rounded-2xl border border-slate-800 dark:border-white/10 bg-slate-950 text-white space-y-2 shadow-lg">
+            <span className="text-emerald-400 font-bold block text-xs sm:text-sm">TODAY</span>
             <div className="text-xs font-bold text-emerald-300 font-display">Modern Satellite Earth</div>
             <p className="text-[11px] text-slate-300 font-sans leading-relaxed">
               Seven continents, blue global oceans, 21% oxygen atmosphere, and human spaceflight.

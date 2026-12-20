@@ -8,7 +8,8 @@ export const OceanWorldsAndLifeSearch: React.FC = () => {
     { rank: 1, name: 'Enceladus', body: 'Saturn Moon', reason: 'Active water plumes with organics, CO₂, CH₄ & alkaline hydrothermal silica.', mission: 'Cassini Data & Future Plume Flybys' },
     { rank: 2, name: 'Mars', body: 'Terrestrial Planet', reason: 'Ancient habitable lakebeds, subsurface brines & organic molecules in Gale crater.', mission: 'Perseverance Rover & Sample Return' },
     { rank: 3, name: 'Titan', body: 'Saturn Moon', reason: 'Liquid methane lakes on surface + deep subsurface water-ammonia ocean.', mission: 'NASA Dragonfly (Rotorcraft Lander)' },
-    { rank: 4, name: 'Ganymede', body: 'Jupiter Moon', reason: 'Massive internal ocean sandwiched between high-pressure ice phases.', mission: 'ESA JUICE Mission (En Route)' }
+    { rank: 4, name: 'Ganymede', body: 'Jupiter Moon', reason: 'Massive internal ocean sandwiched between high-pressure ice phases.', mission: 'ESA JUICE Mission (En Route)' },
+    { rank: 5, name: 'Triton', body: 'Neptune Moon', reason: 'Captured Kuiper Belt world exhibiting active nitrogen geysers & suspected internal ocean.', mission: 'Voyager 2 Archive & Future Flagship Concepts' }
   ];
 
   return (

@@ -1,0 +1,24 @@
+{
+  "eyebrow": "ASTROPHYSIQUE GRAVITATIONNELLE EXTRÊME",
+  "title": "Trous Noirs",
+  "subtitle": "Régions de l’espace-temps où la gravité empêche même la lumière de franchir l’horizon des événements—confirmées par EHT VLBI et LIGO/Virgo.",
+  "catalogTitle": "Trous noirs catalogués et observés",
+  "ehtSource": "EHT VLBI",
+  "simSource": "Simulation NASA",
+  "metrics": {
+    "mass": "Masse",
+    "horizon": "Horizon",
+    "distance": "Distance",
+    "location": "Position",
+    "type": "Classification"
+  },
+  "visualizer": {
+    "title": "Simulateur interactif d’horizon des événements",
+    "massLabel": "Masse du trou noir",
+    "spinLabel": "Paramètre de spin de Kerr",
+    "schwarzschildRadius": "Rayon de Schwarzschild",
+    "photonSphere": "Sphère de photons",
+    "iskoRadius": "Orbite ISCO",
+    "hawkingTemp": "Température de Hawking"
+  }
+}

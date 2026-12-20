@@ -1,0 +1,173 @@
+{
+  "ariaLabel": "Navigasi Utama",
+  "directorySuffix": "Direktori {{label}}",
+  "openOverview": "Buka Ringkasan",
+  "mobileSearchPrompt": "Cari halaman, planet, spesies, bintang, misi…",
+  "groups": {
+    "explore": "Jelajahi",
+    "earth": "Bumi",
+    "solar-system": "Tata Surya",
+    "species": "Spesies",
+    "deep-space": "Antariksa Dalam",
+    "missions": "Misi"
+  },
+  "items": {
+    "home": {
+      "label": "Beranda / Jelajahi Semua",
+      "desc": "Pusat penemuan Atlas Kosmik dan umpan langsung"
+    },
+    "facts": {
+      "label": "Fakta",
+      "desc": "Telusuri fakta astronomi & antariksa tertinjau sejawat"
+    },
+    "timeline": {
+      "label": "Linimasa",
+      "desc": "13,8 miliar tahun dari Big Bang ke Era Antariksa"
+    },
+    "evolutionOfEverything": {
+      "label": "Evolusi Segala Hal",
+      "desc": "Dokumenter sains interaktif per bab 13,8 miliar tahun",
+      "badge": "Seri"
+    },
+    "compare": {
+      "label": "Bandingkan",
+      "desc": "Lab perbandingan ukuran, massa, dan gravitasi planet"
+    },
+    "sources": {
+      "label": "Sumber Ilmiah",
+      "desc": "Kutipan lembaga dan asal-usul data referensi"
+    },
+    "earth3d": {
+      "label": "Kembaran Digital Bumi 3D",
+      "desc": "Globe interaktif, atmosfer, dan telemetri orbit"
+    },
+    "satellites": {
+      "label": "Ruang Kontrol Satelit",
+      "desc": "Satelit pengamat Bumi aktif NASA & NOAA"
+    },
+    "oceans": {
+      "label": "Laut Dalam & Geologi",
+      "desc": "Batimetri, punggungan samudra, dan tektonik lempeng"
+    },
+    "earthSpecies": {
+      "label": "Biosfer Bumi (Spesies)",
+      "desc": "Keanekaragaman hayati di seluruh habitat & bioma Bumi"
+    },
+    "evolutionOfLife": {
+      "label": "Evolusi Kehidupan",
+      "desc": "4+ miliar tahun dari samudra prebiotik ke Homo sapiens"
+    },
+    "solarSystem": {
+      "label": "Tata Surya",
+      "desc": "Orbit 3D interaktif, fisika Matahari, dan sabuk asteroid"
+    },
+    "planets": {
+      "label": "Planet",
+      "desc": "Merkurius hingga Neptunus serta dunia kerdil"
+    },
+    "moons": {
+      "label": "Bulan",
+      "desc": "Dunia samudra, Titan, Europa, Io, dan Bulan Bumi"
+    },
+    "planetCompare": {
+      "label": "Bandingkan Planet",
+      "desc": "Perbandingan kuantitatif teknik keplanetan"
+    },
+    "speciesExplorer": {
+      "label": "Penjelajah Spesies",
+      "desc": "Taksonomi, indra, adaptasi, dan status IUCN"
+    },
+    "evolutionBiodiversity": {
+      "label": "Evolusi & Biodiversitas",
+      "desc": "Bagan skala & tonggak evolusi waktu dalam"
+    },
+    "evolutionNew": {
+      "label": "Evolusi Segala Hal",
+      "desc": "10 era, bab interaktif, kuis & linimasa",
+      "badge": "Baru"
+    },
+    "planetEarth": {
+      "label": "Planet Bumi",
+      "desc": "Lingkungan keplanetan penopang kehidupan terestrial"
+    },
+    "stars": {
+      "label": "Bintang",
+      "desc": "Katai deret utama, maharaksasa, dan pulsar"
+    },
+    "galaxies": {
+      "label": "Galaksi",
+      "desc": "Bima Sakti, Andromeda, gugus galaksi, dan lab rotasi"
+    },
+    "nebulae": {
+      "label": "Nebula",
+      "desc": "Pilar pembentuk bintang, nebula planet, dan sisa supernova"
+    },
+    "blackHoles": {
+      "label": "Lubang Hitam",
+      "desc": "Horison peristiwa, bayangan EHT, dan Sagittarius A*"
+    },
+    "exoplanets": {
+      "label": "Eksoplanet",
+      "desc": "5.600+ dunia asing terkonfirmasi dari Caltech TAP"
+    },
+    "universe": {
+      "label": "Alam Semesta",
+      "desc": "Horison teramati 93B tc, CMB, dan energi gelap"
+    },
+    "multiverse": {
+      "label": "Multiverse",
+      "desc": "Inflasi abadi & model fisika teoretis"
+    },
+    "missionsArchive": {
+      "label": "Arsip Misi",
+      "desc": "Seluruh berkas wahana NASA, ESA, ISRO & JAXA"
+    },
+    "jwst": {
+      "label": "Teleskop Antariksa James Webb",
+      "desc": "Observatorium inframerah di titik L2 Matahari-Bumi",
+      "badge": "NASA/ESA"
+    },
+    "chandrayaan3": {
+      "label": "Chandrayaan-3",
+      "desc": "Misi pendaratan lunak bersejarah di kutub selatan Bulan",
+      "badge": "ISRO"
+    },
+    "perseverance": {
+      "label": "Mars Perseverance",
+      "desc": "Rover astrobiologi & pengumpul sampel Kawah Jezero",
+      "badge": "NASA"
+    },
+    "adityaL1": {
+      "label": "Aditya-L1",
+      "desc": "Observatorium korona surya & cuaca antariksa",
+      "badge": "ISRO"
+    },
+    "voyager1": {
+      "label": "Voyager 1",
+      "desc": "Wahana buatan manusia terjauh di ruang antarbintang",
+      "badge": "NASA"
+    }
+  },
+  "footerLinks": {
+    "earth3d": "Planet Bumi 3D",
+    "solarSystem": "Atlas Tata Surya",
+    "planets": "Katalog Planet",
+    "moons": "Penjelajah Bulan",
+    "compare": "Lab Perbandingan Planet",
+    "stars": "Bintang & Evolusi Bintang",
+    "galaxies": "Galaksi & Gugus",
+    "nebulae": "Nebula",
+    "blackHoles": "Arsip Lubang Hitam",
+    "exoplanets": "Eksoplanet Terkonfirmasi",
+    "universe": "Alam Semesta Teramati",
+    "multiverse": "Hipotesis Multiverse",
+    "missions": "Arsip Misi Antariksa",
+    "species": "Penjelajah Spesies",
+    "evolution": "Evolusi & Biodiversitas",
+    "facts": "Fakta Astronomi Terverifikasi",
+    "timeline": "Linimasa Kosmik 13,8B",
+    "sources": "Sumber Data Ilmiah",
+    "about": "Tentang UniverseFacts",
+    "contact": "Kontak & Pertanyaan"
+  }
+}

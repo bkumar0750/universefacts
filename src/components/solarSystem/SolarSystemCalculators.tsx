@@ -58,7 +58,7 @@ export const SolarSystemCalculators: React.FC = () => {
                 <div className="text-cyan-700 dark:text-cyan-300 font-bold text-sm">
                   {parseFloat(lightMins) > 60 ? `${(parseFloat(lightMins) / 60).toFixed(1)} hrs` : `${lightMins} min`}
                 </div>
-                <span className="text-[9px] text-slate-400 block">{p.sunDistanceAU} AU</span>
+                <span className="text-[9px] text-slate-600 dark:text-slate-400 block">{p.sunDistanceAU} AU</span>
               </div>
             );
           })}
@@ -85,7 +85,7 @@ export const SolarSystemCalculators: React.FC = () => {
               max="120"
               value={userAge}
               onChange={(e) => setUserAge(Math.max(1, Number(e.target.value)))}
-              className="w-20 bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-1.5 text-center font-bold text-cyan-600 dark:text-cyan-300 outline-none"
+              className="w-20 bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-1.5 text-center font-bold text-cyan-700 dark:text-cyan-300 outline-none"
             />
             <span>Years</span>
           </div>
@@ -98,7 +98,7 @@ export const SolarSystemCalculators: React.FC = () => {
               <div key={p.id} className="bg-slate-100 dark:bg-slate-950 p-3.5 rounded-xl border border-slate-200 dark:border-white/10 text-center space-y-1">
                 <span className="text-slate-500 text-[10px] uppercase font-bold block truncate">{p.name}</span>
                 <div className="text-emerald-700 dark:text-emerald-300 font-extrabold text-base">{planetYears}</div>
-                <span className="text-[10px] text-slate-400 block">{p.name} Years</span>
+                <span className="text-[10px] text-slate-600 dark:text-slate-400 block">{p.name} Years</span>
               </div>
             );
           })}
@@ -125,7 +125,7 @@ export const SolarSystemCalculators: React.FC = () => {
               max="500"
               value={userWeight}
               onChange={(e) => setUserWeight(Math.max(1, Number(e.target.value)))}
-              className="w-20 bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-1.5 text-center font-bold text-cyan-600 dark:text-cyan-300 outline-none"
+              className="w-20 bg-white dark:bg-slate-950 border border-slate-300 dark:border-white/10 rounded-xl px-3 py-1.5 text-center font-bold text-cyan-700 dark:text-cyan-300 outline-none"
             />
             <button
               onClick={() => setWeightUnit(weightUnit === 'kg' ? 'lbs' : 'kg')}
@@ -143,7 +143,7 @@ export const SolarSystemCalculators: React.FC = () => {
               <div key={p.id} className="bg-slate-100 dark:bg-slate-950 p-3.5 rounded-xl border border-slate-200 dark:border-white/10 text-center space-y-1">
                 <span className="text-slate-500 text-[10px] uppercase font-bold block truncate">{p.name}</span>
                 <div className="text-amber-700 dark:text-amber-300 font-extrabold text-base">{w} {weightUnit}</div>
-                <span className="text-[9px] text-slate-400 block">{p.gravityRelativeEarth}g force</span>
+                <span className="text-[9px] text-slate-600 dark:text-slate-400 block">{p.gravityRelativeEarth}g force</span>
               </div>
             );
           })}
@@ -155,13 +155,13 @@ export const SolarSystemCalculators: React.FC = () => {
       </div>
 
       {/* 📊 4. SORTABLE DAY / YEAR / AXIAL TILT COMPARISON TABLE */}
-      <div className="glass-panel p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4">
-        <div className="flex items-center justify-between">
+      <div className="glass-panel p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <h3 className="text-lg font-display font-bold text-slate-900 dark:text-white">
-            Day, Year & Axial Tilt Comparative Telemetry Table
+            Day, Year &amp; Axial Tilt Comparative Telemetry Table
           </h3>
 
-          <div className="flex items-center gap-2 font-mono text-xs">
+          <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
             <span className="text-slate-500">Sort by:</span>
             {(['name', 'rotation', 'orbit', 'tilt'] as const).map((f) => (
               <button

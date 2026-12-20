@@ -1,0 +1,171 @@
+{
+  "universe": {
+    "eyebrow": "COSMOLOGY & OBSERVABLE UNIVERSE",
+    "title": "The Observable Universe",
+    "subtitle": "Explore cosmic expansion, the cosmic microwave background, galactic superclusters, dark matter, dark energy, and observational frontiers.",
+    "filterBanner": "Showing topics filtered by Scientific Confidence:",
+    "confidence": {
+      "ALL": "All Evidence Levels",
+      "MEASURED": "Measured",
+      "OBSERVED": "Observed",
+      "ESTIMATED": "Estimated",
+      "HYPOTHESIS": "Hypothesis"
+    }
+  },
+  "galaxies": {
+    "eyebrow": "EXTRAGALACTIC ASTROPHYSICS",
+    "title": "Galaxies & Cosmic Web",
+    "subtitle": "Inspect the Milky Way in 3D, Andromeda, dark matter rotation curves, and billion-year galaxy mergers.",
+    "profilesEyebrow": "GALAXY PROFILES",
+    "profilesTitle": "Explore Galaxy Detail Pages",
+    "countSuffix": "{{count}} Galaxies",
+    "backToGalaxies": "Back to Galaxies Catalog",
+    "notFound": "Galaxy Not Found",
+    "loading": "Loading extragalactic profile…",
+    "metrics": {
+      "distance": "DISTANCE",
+      "diameter": "DIAMETER",
+      "stars": "ESTIMATED STARS",
+      "constellation": "CONSTELLATION",
+      "centralBlackHole": "CENTRAL BLACK HOLE"
+    }
+  },
+  "stars": {
+    "eyebrow": "STELLAR ASTROPHYSICS & EVOLUTION",
+    "title": "Stars & Stellar Evolution",
+    "subtitle": "From long-lived M-dwarf stars burning hydrogen for trillions of years to luminous blue giants and red supergiants that forge carbon, oxygen, and iron before exploding as supernovae.",
+    "lifecycleTitle": "Five Stages of Stellar Life",
+    "stages": {
+      "1": {
+        "title": "1. Stellar Nursery / Protostar Nebula",
+        "desc": "Gravitational collapse of an interstellar giant molecular hydrogen cloud creates a hot, dense protostellar core."
+      },
+      "2": {
+        "title": "2. Main Sequence Fusion",
+        "desc": "Core hydrogen fuses into helium via the proton–proton chain or CNO cycle at temperatures exceeding 10 million Kelvin."
+      },
+      "3": {
+        "title": "3. Red Giant / Supergiant Phase",
+        "desc": "Core hydrogen depletes; outer envelopes expand dramatically while core helium fuses into carbon and oxygen."
+      },
+      "4": {
+        "title": "4. Supernova or Planetary Nebula",
+        "desc": "Massive stars undergo core-collapse supernova; Sun-like stars shed ionized envelopes into planetary nebulae."
+      },
+      "5": {
+        "title": "5. Stellar Remnant",
+        "desc": "Degenerate core stabilizes as a White Dwarf, Neutron Star (pulsar), or relativistic Black Hole."
+      }
+    },
+    "filters": {
+      "All": "All",
+      "Yellow Star": "Yellow Star",
+      "Red Dwarf": "Red Dwarf",
+      "Supergiant": "Supergiant",
+      "Blue Giant": "Blue Giant",
+      "White Dwarf": "White Dwarf",
+      "Neutron Star": "Neutron Star"
+    },
+    "emptyFilter": "No stars matched \"{{filter}}\".",
+    "showAllStars": "Show All Stars",
+    "metrics": {
+      "spectralClass": "Spectral Class",
+      "mass": "Mass",
+      "temperature": "Surface Temp",
+      "luminosity": "Luminosity"
+    }
+  },
+  "nebulae": {
+    "eyebrow": "INTERSTELLAR STELLAR NURSERIES",
+    "title": "Nebulae Gallery",
+    "subtitle": "Vast clouds of ionized hydrogen, molecular gas, and cosmic dust serving as both protostellar cradles for young clusters and glowing expanding shells around dying stars.",
+    "filters": {
+      "All": "All",
+      "Emission": "Emission",
+      "Planetary": "Planetary",
+      "Supernova Remnant": "Supernova Remnant"
+    },
+    "emptyFilter": "No nebulae matched \"{{filter}}\".",
+    "showAllNebulae": "Show All Nebulae",
+    "constellation": "Constellation",
+    "physicalSpan": "Physical Span"
+  },
+  "exoplanets": {
+    "eyebrow": "NASA EXOPLANET ARCHIVE API STREAM",
+    "title": "Confirmed Exoplanets Catalog",
+    "subtitle": "Explore humanity's catalog of verified worlds orbiting distant stars, discovered by Kepler, TESS, Spitzer, and James Webb Space Telescope.",
+    "archiveLink": "NASA Exoplanet Archive",
+    "confirmedLabel": "Confirmed Exoplanets",
+    "lastUpdated": "Last updated: {{date}}",
+    "esiTitle": "Interactive Earth Similarity Index (ESI) Simulator",
+    "esiRange": "ESI Metric Range: 0.00 to 1.00",
+    "esiRadius": "Planetary Radius",
+    "esiTemp": "Equilibrium Temp",
+    "esiScore": "Calculated ESI Score",
+    "methods": {
+      "All": "All",
+      "Transit": "Transit",
+      "Radial Velocity": "Radial Velocity",
+      "Direct Imaging": "Direct Imaging",
+      "Microlensing": "Microlensing"
+    },
+    "habitableOnly": "Habitable Zone Only",
+    "searchPlaceholder": "Search exoplanets or host stars…",
+    "loading": "Loading confirmed exoplanet archive…",
+    "noMatches": "No exoplanets matched your filters."
+  },
+  "moons": {
+    "eyebrow": "NATURAL SATELLITES CATALOG",
+    "title": "Moons of the Solar System",
+    "subtitle": "Over 290 natural satellites orbit major planets and dwarf worlds—from volcanically active Io to hydrocarbon lakes on Titan and subsurface liquid water oceans beneath Europa and Enceladus.",
+    "parents": {
+      "All": "All",
+      "Earth": "Earth",
+      "Jupiter": "Jupiter",
+      "Saturn": "Saturn",
+      "Neptune": "Neptune",
+      "Mars": "Mars",
+      "Pluto": "Pluto"
+    },
+    "emptyFilter": "No moons listed for {{filter}}.",
+    "showAllMoons": "Show All Moons",
+    "orbitPeriod": "Orbit Period",
+    "orbitRadius": "Orbit Radius",
+    "measuredFallback": "Measured"
+  },
+  "multiverse": {
+    "eyebrow": "THEORETICAL HIGH-ENERGY COSMOLOGY",
+    "title": "Multiverse Hypotheses",
+    "subtitle": "Explorations into mathematical and theoretical cosmology proposals emerging from eternal cosmic inflation, string landscape vacua, and quantum decoherence.",
+    "disclaimerTitle": "Scientific Rigor Notice: Hypothetical Models Only",
+    "disclaimerBody": "These proposals are active subjects of mathematical physics and theoretical debate—NOT direct empirical observations of causally disconnected universes outside our observable horizon.",
+    "diagramTitle": "Observable Hubble Volume vs Theoretical Eternal Inflation Model",
+    "proponents": "Proponent(s)",
+    "keyArguments": "Key Theoretical Arguments",
+    "scientificCritiques": "Scientific Critiques"
+  },
+  "timeline": {
+    "eyebrow": "CHRONOLOGY OF THE COSMOS",
+    "title": "The Cosmic Timeline",
+    "subtitle": "Traverse 13.8 billion years of history—from primordial nucleosynthesis and first stars to Earth’s biosphere and humanity’s space observatories.",
+    "categories": {
+      "All": "All",
+      "Cosmic": "Cosmic",
+      "Stellar": "Stellar",
+      "Planetary": "Planetary",
+      "Biological": "Biological",
+      "Human Spaceflight": "Human Spaceflight"
+    },
+    "statusLabel": "Status",
+    "significance": "Cosmic Significance",
+    "playTour": "Auto-Play Tour",
+    "pauseTour": "Pause Tour",
+    "prevMilestone": "Previous",
+    "nextMilestone": "Next",
+    "milestonesTitle": "Chronological Stages & Milestones",
+    "evidenceTitle": "Observational & Radiometric Evidence",
+    "constraintLabel": "Constraint",
+    "eraLabel": "Epoch",
+    "stepCounter": "{{current}} / {{total}}"
+  }
+}

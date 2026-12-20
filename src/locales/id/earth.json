@@ -1,0 +1,50 @@
+{
+  "eyebrow": "ILMU KEPLANETAN & PENJELAJAH 3D",
+  "title": "Planet Bumi — Titik Biru Pucat Kita",
+  "subtitle": "Visualisasi 3D Bumi interaktif dan data terverifikasi dari NASA, NOAA, serta USGS tentang atmosfer, medan geomagnetik, lempeng tektonik, laut dalam, dan dinamika orbit.",
+  "ctaControlRoom": "Ruang Kontrol Satelit",
+  "ctaTimeline": "Linimasa Sejarah Bumi",
+  "spotlight": {
+    "eyebrow": "SOROTAN PENEMUAN BUMI",
+    "pause": "Jeda rotasi",
+    "resume": "Putar otomatis",
+    "prev": "Fakta sebelumnya",
+    "next": "Fakta berikutnya"
+  },
+  "motion": {
+    "eyebrow": "RELATIVITAS GERAK",
+    "title": "Seberapa Cepat Anda Bergerak Saat Ini?",
+    "subtitle": "Bandingkan kecepatan Anda melalui rotasi Bumi, orbit Matahari, lintasan Bima Sakti, dan kerangka latar gelombang mikro kosmik."
+  },
+  "cosmicAddress": {
+    "title": "Alamat Kosmik Lengkap Anda"
+  },
+  "sunTravel": {
+    "title": "Waktu Tempuh Cahaya Matahari ke Bumi",
+    "average": "Rata-rata (1 AU)",
+    "perihelion": "Perihelion (Jan)",
+    "aphelion": "Aphelion (Jul)",
+    "distance": "Jarak",
+    "travelTime": "Waktu Tempuh Cahaya"
+  },
+  "facts": {
+    "title": "51 Fakta Ilmu Bumi Terverifikasi",
+    "searchPlaceholder": "Cari fakta Bumi berdasarkan kata kunci…",
+    "allCategories": "Semua",
+    "noMatches": "Tidak ada fakta Bumi yang cocok dengan filter."
+  },
+  "sections": {
+    "globe3d": "Kembaran Digital Bumi 3D Interaktif",
+    "geoMap": "Geografi Planet & Fitur Tektonik",
+    "orbit": "Orbit Tahunan, Musim & Kemiringan Sumbu (23,44°)",
+    "moonPhases": "Fase Bulan & Mekanika Pasang Surut",
+    "satellites": "Ruang Kontrol Satelit NASA & NOAA",
+    "interior": "Inti Dalam, Mantel & Magnetosfer",
+    "deepOcean": "Eksplorasi Laut Dalam NOAA",
+    "tectonics": "Pergeseran Benua & Batas Lempeng",
+    "timeline": "Penggeser Sejarah Bumi 4,5 Miliar Tahun",
+    "beforeAfter": "Perbandingan Perubahan Satelit",
+    "discoveryGame": "Kuis Penjelajah Sistem Bumi",
+    "sourcesWall": "Arsip Data Bumi Institusional"
+  }
+}

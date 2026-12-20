@@ -20,19 +20,19 @@ const OCEAN_GALLERY_ITEMS: OceanGalleryItem[] = [
     title: 'Hydrothermal Black Smoker Vents',
     category: 'Hydrothermal Vents',
     depth: '2,500 - 3,800 meters',
-    imageUrl: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80',
-    caption: 'Superheated mineral fluid erupting at 400°C into freezing ocean water',
+    imageUrl: '/images/evolution/ch31-hydrothermal-origin.jpg',
+    caption: 'Superheated mineral fluid erupting at 400°C into freezing abyssal ocean water',
     explanation: 'Hydrothermal vents spew mineral-rich fluids at temperatures exceeding 400°C without boiling due to 300 atmospheres of hydrostatic pressure. Chemoautotrophic bacteria turn hydrogen sulfide into biological energy, supporting entire deep-sea ecosystems in zero light.',
     source: 'NOAA Ocean Exploration',
     sourceUrl: 'https://oceanexplorer.noaa.gov/facts/vents.html'
   },
   {
     id: 'og-2',
-    title: 'Deep-Sea Bioluminescent Jellyfish',
+    title: 'Deep-Sea Bioluminescent Zones',
     category: 'Bioluminescence',
     depth: '1,000 - 4,000 meters',
     imageUrl: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80',
-    caption: 'Luciferin-luciferase reaction producing blue-green cold light in total darkness',
+    caption: 'Luciferin-luciferase cold light emitted by deep ocean organisms in total darkness',
     explanation: 'Over 75% of deep-sea organisms emit bioluminescence. In the midnight zone, creatures produce cold biochemical light for predator defense, prey attraction, and mate recognition.',
     source: 'NOAA Ocean Exploration',
     sourceUrl: 'https://oceanexplorer.noaa.gov/facts/bioluminescence.html'
@@ -43,19 +43,19 @@ const OCEAN_GALLERY_ITEMS: OceanGalleryItem[] = [
     category: 'Coral',
     depth: '500 - 3,000 meters',
     imageUrl: 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=800&q=80',
-    caption: 'Cold-water Lophelia pertusa coral reefs living without sunlight',
+    caption: 'Cold-water Lophelia pertusa coral ecosystems thriving without sunlight',
     explanation: 'Unlike shallow sunlit coral reefs, deep-sea corals grow in pitch darkness at temperatures as cold as 4°C. They rely entirely on drifting organic particles (marine snow) for nourishment.',
     source: 'NOAA Fisheries',
     sourceUrl: 'https://www.fisheries.noaa.gov/national/habitat-conservation/deep-sea-corals'
   },
   {
     id: 'og-4',
-    title: 'Active Submarine Axial Volcano',
+    title: 'Active Submarine Axial Volcanoes',
     category: 'Underwater Volcanoes',
     depth: '1,500 - 2,500 meters',
-    imageUrl: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80',
-    caption: 'Pillow lava basaltic eruptions on the Juan de Fuca Mid-Ocean Ridge',
-    explanation: 'Underwater volcanic eruptions erupt pillow basalt as cold seawater instantly freezes molten lava. NASA and NOAA monitor ocean volcanic vents to understand planetary ocean floor formation.',
+    imageUrl: '/images/evolution/ch28-hadean-oceans.jpg',
+    caption: 'Pillow lava basaltic eruptions along the Juan de Fuca Mid-Ocean Ridge',
+    explanation: 'Underwater volcanic eruptions form pillow basalt as freezing seawater instantly quenches molten lava. Over 75% of Earth magma volcanism occurs beneath the ocean.',
     source: 'NOAA PMEL Earth-Ocean Interactions',
     sourceUrl: 'https://www.pmel.noaa.gov/eoi/'
   },
@@ -64,9 +64,9 @@ const OCEAN_GALLERY_ITEMS: OceanGalleryItem[] = [
     title: 'Solitary Deep-Sea Seamounts',
     category: 'Seamounts',
     depth: '800 - 5,000 meters',
-    imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-    caption: 'Extinct volcanic peaks rising thousands of meters from the abyssal plain',
-    explanation: 'Earth oceans contain over 100,000 seamounts higher than 1,000 meters. These underwater mountains accelerate ocean currents, bringing nutrient upwellings that sustain ocean biodiversity hotspots.',
+    imageUrl: '/images/evolution/ch35-stromatolites.jpg',
+    caption: 'Submarine volcanic peaks rising steeply above the abyssal seafloor',
+    explanation: 'Earth oceans contain over 100,000 seamounts higher than 1,000 meters. These underwater mountains deflect deep currents upward, creating nutrient upwellings for marine life.',
     source: 'NOAA Ocean Exploration',
     sourceUrl: 'https://oceanexplorer.noaa.gov/facts/seamounts.html'
   },
@@ -75,9 +75,9 @@ const OCEAN_GALLERY_ITEMS: OceanGalleryItem[] = [
     title: 'Deep-Sea Canyons & Abyssal Trenches',
     category: 'Deep-Sea Canyons',
     depth: '3,000 - 10,935 meters',
-    imageUrl: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80',
-    caption: 'Submarine turbidity canyons carving deep into continental slopes',
-    explanation: 'Underwater canyons transfer vast sediment avalanches from continental margins into abyssal plains, carving trenches deeper than the Grand Canyon.',
+    imageUrl: '/images/evolution/ch30-first-habitable-environments-earth.jpg',
+    caption: 'Submarine turbidity canyons carving deep into continental margin slopes',
+    explanation: 'Underwater canyons funnel vast sediment avalanches from continental shelves into abyssal plains, cutting valleys deeper than the Grand Canyon.',
     source: 'NOAA Ocean Exploration',
     sourceUrl: 'https://oceanexplorer.noaa.gov/facts/canyons.html'
   }
@@ -93,10 +93,10 @@ export const EarthDeepOceanGallery: React.FC = () => {
     : OCEAN_GALLERY_ITEMS.filter(item => item.category === selectedCategory);
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-6 sm:space-y-8">
       
       {/* 🌊 SECTION 1: WE BARELY KNOW OUR OWN OCEAN */}
-      <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 dark:border-cyan-500/20 bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950/40 text-white space-y-6 shadow-2xl">
+      <section className="p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-cyan-500/30 dark:border-cyan-500/20 bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950/90 text-white space-y-4 sm:space-y-5 shadow-2xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/20 border border-cyan-500/40 text-cyan-300">
@@ -133,7 +133,7 @@ export const EarthDeepOceanGallery: React.FC = () => {
         </div>
 
         {/* Official NOAA Quote Box */}
-        <div className="glass-panel p-5 rounded-2xl border border-white/10 bg-white/5 space-y-2">
+        <div className="p-5 rounded-2xl border border-white/15 bg-slate-900/70 space-y-2">
           <span className="text-[10px] font-mono text-amber-400 font-bold uppercase tracking-wider">
             OFFICIAL NOAA OCEAN EXPLORATION CITATION
           </span>
@@ -155,29 +155,29 @@ export const EarthDeepOceanGallery: React.FC = () => {
       </section>
 
       {/* 🏔️ SECTION 2: DIVE THROUGH EARTH (0m to 10,935m CHALLENGER DEEP) */}
-      <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="glass-panel p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-white/10 space-y-4 sm:space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300">
               <Compass className="w-3.5 h-3.5 text-cyan-500" />
               <span>VERTICAL OCEAN DESCENT SIMULATION</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
-              Dive Through Earth — Ocean Depth & Challenger Deep
+            <h2 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
+              Dive Through Earth — Ocean Depth &amp; Challenger Deep
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans mt-0.5">
               Descend from sunlit surface waters into the crushing darkness of the Mariana Trench.
             </p>
           </div>
 
-          <span className="text-xs font-mono text-cyan-700 dark:text-cyan-300 font-bold bg-cyan-500/10 px-3 py-1.5 rounded-xl border border-cyan-500/30">
+          <span className="text-xs font-mono text-cyan-700 dark:text-cyan-300 font-bold bg-cyan-500/10 px-3 py-1.5 rounded-xl border border-cyan-500/30 self-start md:self-auto">
             Challenger Deep: 10,935 m (35,876 ft)
           </span>
         </div>
 
         {/* Vertical Depth Visualizer */}
-        <div className="glass-panel p-6 rounded-2xl border border-slate-200 dark:border-white/15 bg-slate-950 text-white space-y-6">
-          <div className="relative border-l-2 border-dashed border-cyan-500/40 pl-6 space-y-8 font-mono text-xs">
+        <div className="p-4 sm:p-6 rounded-2xl border border-slate-800 dark:border-white/15 bg-slate-950 text-white shadow-xl">
+          <div className="relative border-l-2 border-dashed border-cyan-500/40 pl-5 sm:pl-6 space-y-4 sm:space-y-5 font-mono text-xs">
             
             {/* 0m */}
             <div className="relative">
@@ -259,14 +259,14 @@ export const EarthDeepOceanGallery: React.FC = () => {
           ))}
         </div>
 
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Gallery Grid (Swipeable horizontal strip on mobile, full grid on sm+) */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-1 px-1 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-5">
           {filteredItems.map((item) => (
             <div
               key={item.id}
-              className="glass-panel rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col justify-between bg-white/80 dark:bg-slate-900/60 shadow-md hover:border-cyan-500/40 transition-all"
+              className="w-[82vw] max-w-[300px] sm:w-auto sm:max-w-none shrink-0 snap-start glass-panel rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col justify-between bg-white/80 dark:bg-slate-900/60 shadow-md hover:border-cyan-500/40 transition-all"
             >
-              <div className="relative h-48 overflow-hidden">
+              <div className="relative h-36 sm:h-44 overflow-hidden">
                 <SafeImage
                   src={item.imageUrl}
                   fallbackSrc="/images/evolution/ch100-earth-horizon.jpg"
@@ -278,7 +278,7 @@ export const EarthDeepOceanGallery: React.FC = () => {
                 <span className="absolute top-3 left-3 bg-cyan-950/80 text-cyan-300 font-mono font-bold text-[11px] px-2.5 py-1 rounded-full border border-cyan-500/30">
                   {item.category}
                 </span>
-                <span className="absolute bottom-2 left-3 right-3 text-[10px] font-mono text-slate-300 truncate">
+                <span className="absolute bottom-2 left-3 right-3 text-[10px] font-mono text-slate-100 bg-slate-950/80 px-2 py-0.5 rounded truncate">
                   📷 {item.caption}
                 </span>
               </div>

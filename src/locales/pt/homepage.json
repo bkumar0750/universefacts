@@ -1,0 +1,166 @@
+{
+  "eyebrow": "Universe Facts · Astronomia Independente & Atlas Cósmico",
+  "hero": {
+    "titleStart": "O Universo",
+    "titleHighlight": "É Infinito",
+    "description": "Universe Facts é uma plataforma educacional independente de ciência e astronomia que explora planetas, estrelas, galáxias, missões espaciais e biodiversidade terrestre com dados verificados da NASA, ESA, ISRO e GBIF.",
+    "searchPlaceholder": "Pesquisar Marte, JWST, Andrômeda, Tigre, Buracos Negros…",
+    "searchButton": "Pesquisar Atlas",
+    "ctaExplorePlanets": "Explorar Planetas",
+    "ctaEarth3D": "Terra 3D Digital",
+    "ctaRandomFact": "Fato Aleatório"
+  },
+  "discovery": {
+    "eyebrow": "MÓDULOS PRINCIPAIS",
+    "title": "Explore cada escala da realidade",
+    "subtitle": "Da biosfera viva da Terra à teia cósmica que se estende por 93 bilhões de anos-luz.",
+    "openSection": "Explorar",
+    "cards": {
+      "earth": {
+        "eyebrow": "Lar Planetário",
+        "title": "Terra",
+        "sub": "Gêmeo digital 3D interativo da Terra, oceanos, atmosfera, satélites e tectônica de placas."
+      },
+      "solarSystem": {
+        "eyebrow": "Atlas Orbital",
+        "title": "Sistema Solar",
+        "sub": "Oito planetas principais, mundos anões, explorador de luas e comparações planetárias."
+      },
+      "species": {
+        "eyebrow": "Vida na Terra",
+        "title": "Explorador de Espécies",
+        "sub": "Animais, plantas, fungos, microrganismos, biologia sensorial e táxons GBIF/iNaturalist."
+      },
+      "galaxies": {
+        "eyebrow": "Extragaláctico",
+        "title": "Galáxias",
+        "sub": "Estrutura 3D da Via Láctea, Andrômeda, matéria escura e colisões galácticas."
+      },
+      "deepSpace": {
+        "eyebrow": "Cosmologia",
+        "title": "Espaço Profundo",
+        "sub": "Universo observável de 93B al, estrelas, nebulosas, buracos negros e 5.600+ exoplanetas."
+      },
+      "missions": {
+        "eyebrow": "Voo Espacial",
+        "title": "Missões Espaciais",
+        "sub": "Espaçonaves ativas da NASA, ESA, ISRO e JAXA, cronogramas e objetivos científicos."
+      }
+    }
+  },
+  "scales": {
+    "eyebrow": "ARQUITETURA CÓSMICA",
+    "title": "Da Terra ao Horizonte Observável",
+    "subtitle": "Rastreie seu endereço cósmico exato em quatro ordens de escala astrofísica.",
+    "items": {
+      "earth": {
+        "name": "Terra",
+        "span": "12.756 km",
+        "summary": "Mundo rochoso habitável protegido por magnetosfera dipolar, oceanos líquidos e ar de nitrogênio-oxigênio.",
+        "cta": "Explorar Terra 3D"
+      },
+      "solarSystem": {
+        "name": "Sistema Solar",
+        "span": "~100+ UA",
+        "summary": "Uma estrela tipo G que mantém 8 planetas, mais de 290 luas, cinturões de asteroides e objetos de Kuiper.",
+        "cta": "Abrir Atlas Orbital"
+      },
+      "milkyWay": {
+        "name": "Via Láctea",
+        "span": "105.700 al",
+        "summary": "Galáxia espiral barrada abrigando 100–400 bilhões de estrelas ancoradas em Sagitário A*.",
+        "cta": "Inspecionar Via Láctea"
+      },
+      "universe": {
+        "name": "Universo Observável",
+        "span": "93 Bilhões al",
+        "summary": "Imensa teia cósmica de filamentos galácticos, superaglomerados e vazios em expansão desde o Big Bang.",
+        "cta": "Explorar Universo"
+      }
+    }
+  },
+  "spotlight": {
+    "eyebrow": "FATO VERIFICADO EM DESTAQUE",
+    "title": "Você Sabia?",
+    "nextFact": "Próximo fato",
+    "openLibrary": "Abrir biblioteca"
+  },
+  "shortcuts": {
+    "eyebrow": "ACESSO RÁPIDO",
+    "title": "Destinos Populares de Pesquisa",
+    "items": {
+      "planets": {
+        "label": "Catálogo de Planetas",
+        "sub": "8 Mundos + Planetas Anões"
+      },
+      "moons": {
+        "label": "Explorador de Luas",
+        "sub": "Titã, Europa, Encélado, Io"
+      },
+      "compare": {
+        "label": "Comparar Planetas",
+        "sub": "Tamanho, Gravidade e Órbita"
+      },
+      "blackHoles": {
+        "label": "Buracos Negros",
+        "sub": "M87*, Sgr A* e Horizontes"
+      },
+      "nebulae": {
+        "label": "Galeria de Nebulosas",
+        "sub": "Nuvens estelares e pilares"
+      },
+      "exoplanets": {
+        "label": "Exoplanetas Confirmados",
+        "sub": "Arquivo Caltech NASA TAP"
+      },
+      "evolution": {
+        "label": "Evolução da Vida",
+        "sub": "Da nucleossíntese aos humanos"
+      },
+      "facts": {
+        "label": "Fatos Verificados",
+        "sub": "Biblioteca revisada por pares"
+      }
+    }
+  },
+  "liveFeeds": {
+    "eyebrow": "TELEMETRIA AO VIVO DE AGÊNCIAS",
+    "title": "Imagem Astronômica do Dia (NASA) e Asteroides Próximos"
+  },
+  "timeline": {
+    "eyebrow": "13,8 BILHÕES DE ANOS",
+    "title": "Linha do Tempo Cósmica e Biológica",
+    "cta": "Abrir linha do tempo completa",
+    "nodes": {
+      "bigBang": "Big Bang",
+      "firstStars": "Primeiras estrelas",
+      "milkyWay": "Via Láctea",
+      "solarSystem": "Sistema Solar",
+      "earthForms": "Nasce a Terra",
+      "firstLife": "Primeira vida",
+      "complexEukarya": "Eucariotos complexos",
+      "homoSapiens": "Homo sapiens",
+      "spaceAge": "Era espacial"
+    }
+  },
+  "missions": {
+    "eyebrow": "NAVES ATIVAS E HISTÓRICAS",
+    "title": "Missões Espaciais em Destaque",
+    "viewAll": "Todas as missões"
+  },
+  "directory": {
+    "eyebrow": "DIRETÓRIO COMPLETO DO ATLAS",
+    "title": "Navegue por todos os módulos Universe Facts",
+    "searchPlaceholder": "Filtrar módulos por palavra-chave…",
+    "categories": {
+      "All": "Todos",
+      "Earth & Life": "Terra e Vida",
+      "Solar System": "Sistema Solar",
+      "Deep Space": "Espaço Profundo",
+      "Missions": "Missões",
+      "Knowledge Base": "Base de Conhecimento"
+    },
+    "empty": "Nenhum módulo do atlas corresponde ao seu filtro.",
+    "reset": "Mostrar todos os módulos"
+  }
+}

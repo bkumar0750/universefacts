@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { BookOpen, ExternalLink, Search, ShieldCheck } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { ALL_SOURCES } from '../data/sources';
 import type { SourceCategory } from '../data/sources';
 
@@ -12,6 +13,7 @@ const CATEGORIES: SourceCategory[] = [
 ];
 
 export const SourcesPage: React.FC = () => {
+  const { t } = useTranslation(['about', 'common']);
   const [activeCategory, setActiveCategory] = useState<SourceCategory | 'All'>('All');
   const [query, setQuery] = useState('');
 
@@ -31,17 +33,17 @@ export const SourcesPage: React.FC = () => {
       <div className="space-y-3">
         <div className="eyebrow">
           <ShieldCheck className="w-3.5 h-3.5" />
-          <span>Scientific Transparency</span>
+          <span>{t('about:sourcesPage.eyebrow')}</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Data &amp; Source Directory
+          {t('about:sourcesPage.title')}
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-          Every fact, coordinate, and spacecraft specification on <strong>Universe Facts</strong> is sourced from authoritative scientific institutions. Browse all institutional archives, observatories, and image providers below.
+          {t('about:sourcesPage.subtitle')}
         </p>
         <div className="scientific-disclaimer max-w-2xl">
           <p className="text-xs text-amber-900 dark:text-amber-200 font-sans leading-relaxed">
-            <strong>Attribution Notice:</strong> Media and telemetry adhere to each organization’s usage policy. NASA materials are generally public domain; ESA/Hubble and EHT assets require attribution; ISRO content follows ISRO publication guidelines.
+            {t('about:sourcesPage.attributionNotice')}
           </p>
         </div>
       </div>
@@ -49,13 +51,13 @@ export const SourcesPage: React.FC = () => {
       {/* Filters */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-xs">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+          <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search institutional sources…"
-            className="w-full rounded-xl pl-9 pr-4 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder:text-slate-500 outline-none focus:border-sky-500"
+            placeholder={t('about:sourcesPage.searchPlaceholder')}
+            className="w-full rounded-xl ps-9 pe-4 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder:text-slate-500 outline-none focus:border-sky-500"
           />
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -68,7 +70,7 @@ export const SourcesPage: React.FC = () => {
                 : 'bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-500/40'
                 }`}
             >
-              {cat}
+              {t(`about:sourcesPage.categories.${cat}`, { defaultValue: cat })}
             </button>
           ))}
         </div>
@@ -86,7 +88,7 @@ export const SourcesPage: React.FC = () => {
                 <div className="flex items-start gap-2 flex-wrap">
                   <h3 className="font-display font-bold text-base text-slate-900 dark:text-white">{source.shortName}</h3>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                    {source.category}
+                    {t(`about:sourcesPage.categories.${source.category}`, { defaultValue: source.category })}
                   </span>
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-mono truncate">{source.name}</p>
@@ -96,7 +98,7 @@ export const SourcesPage: React.FC = () => {
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed flex-1">{source.description}</p>
 
             <div className="space-y-1">
-              <p className="text-[10px] font-mono text-slate-500 uppercase tracking-wider font-semibold">Used For</p>
+              <p className="text-[10px] font-mono text-slate-500 uppercase tracking-wider font-semibold">{t('about:sourcesPage.usedFor')}</p>
               <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">{source.whatWeUseItFor}</p>
             </div>
 
@@ -114,7 +116,7 @@ export const SourcesPage: React.FC = () => {
               rel="noopener noreferrer"
               className="flex items-center justify-between w-full px-3.5 py-2 rounded-xl glass-button text-xs font-mono font-semibold text-sky-700 dark:text-sky-300 transition-colors"
             >
-              <span>Visit Official Archive</span>
+              <span>{t('common:actions.visitOfficialArchive')}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>

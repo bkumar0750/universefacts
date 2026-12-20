@@ -1,0 +1,44 @@
+{
+  "eyebrow": "خلائی پرواز اور روبوٹک تحقیق",
+  "title": "خلائی مشنز آرکائیو",
+  "subtitle": "NASA، ISRO، ESA اور JAXA کے تصدیق شدہ خلائی جہازوں کی تفصیلات—تاریخی مہمات، خلائی دوربینیں، لینڈرز اور فعال ٹیلی میٹری سمیت۔",
+  "searchPlaceholder": "مشنز، ادارے، منزلیں یا راکٹس تلاش کریں…",
+  "agencies": {
+    "ALL": "تمام ادارے",
+    "NASA": "NASA",
+    "ISRO": "ISRO",
+    "ESA": "ESA",
+    "JAXA": "JAXA",
+    "INTERNATIONAL": "بین الاقوامی"
+  },
+  "categories": {
+    "ALL": "تمام مشنز",
+    "MOON": "چاند",
+    "SUN": "سورج",
+    "PLANETS": "سیارے",
+    "TELESCOPE": "رصد گاہیں",
+    "OUTER_SOLAR": "بیرونی نظامِ شمسی",
+    "HUMAN": "انسانی پرواز"
+  },
+  "resultsCount": "{{count}} مشنز",
+  "emptyState": "فلٹر کے مطابق کوئی مشن نہیں ملا۔",
+  "resetFilters": "تمام مشنز دکھائیں",
+  "card": {
+    "agency": "ادارہ",
+    "launched": "لانچ سال",
+    "destination": "منزل",
+    "rocket": "راکٹ",
+    "status": "حیثیت",
+    "viewDossier": "مشن تفصیل دیکھیں"
+  },
+  "detail": {
+    "backToMissions": "مشنز آرکائیو پر واپس",
+    "notFound": "مشن کا ریکارڈ نہیں ملا۔",
+    "loading": "خلائی جہاز ٹیلی میٹری لوڈ ہو رہی ہے…",
+    "objectives": "بنیادی سائنسی مقاصد",
+    "discoveries": "تاریخی دریافتیں",
+    "instruments": "سائنسی آلات",
+    "gallery": "تصدیق شدہ مشن تصاویر",
+    "sources": "سرکاری ادارہ آرکائیوز"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "eyebrow": "KOSMISCHE & BIOLOGISCHE URSPRÜNGE",
+  "title": "Evolution & Biodiversität",
+  "subtitle": "Verfolgen Sie 13,8 Milliarden Jahre von der stellaren Elementbildung über LUCA bis zum modernen Homo sapiens.",
+  "scaleTitle": "Skalen des Lebens & kosmische Evolution",
+  "mechanismsTitle": "Triebkräfte evolutionären Wandels",
+  "epochsTitle": "Evolutionäre Epochen & Fossilbericht",
+  "exploreStoryCta": "Evolution von Allem starten (100 Kapitel)",
+  "eraFilterAll": "Alle Epochen",
+  "story": {
+    "eyebrow": "INTERAKTIVE 100-KAPITEL-DOKUMENTATION",
+    "title": "Evolution von Allem",
+    "subtitle": "Eine interaktive Chronik in 10 Epochen und 100 Kapiteln vom Urknall bis zu KI und Raumfahrt.",
+    "searchPlaceholder": "100 Kapitel, Epochen oder Themen suchen…",
+    "viewGrid": "Raster",
+    "viewList": "Liste",
+    "viewRoadmap": "Fahrplan",
+    "allChaptersBtn": "Alle 100 Kapitel ansehen",
+    "randomChapterBtn": "Zufallskapitel",
+    "resetProgressBtn": "Fortschritt zurücksetzen",
+    "bookmarkAdd": "Merken",
+    "bookmarkRemove": "Gemerkt",
+    "readBadge": "Gelesen",
+    "chapterShort": "Kap. {{number}}",
+    "progressSummary": "{{completed}} / {{total}} Kapitel abgeschlossen",
+    "eras": {
+      "1": "01. Anfang von Allem",
+      "2": "02. Sterne & Galaxien",
+      "3": "03. Sonnensystem & Erde",
+      "4": "04. Ursprung des Lebens",
+      "5": "05. Evolution des Lebens",
+      "6": "06. Zeitalter der Dinosaurier",
+      "7": "07. Menschliche Evolution",
+      "8": "08. Aufstieg der Zivilisationen",
+      "9": "09. Wissenschaft & Industrie",
+      "10": "10. Moderne Welt & Zukunft",
+      "all": "Alle 10 Epochen"
+    },
+    "empty": "Keine Kapitel entsprechen Ihrer Suche.",
+    "detail": {
+      "backToStory": "Zurück zu Evolution von Allem",
+      "previousChapter": "Vorheriges Kapitel",
+      "nextChapter": "Nächstes Kapitel",
+      "markRead": "Als abgeschlossen markieren",
+      "completed": "Abgeschlossen",
+      "keyTakeaways": "Wichtigste Erkenntnisse",
+      "quizTitle": "Kurzer Wissenstest",
+      "scientificSources": "Primäre wissenschaftliche Quellen",
+      "notFound": "Kapitel nicht gefunden.",
+      "loading": "Kapitel wird geladen…"
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "eyebrow": "Universe Facts · Astronomie Indépendante & Atlas Cosmique",
+  "hero": {
+    "titleStart": "L’Univers",
+    "titleHighlight": "Est Infini",
+    "description": "Universe Facts est une plateforme éducative indépendante dédiée à l’astronomie et aux sciences naturelles : planètes, étoiles, galaxies, missions spatiales et biodiversité terrestre d’après les données NASA, ESA, ISRO et GBIF.",
+    "searchPlaceholder": "Rechercher Mars, JWST, Andromède, Tigre, Trous Noirs…",
+    "searchButton": "Explorer l’Atlas",
+    "ctaExplorePlanets": "Explorer les Planètes",
+    "ctaEarth3D": "Terre 3D Numérique",
+    "ctaRandomFact": "Fait Aléatoire"
+  },
+  "discovery": {
+    "eyebrow": "MODULES PRINCIPAUX",
+    "title": "Explorez chaque échelle du réel",
+    "subtitle": "De la biosphère vivante de la Terre jusqu’à la toile cosmique de 93 milliards d’années-lumière.",
+    "openSection": "Explorer",
+    "cards": {
+      "earth": {
+        "eyebrow": "Foyer Planétaire",
+        "title": "Terre",
+        "sub": "Jumeau numérique 3D interactif de la Terre, océans, atmosphère, satellites et tectonique."
+      },
+      "solarSystem": {
+        "eyebrow": "Atlas Orbital",
+        "title": "Système Solaire",
+        "sub": "Huit planètes majeures, mondes nains, lunes et comparaisons planétaires en direct."
+      },
+      "species": {
+        "eyebrow": "Vie sur Terre",
+        "title": "Explorateur d’Espèces",
+        "sub": "Animaux, plantes, champignons, micro-organismes, biologie sensorielle et taxons GBIF/iNaturalist."
+      },
+      "galaxies": {
+        "eyebrow": "Extragalactique",
+        "title": "Galaxies",
+        "sub": "Structure 3D de la Voie lactée, Andromède, courbes de matière noire et collisions galactiques."
+      },
+      "deepSpace": {
+        "eyebrow": "Cosmologie",
+        "title": "Espace Profond",
+        "sub": "Univers observable de 93 Md d’a.l., étoiles, nébuleuses, trous noirs et 5 600+ exoplanètes."
+      },
+      "missions": {
+        "eyebrow": "Astronautique",
+        "title": "Missions Spatiales",
+        "sub": "Vaisseaux actifs NASA, ESA, ISRO et JAXA, calendriers et objectifs scientifiques."
+      }
+    }
+  },
+  "scales": {
+    "eyebrow": "ARCHITECTURE COSMIQUE",
+    "title": "De la Terre à l’Horizon Observable",
+    "subtitle": "Suivez votre adresse cosmique exacte sur quatre ordres d’échelle astrophysique.",
+    "items": {
+      "earth": {
+        "name": "Terre",
+        "span": "12 756 km",
+        "summary": "Monde rocheux habitable protégé par une magnétosphère dipolaire, des océans liquides et une atmosphère azote-oxygène.",
+        "cta": "Explorer Terre 3D"
+      },
+      "solarSystem": {
+        "name": "Système Solaire",
+        "span": "~100+ UA",
+        "summary": "Une étoile de type G liant 8 planètes, plus de 290 lunes, ceintures d’astéroïdes et objets de Kuiper.",
+        "cta": "Ouvrir l’Atlas Orbital"
+      },
+      "milkyWay": {
+        "name": "Voie lactée",
+        "span": "105 700 a.l.",
+        "summary": "Galaxie spirale barrée abritant 100 à 400 milliards d’étoiles autour de Sagittarius A*.",
+        "cta": "Inspecter la Voie lactée"
+      },
+      "universe": {
+        "name": "Univers Observable",
+        "span": "93 Md a.l.",
+        "summary": "Immense toile cosmique de filaments galactiques, superamas et vides en expansion depuis le Big Bang.",
+        "cta": "Explorer l’Univers"
+      }
+    }
+  },
+  "spotlight": {
+    "eyebrow": "FAIT VÉRIFIÉ À LA UNE",
+    "title": "Le saviez-vous ?",
+    "nextFact": "Fait suivant",
+    "openLibrary": "Ouvrir la bibliothèque"
+  },
+  "shortcuts": {
+    "eyebrow": "ACCÈS RAPIDE",
+    "title": "Destinations de recherche populaires",
+    "items": {
+      "planets": {
+        "label": "Catalogue Planètes",
+        "sub": "8 Mondes + Planètes Naines"
+      },
+      "moons": {
+        "label": "Explorateur Lunes",
+        "sub": "Titan, Europe, Encelade, Io"
+      },
+      "compare": {
+        "label": "Comparer Planètes",
+        "sub": "Taille, Gravité & Orbite"
+      },
+      "blackHoles": {
+        "label": "Trous Noirs",
+        "sub": "M87*, Sgr A* & Horizons"
+      },
+      "nebulae": {
+        "label": "Galerie Nébuleuses",
+        "sub": "Pouponnières et piliers"
+      },
+      "exoplanets": {
+        "label": "Exoplanètes Confirmées",
+        "sub": "Archives Caltech NASA TAP"
+      },
+      "evolution": {
+        "label": "Évolution de la Vie",
+        "sub": "De la nucléosynthèse à l’Homme"
+      },
+      "facts": {
+        "label": "Faits Vérifiés",
+        "sub": "Bibliothèque scientifique validée"
+      }
+    }
+  },
+  "liveFeeds": {
+    "eyebrow": "TÉLÉMÉTRIE DES AGENCES EN DIRECT",
+    "title": "Image Astronomique du Jour (NASA) & Astéroïdes Géocroiseurs"
+  },
+  "timeline": {
+    "eyebrow": "13,8 MILLIARDS D’ANNÉES",
+    "title": "Chronologie Cosmique & Biologique",
+    "cta": "Ouvrir la chronologie complète",
+    "nodes": {
+      "bigBang": "Big Bang",
+      "firstStars": "1res étoiles",
+      "milkyWay": "Voie lactée",
+      "solarSystem": "Système solaire",
+      "earthForms": "Terre formée",
+      "firstLife": "Première vie",
+      "complexEukarya": "Eucaryotes",
+      "homoSapiens": "Homo sapiens",
+      "spaceAge": "Ère spatiale"
+    }
+  },
+  "missions": {
+    "eyebrow": "SONDES ACTIVES & HISTORIQUES",
+    "title": "Missions Spatiales Phares",
+    "viewAll": "Toutes les missions"
+  },
+  "directory": {
+    "eyebrow": "RÉPERTOIRE COMPLET DE L’ATLAS",
+    "title": "Parcourir tous les modules Universe Facts",
+    "searchPlaceholder": "Filtrer les modules par mot-clé…",
+    "categories": {
+      "All": "Tout",
+      "Earth & Life": "Terre & Vie",
+      "Solar System": "Système Solaire",
+      "Deep Space": "Espace Profond",
+      "Missions": "Missions",
+      "Knowledge Base": "Base de Savoirs"
+    },
+    "empty": "Aucun module de l’atlas ne correspond à votre filtre.",
+    "reset": "Tout afficher"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "eyebrow": "Universe Facts · 独立天文学与宇宙图谱",
+  "hero": {
+    "titleStart": "宇宙",
+    "titleHighlight": "无限浩瀚",
+    "description": "Universe Facts 是一个独立的科学教育平台，依托 NASA、ESA、ISRO 和 GBIF 的权威数据探索太空知识、行星、恒星、星系、航天任务与地球生物多样性。",
+    "searchPlaceholder": "搜索火星、JWST、仙女座、老虎、黑洞…",
+    "searchButton": "搜索图谱",
+    "ctaExplorePlanets": "探索行星",
+    "ctaEarth3D": "地球 3D 数字孪生",
+    "ctaRandomFact": "随机知识"
+  },
+  "discovery": {
+    "eyebrow": "核心模块",
+    "title": "探索现实世界的每一个尺度",
+    "subtitle": "从生机勃勃的地球生物圈到横跨 930 亿光年的宇宙网。",
+    "openSection": "探索",
+    "cards": {
+      "earth": {
+        "eyebrow": "行星家园",
+        "title": "地球",
+        "sub": "交互式 3D 地球数字孪生、海洋、大气层、卫星与板块构造。"
+      },
+      "solarSystem": {
+        "eyebrow": "轨道图谱",
+        "title": "太阳系",
+        "sub": "八大行星、矮行星、卫星探索器以及实时行星对比工具。"
+      },
+      "species": {
+        "eyebrow": "地球生命",
+        "title": "物种探索器",
+        "sub": "动物、植物、真菌、微生物、感官生物学与实时 GBIF/iNaturalist 分类数据。"
+      },
+      "galaxies": {
+        "eyebrow": "河外天体",
+        "title": "星系",
+        "sub": "银河系 3D 结构、仙女座星系、暗物质旋转曲线与星系并合实验室。"
+      },
+      "deepSpace": {
+        "eyebrow": "宇宙学",
+        "title": "深空天体",
+        "sub": "930 亿光年可观测宇宙、恒星、星云、黑洞与 5,600+ 颗系外行星。"
+      },
+      "missions": {
+        "eyebrow": "航天飞行",
+        "title": "航天任务",
+        "sub": "NASA、ESA、ISRO 与 JAXA 现役探测器、发射时间表及科学目标。"
+      }
+    }
+  },
+  "scales": {
+    "eyebrow": "宇宙架构",
+    "title": "从地球到可观测视界",
+    "subtitle": "跨越四个天体物理尺度层级，定位您的精准宇宙坐标。",
+    "items": {
+      "earth": {
+        "name": "地球",
+        "span": "12,756 km",
+        "summary": "由偶极磁场、液态海洋和氮氧大气层保护的宜居岩石行星。",
+        "cta": "探索 3D 地球"
+      },
+      "solarSystem": {
+        "name": "太阳系",
+        "span": "~100+ AU",
+        "summary": "一颗 G 型主序星束缚着 8 颗行星、290 多颗卫星、小行星带和冰封柯伊伯带天体。",
+        "cta": "打开轨道图谱"
+      },
+      "milkyWay": {
+        "name": "银河系",
+        "span": "105,700 ly",
+        "summary": "围绕人马座 A* 运行的棒旋星系，拥有 1000 至 4000 亿颗恒星。",
+        "cta": "查看银河系"
+      },
+      "universe": {
+        "name": "可观测宇宙",
+        "span": "930 亿 ly",
+        "summary": "大爆炸后不断膨胀的星系纤维、超星系团与宇宙空洞网络。",
+        "cta": "探索宇宙"
+      }
+    }
+  },
+  "spotlight": {
+    "eyebrow": "精选核实知识",
+    "title": "您知道吗？",
+    "nextFact": "下一条",
+    "openLibrary": "打开知识库"
+  },
+  "shortcuts": {
+    "eyebrow": "快速访问",
+    "title": "热门研究专题",
+    "items": {
+      "planets": {
+        "label": "行星目录",
+        "sub": "8 大行星 + 矮行星"
+      },
+      "moons": {
+        "label": "卫星探索器",
+        "sub": "土卫六、木卫二、土卫二、木卫一"
+      },
+      "compare": {
+        "label": "行星对比",
+        "sub": "尺寸、重力与轨道实验室"
+      },
+      "blackHoles": {
+        "label": "黑洞",
+        "sub": "M87*、Sgr A* 与事件视界"
+      },
+      "nebulae": {
+        "label": "星云画廊",
+        "sub": "恒星形成云与创生之柱"
+      },
+      "exoplanets": {
+        "label": "已确认系外行星",
+        "sub": "Caltech NASA TAP 档案"
+      },
+      "evolution": {
+        "label": "生命演化",
+        "sub": "从恒星核合成到人类"
+      },
+      "facts": {
+        "label": "科学事实",
+        "sub": "经同行评议的知识库"
+      }
+    }
+  },
+  "liveFeeds": {
+    "eyebrow": "机构实时遥测",
+    "title": "NASA 每日天文一图与近地小行星追踪"
+  },
+  "timeline": {
+    "eyebrow": "138 亿年",
+    "title": "宇宙与生命时间线",
+    "cta": "查看完整时间线",
+    "nodes": {
+      "bigBang": "大爆炸",
+      "firstStars": "首批恒星",
+      "milkyWay": "银河系",
+      "solarSystem": "太阳系",
+      "earthForms": "地球形成",
+      "firstLife": "最初生命",
+      "complexEukarya": "真核生物",
+      "homoSapiens": "智人",
+      "spaceAge": "太空时代"
+    }
+  },
+  "missions": {
+    "eyebrow": "现役与历史航天器",
+    "title": "重点航天任务",
+    "viewAll": "全部任务"
+  },
+  "directory": {
+    "eyebrow": "完整图谱目录",
+    "title": "浏览所有 Universe Facts 模块",
+    "searchPlaceholder": "按关键词筛选模块…",
+    "categories": {
+      "All": "全部",
+      "Earth & Life": "地球与生命",
+      "Solar System": "太阳系",
+      "Deep Space": "深空",
+      "Missions": "任务",
+      "Knowledge Base": "知识库"
+    },
+    "empty": "没有符合筛选条件的图谱模块。",
+    "reset": "显示所有模块"
+  }
+}

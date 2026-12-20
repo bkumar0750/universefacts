@@ -1,0 +1,44 @@
+{
+  "eyebrow": "航天飞行与深空探测",
+  "title": "航天任务档案",
+  "subtitle": "涵盖 NASA、ISRO、ESA 和 JAXA 的权威航天器档案——追踪历史航程、空间望远镜、行星着陆器与现役探测器。",
+  "searchPlaceholder": "搜索任务、航天局、目的地或运载火箭…",
+  "agencies": {
+    "ALL": "全部机构",
+    "NASA": "NASA",
+    "ISRO": "ISRO",
+    "ESA": "ESA",
+    "JAXA": "JAXA",
+    "INTERNATIONAL": "国际合作"
+  },
+  "categories": {
+    "ALL": "全部任务",
+    "MOON": "月球探测",
+    "SUN": "太阳探测",
+    "PLANETS": "行星探测",
+    "TELESCOPE": "空间望远镜",
+    "OUTER_SOLAR": "外太阳系",
+    "HUMAN": "载人航天"
+  },
+  "resultsCount": "{{count}} 项任务",
+  "emptyState": "没有符合条件的航天任务。",
+  "resetFilters": "显示全部任务",
+  "card": {
+    "agency": "机构",
+    "launched": "发射年份",
+    "destination": "目的地",
+    "rocket": "运载火箭",
+    "status": "状态",
+    "viewDossier": "查看任务档案"
+  },
+  "detail": {
+    "backToMissions": "返回航天任务档案",
+    "notFound": "未找到航天任务档案。",
+    "loading": "正在加载航天器遥测…",
+    "objectives": "主要科学目标",
+    "discoveries": "里程碑发现",
+    "instruments": "科学载荷与仪器",
+    "gallery": "权威任务影像",
+    "sources": "官方机构档案"
+  }
+}

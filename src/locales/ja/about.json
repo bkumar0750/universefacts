@@ -1,0 +1,110 @@
+{
+  "eyebrow": "ミッションと科学的方法論",
+  "title": "Universe Facts について",
+  "introPrefix": "Universe Facts（別表記 UniverseFacts、URL:",
+  "introSuffix": "）は、宇宙機関と査読文献に裏付けられた物理計測値、対話型3Dモデル、生物多様性記録を提供する独立系の科学教育プラットフォームです。",
+  "cards": {
+    "zeroFabrication": {
+      "title": "捏造ゼロの方針",
+      "desc": "全データが公的出版物に紐づき、未研究の数値は正直に「不明」と明示します。"
+    },
+    "visualScience": {
+      "title": "視覚的サイエンス解説",
+      "desc": "断面図、HR図、WebGL地球儀、分布図によって数値を直感的な理解へと変えます。"
+    },
+    "liveFeeds": {
+      "title": "宇宙機関ライブ連携",
+      "desc": "NASA APOD、JPL小惑星、Caltech系外惑星、GBIF分類データを統合しています。"
+    }
+  },
+  "rigor": {
+    "title": "データ来歴と科学的証拠ラベル",
+    "desc": "物理定数や観測値は、直接観測・統計推定・理論仮説を厳密に区別します。",
+    "badges": {
+      "observed": {
+        "label": "観測済み",
+        "desc": "望遠鏡による直接撮像または探査機の現地観測データ。"
+      },
+      "measured": {
+        "label": "実測済み",
+        "desc": "定量的な放射測定・分光・重力テレメトリ。"
+      },
+      "estimated": {
+        "label": "推定値",
+        "desc": "公表された統計的信頼区間内の算出値。"
+      },
+      "hypothesis": {
+        "label": "仮説",
+        "desc": "実証的確認を待つ理論的数理モデル。"
+      }
+    }
+  },
+  "hierarchy": {
+    "title": "公的情報源の優先順位",
+    "sources": {
+      "nasa": {
+        "agency": "NASA（アメリカ航空宇宙局）",
+        "role": "精密天体暦、系外惑星カタログ、ミッションデータ、天文画像。"
+      },
+      "isro": {
+        "agency": "ISRO（インド宇宙研究機関）",
+        "role": "チャンドラヤーン3号月極域データ、Aditya-L1太陽観測、火星テレメトリ。"
+      },
+      "esa": {
+        "agency": "ESA（欧州宇宙機関）",
+        "role": "Planck衛星CMBデータ、Gaia位置天文カタログ、JUICE・Euclid計画。"
+      },
+      "jaxa": {
+        "agency": "JAXA（宇宙航空研究開発機構）",
+        "role": "はやぶさ2サンプルリターン天体物理学とソーラーセイル実験。"
+      },
+      "noaa": {
+        "agency": "NOAA・USGS・GBIF・iNaturalist・IUCN",
+        "role": "地磁気、海底地形、生物多様性観察、絶滅危惧評価。"
+      },
+      "literature": {
+        "agency": "査読付き科学論文",
+        "role": "Nature Astronomy、Astrophysical Journal、Physical Review Lettersほか。"
+      }
+    }
+  },
+  "editorial": {
+    "title": "編集責任・査読および訂正ポリシー",
+    "authorship": {
+      "title": "編集・キュレーション",
+      "desc": "Universe Facts科学編集チームがNASA・JPL・ESA・IUCN資料を照合して編纂。"
+    },
+    "telemetry": {
+      "title": "ライブテレメトリ更新",
+      "desc": "オンライン時は最新公式データを、オフライン時は検証済み基準日を表示します。"
+    },
+    "corrections": {
+      "title": "透明性の高い訂正対応",
+      "desc": "ご指摘は24〜48時間以内に公式カタログと照合・確認します：",
+      "linkLabel": "情報源ディレクトリ"
+    }
+  },
+  "contactCallout": {
+    "eyebrow": "科学的フィードバック",
+    "title": "ご質問やデータ訂正のご連絡",
+    "desc": "査読情報やご意見は以下へお送りください：",
+    "descSuffix": "またはお問い合わせページから。",
+    "cta": "お問い合わせ"
+  },
+  "sourcesPage": {
+    "eyebrow": "科学的透明性",
+    "title": "データ & 出典ディレクトリ",
+    "subtitle": "Universe Factsに掲載されたすべての数値・座標・探査機仕様は公的科学機関から取得しています。",
+    "attributionNotice": "画像およびデータは各機関の利用規約に従います。NASA素材は原則パブリックドメイン、ESA/HubbleおよびEHTは出典表記を行います。",
+    "searchPlaceholder": "研究機関・データベースを検索…",
+    "usedFor": "用途",
+    "categories": {
+      "All": "すべて",
+      "Space Agency": "宇宙機関",
+      "Astronomy Database": "天文データベース",
+      "Earth Data": "地球科学データ",
+      "Observatory": "天文台",
+      "Scientific Authority": "科学公的機関"
+    }
+  }
+}

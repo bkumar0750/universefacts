@@ -1,0 +1,80 @@
+{
+  "eyebrow": "MISSION & SCIENTIFIC METHODOLOGY",
+  "title": "About Universe Facts",
+  "introPrefix": "Universe Facts (also styled as UniverseFacts at",
+  "introSuffix": ") is an independent astronomy and natural science education platform combining verifiable physical measurements, interactive 3D visualizations, and biodiversity records sourced directly from space agencies and peer-reviewed repositories.",
+  "cards": {
+    "zeroFabrication": {
+      "title": "Zero Fabrication",
+      "desc": "Every datum links to institutional publications or explicitly marks unstudied parameters as Unknown."
+    },
+    "visualScience": {
+      "title": "Visual Science Explainers",
+      "desc": "Cross-sections, H–R stellar maps, WebGL globes, and distribution maps turn numbers into clear physical intuition."
+    },
+    "liveFeeds": {
+      "title": "Live Agency Feeds",
+      "desc": "Integrates NASA APOD, JPL NeoWs asteroids, Caltech Exoplanets, GBIF taxonomy, and CMS-curated updates."
+    }
+  },
+  "rigor": {
+    "title": "Data Provenance & Evidence Labeling",
+    "desc": "Physical constants, orbital parameters, and species sensory ranges distinguish between observational proof, derived statistical estimates, and speculative theoretical models.",
+    "badges": {
+      "observed": { "label": "Observed", "desc": "Direct telescope imagery or in-situ spacecraft detection." },
+      "measured": { "label": "Measured", "desc": "Quantitative radiometric, spectroscopic, or gravitational telemetry." },
+      "estimated": { "label": "Estimated", "desc": "Calculated within published statistical confidence bounds." },
+      "hypothesis": { "label": "Hypothesis", "desc": "Theoretical mathematical model awaiting empirical confirmation." }
+    }
+  },
+  "hierarchy": {
+    "title": "Institutional Source Priority Hierarchy",
+    "sources": {
+      "nasa": { "agency": "NASA (National Aeronautics and Space Administration)", "role": "Primary ephemeris, exoplanet catalog, mission data, and astronomical imagery." },
+      "isro": { "agency": "ISRO (Indian Space Research Organisation)", "role": "Chandrayaan-3 south pole lunar data, Aditya-L1 solar observations, MOM Mars telemetry." },
+      "esa": { "agency": "ESA (European Space Agency)", "role": "Planck CMB radiation constraints, Gaia astrometry census, JUICE & Euclid missions." },
+      "jaxa": { "agency": "JAXA (Japan Aerospace Exploration Agency)", "role": "Hayabusa2 sample-return astrophysics and deep-space solar sail experiments." },
+      "noaa": { "agency": "NOAA, USGS, GBIF, iNaturalist & IUCN", "role": "Earth geomagnetism, bathymetry, biodiversity observations, and conservation assessments." },
+      "literature": { "agency": "Peer-Reviewed Scientific Literature", "role": "Nature Astronomy, Astrophysical Journal, Physical Review Letters, and taxonomic journals." }
+    }
+  },
+  "editorial": {
+    "title": "Editorial Authorship, Review & Correction Policy",
+    "authorship": {
+      "title": "Authorship & Curation",
+      "desc": "Compiled by the Universe Facts Science Editorial Team by cross-checking NASA Planetary Fact Sheets, JPL Horizons ephemerides, ESA mission briefings, and IUCN Red List assessments."
+    },
+    "telemetry": {
+      "title": "Live Telemetry & Updates",
+      "desc": "Dynamic feeds (NASA APOD, JPL NeoWs asteroids, Caltech Exoplanet Archive, GBIF, and iNaturalist) display fresh institutional records alongside baseline fallback dates when offline."
+    },
+    "corrections": {
+      "title": "Transparent Corrections",
+      "desc": "Submitted errata are verified against primary agency catalogs and peer-reviewed publications within 24–48 hours via our",
+      "linkLabel": "Sources Directory"
+    }
+  },
+  "contactCallout": {
+    "eyebrow": "SCIENTIFIC FEEDBACK",
+    "title": "Questions or Data Corrections?",
+    "desc": "Submit peer-reviewed updates or feedback via",
+    "descSuffix": "or our Contact page.",
+    "cta": "Contact Us"
+  },
+  "sourcesPage": {
+    "eyebrow": "Scientific Transparency",
+    "title": "Data & Source Directory",
+    "subtitle": "Every fact, coordinate, and spacecraft specification on Universe Facts is sourced from authoritative scientific institutions. Browse all institutional archives, observatories, and image providers below.",
+    "attributionNotice": "Media and telemetry adhere to each organization’s usage policy. NASA materials are generally public domain; ESA/Hubble and EHT assets require attribution; ISRO content follows ISRO publication guidelines.",
+    "searchPlaceholder": "Search institutional sources…",
+    "usedFor": "Used For",
+    "categories": {
+      "All": "All",
+      "Space Agency": "Space Agency",
+      "Astronomy Database": "Astronomy Database",
+      "Earth Data": "Earth Data",
+      "Observatory": "Observatory",
+      "Scientific Authority": "Scientific Authority"
+    }
+  }
+}

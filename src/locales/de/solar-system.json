@@ -1,0 +1,32 @@
+{
+  "eyebrow": "INTERAKTIVER HELIOZENTRISCHER ATLAS",
+  "title": "Das Sonnensystem",
+  "subtitle": "Erkunden Sie unseren G-Stern, acht Hauptplaneten, Zwergwelten, Lagrange-Punkte, Bahnresonanzen, erdnahe Asteroiden und Ozeanmonde.",
+  "ctaExploreOrbits": "Welten entdecken",
+  "ctaInspectSun": "Sonne untersuchen",
+  "ctaRandomWorld": "Zufallsziel",
+  "modelSelectorTitle": "Interaktive 3D-Sonnensystem-Modelle",
+  "sections": {
+    "architecture": "System-Architekturkarte",
+    "zoomOut": "Logarithmische Zoom-Out-Perspektive",
+    "scaleSim": "Realmaßstab- vs. Ansichts-Simulator",
+    "sun": "Die Sonne (Sol) — Sonnenphysik",
+    "planetaryJourney": "Reise durch die 8 Planeten",
+    "worldComparator": "Planetenvergleich Seite an Seite",
+    "interstellarNeo": "Interstellare Besucher & erdnahe Objekte",
+    "dwarfPlanets": "Zwergplaneten & Kuipergürtel",
+    "cometsAsteroids": "Kometen, Asteroiden & Resonanzen",
+    "lagrangeEclipses": "Lagrange-Punkte & Finsternisse",
+    "meteors": "Meteorströme & Planetenringe",
+    "resonanceLab": "Bahnresonanz-Labor",
+    "galacticJourney": "Bewegung durch die Milchstraße",
+    "spaceAudio": "Raumsonden-Telemetrie & Sonifikation",
+    "spaceWeather": "Weltraumwetter & Magnetosphären",
+    "oceanWorlds": "Unterirdische Ozeanwelten",
+    "thermalGravity": "Temperaturprofile & Gravitationstrichter",
+    "missions": "Sonnensystem-Missionen",
+    "calculators": "Sonnensystem-Rechner",
+    "discoveryMap": "Entdeckungs-Zeitstrahl & Bildarchiv",
+    "mysteries": "Ungelöste planetare Rätsel"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "eyebrow": "极端引力天体物理",
+  "title": "黑洞",
+  "subtitle": "时空弯曲极强以至于光子都无法逃出事件视界的区域——已由事件视界望远镜 (EHT) VLBI 成像和 LIGO/Virgo 引力波证实。",
+  "catalogTitle": "已编目与成像的黑洞",
+  "ehtSource": "EHT VLBI",
+  "simSource": "NASA 数值模拟",
+  "metrics": {
+    "mass": "质量",
+    "horizon": "视界半径",
+    "distance": "距离",
+    "location": "所在位置",
+    "type": "类型"
+  },
+  "visualizer": {
+    "title": "交互式事件视界与相对论结构模拟器",
+    "massLabel": "黑洞质量",
+    "spinLabel": "克尔自旋参数",
+    "schwarzschildRadius": "史瓦西半径",
+    "photonSphere": "光子球",
+    "iskoRadius": "ISCO 最内稳定圆轨",
+    "hawkingTemp": "霍金温度"
+  }
+}

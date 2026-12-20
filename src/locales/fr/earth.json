@@ -1,0 +1,50 @@
+{
+  "eyebrow": "SCIENCE PLANÉTAIRE & EXPLORATEUR 3D",
+  "title": "Planète Terre — Notre Point Bleu Pâle",
+  "subtitle": "Visualisation 3D interactive et données vérifiées NASA, NOAA et USGS couvrant atmosphère, champ géomagnétique, tectonique, océans profonds et mécanique orbitale.",
+  "ctaControlRoom": "Contrôle Satellite",
+  "ctaTimeline": "Chronologie Terrestre",
+  "spotlight": {
+    "eyebrow": "À LA UNE SUR LA TERRE",
+    "pause": "Pause rotation",
+    "resume": "Rotation auto",
+    "prev": "Fait précédent",
+    "next": "Fait suivant"
+  },
+  "motion": {
+    "eyebrow": "RELATIVITÉ DU MOUVEMENT",
+    "title": "À quelle vitesse vous déplacez-vous ?",
+    "subtitle": "Comparez votre vitesse entre rotation terrestre, orbite solaire, Voie lactée et fond diffus cosmologique."
+  },
+  "cosmicAddress": {
+    "title": "Votre adresse cosmique complète"
+  },
+  "sunTravel": {
+    "title": "Temps de trajet de la lumière solaire",
+    "average": "Moyenne (1 UA)",
+    "perihelion": "Périhélie (Janv)",
+    "aphelion": "Aphélie (Juil)",
+    "distance": "Distance",
+    "travelTime": "Temps de trajet lumière"
+  },
+  "facts": {
+    "title": "51 faits vérifiés sur la Terre",
+    "searchPlaceholder": "Rechercher un fait terrestre…",
+    "allCategories": "Tout",
+    "noMatches": "Aucun fait terrestre ne correspond à ce filtre."
+  },
+  "sections": {
+    "globe3d": "Jumeau numérique 3D interactif de la Terre",
+    "geoMap": "Géographie planétaire et tectonique",
+    "orbit": "Orbite annuelle, saisons et inclinaison (23,44°)",
+    "moonPhases": "Phases lunaires et marées",
+    "satellites": "Salle de contrôle satellites NASA & NOAA",
+    "interior": "Noyau, manteau et magnétosphère",
+    "deepOcean": "Exploration abyssale NOAA",
+    "tectonics": "Dérive des continents et plaques",
+    "timeline": "Curseur historique de 4,5 milliards d’années",
+    "beforeAfter": "Comparaison satellitaire avant/après",
+    "discoveryGame": "Quiz explorateur des systèmes terrestres",
+    "sourcesWall": "Archives institutionnelles sur la Terre"
+  }
+}

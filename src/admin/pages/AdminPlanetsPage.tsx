@@ -293,14 +293,35 @@ export const AdminPlanetsPage: React.FC = () => {
             Manage all 8 Solar System planets &amp; 5 IAU dwarf planets—verified images, physical/orbital telemetry, media credits, and publishing status.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold shadow-md self-start sm:self-auto shrink-0"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add World</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
+          {planets.find((p) => p.id === 'earth') && (
+            <button
+              type="button"
+              onClick={() => {
+                const earth = planets.find((p) => p.id === 'earth');
+                if (earth) openEdit(earth);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold"
+            >
+              <Globe className="w-3.5 h-3.5" />
+              <span>Edit Earth (/earth)</span>
+            </button>
+          )}
+          <Link
+            to="/admin/facts?category=Earth%20%26%20Moon"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold"
+          >
+            <span>Earth Facts</span>
+          </Link>
+          <button
+            type="button"
+            onClick={openCreate}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold shadow-md"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add World</span>
+          </button>
+        </div>
       </div>
 
       {/* Category Filter Bar & Search */}

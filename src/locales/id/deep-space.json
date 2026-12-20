@@ -1,0 +1,171 @@
+{
+  "universe": {
+    "eyebrow": "KOSMOLOGI & SEMESTA TERAMATI",
+    "title": "Alam Semesta Teramati",
+    "subtitle": "Jelajahi ekspansi kosmik, radiasi latar belakang gelombang mikro kosmik, supergugus, materi gelap, dan energi gelap.",
+    "filterBanner": "Menampilkan topik menurut tingkat keyakinan ilmiah:",
+    "confidence": {
+      "ALL": "Semua Tingkat Bukti",
+      "MEASURED": "Terukur",
+      "OBSERVED": "Teramati",
+      "ESTIMATED": "Perkiraan",
+      "HYPOTHESIS": "Hipotesis"
+    }
+  },
+  "galaxies": {
+    "eyebrow": "ASTROFISIKA EKSTRAGALAKTIK",
+    "title": "Galaksi & Jaring Kosmik",
+    "subtitle": "Periksa Bima Sakti 3D, Andromeda, kurva rotasi materi gelap, dan penggabungan galaksi.",
+    "profilesEyebrow": "PROFIL GALAKSI",
+    "profilesTitle": "Jelajahi Halaman Detail Galaksi",
+    "countSuffix": "{{count}} Galaksi",
+    "backToGalaxies": "Kembali ke Katalog Galaksi",
+    "notFound": "Galaksi Tidak Ditemukan",
+    "loading": "Memuat profil ekstragalaktik…",
+    "metrics": {
+      "distance": "JARAK",
+      "diameter": "DIAMETER",
+      "stars": "EST. BINTANG",
+      "constellation": "RASI BINTANG",
+      "centralBlackHole": "LUBANG HITAM PUSAT"
+    }
+  },
+  "stars": {
+    "eyebrow": "ASTROFISIKA & EVOLUSI BINTANG",
+    "title": "Bintang & Evolusi Bintang",
+    "subtitle": "Dari katai merah berumur triliunan tahun hingga maharaksasa biru yang menempa unsur berat sebelum meledak sebagai supernova.",
+    "lifecycleTitle": "Lima Tahap Kehidupan Bintang",
+    "stages": {
+      "1": {
+        "title": "1. Pembibitan Bintang / Protobintang",
+        "desc": "Runtuhnya gravitasi awan hidrogen antarbintang membentuk inti protobintang yang panas dan padat."
+      },
+      "2": {
+        "title": "2. Fusi Deret Utama",
+        "desc": "Hidrogen inti berfusi menjadi helium pada suhu di atas 10 juta Kelvin."
+      },
+      "3": {
+        "title": "3. Fase Raksasa / Maharaksasa Merah",
+        "desc": "Hidrogen inti habis; lapisan luar mengembang drastis sementara helium berfusi menjadi karbon dan oksigen."
+      },
+      "4": {
+        "title": "4. Supernova atau Nebula Planet",
+        "desc": "Bintang masif meledak sebagai supernova; bintang seukuran Matahari melepaskan selubung terionisasi."
+      },
+      "5": {
+        "title": "5. Sisa Bintang",
+        "desc": "Inti terdegenerasi menetap sebagai Katai Putih, Bintang Neutron (pulsar), atau Lubang Hitam."
+      }
+    },
+    "filters": {
+      "All": "Semua",
+      "Yellow Star": "Bintang Kuning",
+      "Red Dwarf": "Katai Merah",
+      "Supergiant": "Maharaksasa",
+      "Blue Giant": "Raksasa Biru",
+      "White Dwarf": "Katai Putih",
+      "Neutron Star": "Bintang Neutron"
+    },
+    "emptyFilter": "Tidak ada bintang yang cocok dengan \"{{filter}}\".",
+    "showAllStars": "Tampilkan Semua Bintang",
+    "metrics": {
+      "spectralClass": "Kelas Spektrum",
+      "mass": "Massa",
+      "temperature": "Suhu Permukaan",
+      "luminosity": "Luminositas"
+    }
+  },
+  "nebulae": {
+    "eyebrow": "PEMBIBITAN BINTANG ANTARBINTANG",
+    "title": "Galeri Nebula",
+    "subtitle": "Awan raksasa hidrogen terionisasi, gas molekul, dan debu kosmik tempat kelahiran bintang maupun selubung bintang sekarat.",
+    "filters": {
+      "All": "Semua",
+      "Emission": "Emisi",
+      "Planetary": "Planet",
+      "Supernova Remnant": "Sisa Supernova"
+    },
+    "emptyFilter": "Tidak ada nebula untuk \"{{filter}}\".",
+    "showAllNebulae": "Tampilkan Semua Nebula",
+    "constellation": "Rasi Bintang",
+    "physicalSpan": "Rentang Fisik"
+  },
+  "exoplanets": {
+    "eyebrow": "ALIRAN API NASA EXOPLANET ARCHIVE",
+    "title": "Katalog Eksoplanet Terkonfirmasi",
+    "subtitle": "Dunia terverifikasi pengorbit bintang jauh yang ditemukan oleh Kepler, TESS, Spitzer, dan James Webb.",
+    "archiveLink": "NASA Exoplanet Archive",
+    "confirmedLabel": "Eksoplanet Terkonfirmasi",
+    "lastUpdated": "Diperbarui: {{date}}",
+    "esiTitle": "Simulator Indeks Kemiripan Bumi (ESI) Interaktif",
+    "esiRange": "Rentang Metrik ESI: 0,00 hingga 1,00",
+    "esiRadius": "Radius Planet",
+    "esiTemp": "Suhu Kesetimbangan",
+    "esiScore": "Skor ESI Terhitung",
+    "methods": {
+      "All": "Semua",
+      "Transit": "Transit",
+      "Radial Velocity": "Kecepatan Radial",
+      "Direct Imaging": "Pencitraan Langsung",
+      "Microlensing": "Mikrolensa"
+    },
+    "habitableOnly": "Zona Layak Huni Saja",
+    "searchPlaceholder": "Cari eksoplanet atau bintang induk…",
+    "loading": "Memuat arsip eksoplanet…",
+    "noMatches": "Tidak ada eksoplanet yang cocok."
+  },
+  "moons": {
+    "eyebrow": "KATALOG SATELIT ALAMI",
+    "title": "Bulan di Tata Surya",
+    "subtitle": "Lebih dari 290 satelit alami mengorbit planet dan dunia kerdil—dari Io yang vulkanik hingga samudra di bawah Europa dan Enceladus.",
+    "parents": {
+      "All": "Semua",
+      "Earth": "Bumi",
+      "Jupiter": "Jupiter",
+      "Saturn": "Saturnus",
+      "Neptune": "Neptunus",
+      "Mars": "Mars",
+      "Pluto": "Pluto"
+    },
+    "emptyFilter": "Tidak ada bulan terdaftar untuk {{filter}}.",
+    "showAllMoons": "Tampilkan Semua Bulan",
+    "orbitPeriod": "Periode Orbit",
+    "orbitRadius": "Radius Orbit",
+    "measuredFallback": "Terukur"
+  },
+  "multiverse": {
+    "eyebrow": "KOSMOLOGI TEORETIS ENERGI TINGGI",
+    "title": "Hipotesis Multiverse",
+    "subtitle": "Kajian proposal fisika matematis dari inflasi abadi, lanskap teori dawai, dan dekoherensi kuantum.",
+    "disclaimerTitle": "Pemberitahuan Ketelitian Ilmiah: Hanya Model Hipotetis",
+    "disclaimerBody": "Gagasan ini adalah bahan perdebatan fisika teoretis, BUKAN observasi empiris langsung di luar horison teramati kita.",
+    "diagramTitle": "Volume Hubble Teramati vs Model Inflasi Abadi Teoretis",
+    "proponents": "Penggagas",
+    "keyArguments": "Argumen Teoretis Utama",
+    "scientificCritiques": "Kritik Ilmiah"
+  },
+  "timeline": {
+    "eyebrow": "KRONOLOGI KOSMOS",
+    "title": "Linimasa Kosmik",
+    "subtitle": "Telusuri 13,8 miliar tahun sejarah—dari nukleosintesis purba hingga biosfer Bumi dan observatorium antariksa.",
+    "categories": {
+      "All": "Semua",
+      "Cosmic": "Kosmik",
+      "Stellar": "Bintang",
+      "Planetary": "Planet",
+      "Biological": "Biologis",
+      "Human Spaceflight": "Penerbangan Antariksa Manusia"
+    },
+    "statusLabel": "Status",
+    "significance": "Makna Kosmik",
+    "playTour": "Putar Otomatis",
+    "pauseTour": "Jeda",
+    "prevMilestone": "Sebelumnya",
+    "nextMilestone": "Berikutnya",
+    "milestonesTitle": "Tahapan Kronologis & Tonggak Sejarah",
+    "evidenceTitle": "Bukti Observasional & Radiometrik",
+    "constraintLabel": "Batasan",
+    "eraLabel": "Era",
+    "stepCounter": "{{current}} / {{total}}"
+  }
+}

@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Box } from 'lucide-react';
 import { SketchfabViewer } from '../components/SketchfabViewer';
 
 import { SolarSystemHero } from '../components/solarSystem/SolarSystemHero';
+import { SolarOriginsAndFrostLine } from '../components/solarSystem/SolarOriginsAndFrostLine';
 import { SolarSystemArchitecture } from '../components/solarSystem/SolarSystemArchitecture';
 import { SolarSystemZoomOut } from '../components/solarSystem/SolarSystemZoomOut';
 import { SolarScaleSimulator } from '../components/solarSystem/SolarScaleSimulator';
@@ -53,6 +55,7 @@ const SOLAR_SYSTEM_MODELS = [
 ];
 
 export const SolarSystemPage: React.FC = () => {
+  const { t } = useTranslation(['solar-system']);
   const [activeModel, setActiveModel] = useState(0);
 
   const scrollToId = (id: string) => {
@@ -64,6 +67,7 @@ export const SolarSystemPage: React.FC = () => {
 
   const handleRandomWorld = () => {
     const ids = [
+      'solar-origins-studio',
       'sun-section',
       'planetary-journey',
       'architecture-map',
@@ -78,14 +82,18 @@ export const SolarSystemPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 pb-8">
+    <div className="space-y-6 pb-8">
       
       {/* ☀️ 1. HERO SECTION WITH LOGARITHMIC ORBITS */}
       <SolarSystemHero
         onExploreClick={() => scrollToId('planetary-journey')}
         onSunClick={() => scrollToId('sun-section')}
         onRandomWorldClick={handleRandomWorld}
+        onJumpClick={scrollToId}
       />
+
+      {/* ✨ 1B. SOLAR SYSTEM ORIGINS, FROST LINE & 2026 MOON COUNT STUDIO */}
+      <SolarOriginsAndFrostLine />
 
       {/* 🧭 2. SYSTEM ARCHITECTURE ATLAS */}
       <SolarSystemArchitecture />
@@ -153,7 +161,7 @@ export const SolarSystemPage: React.FC = () => {
               <span>HANDS-ON 3D GRAPHICS · SKETCHFAB</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-display font-black text-slate-900 dark:text-white mt-1">
-              Photorealistic 3D Model Explorer
+              {t('solar-system:modelSelectorTitle')}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans mt-0.5">
               Pan, rotate, and examine interactive solar models and space probes in real-time.

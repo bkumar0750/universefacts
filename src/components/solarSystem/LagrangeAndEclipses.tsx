@@ -45,7 +45,7 @@ export const LagrangeAndEclipses: React.FC = () => {
         </div>
 
         {/* Selected L-Point Card */}
-        <div className="glass-panel p-6 rounded-2xl border border-cyan-500/40 bg-slate-950 text-white space-y-4 shadow-xl">
+        <div className="p-5 sm:p-6 rounded-2xl border border-cyan-500/40 bg-slate-950 text-white space-y-4 shadow-xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
             <h3 className="text-2xl font-display font-bold text-white">{activePoint.name}</h3>
             <span className={`text-xs font-mono font-bold px-3 py-1 rounded-full border ${

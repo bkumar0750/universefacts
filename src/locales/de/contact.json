@@ -1,0 +1,65 @@
+{
+  "eyebrow": "VERBINDEN SIE SICH MIT UNS",
+  "titleLine1": "Haben Sie eine Frage?",
+  "titleLine2": "Kontaktieren Sie Universe Facts",
+  "subtitle": "Bei Fragen zur Raumfahrt-Telemetrie, Datenvorschlägen oder Kooperationen freuen wir uns auf Ihre Nachricht an",
+  "subtitleEnd": "oder über das Formular.",
+  "directEmail": {
+    "title": "Direkte E-Mail",
+    "subtitle": "24/7 Kontaktkanal",
+    "primaryLabel": "Primäre Kontaktadresse",
+    "copiedMsg": "E-Mail in die Zwischenablage kopiert!",
+    "openApp": "In E-Mail-App öffnen",
+    "responseTime": "Antwortzeit: innerhalb von 24 - 48 Stunden",
+    "globalSupport": "Globaler Support: Bildungs- & Forschungsanfragen",
+    "corrections": "Fachliche Korrekturen willkommen"
+  },
+  "form": {
+    "eyebrow": "NACHRICHT ODER ANFRAGE SENDEN",
+    "title": "Anfrage absenden",
+    "subtitle": "Füllen Sie die Felder aus, um direkt an unsere Redaktion zu schreiben.",
+    "nameLabel": "Ihr Name",
+    "namePlaceholder": "Max Mustermann",
+    "emailLabel": "E-Mail-Adresse",
+    "emailPlaceholder": "sie@beispiel.de",
+    "subjectLabel": "Betreff",
+    "messageLabel": "Nachricht",
+    "messagePlaceholder": "Beschreiben Sie Ihre Frage oder Ihren Hinweis…",
+    "subjects": {
+      "general": "Allgemeine Anfrage",
+      "correction": "Wissenschaftliche Korrektur",
+      "mission": "Missionsvorschlag",
+      "education": "Schule / Forschung",
+      "partnership": "Technische / Presseanfrage"
+    },
+    "submit": "Anfrage senden",
+    "submitting": "Wird gesendet…",
+    "validationError": "Bitte geben Sie Namen, gültige E-Mail und mindestens 10 Zeichen Nachricht ein.",
+    "submitError": "Anfrage konnte derzeit nicht gesendet werden.",
+    "successTitle": "Anfrage erhalten!",
+    "successBody": "Vielen Dank, {{name}}. Ihre Nachricht wurde übermittelt. Wir antworten in Kürze an {{email}}.",
+    "sendAnother": "Weitere Nachricht senden"
+  },
+  "faq": {
+    "eyebrow": "HÄUFIGE FRAGEN",
+    "title": "Häufig gestellte Fragen",
+    "items": {
+      "dataSource": {
+        "q": "Woher bezieht UniverseFacts die Weltraumdaten?",
+        "a": "Aus begutachteten Datenbanken wie NASA Exoplanet Archive, ISRO, ESA Gaia, Event Horizon Telescope (EHT) und USGS."
+      },
+      "correction": {
+        "q": "Wie kann ich eine wissenschaftliche Korrektur einreichen?",
+        "a": "Schreiben Sie an imbhuvi91@gmail.com oder nutzen Sie das Formular auf dieser Seite."
+      },
+      "academic": {
+        "q": "Darf ich Inhalte für Schule oder Forschung nutzen?",
+        "a": "Ja! UniverseFacts ist für offene Bildung und Wissenschaft konzipiert und darf zitiert werden."
+      },
+      "speed": {
+        "q": "Wie schnell erhalten Sie Antwort?",
+        "a": "Wir bearbeiten E-Mails an imbhuvi91@gmail.com in der Regel innerhalb von 24 bis 48 Stunden."
+      }
+    }
+  }
+}

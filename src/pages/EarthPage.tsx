@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useState, useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   EARTH_51_FACTS,
   EARTH_CATEGORIES,
@@ -13,6 +14,8 @@ import { EarthMoonPhases } from '../components/EarthMoonPhases';
 import { SourceBadge } from '../components/SourceBadge';
 import { SafeImage } from '../components/SafeImage';
 import { planetsData } from '../data/planetsData';
+import { getPublicPlanet } from '../lib/api/publicApi';
+import type { Planet } from '../types';
 import { EarthSatelliteControlRoom } from '../components/EarthSatelliteControlRoom';
 import { EarthStructureDiagram } from '../components/diagrams/EarthStructureDiagram';
 import { EarthDeepOceanGallery } from '../components/EarthDeepOceanGallery';
@@ -38,7 +41,6 @@ import {
   VolumeX,
   Mountain,
   Flame,
-  Award,
   BookOpen,
   Satellite,
   Clock,
@@ -47,7 +49,29 @@ import {
 } from 'lucide-react';
 
 export const EarthPage: React.FC = () => {
-  const earthData = planetsData.find((p) => p.id === 'earth')!;
+  const { t } = useTranslation(['earth', 'common']);
+  const baselineEarth = planetsData.find((p) => p.id === 'earth')!;
+  const [earthData, setEarthData] = useState<Planet>(baselineEarth);
+
+  useEffect(() => {
+    let cancelled = false;
+    getPublicPlanet('earth')
+      .then((remote) => {
+        if (cancelled || !remote) return;
+        setEarthData({
+          ...baselineEarth,
+          ...remote,
+          physical: { ...baselineEarth.physical, ...(remote.physical || {}) },
+          orbit: { ...baselineEarth.orbit, ...(remote.orbit || {}) },
+          atmosphere: remote.atmosphere || baselineEarth.atmosphere,
+          sources: remote.sources?.length ? remote.sources : baselineEarth.sources,
+        });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [baselineEarth]);
 
   // Section refs for smooth scrolling
   const controlRoomRef = useRef<HTMLDivElement>(null);
@@ -79,15 +103,16 @@ export const EarthPage: React.FC = () => {
     { name: "Milky Way Cosmic Motion", speed: "2,100,000 km/h", rawSpeed: 2100000, desc: "Motion relative to the Cosmic Microwave Background radiation." }
   ];
 
-  // 3. Cosmic Address Hierarchy
+  // 3. Cosmic Address Hierarchy (8 nodes = 2 symmetric rows on desktop)
   const cosmicAddress = [
-    { level: "1. YOU", detail: "Observing on Earth surface" },
-    { level: "2. Earth", detail: "3rd terrestrial planet in Solar System" },
-    { level: "3. Solar System", detail: "Orion Arm of Milky Way galaxy" },
-    { level: "4. Milky Way", detail: "Barred spiral galaxy (~100,000 ly across)" },
-    { level: "5. Local Group", detail: "Cluster of 54+ galaxies including Andromeda" },
-    { level: "6. Laniakea Supercluster", detail: "100,000+ galaxies spanning 520 million ly" },
-    { level: "7. Observable Universe", detail: "93 billion light-years sphere" }
+    { level: '1. Surface Observer', detail: 'You standing on Earth crust' },
+    { level: '2. Planet Earth', detail: '3rd terrestrial world from the Sun' },
+    { level: '3. Earth–Moon System', detail: 'Coupled orbital pair (384,400 km)' },
+    { level: '4. Solar System', detail: 'Orion Spur of the Milky Way' },
+    { level: '5. Milky Way Galaxy', detail: 'Barred spiral (~100,000 ly across)' },
+    { level: '6. Local Group', detail: '80+ galaxies including Andromeda' },
+    { level: '7. Laniakea Supercluster', detail: '100,000+ galaxies spanning 520M ly' },
+    { level: '8. Observable Universe', detail: '~93 billion light-years sphere' },
   ];
 
   // 4. Earth-Sun Light Travel state
@@ -160,6 +185,7 @@ export const EarthPage: React.FC = () => {
   // 9. Catalog state
   const [activeCategoryFilter, setActiveCategoryFilter] = useState<'All' | EarthCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [visibleFactsCount, setVisibleFactsCount] = useState(12);
 
   const filtered51Facts = EARTH_51_FACTS.filter((fact) => {
     const matchesCategory = activeCategoryFilter === 'All' || fact.category === activeCategoryFilter;
@@ -171,23 +197,26 @@ export const EarthPage: React.FC = () => {
     return matchesCategory && matchesSearch;
   });
 
+  const isFilteringCatalog = activeCategoryFilter !== 'All' || Boolean(searchQuery.trim());
+  const displayedFacts = isFilteringCatalog ? filtered51Facts : filtered51Facts.slice(0, visibleFactsCount);
+
   return (
-    <div className="space-y-10 pb-8">
+    <div className="space-y-5 sm:space-y-8 pb-6">
 
       {/* 🚀 1. DIGITAL TWIN EARTH HERO */}
-      <section className="glass-panel p-5 sm:p-7 rounded-2xl border border-slate-200 dark:border-cyan-500/20 bg-white/95 dark:bg-slate-950/90 text-slate-900 dark:text-white relative overflow-hidden space-y-6">
+      <section className="glass-panel p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-cyan-500/20 bg-white/95 dark:bg-slate-950/90 text-slate-900 dark:text-white relative overflow-hidden space-y-4 sm:space-y-5">
 
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 relative z-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-cyan-500/10 dark:bg-cyan-500/20 border border-cyan-500/30 text-cyan-800 dark:text-cyan-300">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-cyan-500/10 dark:bg-cyan-500/20 border border-cyan-500/30 text-cyan-800 dark:text-cyan-300">
               <Globe className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
-              <span>THIS IS WHERE YOU ARE</span>
+              <span>{t('earth:eyebrow')}</span>
             </div>
-            <h1 className="text-4xl sm:text-6xl font-display font-black text-slate-900 dark:text-white mt-2 leading-tight">
-              Digital Twin of Earth
+            <h1 className="text-2xl sm:text-5xl font-display font-black text-slate-900 dark:text-white mt-1.5 leading-tight">
+              {t('earth:title')}
             </h1>
-            <p className="text-slate-700 dark:text-slate-300 text-sm sm:text-base font-sans max-w-3xl mt-1 leading-relaxed">
-              You are standing on a planet moving through space at more than 100,000 km/h. Investigate Earth through NASA satellite telemetry, NOAA deep-ocean bathymetry, and USGS paleoclimate geology.
+            <p className="text-slate-700 dark:text-slate-300 text-xs sm:text-base font-sans max-w-3xl mt-1 leading-relaxed">
+              {earthData.summary && earthData.summary !== baselineEarth.summary ? earthData.summary : t('earth:subtitle')}
             </p>
           </div>
 
@@ -197,59 +226,64 @@ export const EarthPage: React.FC = () => {
         {/* 3D Photorealistic Interactive Earth Globe */}
         <Suspense
           fallback={
-            <div className="w-full h-[380px] sm:h-[520px] md:h-[640px] rounded-3xl bg-slate-950 border border-slate-200 dark:border-cyan-500/20 animate-pulse flex items-center justify-center text-xs font-mono text-cyan-400">
+            <div className="w-full h-[300px] sm:h-[440px] md:h-[520px] rounded-2xl bg-slate-950 border border-slate-200 dark:border-cyan-500/20 animate-pulse flex items-center justify-center text-xs font-mono text-cyan-400">
               Initializing 3D Earth WebGL Engine…
             </div>
           }
         >
-          <Earth3DCanvas interactiveControls={true} className="w-full h-[380px] sm:h-[520px] md:h-[640px]" />
+          <Earth3DCanvas interactiveControls={true} className="w-full h-[300px] sm:h-[440px] md:h-[520px]" />
         </Suspense>
 
-        {/* Live Planetary Telemetry Counters Bar */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 font-mono text-xs relative z-10 pt-2 border-t border-slate-200 dark:border-white/10">
-          <div className="bg-slate-100 dark:bg-white/5 p-3.5 rounded-2xl border border-slate-200 dark:border-white/10 text-center">
+        {/* Live Planetary Telemetry Counters Bar (Synced with Admin Planet Record) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-2.5 font-mono text-xs relative z-10 pt-2 border-t border-slate-200 dark:border-white/10">
+          <div className="bg-slate-100 dark:bg-white/5 p-2.5 sm:p-3 rounded-xl border border-slate-200 dark:border-white/10 text-center">
             <span className="text-slate-500 dark:text-slate-400 text-[10px] uppercase block font-semibold">Age of Earth</span>
-            <span className="text-amber-700 dark:text-amber-300 font-extrabold text-sm sm:text-base font-display">4.54 BILLION YRS</span>
+            <span className="text-amber-700 dark:text-amber-300 font-extrabold text-xs sm:text-sm font-display">4.54 BILLION YRS</span>
           </div>
 
-          <div className="bg-slate-100 dark:bg-white/5 p-3.5 rounded-2xl border border-slate-200 dark:border-white/10 text-center">
-            <span className="text-slate-500 dark:text-slate-400 text-[10px] uppercase block font-semibold">Equatorial Diameter</span>
-            <span className="text-cyan-700 dark:text-cyan-300 font-extrabold text-sm sm:text-base font-display">12,756 KM</span>
+          <div className="bg-slate-100 dark:bg-white/5 p-2.5 sm:p-3 rounded-xl border border-slate-200 dark:border-white/10 text-center">
+            <span className="text-slate-500 dark:text-slate-400 text-[10px] uppercase block font-semibold">Mean Diameter</span>
+            <span className="text-cyan-700 dark:text-cyan-300 font-extrabold text-xs sm:text-sm font-display">{earthData.physical.diameter}</span>
           </div>
 
-          <div className="bg-slate-100 dark:bg-white/5 p-3.5 rounded-2xl border border-slate-200 dark:border-white/10 text-center">
-            <span className="text-slate-500 dark:text-slate-400 text-[10px] uppercase block font-semibold">Natural Satellites</span>
-            <span className="text-purple-700 dark:text-purple-300 font-extrabold text-sm sm:text-base font-display">1 MOON</span>
+          <div className="bg-slate-100 dark:bg-white/5 p-2.5 sm:p-3 rounded-xl border border-slate-200 dark:border-white/10 text-center">
+            <span className="text-slate-500 dark:text-slate-400 text-[10px] uppercase block font-semibold">Surface Gravity</span>
+            <span className="text-sky-700 dark:text-sky-300 font-extrabold text-xs sm:text-sm font-display">{earthData.physical.gravity}</span>
           </div>
 
-          <div className="bg-slate-100 dark:bg-white/5 p-3.5 rounded-2xl border border-slate-200 dark:border-white/10 text-center">
-            <span className="text-slate-500 dark:text-slate-400 text-[10px] uppercase block font-semibold">Global Ocean Surface</span>
-            <span className="text-emerald-700 dark:text-emerald-300 font-extrabold text-sm sm:text-base font-display">71% OCEAN</span>
+          <div className="bg-slate-100 dark:bg-white/5 p-2.5 sm:p-3 rounded-xl border border-slate-200 dark:border-white/10 text-center">
+            <span className="text-slate-500 dark:text-slate-400 text-[10px] uppercase block font-semibold">Sidereal Day</span>
+            <span className="text-indigo-700 dark:text-indigo-300 font-extrabold text-xs sm:text-sm font-display">{earthData.orbit.dayLength}</span>
           </div>
 
-          <div className="bg-slate-100 dark:bg-white/5 p-3.5 rounded-2xl border border-slate-200 dark:border-white/10 text-center col-span-2 sm:col-span-1">
-            <span className="text-slate-500 dark:text-slate-400 text-[10px] uppercase block font-semibold">Human Biosphere</span>
-            <span className="text-indigo-700 dark:text-indigo-300 font-extrabold text-sm sm:text-base font-display">8 BILLION+</span>
+          <div className="bg-slate-100 dark:bg-white/5 p-2.5 sm:p-3 rounded-xl border border-slate-200 dark:border-white/10 text-center">
+            <span className="text-slate-500 dark:text-slate-400 text-[10px] uppercase block font-semibold">Known Moons</span>
+            <span className="text-purple-700 dark:text-purple-300 font-extrabold text-xs sm:text-sm font-display">{earthData.moonCount} MOON</span>
+          </div>
+
+          <div className="bg-slate-100 dark:bg-white/5 p-2.5 sm:p-3 rounded-xl border border-slate-200 dark:border-white/10 text-center">
+            <span className="text-slate-500 dark:text-slate-400 text-[10px] uppercase block font-semibold">Ocean Cover</span>
+            <span className="text-emerald-700 dark:text-emerald-300 font-extrabold text-xs sm:text-sm font-display">71% OCEAN</span>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-3 pt-2 relative z-10 justify-center sm:justify-start">
+        <div className="flex flex-wrap gap-2 pt-1 relative z-10 justify-center sm:justify-start">
           <button
             type="button"
             onClick={() => scrollToRef(controlRoomRef)}
-            className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors inline-flex items-center gap-2"
+            className="flex-1 sm:flex-initial justify-center px-4 py-2.5 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
           >
-            <Satellite className="w-4 h-4" strokeWidth={1.75} />
-            <span>Satellite Telemetry Room</span>
+            <Satellite className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+            <span>{t('earth:ctaControlRoom')}</span>
           </button>
 
           <button
             type="button"
             onClick={() => scrollToRef(timelineRef)}
-            className="px-5 py-2.5 rounded-xl text-xs font-semibold glass-button text-slate-800 dark:text-slate-100 inline-flex items-center gap-2"
+            className="flex-1 sm:flex-initial justify-center px-4 py-2.5 rounded-xl text-xs font-semibold glass-button text-slate-800 dark:text-slate-100 inline-flex items-center gap-1.5 whitespace-nowrap"
           >
-            <Clock className="w-4 h-4 text-sky-600 dark:text-sky-400" strokeWidth={1.75} />
-            <span>4.54 Billion Year History</span>
+            <Clock className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" strokeWidth={1.75} />
+            <span>{t('earth:ctaTimeline')}</span>
           </button>
         </div>
 
@@ -264,29 +298,31 @@ export const EarthPage: React.FC = () => {
       </div>
 
       {/* 🎬 3. FEATURED CINEMATIC SPOTLIGHT: "WAIT... EARTH DOES THAT?" */}
-      <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-cyan-500/20 bg-white/90 dark:bg-gradient-to-br dark:from-slate-900/90 dark:via-slate-950 dark:to-cyan-950/40 text-slate-900 dark:text-white relative overflow-hidden shadow-2xl space-y-6">
+      <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-cyan-500/20 dark:bg-slate-950 dark:bg-gradient-to-br dark:from-slate-900 dark:via-slate-950 dark:to-cyan-950/60 text-slate-900 dark:text-white relative overflow-hidden shadow-2xl space-y-6">
 
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-500/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex flex-wrap items-center justify-between gap-4 relative z-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300">
             <Zap className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" strokeWidth={1.75} />
-            <span>Featured Planetary Science Spotlight</span>
+            <span>{t('earth:spotlight.eyebrow')}</span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={() => setIsPlayingSpotlight(!isPlayingSpotlight)}
               className="p-2 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-xs font-mono transition-all"
-              title={isPlayingSpotlight ? "Pause Slideshow" : "Play Slideshow"}
+              title={isPlayingSpotlight ? t('earth:spotlight.pause') : t('earth:spotlight.resume')}
+              aria-label={isPlayingSpotlight ? t('earth:spotlight.pause') : t('earth:spotlight.resume')}
             >
               {isPlayingSpotlight ? <Volume2 className="w-4 h-4 text-cyan-600 dark:text-cyan-300" /> : <VolumeX className="w-4 h-4 text-slate-400" />}
             </button>
             <button
               onClick={() => setSpotlightIndex((prev) => (prev === 0 ? TOP_15_FEATURED_WOW_FACTS.length - 1 : prev - 1))}
               className="p-2 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-slate-700 dark:text-white transition-all"
+              aria-label={t('earth:spotlight.prev')}
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
             </button>
             <span className="text-xs font-mono text-cyan-700 dark:text-cyan-300 font-bold px-1">
               {spotlightIndex + 1} / {TOP_15_FEATURED_WOW_FACTS.length}
@@ -339,7 +375,7 @@ export const EarthPage: React.FC = () => {
                 src={TOP_15_FEATURED_WOW_FACTS[spotlightIndex].imageUrl}
                 fallbackSrc="/images/evolution/ch100-earth-horizon.jpg"
                 alt={TOP_15_FEATURED_WOW_FACTS[spotlightIndex].title}
-                className="w-full h-56 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+                className="w-full h-44 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
               <span className="absolute bottom-3 left-3 right-3 text-[11px] font-mono text-slate-200 bg-slate-950/85 p-2 rounded-lg border border-white/10 truncate flex items-center gap-1.5">
@@ -364,99 +400,28 @@ export const EarthPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ⭐ 4. THE 15 "WOW" FEATURED FACTS GRID */}
-      <section className="space-y-6">
-        <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300">
-            <Award className="w-3.5 h-3.5 text-amber-500" />
-            <span>PROMINENTLY FEATURED HIGHLIGHTS</span>
-          </div>
-          <h2 className="text-3xl font-display font-extrabold text-slate-900 dark:text-white">
-            The 15 Top "WOW" Facts About Earth
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans max-w-3xl">
-            These 15 extraordinary discoveries redefine how we view our home world.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {TOP_15_FEATURED_WOW_FACTS.map((fact, idx) => (
-            <div
-              key={fact.id}
-              className="glass-panel rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col justify-between bg-white/80 dark:bg-slate-900/60 shadow-md hover:border-amber-500/50 transition-all"
-            >
-              <div className="relative h-44 overflow-hidden">
-                <SafeImage
-                  src={fact.imageUrl}
-                  fallbackSrc="/images/evolution/ch100-earth-horizon.jpg"
-                  alt={fact.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
-                <span className="absolute top-3 left-3 bg-amber-500 text-slate-950 font-mono font-extrabold text-[11px] px-2.5 py-0.5 rounded-full shadow">
-                  WOW #{idx + 1}
-                </span>
-                <span className="absolute bottom-2 left-3 right-3 text-[10px] font-mono text-slate-300 truncate">
-                  {fact.imageCaption}
-                </span>
-              </div>
-
-              <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
-                <div className="space-y-1.5">
-                  <h3 className="text-lg font-display font-bold text-slate-900 dark:text-white leading-snug">
-                    {fact.title}
-                  </h3>
-                  <p className="text-xs font-sans text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {fact.shortFact}
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex items-center justify-between text-xs font-mono">
-                  <div className="flex items-center gap-1">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="w-3 h-3 text-amber-400 fill-amber-400" />
-                    ))}
-                  </div>
-                  <a
-                    href={fact.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[11px] font-mono text-cyan-600 dark:text-cyan-400 font-bold hover:underline flex items-center gap-0.5"
-                  >
-                    <span>{fact.sourceName}</span>
-                    <ExternalLink className="w-2.5 h-2.5" />
-                  </a>
-                </div>
-              </div>
-
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* 🌋 5. INTERACTIVE EARTH INTERIOR & APPLE SKIN COMPARISON */}
-      <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="glass-panel p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-white/10 space-y-4 sm:space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300">
               <Flame className="w-3.5 h-3.5 text-amber-500" />
               <span>TRANSPARENT INTERIOR CUTAWAY</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
+            <h2 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
               The Hidden Earth — Internal Layer Structure
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-sans mt-0.5">
               Click any internal layer to inspect seismic velocity, composition, and core temperatures.
             </p>
           </div>
-          <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-3 py-1.5 rounded-xl border border-amber-500/30">
-            Inner Core Temp: ~5,400°C (Matches Sun Surface!)
+          <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 px-3 py-1.5 rounded-xl border border-amber-500/30 self-start md:self-auto">
+            Inner Core Temp: ~5,400°C
           </span>
         </div>
 
         {/* 🍎 "IF EARTH WERE AN APPLE..." VISUAL RATIO COMPARISON */}
-        <div className="glass-panel p-6 rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-950/40 text-slate-900 dark:text-white space-y-3">
+        <div className="glass-panel p-4 sm:p-5 rounded-2xl border border-amber-500/30 bg-amber-500/10 dark:bg-amber-950/40 text-slate-900 dark:text-white space-y-2.5">
           <span className="text-xs font-mono text-amber-700 dark:text-amber-400 font-semibold uppercase tracking-wider flex items-center gap-1.5">
             <Layers className="w-3.5 h-3.5" strokeWidth={1.75} />
             <span>Crust Thickness vs. Planetary Radius ("Apple Skin" Ratio)</span>
@@ -467,11 +432,11 @@ export const EarthPage: React.FC = () => {
 
           <div className="space-y-2 pt-2 font-mono text-xs">
             <div className="flex justify-between text-amber-700 dark:text-amber-300">
-              <span>Apple Skin Thickness Ratio</span>
-              <span>~0.8% of Radius</span>
+              <span>Crust-to-Radius Ratio (~35 km / 6,371 km)</span>
+              <span>~0.5% of Radius</span>
             </div>
             <div className="w-full h-3 bg-slate-200 dark:bg-slate-900 rounded-full overflow-hidden p-0.5 border border-slate-300 dark:border-white/10">
-              <div className="h-full bg-amber-500 rounded-full w-[8%]" />
+              <div className="h-full bg-amber-500 rounded-full w-[5%]" />
             </div>
 
             <div className="flex justify-between text-cyan-700 dark:text-cyan-300 pt-1">
@@ -484,23 +449,23 @@ export const EarthPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
 
-          <div className="lg:col-span-5 space-y-2">
+          <div className="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-2">
             {interiorLayers.map((layer, idx) => (
               <button
                 key={layer.name}
                 onClick={() => setSelectedInteriorLayer(idx)}
-                className={`w-full p-4 rounded-xl text-left font-mono transition-all flex items-center justify-between border ${selectedInteriorLayer === idx
+                className={`w-full p-3 sm:p-4 rounded-xl text-left font-mono transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-1 border ${selectedInteriorLayer === idx
                   ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300 border-amber-500/50 shadow-md font-bold'
                   : 'bg-white dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-amber-500/40'
                   }`}
               >
                 <div>
-                  <span className="block text-sm font-bold font-display">{layer.name}</span>
+                  <span className="block text-xs sm:text-sm font-bold font-display">{layer.name}</span>
                   <span className="text-[10px] text-slate-500 dark:text-slate-400">Depth: {layer.depth}</span>
                 </div>
-                <span className="text-xs font-bold text-amber-600 dark:text-amber-400">{layer.temp}</span>
+                <span className="text-[11px] sm:text-xs font-bold text-amber-700 dark:text-amber-400">{layer.temp}</span>
               </button>
             ))}
           </div>
@@ -511,7 +476,7 @@ export const EarthPage: React.FC = () => {
                 <h3 className="text-2xl font-display font-extrabold text-slate-900 dark:text-white">
                   {interiorLayers[selectedInteriorLayer].name}
                 </h3>
-                <span className="text-xs font-mono font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">
+                <span className="text-xs font-mono font-bold text-amber-700 dark:text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">
                   {interiorLayers[selectedInteriorLayer].state}
                 </span>
               </div>
@@ -523,7 +488,7 @@ export const EarthPage: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-slate-500 dark:text-slate-400 block text-[10px] uppercase font-semibold">Temperature</span>
-                  <strong className="text-amber-600 dark:text-amber-400 text-sm">{interiorLayers[selectedInteriorLayer].temp}</strong>
+                  <strong className="text-amber-700 dark:text-amber-400 text-sm">{interiorLayers[selectedInteriorLayer].temp}</strong>
                 </div>
               </div>
 
@@ -558,41 +523,109 @@ export const EarthPage: React.FC = () => {
         <EarthDeepOceanGallery />
       </div>
 
-      {/* 🏔️ 7. UNDERWATER MID-OCEAN RIDGE VS MOUNTAINS COMPARISON */}
-      <section className="glass-panel p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Mountain className="w-6 h-6 text-emerald-500" />
-              <span>Mountain Ranges Length Comparison</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-sans mt-1">
-              The Mid-Ocean Ridge is underwater and four times longer than the Himalayas, Rockies, and Andes combined!
-            </p>
-          </div>
-          <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/30">
-            Mid-Ocean Ridge: 65,000 km
-          </span>
-        </div>
-
-        {/* Visual Bar Chart */}
-        <div className="glass-panel p-6 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-950 text-white space-y-5">
-          {mountainRanges.map((range) => (
-            <div key={range.name} className="space-y-1.5 font-mono text-xs">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-200">{range.name}</span>
-                <span className="font-extrabold text-emerald-400">{range.length}</span>
-              </div>
-              <div className="w-full h-4 bg-slate-900 rounded-full overflow-hidden border border-white/10 p-0.5">
-                <div
-                  className="h-full rounded-full transition-all duration-700 shadow-md"
-                  style={{ width: `${range.widthPct}%`, backgroundColor: range.color }}
-                />
-              </div>
+      {/* 🏔️ 7 & 📏 13. MOUNTAIN RANGES & COMPARATIVE SCALE (SIDE-BY-SIDE ON DESKTOP) */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-stretch">
+        <section className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-5 flex flex-col justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Mountain className="w-5 h-5 text-emerald-500 shrink-0" />
+                <span>Mountain Ranges Comparison</span>
+              </h2>
+              <p className="text-xs text-slate-600 dark:text-slate-400 font-sans mt-1">
+                Earth longest mountain range runs underwater along the Mid-Ocean Ridge.
+              </p>
             </div>
-          ))}
-        </div>
-      </section>
+            <span className="text-[11px] font-mono font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/30 self-start sm:self-auto shrink-0">
+              65,000 km Underwater
+            </span>
+          </div>
+
+          <div className="p-5 rounded-xl border border-slate-800 dark:border-white/10 bg-slate-950 text-white space-y-4">
+            {mountainRanges.map((range) => (
+              <div key={range.name} className="space-y-1.5 font-mono text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-slate-200 truncate">{range.name}</span>
+                  <span className="font-extrabold text-emerald-400 shrink-0">{range.length}</span>
+                </div>
+                <div className="w-full h-3.5 bg-slate-900 rounded-full overflow-hidden border border-white/10 p-0.5">
+                  <div
+                    className="h-full rounded-full transition-all duration-700 shadow-md"
+                    style={{ width: `${range.widthPct}%`, backgroundColor: range.color }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-5 flex flex-col justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Maximize2 className="w-5 h-5 text-cyan-600 dark:text-cyan-400 shrink-0" />
+                <span>Moon–Earth–Sun Scale Simulator</span>
+              </h2>
+              <p className="text-xs text-slate-600 dark:text-slate-400 font-sans mt-1">
+                Switch between compact card proportions and true relative diameters.
+              </p>
+            </div>
+
+            <div className="flex gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-white/10 text-[11px] font-mono self-start sm:self-auto shrink-0">
+              <button
+                onClick={() => setScaleMode('visual')}
+                className={`px-2.5 py-1 rounded-lg transition-all ${scaleMode === 'visual' ? 'bg-cyan-600 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
+                  }`}
+              >
+                Visual Card
+              </button>
+              <button
+                onClick={() => setScaleMode('trueRelative')}
+                className={`px-2.5 py-1 rounded-lg transition-all ${scaleMode === 'trueRelative' ? 'bg-cyan-600 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
+                  }`}
+              >
+                True Scale
+              </button>
+            </div>
+          </div>
+
+          <div className="p-5 rounded-xl border border-slate-800 dark:border-white/10 bg-slate-950 text-white flex flex-wrap items-center justify-around gap-4 text-center font-mono">
+            <div className="space-y-1.5 flex flex-col items-center">
+              <div
+                className="rounded-full bg-slate-300 shadow-md transition-all duration-500"
+                style={{
+                  width: scaleMode === 'trueRelative' ? '12px' : '40px',
+                  height: scaleMode === 'trueRelative' ? '12px' : '40px',
+                }}
+              />
+              <span className="text-xs font-bold text-slate-300">Moon</span>
+              <span className="text-[10px] text-slate-400 block">3,474 km (0.27×)</span>
+            </div>
+
+            <div className="space-y-1.5 flex flex-col items-center">
+              <div
+                className="rounded-full bg-cyan-500 shadow-lg shadow-cyan-500/50 transition-all duration-500"
+                style={{
+                  width: scaleMode === 'trueRelative' ? '44px' : '64px',
+                  height: scaleMode === 'trueRelative' ? '44px' : '64px',
+                }}
+              />
+              <span className="text-xs font-bold text-cyan-300">Earth</span>
+              <span className="text-[10px] text-slate-400 block">12,742 km (1.00×)</span>
+            </div>
+
+            <div className="space-y-1.5 flex flex-col items-center">
+              <div
+                className={`rounded-full bg-amber-400 shadow-xl shadow-amber-500/50 transition-all duration-500 ${
+                  scaleMode === 'trueRelative' ? 'w-[170px] h-[170px] sm:w-[210px] sm:h-[210px]' : 'w-[100px] h-[100px]'
+                }`}
+              />
+              <span className="text-xs font-bold text-amber-300">Sun</span>
+              <span className="text-[10px] text-slate-400 block">1,392,700 km (109×)</span>
+            </div>
+          </div>
+        </section>
+      </div>
 
       {/* 🌋 8. EARTH IS ALIVE & INTERACTIVE TECTONIC PLATES */}
       <div id="tectonics" className="scroll-mt-28">
@@ -605,35 +638,37 @@ export const EarthPage: React.FC = () => {
       </div>
 
       {/* 🚀 10. COSMIC MOTION HIERARCHY */}
-      <section className="glass-panel p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="glass-panel p-4 sm:p-7 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4 sm:space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h2 className="text-2xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Activity className="w-6 h-6 text-cyan-600 dark:text-cyan-400" />
+            <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Activity className="w-5 h-5 sm:w-6 sm:h-6 text-cyan-600 dark:text-cyan-400 shrink-0" />
               <span>Earth Cosmic Motion Hierarchy</span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-sans mt-1">
               Select a frame of reference to see how fast you are traveling through space right now.
             </p>
           </div>
-          <div className="text-xs font-mono font-bold text-cyan-700 dark:text-cyan-300 bg-cyan-500/10 px-3 py-1.5 rounded-xl border border-cyan-500/30">
-            Selected Velocity: {motionHierarchies[selectedMotionIndex].speed}
+          <div className="text-xs font-mono font-bold text-cyan-700 dark:text-cyan-300 bg-cyan-500/10 px-3 py-1.5 rounded-xl border border-cyan-500/30 self-start md:self-auto">
+            Selected: {motionHierarchies[selectedMotionIndex].speed}
           </div>
         </div>
 
-        {/* Buttons Selector */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        {/* Buttons Selector (2+2+1 full span on mobile, 5 across on md+) */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-2.5">
           {motionHierarchies.map((item, idx) => (
             <button
               key={idx}
               onClick={() => setSelectedMotionIndex(idx)}
-              className={`p-4 rounded-xl text-left font-mono transition-all flex flex-col justify-between space-y-2 border ${selectedMotionIndex === idx
+              className={`p-3 rounded-xl text-left font-mono transition-all flex flex-col justify-between space-y-1 border ${
+                idx === motionHierarchies.length - 1 ? 'col-span-2 md:col-span-1' : ''
+              } ${selectedMotionIndex === idx
                 ? 'bg-cyan-600 dark:bg-cyan-500/20 text-white dark:text-cyan-300 border-cyan-600 dark:border-cyan-500/50 shadow-md font-bold'
                 : 'bg-white dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-cyan-500/40'
                 }`}
             >
-              <span className="text-[10px] uppercase opacity-75">{item.name}</span>
-              <span className="text-base font-extrabold font-display">{item.speed}</span>
+              <span className="text-[10px] uppercase opacity-75 truncate">{item.name}</span>
+              <span className="text-xs sm:text-sm font-extrabold font-display">{item.speed}</span>
             </button>
           ))}
         </div>
@@ -660,7 +695,7 @@ export const EarthPage: React.FC = () => {
         </div>
 
         {/* 🌌 NESTED COSMIC ADDRESS DIAGRAM */}
-        <div className="glass-panel p-5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-950 text-white space-y-3">
+        <div className="p-5 rounded-xl border border-slate-800 dark:border-white/10 bg-slate-950 text-white space-y-3">
           <div className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">
             YOUR NESTED COSMIC ADDRESS IN THE UNIVERSE
           </div>
@@ -675,227 +710,154 @@ export const EarthPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ☀️ 11. EARTH + SUN LIGHT TRAVEL SIMULATOR */}
-      <section className="glass-panel p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Sun className="w-6 h-6 text-amber-500" />
-              <span>Earth-Sun Distance & Light Travel Time</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-sans mt-1">
-              Sunlight travels at 299,792 km/s across vacuum space to illuminate Earth.
-            </p>
-          </div>
-
-          <div className="flex gap-1.5 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-mono">
-            <button
-              onClick={() => setSunSeasonMode('perihelion')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${sunSeasonMode === 'perihelion' ? 'bg-amber-500 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
-                }`}
-            >
-              Perihelion (Jan)
-            </button>
-            <button
-              onClick={() => setSunSeasonMode('average')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${sunSeasonMode === 'average' ? 'bg-amber-500 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
-                }`}
-            >
-              Average (1 AU)
-            </button>
-            <button
-              onClick={() => setSunSeasonMode('aphelion')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${sunSeasonMode === 'aphelion' ? 'bg-amber-500 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
-                }`}
-            >
-              Aphelion (July)
-            </button>
-          </div>
-        </div>
-
-        {/* Visual Beam Animation */}
-        <div className="glass-panel p-6 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-950 text-white space-y-6 relative overflow-hidden">
-          <div className="flex items-center justify-between text-xs font-mono relative z-10">
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-amber-400 shadow-lg shadow-amber-500/50 animate-pulse" />
-              <span className="font-bold text-amber-300">SUN</span>
-            </div>
-
-            <div className="text-center">
-              <span className="text-slate-400 block text-[10px]">DISTANCE</span>
-              <span className="text-amber-400 font-extrabold text-sm">{sunDistances[sunSeasonMode].dist}</span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-cyan-300">EARTH</span>
-              <div className="w-5 h-5 rounded-full bg-cyan-500 shadow-md shadow-cyan-500/50" />
-            </div>
-          </div>
-
-          <div className="relative w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-white/10">
-            <div className="absolute inset-0 bg-gradient-to-r from-amber-500 via-amber-300 to-cyan-400 animate-pulse opacity-80" />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono pt-2 border-t border-white/10">
-            <div className="bg-white/5 p-3 rounded-lg border border-white/10">
-              <span className="text-slate-400 block text-[10px]">PHOTON TRAVEL DURATION</span>
-              <strong className="text-amber-300 text-sm block mt-0.5">{sunDistances[sunSeasonMode].time}</strong>
-            </div>
-            <div className="bg-white/5 p-3 rounded-lg border border-white/10">
-              <span className="text-slate-400 block text-[10px]">ORBITAL METRIC</span>
-              <strong className="text-cyan-300 text-sm block mt-0.5">{sunDistances[sunSeasonMode].detail}</strong>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 🌕 12. EARTH + MOON RECESSION & GEOCORONA ATMOSPHERE */}
-      <section className="glass-panel p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Compass className="w-6 h-6 text-cyan-600 dark:text-cyan-400" />
-              <span>Earth-Moon Telemetry & Geocorona Atmosphere</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-sans mt-1">
-              Average separation distance: 384,400 km (~30 Earth diameters).
-            </p>
-          </div>
-
-          <button
-            onClick={() => setShowPlanetStacking(!showPlanetStacking)}
-            className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all border ${showPlanetStacking
-              ? 'bg-purple-600 text-white border-purple-500 shadow-md'
-              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-purple-500'
-              }`}
-          >
-            {showPlanetStacking ? 'Hide Planetary Stacking Model' : 'Compare: Can All 7 Other Planets Fit Between Earth & Moon?'}
-          </button>
-        </div>
-
-        {showPlanetStacking ? (
-          <div className="glass-panel p-5 sm:p-6 rounded-xl border border-purple-500/40 bg-purple-500/10 dark:bg-purple-950/40 text-slate-900 dark:text-white space-y-4 animate-fade-in-up">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-display font-bold text-lg text-purple-700 dark:text-purple-300">
-                Yes! All 7 Other Planets Fit in the Earth-Moon Gap
-              </h3>
-              <span className="text-xs font-mono text-purple-700 dark:text-purple-400 font-bold">Gap at Apogee: 405,696 km</span>
-            </div>
-
-            <p className="text-xs sm:text-sm font-sans text-slate-800 dark:text-slate-200 leading-relaxed">
-              If you line up Mercury (4,879km), Venus (12,104km), Mars (6,779km), Jupiter (139,822km), Saturn (116,460km), Uranus (50,724km), and Neptune (49,244km) edge-to-edge, their combined diameters total <strong>380,012 km</strong>—fitting inside the 384,400 km Earth-Moon gap with 4,388 km to spare!
-            </p>
-
-            <div className="flex flex-wrap gap-2 text-[11px] font-mono pt-2 border-t border-purple-500/30">
-              <span className="px-2 py-1 rounded bg-purple-500/20 border border-purple-500/40 text-purple-800 dark:text-purple-200 font-bold">Mercury</span>
-              <span className="px-2 py-1 rounded bg-purple-500/20 border border-purple-500/40 text-purple-800 dark:text-purple-200 font-bold">Venus</span>
-              <span className="px-2 py-1 rounded bg-purple-500/20 border border-purple-500/40 text-purple-800 dark:text-purple-200 font-bold">Mars</span>
-              <span className="px-2 py-1 rounded bg-purple-500/20 border border-purple-500/40 text-purple-800 dark:text-purple-200 font-bold">Jupiter</span>
-              <span className="px-2 py-1 rounded bg-purple-500/20 border border-purple-500/40 text-purple-800 dark:text-purple-200 font-bold">Saturn</span>
-              <span className="px-2 py-1 rounded bg-purple-500/20 border border-purple-500/40 text-purple-800 dark:text-purple-200 font-bold">Uranus</span>
-              <span className="px-2 py-1 rounded bg-purple-500/20 border border-purple-500/40 text-purple-800 dark:text-purple-200 font-bold">Neptune</span>
-            </div>
-          </div>
-        ) : (
-          <div className="glass-panel p-5 sm:p-6 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-950 text-white space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-              <span className="text-cyan-300 font-bold">Earth (12,742 km)</span>
-              <span className="text-amber-400 font-bold">Lunar Recession: ~3.8–4 cm / year</span>
-              <span className="text-slate-300 font-bold">Moon (3,474 km)</span>
-            </div>
-
-            <div className="relative w-full h-8 bg-slate-900 rounded-xl overflow-hidden border border-white/10 flex items-center justify-between px-4">
-              <div className="w-5 h-5 rounded-full bg-cyan-400 shadow-md shadow-cyan-400/50 flex-shrink-0" />
-              <div className="flex-1 border-b-2 border-dashed border-cyan-500/40 mx-4 relative">
-                <span className="absolute left-1/2 -top-5 transform -translate-x-1/2 text-[10px] font-mono text-cyan-400 font-bold">
-                  384,400 km (~30 Earth Diameters)
-                </span>
-              </div>
-              <div className="w-3.5 h-3.5 rounded-full bg-slate-300 shadow-md shadow-white/50 flex-shrink-0" />
-            </div>
-
-            {/* Geocorona Callout */}
-            <div className="bg-cyan-950/40 p-4 rounded-xl border border-cyan-500/30 font-mono text-xs space-y-1">
-              <span className="text-sky-400 font-bold block">Geocorona Atmosphere Discovery (ESA/NASA SOHO)</span>
-              <p className="text-slate-300 font-sans text-xs leading-relaxed">
-                Earth outermost sparse hydrogen atmosphere cloud (geocorona) extends out to <strong>~629,300 km</strong>—meaning the Moon actually orbits inside Earth hydrogen cloud envelope!
+      {/* ☀️ 11 & 🌕 12. EARTH–SUN LIGHT TRAVEL & EARTH–MOON TELEMETRY (SIDE-BY-SIDE ON DESKTOP) */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-stretch">
+        <section className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-5 flex flex-col justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Sun className="w-5 h-5 text-amber-500 shrink-0" />
+                <span>Earth–Sun Distance &amp; Light Travel</span>
+              </h2>
+              <p className="text-xs text-slate-600 dark:text-slate-400 font-sans mt-1">
+                Sunlight crosses 1 AU at 299,792 km/s across space.
               </p>
             </div>
-          </div>
-        )}
-      </section>
 
-      {/* 📏 13. EARTH SCALE COMPARISON */}
-      <section className="glass-panel p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Maximize2 className="w-6 h-6 text-cyan-600 dark:text-cyan-400" />
-              <span>Comparative Scale Simulator</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-sans mt-1">
-              Toggle between visual card scale and mathematically accurate relative dimensions.
-            </p>
+            <div className="flex gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-white/10 text-[11px] font-mono self-start sm:self-auto shrink-0">
+              <button
+                onClick={() => setSunSeasonMode('perihelion')}
+                className={`px-2.5 py-1 rounded-lg transition-all ${sunSeasonMode === 'perihelion' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-slate-600 dark:text-slate-400'
+                  }`}
+              >
+                Perihelion
+              </button>
+              <button
+                onClick={() => setSunSeasonMode('average')}
+                className={`px-2.5 py-1 rounded-lg transition-all ${sunSeasonMode === 'average' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-slate-600 dark:text-slate-400'
+                  }`}
+              >
+                1 AU
+              </button>
+              <button
+                onClick={() => setSunSeasonMode('aphelion')}
+                className={`px-2.5 py-1 rounded-lg transition-all ${sunSeasonMode === 'aphelion' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-slate-600 dark:text-slate-400'
+                  }`}
+              >
+                Aphelion
+              </button>
+            </div>
           </div>
 
-          <div className="flex gap-1.5 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-mono">
+          <div className="p-5 rounded-xl border border-slate-800 dark:border-white/10 bg-slate-950 text-white space-y-5 relative overflow-hidden">
+            <div className="flex items-center justify-between text-xs font-mono relative z-10">
+              <div className="flex items-center gap-2">
+                <div className="w-5 h-5 rounded-full bg-amber-400 shadow-lg shadow-amber-500/50 animate-pulse" />
+                <span className="font-bold text-amber-300">SUN</span>
+              </div>
+
+              <div className="text-center">
+                <span className="text-slate-400 block text-[10px]">DISTANCE</span>
+                <span className="text-amber-400 font-extrabold text-sm">{sunDistances[sunSeasonMode].dist}</span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="font-bold text-cyan-300">EARTH</span>
+                <div className="w-4 h-4 rounded-full bg-cyan-500 shadow-md shadow-cyan-500/50" />
+              </div>
+            </div>
+
+            <div className="relative w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-white/10">
+              <div className="absolute inset-0 bg-gradient-to-r from-amber-500 via-amber-300 to-cyan-400 animate-pulse opacity-80" />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono pt-2 border-t border-white/10">
+              <div className="bg-white/5 p-3 rounded-lg border border-white/10">
+                <span className="text-slate-400 block text-[10px]">PHOTON TRAVEL TIME</span>
+                <strong className="text-amber-300 text-sm block mt-0.5">{sunDistances[sunSeasonMode].time}</strong>
+              </div>
+              <div className="bg-white/5 p-3 rounded-lg border border-white/10">
+                <span className="text-slate-400 block text-[10px]">ORBITAL METRIC</span>
+                <strong className="text-cyan-300 text-sm block mt-0.5">{sunDistances[sunSeasonMode].detail}</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-5 flex flex-col justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Compass className="w-5 h-5 text-cyan-600 dark:text-cyan-400 shrink-0" />
+                <span>Earth–Moon Distance &amp; Geocorona</span>
+              </h2>
+              <p className="text-xs text-slate-600 dark:text-slate-400 font-sans mt-1">
+                Average separation: 384,400 km (~30 Earth diameters).
+              </p>
+            </div>
+
             <button
-              onClick={() => setScaleMode('visual')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${scaleMode === 'visual' ? 'bg-cyan-600 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
+              onClick={() => setShowPlanetStacking(!showPlanetStacking)}
+              className={`px-3 py-1.5 rounded-xl text-[11px] font-mono font-bold transition-all border shrink-0 self-start sm:self-auto ${showPlanetStacking
+                ? 'bg-purple-600 text-white border-purple-500 shadow-md'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-purple-500'
                 }`}
             >
-              Visual Scale Card
-            </button>
-            <button
-              onClick={() => setScaleMode('trueRelative')}
-              className={`px-3 py-1.5 rounded-lg transition-all ${scaleMode === 'trueRelative' ? 'bg-cyan-600 text-white font-bold' : 'text-slate-600 dark:text-slate-400'
-                }`}
-            >
-              True Relative Scale
+              {showPlanetStacking ? 'Show Recession View' : 'Fit All 7 Planets?'}
             </button>
           </div>
-        </div>
 
-        <div className="glass-panel p-6 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-950 text-white flex flex-col md:flex-row items-center justify-around gap-6 text-center font-mono">
+          {showPlanetStacking ? (
+            <div className="glass-panel p-5 rounded-xl border border-purple-500/40 bg-purple-500/10 dark:bg-purple-950/40 text-slate-900 dark:text-white space-y-3 animate-fade-in-up">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-display font-bold text-base text-purple-700 dark:text-purple-300">
+                  All 7 Planets Fit Between Earth &amp; Moon!
+                </h3>
+                <span className="text-xs font-mono text-purple-700 dark:text-purple-400 font-bold">Sum: 380,012 km</span>
+              </div>
 
-          <div className="space-y-2 flex flex-col items-center">
-            <div
-              className="rounded-full bg-slate-300 shadow-md transition-all duration-500"
-              style={{
-                width: scaleMode === 'trueRelative' ? '12px' : '48px',
-                height: scaleMode === 'trueRelative' ? '12px' : '48px',
-              }}
-            />
-            <span className="text-xs font-bold text-slate-300">Moon</span>
-            <span className="text-[10px] text-slate-400 block">Diameter: 3,474 km (0.27x Earth)</span>
-          </div>
+              <p className="text-xs font-sans text-slate-800 dark:text-slate-200 leading-relaxed">
+                Lining up Mercury, Venus, Mars, Jupiter, Saturn, Uranus, and Neptune edge-to-edge totals <strong>380,012 km</strong>—fitting inside the 384,400 km Earth–Moon average gap with 4,388 km to spare.
+              </p>
 
-          <div className="space-y-2 flex flex-col items-center">
-            <div
-              className="rounded-full bg-cyan-500 shadow-lg shadow-cyan-500/50 transition-all duration-500"
-              style={{
-                width: scaleMode === 'trueRelative' ? '44px' : '72px',
-                height: scaleMode === 'trueRelative' ? '44px' : '72px',
-              }}
-            />
-            <span className="text-xs font-bold text-cyan-300">Earth</span>
-            <span className="text-[10px] text-slate-400 block">Diameter: 12,742 km (1.00x Earth)</span>
-          </div>
+              <div className="flex flex-wrap gap-1.5 text-[10px] font-mono pt-2 border-t border-purple-500/30">
+                {['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune'].map((p) => (
+                  <span key={p} className="px-2 py-0.5 rounded bg-purple-500/20 border border-purple-500/40 text-purple-800 dark:text-purple-200 font-bold">
+                    {p}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="p-5 rounded-xl border border-slate-800 dark:border-white/10 bg-slate-950 text-white space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <span className="text-cyan-300 font-bold">Earth (12,742 km)</span>
+                <span className="text-amber-400 font-bold">Recession: ~3.8 cm/yr</span>
+                <span className="text-slate-300 font-bold">Moon (3,474 km)</span>
+              </div>
 
-          <div className="space-y-2 flex flex-col items-center">
-            <div
-              className={`rounded-full bg-amber-400 shadow-xl shadow-amber-500/50 transition-all duration-500 ${
-                scaleMode === 'trueRelative' ? 'w-[220px] h-[220px] sm:w-[280px] sm:h-[280px]' : 'w-[120px] h-[120px]'
-              }`}
-            />
-            <span className="text-xs font-bold text-amber-300">Sun</span>
-            <span className="text-[10px] text-slate-400 block">Diameter: 1,392,700 km (109x Earth)</span>
-          </div>
+              <div className="relative w-full h-8 bg-slate-900 rounded-xl overflow-hidden border border-white/10 flex items-center justify-between px-4">
+                <div className="w-4 h-4 rounded-full bg-cyan-400 shadow-md shadow-cyan-400/50 flex-shrink-0" />
+                <div className="flex-1 border-b-2 border-dashed border-cyan-500/40 mx-4 relative">
+                  <span className="hidden sm:block absolute left-1/2 -top-5 transform -translate-x-1/2 text-[10px] font-mono text-cyan-400 font-bold whitespace-nowrap">
+                    384,400 km (~30 Earth Diameters)
+                  </span>
+                </div>
+                <div className="w-3 h-3 rounded-full bg-slate-300 shadow-md shadow-white/50 flex-shrink-0" />
+              </div>
 
-        </div>
-      </section>
+              <div className="bg-cyan-950/40 p-3.5 rounded-xl border border-cyan-500/30 font-mono text-xs space-y-1">
+                <span className="text-sky-400 font-bold block">Geocorona Discovery (ESA/NASA SOHO)</span>
+                <p className="text-slate-300 font-sans text-xs leading-relaxed">
+                  Earth sparse hydrogen geocorona extends to <strong>~629,300 km</strong>—enveloping the Moon orbit inside Earth outermost atmosphere.
+                </p>
+              </div>
+            </div>
+          )}
+        </section>
+      </div>
 
-      {/* 🛰️ 14. BEFORE AND AFTER SATELLITE COMPARISONS & HOW DO WE KNOW */}
+      {/* 🔬 14. EVIDENCE & SCIENTIFIC METHODS */}
       <EarthBeforeAfterSlider />
 
       {/* 🎮 15. EARTH DISCOVERY GAME & MYTH VS REALITY */}
@@ -911,7 +873,7 @@ export const EarthPage: React.FC = () => {
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white tracking-tight">
-            51 Things About Earth That Sound Fake — But Are True
+            {t('earth:facts.title')}
           </h2>
 
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans max-w-3xl leading-relaxed">
@@ -923,27 +885,27 @@ export const EarthPage: React.FC = () => {
         <div className="space-y-4">
 
           <div className="relative max-w-md">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search 51 Earth facts & discoveries..."
-              className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-xs font-mono text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-cyan-500/50 shadow-sm"
+              placeholder={t('earth:facts.searchPlaceholder')}
+              className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-xl ps-10 pe-4 py-2.5 text-xs font-mono text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-cyan-500/50 shadow-sm"
             />
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 pb-1">
             {EARTH_CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategoryFilter(cat)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-mono transition-all ${activeCategoryFilter === cat
+                className={`px-3 py-1.5 rounded-xl text-xs font-mono transition-all whitespace-nowrap shrink-0 ${activeCategoryFilter === cat
                   ? 'bg-cyan-600 dark:bg-cyan-500/20 text-white dark:text-cyan-300 border border-cyan-600 dark:border-cyan-500/50 font-bold shadow-sm'
                   : 'bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300'
                   }`}
               >
-                {cat} {cat === 'All' ? `(${EARTH_51_FACTS.length})` : ''}
+                {cat === 'All' ? `${t('earth:facts.allCategories')} (${EARTH_51_FACTS.length})` : cat}
               </button>
             ))}
           </div>
@@ -951,10 +913,10 @@ export const EarthPage: React.FC = () => {
         </div>
 
         {/* Facts Grid */}
-        {filtered51Facts.length === 0 ? (
+        {displayedFacts.length === 0 ? (
           <div className="glass-panel rounded-2xl p-8 text-center space-y-3 border border-slate-200 dark:border-white/10">
             <p className="text-sm font-semibold text-slate-900 dark:text-white">
-              No Earth facts matched "{searchQuery}"
+              {t('earth:facts.noMatches')}
             </p>
             <button
               type="button"
@@ -964,53 +926,54 @@ export const EarthPage: React.FC = () => {
               }}
               className="px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-600 text-white hover:bg-cyan-500"
             >
-              Reset Earth Filters
+              {t('common:actions.resetFilters')}
             </button>
           </div>
         ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filtered51Facts.map((fact) => (
+        <>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+          {displayedFacts.map((fact) => (
             <div
               key={fact.id}
               className="glass-panel rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col justify-between bg-white/80 dark:bg-slate-900/60 hover:border-cyan-500/40 transition-all shadow-sm"
             >
 
               {/* Card Image Banner */}
-              <div className="relative h-44 overflow-hidden">
+              <div className="relative h-32 sm:h-40 overflow-hidden">
                 <SafeImage
                   src={fact.imageUrl}
-                  fallbackSrc="/images/evolution/ch100-earth-horizon.jpg"
+                  fallbackSrc="/images/planets/earth.webp"
                   alt={fact.title}
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
-                <span className="absolute top-3 left-3 text-xs font-mono font-bold text-cyan-300 bg-cyan-950/80 px-2.5 py-1 rounded-full border border-cyan-500/30">
+                <span className="absolute top-2.5 left-2.5 text-[11px] font-mono font-bold text-cyan-300 bg-cyan-950/85 px-2.5 py-0.5 rounded-full border border-cyan-500/30">
                   {fact.category}
                 </span>
-                <span className="absolute top-3 right-3 text-[11px] font-mono font-semibold text-emerald-400 bg-slate-950/80 px-2 py-0.5 rounded-full border border-emerald-500/30">
-                  Status: {fact.scientificStatus}
+                <span className="absolute top-2.5 right-2.5 text-[10px] font-mono font-semibold text-emerald-400 bg-slate-950/85 px-2 py-0.5 rounded-full border border-emerald-500/30">
+                  {fact.scientificStatus}
                 </span>
-                <span className="absolute bottom-2 left-3 right-3 text-[10px] font-mono text-slate-200 truncate flex items-center gap-1">
+                <span className="absolute bottom-2 left-2.5 right-2.5 text-[10px] font-mono text-slate-100 bg-slate-950/80 px-2 py-0.5 rounded truncate flex items-center gap-1">
                   <Camera className="w-3 h-3 text-sky-400 shrink-0" strokeWidth={1.75} />
                   <span className="truncate">{fact.imageCaption}</span>
                 </span>
               </div>
 
               {/* Content Body */}
-              <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
+              <div className="p-3.5 sm:p-5 space-y-2.5 flex-1 flex flex-col justify-between">
 
-                <div className="space-y-2">
-                  <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white leading-snug">
+                <div className="space-y-1">
+                  <h3 className="text-base sm:text-lg font-display font-bold text-slate-900 dark:text-white leading-snug">
                     {fact.title}
                   </h3>
-                  <p className="text-xs sm:text-sm font-sans font-semibold text-cyan-700 dark:text-cyan-300 leading-relaxed">
+                  <p className="text-xs font-sans font-semibold text-cyan-700 dark:text-cyan-300 leading-relaxed">
                     "{fact.shortFact}"
                   </p>
                 </div>
 
-                <div className="glass-panel p-4 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-100/80 dark:bg-slate-950/60 space-y-1">
-                  <span className="text-[10px] font-mono text-amber-600 dark:text-amber-400 font-bold uppercase tracking-wider">
+                <div className="glass-panel p-2.5 sm:p-3 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-100/80 dark:bg-slate-950/60 space-y-0.5">
+                  <span className="text-[10px] font-mono text-amber-700 dark:text-amber-400 font-bold uppercase tracking-wider">
                     WHY? SCIENTIFIC EXPLANATION
                   </span>
                   <p className="text-xs font-sans text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -1018,26 +981,25 @@ export const EarthPage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+                <div className="pt-2 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
 
-                  <div className="flex items-center gap-1">
-                    <span className="text-[10px] text-slate-500 font-semibold uppercase mr-1">SURPRISE LEVEL:</span>
+                  <div className="flex items-center gap-0.5">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
-                        className={`w-3.5 h-3.5 ${i < fact.wowLevel ? 'text-amber-400 fill-amber-400' : 'text-slate-300 dark:text-slate-700'
+                        className={`w-3 h-3 ${i < fact.wowLevel ? 'text-amber-400 fill-amber-400' : 'text-slate-300 dark:text-slate-700'
                           }`}
                       />
                     ))}
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] text-slate-500">Verified: {fact.lastVerified}</span>
+                    <span className="text-[10px] text-slate-500">{fact.lastVerified}</span>
                     <a
                       href={fact.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 transition-all"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 transition-all"
                     >
                       <span>{fact.sourceName}</span>
                       <ExternalLink className="w-2.5 h-2.5" />
@@ -1051,6 +1013,39 @@ export const EarthPage: React.FC = () => {
             </div>
           ))}
         </div>
+
+        {!isFilteringCatalog && (
+          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            {displayedFacts.length < filtered51Facts.length && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setVisibleFactsCount((c) => Math.min(filtered51Facts.length, c + 12))}
+                  className="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-cyan-600 hover:bg-cyan-500 text-white shadow-sm transition-colors"
+                >
+                  Load +12 Facts ({displayedFacts.length} / {filtered51Facts.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVisibleFactsCount(filtered51Facts.length)}
+                  className="px-4 py-2 rounded-xl text-xs font-mono font-semibold glass-button text-slate-800 dark:text-slate-100"
+                >
+                  Show All {filtered51Facts.length}
+                </button>
+              </>
+            )}
+            {displayedFacts.length > 12 && (
+              <button
+                type="button"
+                onClick={() => setVisibleFactsCount(12)}
+                className="px-4 py-2 rounded-xl text-xs font-mono font-semibold glass-button text-slate-700 dark:text-slate-300"
+              >
+                Show Compact View (12)
+              </button>
+            )}
+          </div>
+        )}
+        </>
         )}
 
       </section>
@@ -1058,32 +1053,32 @@ export const EarthPage: React.FC = () => {
       {/* 🌐 17. EARTH DATA WALL & FINALE */}
       <EarthDataWall />
 
-      {/* 📚 18. OFFICIAL SOURCE LIBRARY & FOOTER CITATIONS */}
-      <section className="glass-panel p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="space-y-2">
+      {/* 📚 18. OFFICIAL SOURCE LIBRARY & FOOTER CITATIONS (8 cards = 2 full desktop rows) */}
+      <section className="glass-panel p-5 sm:p-7 rounded-2xl border border-slate-200 dark:border-white/10 space-y-5">
+        <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300">
             <BookOpen className="w-3.5 h-3.5 text-cyan-500" />
             <span>OFFICIAL SCIENTIFIC REFERENCE LIBRARY</span>
           </div>
-          <h2 className="text-2xl font-display font-bold text-slate-900 dark:text-white">
-            Primary Data Sources & References
+          <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white">
+            Primary Data Sources &amp; References
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-sans">
-            Every UniverseFact is cited directly from verified space agency publications.
+            Every UniverseFact is cited directly from verified space agency and geological publications.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 font-mono text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 font-mono text-xs">
           {OFFICIAL_SOURCE_LIBRARY.map((item, idx) => (
             <a
               key={idx}
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-panel p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/60 hover:border-cyan-500/50 transition-all space-y-2 group"
+              className="glass-panel p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/60 hover:border-cyan-500/50 transition-all space-y-1.5 group"
             >
               <div className="flex items-center justify-between">
-                <span className="font-extrabold text-cyan-700 dark:text-cyan-400 group-hover:text-cyan-300">
+                <span className="font-extrabold text-cyan-700 dark:text-cyan-400 group-hover:text-cyan-600 dark:group-hover:text-cyan-300">
                   {item.agency}
                 </span>
                 <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-cyan-400" />
@@ -1102,11 +1097,11 @@ export const EarthPage: React.FC = () => {
       {/* Existing Geographic Map Inspector */}
       <EarthGeographicMap />
 
-      {/* Rotation & Orbit Simulator */}
-      <EarthOrbitSimulation />
-
-      {/* Earth-Moon Phases */}
-      <EarthMoonPhases />
+      {/* Paired Rotation & Orbit + Earth-Moon Phases */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
+        <EarthOrbitSimulation />
+        <EarthMoonPhases />
+      </div>
 
     </div>
   );

@@ -1,0 +1,32 @@
+{
+  "eyebrow": "INTERACTIVE HELIOCENTRIC ATLAS",
+  "title": "The Solar System",
+  "subtitle": "Explore our G-type star, all eight major planets, dwarf worlds, Lagrange points, orbital resonances, near-Earth asteroids, and ocean moons across 4.5 billion miles.",
+  "ctaExploreOrbits": "Explore Worlds",
+  "ctaInspectSun": "Inspect the Sun",
+  "ctaRandomWorld": "Surprise Destination",
+  "modelSelectorTitle": "Interactive 3D Solar System Models",
+  "sections": {
+    "architecture": "System Architecture Map",
+    "zoomOut": "Logarithmic Zoom-Out Perspective",
+    "scaleSim": "Real Scale vs Visual Scale Simulator",
+    "sun": "The Sun (Sol) — Solar Physics",
+    "planetaryJourney": "The 8 Major Planets Journey",
+    "worldComparator": "Compare Worlds Side-by-Side",
+    "interstellarNeo": "Interstellar Visitors & Near-Earth Objects",
+    "dwarfPlanets": "Dwarf Planets & Kuiper Belt",
+    "cometsAsteroids": "Comets, Asteroids & Resonances",
+    "lagrangeEclipses": "Lagrange Points & Eclipses",
+    "meteors": "Meteor Pipeline & Planetary Rings",
+    "resonanceLab": "Orbital Resonance Laboratory",
+    "galacticJourney": "Solar System Speed in the Milky Way",
+    "spaceAudio": "Spacecraft Telemetry & Sonification",
+    "spaceWeather": "Space Weather & Magnetospheres",
+    "oceanWorlds": "Subsurface Ocean Worlds",
+    "thermalGravity": "Thermal Profile & Gravity Wells",
+    "missions": "Solar System Exploration Missions",
+    "calculators": "Interactive Solar System Calculators",
+    "discoveryMap": "Discovery Timeline & Imagery Library",
+    "mysteries": "Unsolved Planetary Mysteries"
+  }
+}

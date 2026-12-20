@@ -1,0 +1,160 @@
+{
+  "eyebrow": "CATALOGUE DU SYSTÈME SOLAIRE & PROFILS",
+  "title": "Planètes et Mondes Nains",
+  "subtitle": "Explorez les 8 planètes dans l’ordre héliocentrique et les 5 planètes naines reconnues par l’UAI, avec images NASA/ESA/ESO, coupes internes et modèles WebGL 3D.",
+  "compareCta": "Comparateur de Mondes",
+  "filters": {
+    "All": "Toutes",
+    "Terrestrial": "Tellurique",
+    "Gas Giant": "Géante gazeuse",
+    "Ice Giant": "Géante de glaces",
+    "Dwarf Planet": "Planète naine"
+  },
+  "emptyFilter": "Aucun astre ne correspond à « {{filter}} ».",
+  "showAllWorlds": "Afficher tous les mondes",
+  "card": {
+    "diameter": "DIAMÈTRE",
+    "distance": "DISTANCE",
+    "dayLength": "JOUR",
+    "moons": "LUNES",
+    "inspectProfile": "Inspecter 3D & Profil",
+    "open3D": "3D",
+    "solarOrder": "Rang #{{order}}"
+  },
+  "badgeLabels": {
+    "artistHaumea": "Vue d’artiste · NASA",
+    "artistEso": "Vue d’artiste · ESO",
+    "realNasaJpl": "Photo réelle · NASA/JPL",
+    "hubble": "Photo Hubble · NASA/ESA",
+    "processedNasa": "Image traitée · NASA"
+  },
+  "modal3d": {
+    "title": "Modèle 3D Interactif — {{name}}",
+    "dragHint": "Glisser pour pivoter · Molette pour zoomer",
+    "close": "Fermer la vue 3D"
+  },
+  "detail": {
+    "backToPlanets": "Retour au catalogue des planètes",
+    "notFound": "Profil de planète introuvable.",
+    "overview": "Vue d’ensemble",
+    "physical": "Caractéristiques physiques",
+    "orbital": "Caractéristiques orbitales",
+    "atmosphere": "Atmosphère et composition",
+    "interior": "Coupe de la structure interne",
+    "surface": "Surface et géologie",
+    "moons": "Lunes et satellites",
+    "rings": "Système d’anneaux",
+    "missions": "Missions d’exploration",
+    "discoveries": "Découvertes majeures",
+    "verifiedFacts": "Faits vérifiés",
+    "references": "Références et crédits image",
+    "labels": {
+      "mass": "Masse",
+      "diameter": "Diamètre moyen",
+      "gravity": "Gravité en surface",
+      "temperature": "Température moyenne",
+      "escapeVelocity": "Vitesse de libération",
+      "density": "Densité moyenne",
+      "orbitalPeriod": "Période orbitale (an)",
+      "rotationPeriod": "Rotation sidérale",
+      "solarDay": "Jour solaire",
+      "axialTilt": "Inclinaison axiale",
+      "distanceFromSun": "Distance moyenne au Soleil",
+      "eccentricity": "Excentricité orbitale",
+      "knownMoons": "Lunes connues",
+      "moonsUpdated": "Jeu vérifié le {{date}}",
+      "pressure": "Pression au sol",
+      "discovery": "Découverte",
+      "classification": "Classification",
+      "view3DModel": "Voir le modèle 3D",
+      "compareWorld": "Comparer ce monde"
+    }
+  },
+  "compare": {
+    "eyebrow": "ANALYSEUR ASTRODYNAMIQUE",
+    "title": "Comparer les corps célestes",
+    "subtitle": "Comparaison côte à côte des planètes et mondes nains selon la masse, la gravité, la température et les périodes orbitales.",
+    "labTitle": "Laboratoire Comparateur (13 corps du Système solaire)",
+    "labSubtitle": "Sélectionnez entre 2 et 4 planètes ou planètes naines pour inspecter taille relative, masse, gravité, distance, rotation et lunes.",
+    "selectedCount": "{{count}} sur 4 sélectionnés",
+    "metrics": {
+      "diameter": "Diamètre",
+      "gravity": "Gravité surface",
+      "distance": "Distance solaire (UA)",
+      "mass": "Masse",
+      "orbitalPeriod": "Période orbitale",
+      "rotationPeriod": "Rotation",
+      "temperature": "Température",
+      "moons": "Lunes connues",
+      "axialTilt": "Inclinaison axiale"
+    },
+    "sizeChartTitle": "Comparaison visuelle des diamètres"
+  },
+  "worlds": {
+    "mercury": {
+      "name": "Mercure",
+      "subtitle": "La planète véloce brûlée par le Soleil",
+      "description": "La plus petite et plus proche planète majeure, criblée de cratères et soumise à des écarts thermiques extrêmes."
+    },
+    "venus": {
+      "name": "Vénus",
+      "subtitle": "Sœur toxique à effet de serre emballé",
+      "description": "Enveloppée d’épais nuages de CO₂ et d’acide sulfurique, sous pression écrasante et rotation rétrograde."
+    },
+    "earth": {
+      "name": "Terre",
+      "subtitle": "Notre bille bleue, foyer du vivant",
+      "description": "Troisième planète depuis le Soleil et seul monde confirmé à abriter des océans liquides et des écosystèmes vivants."
+    },
+    "mars": {
+      "name": "Mars",
+      "subtitle": "La planète rouge d’oxyde de fer",
+      "description": "Abrite Olympus Mons, Valles Marineris, des calottes polaires et d’anciens deltas explorés par les rovers NASA."
+    },
+    "jupiter": {
+      "name": "Jupiter",
+      "subtitle": "Roi des planètes et géante gazeuse",
+      "description": "Plus massif que toutes les autres planètes réunies, marqué par la Grande Tache Rouge et 95 lunes connues."
+    },
+    "saturn": {
+      "name": "Saturne",
+      "subtitle": "Le joyau annelé peu dense",
+      "description": "Paré d’anneaux de glace d’eau s’étendant sur 282 000 km et entouré de Titan et d’Encelade."
+    },
+    "uranus": {
+      "name": "Uranus",
+      "subtitle": "La géante glacée cyan basculée",
+      "description": "Inclinée à 97,77°, elle roule autour du Soleil en 84 ans sous une atmosphère riche en méthane."
+    },
+    "neptune": {
+      "name": "Neptune",
+      "subtitle": "La géante bleue aux vents supersoniques",
+      "description": "Planète majeure la plus externe, balayée par les vents les plus rapides du Système solaire autour de Triton."
+    },
+    "ceres": {
+      "name": "Cérès",
+      "subtitle": "Plus grand corps de la ceinture d’astéroïdes",
+      "description": "Monde nain rocheux-glacé présentant des dépôts brillants de carbonate de sodium dans le cratère Occator."
+    },
+    "pluto": {
+      "name": "Pluton",
+      "subtitle": "Monde nain au cœur de glaciers d’azote",
+      "description": "Monde complexe de Kuiper révélé par New Horizons avec les plaines d’azote de Tombaugh Regio."
+    },
+    "haumea": {
+      "name": "Hauméa",
+      "subtitle": "Planeta naine ellipsoïdale à rotation rapide",
+      "description": "Sa rotation rapide de 3,9 h l’étire en ellipsoïde triaxial entouré de deux lunes et d’un fin anneau."
+    },
+    "makemake": {
+      "name": "Makémaké",
+      "subtitle": "Monde rougeâtre glacé riche en méthane",
+      "description": "Planète naine froide de Kuiper couverte de méthane et d’éthane gelés teintés de tholins."
+    },
+    "eris": {
+      "name": "Éris",
+      "subtitle": "Massive planète naine du disque épars",
+      "description": "Parmi les plus massives planètes naines connues ; sa découverte en 2005 a redéfini la classification."
+    }
+  }
+}

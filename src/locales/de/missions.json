@@ -1,0 +1,44 @@
+{
+  "eyebrow": "RAUMFAHRT & ROBOTISCHE ERKUNDUNG",
+  "title": "Raummissionen-Archiv",
+  "subtitle": "Geprüfte Raumsonden-Dossiers von NASA, ISRO, ESA und JAXA mit historischen Missionen, Teleskopen, Landern und aktiver Telemetrie.",
+  "searchPlaceholder": "Missionen, Agenturen, Ziele oder Raketen suchen…",
+  "agencies": {
+    "ALL": "Alle Agenturen",
+    "NASA": "NASA",
+    "ISRO": "ISRO",
+    "ESA": "ESA",
+    "JAXA": "JAXA",
+    "INTERNATIONAL": "International"
+  },
+  "categories": {
+    "ALL": "Alle Missionen",
+    "MOON": "Mond",
+    "SUN": "Sonne",
+    "PLANETS": "Planeten",
+    "TELESCOPE": "Observatorien",
+    "OUTER_SOLAR": "Äußeres Sonnensystem",
+    "HUMAN": "Bemannt"
+  },
+  "resultsCount": "{{count}} Missionen",
+  "emptyState": "Keine Missionen entsprechen den Filtern.",
+  "resetFilters": "Alle Missionen anzeigen",
+  "card": {
+    "agency": "Agentur",
+    "launched": "Start",
+    "destination": "Ziel",
+    "rocket": "Trägerrakete",
+    "status": "Status",
+    "viewDossier": "Dossier öffnen"
+  },
+  "detail": {
+    "backToMissions": "Zurück zum Missions-Archiv",
+    "notFound": "Missionsdossier nicht gefunden.",
+    "loading": "Telemetrie wird geladen…",
+    "objectives": "Wissenschaftliche Ziele",
+    "discoveries": "Wichtige Entdeckungen",
+    "instruments": "Instrumente & Nutzlast",
+    "gallery": "Geprüfte Missionsmedien",
+    "sources": "Offizielle Agenturarchive"
+  }
+}

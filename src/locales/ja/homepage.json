@@ -1,0 +1,166 @@
+{
+  "eyebrow": "Universe Facts · 独立系天文学＆宇宙アトラス",
+  "hero": {
+    "titleStart": "宇宙は",
+    "titleHighlight": "無限である",
+    "description": "Universe Factsは、NASA・ESA・ISRO・GBIFの検証済みデータに基づき、宇宙の事実、惑星、恒星、銀河、宇宙探査機、そして地球の生物多様性を探求する独立系の科学教育プラットフォームです。",
+    "searchPlaceholder": "火星、JWST、アンドロメダ、トラ、ブラックホールを検索…",
+    "searchButton": "アトラス検索",
+    "ctaExplorePlanets": "惑星を見る",
+    "ctaEarth3D": "地球 3D デジタルツイン",
+    "ctaRandomFact": "ランダム豆知識"
+  },
+  "discovery": {
+    "eyebrow": "コアモジュール",
+    "title": "現実のあらゆるスケールを探検する",
+    "subtitle": "地球の生物圏から930億光年に広がる宇宙の大規模構造まで。",
+    "openSection": "探索する",
+    "cards": {
+      "earth": {
+        "eyebrow": "母なる惑星",
+        "title": "地球",
+        "sub": "インタラクティブ3D地球モデル、海洋、大気、人工衛星、プレートテクトニクス。"
+      },
+      "solarSystem": {
+        "eyebrow": "軌道アトラス",
+        "title": "太陽系",
+        "sub": "8つの主要惑星、準惑星、衛星エクスプローラー、リアルタイム惑星比較。"
+      },
+      "species": {
+        "eyebrow": "地球の生命",
+        "title": "生物種エクスプローラー",
+        "sub": "動物・植物・菌類・微生物・感覚生物学とGBIF/iNaturalistのライブデータ。"
+      },
+      "galaxies": {
+        "eyebrow": "銀河系外",
+        "title": "銀河",
+        "sub": "天の川銀河の3D構造、アンドロメダ銀河、暗黒物質の回転曲線と銀河合体。"
+      },
+      "deepSpace": {
+        "eyebrow": "宇宙論",
+        "title": "深宇宙",
+        "sub": "930億光年の宇宙、恒星、星雲、ブラックホール、5,600+の系外惑星。"
+      },
+      "missions": {
+        "eyebrow": "宇宙飛行",
+        "title": "宇宙ミッション",
+        "sub": "NASA・ESA・ISRO・JAXAの探査機、打ち上げ年表、科学ミッション目標。"
+      }
+    }
+  },
+  "scales": {
+    "eyebrow": "宇宙の階層構造",
+    "title": "地球から観測可能な地平線まで",
+    "subtitle": "4つの天体物理学的スケールで私たちの宇宙的住所を辿ります。",
+    "items": {
+      "earth": {
+        "name": "地球",
+        "span": "12,756 km",
+        "summary": "双極子磁気圏、液体の海、窒素・酸素大気によって守られた居住可能な岩石惑星。",
+        "cta": "地球3Dを開く"
+      },
+      "solarSystem": {
+        "name": "太陽系",
+        "span": "~100+ AU",
+        "summary": "G型主系列星を中心に8つの惑星、290以上の衛星、小惑星帯、エッジワース・カイパーベルト天体が巡る。",
+        "cta": "軌道アトラスを開く"
+      },
+      "milkyWay": {
+        "name": "天の川銀河",
+        "span": "105,700 ly",
+        "summary": "いて座A*を中心に1,000〜4,000億個の恒星を抱える棒渦巻銀河。",
+        "cta": "天の川銀河を見る"
+      },
+      "universe": {
+        "name": "観測可能な宇宙",
+        "span": "930億光年",
+        "summary": "ビッグバン以降膨張を続ける銀河フィラメント、超銀河団、ボイドから成る壮大な宇宙網。",
+        "cta": "宇宙を探索する"
+      }
+    }
+  },
+  "spotlight": {
+    "eyebrow": "検証済みファクト",
+    "title": "ご存知ですか？",
+    "nextFact": "次の豆知識",
+    "openLibrary": "ライブラリを開く"
+  },
+  "shortcuts": {
+    "eyebrow": "クイックアクセス",
+    "title": "人気のリサーチ領域",
+    "items": {
+      "planets": {
+        "label": "惑星カタログ",
+        "sub": "8惑星 + 準惑星"
+      },
+      "moons": {
+        "label": "衛星エクスプローラー",
+        "sub": "タイタン・エウロパ・エンケラドゥス・イオ"
+      },
+      "compare": {
+        "label": "惑星比較",
+        "sub": "サイズ・重力・軌道ラボ"
+      },
+      "blackHoles": {
+        "label": "ブラックホール",
+        "sub": "M87*・Sgr A*・事象の地平線"
+      },
+      "nebulae": {
+        "label": "星雲ギャラリー",
+        "sub": "星形成領域・創造の柱"
+      },
+      "exoplanets": {
+        "label": "確認済み系外惑星",
+        "sub": "Caltech NASA TAP アーカイブ"
+      },
+      "evolution": {
+        "label": "生命の進化",
+        "sub": "元素合成から人類まで"
+      },
+      "facts": {
+        "label": "科学豆知識",
+        "sub": "検証済みファクト集"
+      }
+    }
+  },
+  "liveFeeds": {
+    "eyebrow": "宇宙機関ライブテレメトリ",
+    "title": "NASA 今日の天体写真 & 地球近傍小惑星トラッカー"
+  },
+  "timeline": {
+    "eyebrow": "138億年",
+    "title": "宇宙と生命のタイムライン",
+    "cta": "年表をすべて見る",
+    "nodes": {
+      "bigBang": "ビッグバン",
+      "firstStars": "初代星",
+      "milkyWay": "天の川銀河",
+      "solarSystem": "太陽系",
+      "earthForms": "地球誕生",
+      "firstLife": "最初の生命",
+      "complexEukarya": "真核生物",
+      "homoSapiens": "ホモ・サピエンス",
+      "spaceAge": "宇宙時代"
+    }
+  },
+  "missions": {
+    "eyebrow": "運用中・歴史的探査機",
+    "title": "注目の宇宙ミッション",
+    "viewAll": "すべてのミッション"
+  },
+  "directory": {
+    "eyebrow": "アトラス全モジュール一覧",
+    "title": "Universe Facts のすべての機能を見る",
+    "searchPlaceholder": "キーワードで絞り込む…",
+    "categories": {
+      "All": "すべて",
+      "Earth & Life": "地球と生命",
+      "Solar System": "太陽系",
+      "Deep Space": "深宇宙",
+      "Missions": "ミッション",
+      "Knowledge Base": "知識ベース"
+    },
+    "empty": "一致するモジュールが見つかりません。",
+    "reset": "すべて表示"
+  }
+}

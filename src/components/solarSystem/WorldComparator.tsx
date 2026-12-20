@@ -72,7 +72,7 @@ export const WorldComparator: React.FC = () => {
       </div>
 
       {/* Proportional Spheres Visualization Header */}
-      <div className="glass-panel p-6 rounded-2xl border border-indigo-500/30 bg-slate-950 text-white space-y-4">
+      <div className="p-5 sm:p-6 rounded-2xl border border-indigo-500/30 bg-slate-950 text-white space-y-4 shadow-xl">
         <span className="text-xs font-mono text-indigo-400 font-bold uppercase block">
           PROPORTIONAL SPHERE SIZE COMPARISON
         </span>

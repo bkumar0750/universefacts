@@ -1,0 +1,65 @@
+{
+  "eyebrow": "联系我们",
+  "titleLine1": "有疑问吗？",
+  "titleLine2": "联系 Universe Facts",
+  "subtitle": "无论您对宇宙遥测、数据勘误还是合作研究有任何建议，欢迎随时与我们交流。请发送邮件至",
+  "subtitleEnd": "或在下方填写表单。",
+  "directEmail": {
+    "title": "直接邮件",
+    "subtitle": "全天候咨询渠道",
+    "primaryLabel": "主要联系邮箱",
+    "copiedMsg": "邮箱已复制到剪贴板！",
+    "openApp": "在邮件客户端打开",
+    "responseTime": "回复时效：24 - 48 小时内",
+    "globalSupport": "全球支持：教育与科研咨询",
+    "corrections": "欢迎提供同行评议科学纠错"
+  },
+  "form": {
+    "eyebrow": "发送消息或咨询",
+    "title": "提交您的反馈",
+    "subtitle": "填写下方信息即可直接向我们的科学编辑团队发送消息。",
+    "nameLabel": "您的姓名",
+    "namePlaceholder": "张明",
+    "emailLabel": "电子邮箱",
+    "emailPlaceholder": "you@example.com",
+    "subjectLabel": "主题",
+    "messageLabel": "留言内容",
+    "messagePlaceholder": "请描述您的问题、数据勘误或建议…",
+    "subjects": {
+      "general": "一般咨询",
+      "correction": "科学数据纠错",
+      "mission": "航天任务建议",
+      "education": "教学 / 科研使用",
+      "partnership": "技术 / 媒体合作"
+    },
+    "submit": "发送咨询",
+    "submitting": "发送中…",
+    "validationError": "请填写您的姓名、有效邮箱以及不少于 10 个字符的留言。",
+    "submitError": "暂时无法提交咨询，请稍后重试。",
+    "successTitle": "已收到您的留言！",
+    "successBody": "感谢 {{name}}。您的消息已成功提交，我们将尽快回复至 {{email}}。",
+    "sendAnother": "再发一条消息"
+  },
+  "faq": {
+    "eyebrow": "常见问题",
+    "title": "常见解答",
+    "items": {
+      "dataSource": {
+        "q": "UniverseFacts 的太空数据来自哪里？",
+        "a": "所有数据均采自 NASA Exoplanet Archive、ISRO 任务数据、ESA Gaia、事件视界望远镜 (EHT) 及 USGS 官方数据库。"
+      },
+      "correction": {
+        "q": "如何提交科学疑问或数据纠错？",
+        "a": "您可以直接发送邮件至 imbhuvi91@gmail.com，或在本页面填写咨询表单。"
+      },
+      "academic": {
+        "q": "我可以将内容用于学校作业或科研项目吗？",
+        "a": "可以！UniverseFacts 致力于开放科学教育，欢迎您在学术或非商业研究中引用。"
+      },
+      "speed": {
+        "q": "你们通常多久回复咨询？",
+        "a": "我们一般会在 24 至 48 小时内回复发送到 imbhuvi91@gmail.com 的所有邮件。"
+      }
+    }
+  }
+}

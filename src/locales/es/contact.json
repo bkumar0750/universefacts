@@ -1,0 +1,65 @@
+{
+  "eyebrow": "CONECTA CON NOSOTROS",
+  "titleLine1": "¿Tienes alguna consulta?",
+  "titleLine2": "Contacta con Universe Facts",
+  "subtitle": "Ya sea sobre telemetría cósmica, sugerencias científicas o colaboraciones, recibimos encantados tus consultas. Escribe a",
+  "subtitleEnd": "o envía un mensaje abajo.",
+  "directEmail": {
+    "title": "Correo directo",
+    "subtitle": "Canal de consultas 24/7",
+    "primaryLabel": "Dirección de contacto principal",
+    "copiedMsg": "¡Correo copiado al portapapeles!",
+    "openApp": "Abrir en app de correo",
+    "responseTime": "Tiempo de respuesta: entre 24 y 48 horas",
+    "globalSupport": "Soporte global: consultas educativas y de investigación",
+    "corrections": "Correcciones científicas revisadas bienvenidas"
+  },
+  "form": {
+    "eyebrow": "ENVIAR UN MENSAJE O CONSULTA",
+    "title": "Envía tu consulta",
+    "subtitle": "Completa los datos para enviar un mensaje directo a nuestro equipo editorial.",
+    "nameLabel": "Tu nombre",
+    "namePlaceholder": "Elena García",
+    "emailLabel": "Correo electrónico",
+    "emailPlaceholder": "tu@ejemplo.com",
+    "subjectLabel": "Asunto",
+    "messageLabel": "Mensaje",
+    "messagePlaceholder": "Describe tu pregunta, corrección de datos o comentario…",
+    "subjects": {
+      "general": "Consulta general",
+      "correction": "Corrección de datos científicos",
+      "mission": "Sugerencia de misión espacial",
+      "education": "Uso académico / educativo",
+      "partnership": "Consulta técnica / de prensa"
+    },
+    "submit": "Enviar consulta",
+    "submitting": "Enviando…",
+    "validationError": "Introduce tu nombre, un correo válido y un mensaje de al menos 10 caracteres.",
+    "submitError": "No se pudo enviar la consulta en este momento.",
+    "successTitle": "¡Consulta recibida!",
+    "successBody": "Gracias, {{name}}. Tu consulta se ha enviado correctamente. Responderemos a {{email}} pronto.",
+    "sendAnother": "Enviar otro mensaje"
+  },
+  "faq": {
+    "eyebrow": "PREGUNTAS FRECUENTES",
+    "title": "Dudas habituales",
+    "items": {
+      "dataSource": {
+        "q": "¿De dónde obtiene UniverseFacts sus datos espaciales?",
+        "a": "De bases astrofísicas revisadas como NASA Exoplanet Archive, ISRO, ESA Gaia, Event Horizon Telescope (EHT) y registros USGS."
+      },
+      "correction": {
+        "q": "¿Cómo envío una consulta científica o corrección?",
+        "a": "Puedes escribir directamente a imbhuvi91@gmail.com o usar el formulario de esta página."
+      },
+      "academic": {
+        "q": "¿Puedo usar el contenido para proyectos escolares o investigación?",
+        "a": "¡Sí! UniverseFacts es una plataforma educativa abierta y puedes citar nuestros módulos."
+      },
+      "speed": {
+        "q": "¿Qué tan rápido responden a las consultas?",
+        "a": "Respondemos a todos los correos en imbhuvi91@gmail.com en un plazo de 24 a 48 horas."
+      }
+    }
+  }
+}

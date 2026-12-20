@@ -1,0 +1,32 @@
+{
+  "eyebrow": "交互式日心图谱",
+  "title": "太阳系",
+  "subtitle": "探索我们的 G 型恒星、八大行星、矮行星、拉格朗日点、轨道共振、近地小行星与冰下海洋卫星。",
+  "ctaExploreOrbits": "探索天体",
+  "ctaInspectSun": "观测太阳",
+  "ctaRandomWorld": "随机目的地",
+  "modelSelectorTitle": "交互式 3D 太阳系模型",
+  "sections": {
+    "architecture": "太阳系架构图",
+    "zoomOut": "对数尺度拉远视角",
+    "scaleSim": "真实尺度与视觉尺度模拟器",
+    "sun": "太阳 — 太阳物理学",
+    "planetaryJourney": "八大行星巡礼",
+    "worldComparator": "天体并排对比",
+    "interstellarNeo": "星际访客与近地天体",
+    "dwarfPlanets": "矮行星与柯伊伯带",
+    "cometsAsteroids": "彗星、小行星与轨道共振",
+    "lagrangeEclipses": "拉格朗日点与日食月食",
+    "meteors": "流星流与行星环系",
+    "resonanceLab": "轨道共振实验室",
+    "galacticJourney": "太阳系在银河系中的运动速度",
+    "spaceAudio": "深空遥测与数据声化",
+    "spaceWeather": "空间天气与行星磁层",
+    "oceanWorlds": "冰下海洋世界",
+    "thermalGravity": "温度剖面与引力井",
+    "missions": "太阳系探测任务",
+    "calculators": "太阳系互动计算器",
+    "discoveryMap": "发现时间线与影像库",
+    "mysteries": "未解行星谜题"
+  }
+}

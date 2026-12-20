@@ -1,0 +1,84 @@
+{
+  "eyebrow": "أطلس التنوع البيولوجي والتصنيف",
+  "title": "مستكشف كائنات الأرض",
+  "subtitle": "اكتشف الثدييات والطيور والزواحف والبرمائيات والأسماك والحشرات والعنكبيات والحيوانات البحرية والنباتات والفطريات والكائنات الدقيقة مع حالة IUCN وبيانات GBIF/iNaturalist.",
+  "searchPlaceholder": "ابحث عن كائن بالاسم الشائع أو العلمي…",
+  "liveSearch": {
+    "eyebrow": "استعلام حي للتنوع البيولوجي العالمي",
+    "title": "البحث في أصناف GBIF وiNaturalist العالمية",
+    "subtitle": "استعلم مباشرة عن السجلات التصنيفية والمشاهدات الميدانية من الأرشيفات العالمية.",
+    "placeholder": "أدخل أي كائن (مثل Panthera tigris, Octopus vulgaris)…",
+    "button": "بحث حي",
+    "searching": "جارٍ البحث في الأرشيف…",
+    "degradedNotice": "الأرشيف الخارجي مقيد مؤقتًا؛ يتم عرض النتائج المخزنة."
+  },
+  "randomSpotlight": {
+    "button": "كائن عشوائي",
+    "badge": "كائن مميز",
+    "close": "إغلاق البطاقة"
+  },
+  "filters": {
+    "category": "الفئة",
+    "habitat": "الموطن",
+    "continent": "القارة",
+    "conservation": "حالة الحفظ",
+    "collection": "المجموعة",
+    "sort": "الترتيب",
+    "reset": "إعادة ضبط",
+    "allCategories": "جميع المجموعات",
+    "allHabitats": "جميع المواطن",
+    "allContinents": "جميع القارات",
+    "allStatuses": "جميع حالات IUCN",
+    "allCollections": "جميع المجموعات"
+  },
+  "categories": {
+    "All": "الكل",
+    "Mammals": "ثدييات",
+    "Birds": "طيور",
+    "Reptiles": "زواحف",
+    "Amphibians": "برمائيات",
+    "Fish": "أسماك",
+    "Insects": "حشرات",
+    "Arachnids": "عنكبيات",
+    "Marine Animals": "كائنات بحرية",
+    "Plants": "نباتات",
+    "Fungi": "فطريات",
+    "Microorganisms": "كائنات دقيقة",
+    "Spices & Botanicals": "توابل ونباتات"
+  },
+  "sortOptions": {
+    "featured": "المميزة أولًا",
+    "name-asc": "الاسم (A–Z)",
+    "name-desc": "الاسم (Z–A)",
+    "endangered": "أولوية الحفظ"
+  },
+  "pagination": {
+    "showing": "عرض {{from}}–{{to}} من أصل {{total}} نوعًا",
+    "page": "الصفحة {{current}} من {{pages}}",
+    "prev": "السابق",
+    "next": "التالي",
+    "perPage": "لكل صفحة"
+  },
+  "card": {
+    "habitat": "الموطن",
+    "diet": "الغذاء",
+    "lifespan": "العمر المتوقع",
+    "viewDetails": "استكشاف الكائن"
+  },
+  "referenceAtlasesTitle": "الأطالس التصنيفية المرجعية المتخصصة",
+  "detail": {
+    "backToSpecies": "العودة إلى مستكشف الكائنات",
+    "observations": "{{count}} مشاهدة في iNaturalist",
+    "alsoKnownAs": "يُعرف أيضًا باسم",
+    "taxonomy": "التصنيف العلمي",
+    "discoveryHistory": "تاريخ الاكتشاف والتصنيف",
+    "sensoryBiology": "بيولوجيا الحواس والتكيف",
+    "distribution": "الانتشار العالمي والموطن",
+    "gallery": "صور ميدانية موثقة",
+    "sources": "مصادر ومراجع التنوع البيولوجي",
+    "notFound": "لم يتم العثور على سجل الكائن.",
+    "loading": "جارٍ تحميل الملف التصنيفي…"
+  },
+  "emptyState": "لا توجد كائنات تطابق التصفيات النشطة.",
+  "loadError": "تعذر تحميل فهرس الكائنات حاليًا."
+}

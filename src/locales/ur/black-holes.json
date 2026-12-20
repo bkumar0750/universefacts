@@ -1,0 +1,24 @@
+{
+  "eyebrow": "انتہائی ثقلی فلکی طبیعیات",
+  "title": "بلیک ہولز",
+  "subtitle": "زمان و مکان کے وہ خطے جہاں کششِ ثقل اتنی شدید ہو کہ ایونٹ ہورائزن سے روشنی بھی باہر نہ نکل سکے—EHT VLBI اور LIGO سے تصدیق شدہ۔",
+  "catalogTitle": "درج شدہ اور تصویری بلیک ہولز",
+  "ehtSource": "EHT VLBI",
+  "simSource": "NASA سمیولیشن",
+  "metrics": {
+    "mass": "کمیت",
+    "horizon": "افقِ وقوع",
+    "distance": "فاصلہ",
+    "location": "مقام",
+    "type": "درجہ بندی"
+  },
+  "visualizer": {
+    "title": "انٹرایکٹو ایونٹ ہورائزن اور اضافیت سمیلیٹر",
+    "massLabel": "بلیک ہول کمیت",
+    "spinLabel": "کر اسپن پیرامیٹر",
+    "schwarzschildRadius": "شوارز چائلڈ رداس",
+    "photonSphere": "فوٹون کرہ",
+    "iskoRadius": "ISCO مدار",
+    "hawkingTemp": "ہاکنگ درجہ حرارت"
+  }
+}

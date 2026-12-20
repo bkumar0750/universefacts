@@ -1,0 +1,32 @@
+{
+  "eyebrow": "ATLAS HELIOCÉNTRICO INTERACTIVO",
+  "title": "El Sistema Solar",
+  "subtitle": "Explora nuestra estrella tipo G, los ocho planetas, mundos enanos, puntos de Lagrange, resonancias orbitales, asteroides cercanos y lunas oceánicas.",
+  "ctaExploreOrbits": "Explorar Mundos",
+  "ctaInspectSun": "Inspeccionar el Sol",
+  "ctaRandomWorld": "Destino Aleatorio",
+  "modelSelectorTitle": "Modelos 3D Interactivos del Sistema Solar",
+  "sections": {
+    "architecture": "Mapa de arquitectura del sistema",
+    "zoomOut": "Perspectiva logarítmica de alejamiento",
+    "scaleSim": "Simulador escala real vs visual",
+    "sun": "El Sol — Física Solar",
+    "planetaryJourney": "Viaje por los 8 planetas principales",
+    "worldComparator": "Comparar mundos lado a lado",
+    "interstellarNeo": "Visitantes interestelares y objetos cercanos a la Tierra",
+    "dwarfPlanets": "Planetas enanos y cinturón de Kuiper",
+    "cometsAsteroids": "Cometas, asteroides y resonancias",
+    "lagrangeEclipses": "Puntos de Lagrange y eclipses",
+    "meteors": "Flujo de meteoros y anillos planetarios",
+    "resonanceLab": "Laboratorio de resonancia orbital",
+    "galacticJourney": "Velocidad del Sistema Solar en la Vía Láctea",
+    "spaceAudio": "Telemetría espacial y sonificación",
+    "spaceWeather": "Clima espacial y magnetosferas",
+    "oceanWorlds": "Mundos con océanos subsuperficiales",
+    "thermalGravity": "Perfil térmico y pozos gravitatorios",
+    "missions": "Misiones al Sistema Solar",
+    "calculators": "Calculadoras del Sistema Solar",
+    "discoveryMap": "Cronología de descubrimientos e imágenes",
+    "mysteries": "Misterios planetarios sin resolver"
+  }
+}

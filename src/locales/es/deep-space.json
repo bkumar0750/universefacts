@@ -1,0 +1,171 @@
+{
+  "universe": {
+    "eyebrow": "COSMOLOGÍA Y UNIVERSO OBSERVABLE",
+    "title": "El Universo Observable",
+    "subtitle": "Explora la expansión cósmica, el fondo cósmico de microondas, supercúmulos, materia oscura y energía oscura.",
+    "filterBanner": "Mostrando temas filtrados por confianza científica:",
+    "confidence": {
+      "ALL": "Todos los niveles de evidencia",
+      "MEASURED": "Medido",
+      "OBSERVED": "Observado",
+      "ESTIMATED": "Estimado",
+      "HYPOTHESIS": "Hipótesis"
+    }
+  },
+  "galaxies": {
+    "eyebrow": "ASTROFÍSICA EXTRAGALÁCTICA",
+    "title": "Galaxias y Red Cósmica",
+    "subtitle": "Inspecciona la Vía Láctea en 3D, Andrómeda, curvas de rotación de materia oscura y fusiones galácticas.",
+    "profilesEyebrow": "PERFILES DE GALAXIAS",
+    "profilesTitle": "Explorar páginas de detalle de galaxias",
+    "countSuffix": "{{count}} Galaxias",
+    "backToGalaxies": "Volver al catálogo de galaxias",
+    "notFound": "Galaxia no encontrada",
+    "loading": "Cargando perfil extragaláctico…",
+    "metrics": {
+      "distance": "DISTANCIA",
+      "diameter": "DIÁMETRO",
+      "stars": "ESTRELLAS EST.",
+      "constellation": "CONSTELACIÓN",
+      "centralBlackHole": "AGUJERO NEGRO CENTRAL"
+    }
+  },
+  "stars": {
+    "eyebrow": "ASTROFÍSICA Y EVOLUCIÓN ESTELAR",
+    "title": "Estrellas y Evolución Estelar",
+    "subtitle": "Desde enanas rojas longevas hasta supergigantes azules y rojas que forjan elementos pesados antes de explotar como supernovas.",
+    "lifecycleTitle": "Cinco etapas de la vida estelar",
+    "stages": {
+      "1": {
+        "title": "1. Vivero estelar / Protoestrella",
+        "desc": "El colapso gravitatorio de una nube molecular de hidrógeno forma un núcleo protoestelar denso y caliente."
+      },
+      "2": {
+        "title": "2. Fusión en secuencia principal",
+        "desc": "El hidrógeno del núcleo se fusiona en helio a más de 10 millones de kelvin."
+      },
+      "3": {
+        "title": "3. Fase de gigante / supergigante roja",
+        "desc": "Al agotarse el hidrógeno central, las capas externas se expanden y el helio se fusiona en carbono y oxígeno."
+      },
+      "4": {
+        "title": "4. Supernova o nebulosa planetaria",
+        "desc": "Las estrellas masivas explotan como supernovas; las similares al Sol expulsan envolturas ionizadas."
+      },
+      "5": {
+        "title": "5. Remanente estelar",
+        "desc": "El núcleo degenerado persiste como enana blanca, estrella de neutrones (púlsar) o agujero negro."
+      }
+    },
+    "filters": {
+      "All": "Todas",
+      "Yellow Star": "Estrella amarilla",
+      "Red Dwarf": "Enana roja",
+      "Supergiant": "Supergigante",
+      "Blue Giant": "Gigante azul",
+      "White Dwarf": "Enana blanca",
+      "Neutron Star": "Estrella de neutrones"
+    },
+    "emptyFilter": "Ninguna estrella coincide con \"{{filter}}\".",
+    "showAllStars": "Mostrar todas las estrellas",
+    "metrics": {
+      "spectralClass": "Clase espectral",
+      "mass": "Masa",
+      "temperature": "Temp. superficial",
+      "luminosity": "Luminosidad"
+    }
+  },
+  "nebulae": {
+    "eyebrow": "VIVEROS ESTELARES INTERESTELARES",
+    "title": "Galería de Nebulosas",
+    "subtitle": "Vastas nubes de hidrógeno ionizado, gas molecular y polvo cósmico donde nacen estrellas o brillan restos estelares.",
+    "filters": {
+      "All": "Todas",
+      "Emission": "Emisión",
+      "Planetary": "Planetaria",
+      "Supernova Remnant": "Remanente de supernova"
+    },
+    "emptyFilter": "Ninguna nebulosa coincide con \"{{filter}}\".",
+    "showAllNebulae": "Mostrar todas las nebulosas",
+    "constellation": "Constelación",
+    "physicalSpan": "Extensión física"
+  },
+  "exoplanets": {
+    "eyebrow": "FLUJO API NASA EXOPLANET ARCHIVE",
+    "title": "Catálogo de Exoplanetas Confirmados",
+    "subtitle": "Explora mundos verificados en órbita a estrellas distantes descubiertos por Kepler, TESS, Spitzer y James Webb.",
+    "archiveLink": "NASA Exoplanet Archive",
+    "confirmedLabel": "Exoplanetas confirmados",
+    "lastUpdated": "Última actualización: {{date}}",
+    "esiTitle": "Simulador interactivo del Índice de Similitud con la Tierra (ESI)",
+    "esiRange": "Rango métrico ESI: 0.00 a 1.00",
+    "esiRadius": "Radio planetario",
+    "esiTemp": "Temp. de equilibrio",
+    "esiScore": "Puntuación ESI calculada",
+    "methods": {
+      "All": "Todos",
+      "Transit": "Tránsito",
+      "Radial Velocity": "Velocidad radial",
+      "Direct Imaging": "Imagen directa",
+      "Microlensing": "Microlente"
+    },
+    "habitableOnly": "Solo zona habitable",
+    "searchPlaceholder": "Buscar exoplanetas o estrellas anfitrionas…",
+    "loading": "Cargando archivo de exoplanetas…",
+    "noMatches": "Ningún exoplaneta coincide con tus filtros."
+  },
+  "moons": {
+    "eyebrow": "CATÁLOGO DE SATÉLITES NATURALES",
+    "title": "Lunas del Sistema Solar",
+    "subtitle": "Más de 290 satélites naturales orbitan planetas y mundos enanos, desde el volcánico Ío hasta los océanos bajo Europa y Encélado.",
+    "parents": {
+      "All": "Todas",
+      "Earth": "Tierra",
+      "Jupiter": "Júpiter",
+      "Saturn": "Saturno",
+      "Neptune": "Neptuno",
+      "Mars": "Marte",
+      "Pluto": "Plutón"
+    },
+    "emptyFilter": "No hay lunas listadas para {{filter}}.",
+    "showAllMoons": "Mostrar todas las lunas",
+    "orbitPeriod": "Período orbital",
+    "orbitRadius": "Radio orbital",
+    "measuredFallback": "Medido"
+  },
+  "multiverse": {
+    "eyebrow": "COSMOLOGÍA TEÓRICA DE ALTAS ENERGÍAS",
+    "title": "Hipótesis del Multiverso",
+    "subtitle": "Propuestas matemáticas de inflación eterna, paisaje de cuerdas y decoherencia cuántica.",
+    "disclaimerTitle": "Aviso de rigor científico: solo modelos hipotéticos",
+    "disclaimerBody": "Estas propuestas son objeto de debate matemático teórico, NO observaciones empíricas directas fuera de nuestro horizonte causal.",
+    "diagramTitle": "Volumen de Hubble observable vs inflación eterna teórica",
+    "proponents": "Proponente(s)",
+    "keyArguments": "Argumentos teóricos clave",
+    "scientificCritiques": "Críticas científicas"
+  },
+  "timeline": {
+    "eyebrow": "CRONOLOGÍA DEL COSMOS",
+    "title": "La Línea Temporal Cósmica",
+    "subtitle": "Recorre 13.800 millones de años desde la nucleosíntesis primordial hasta la biosfera terrestre y la era espacial.",
+    "categories": {
+      "All": "Todo",
+      "Cosmic": "Cósmico",
+      "Stellar": "Estelar",
+      "Planetary": "Planetario",
+      "Biological": "Biológico",
+      "Human Spaceflight": "Vuelo espacial humano"
+    },
+    "statusLabel": "Estado",
+    "significance": "Importancia cósmica",
+    "playTour": "Reproducir recorrido",
+    "pauseTour": "Pausar",
+    "prevMilestone": "Anterior",
+    "nextMilestone": "Siguiente",
+    "milestonesTitle": "Etapas cronológicas e hitos",
+    "evidenceTitle": "Evidencia observacional y radiométrica",
+    "constraintLabel": "Restricción",
+    "eraLabel": "Época",
+    "stepCounter": "{{current}} / {{total}}"
+  }
+}

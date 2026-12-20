@@ -1,0 +1,44 @@
+{
+  "eyebrow": "SPACEFLIGHT & ROBOTIC EXPLORATION",
+  "title": "Space Missions Archive",
+  "subtitle": "Verified spacecraft dossiers across NASA, ISRO, ESA, and JAXA—tracking historic voyages, deep-space observatories, planetary landers, and active interplanetary telemetry.",
+  "searchPlaceholder": "Search missions, agencies, destinations, or rockets…",
+  "agencies": {
+    "ALL": "All Agencies",
+    "NASA": "NASA",
+    "ISRO": "ISRO",
+    "ESA": "ESA",
+    "JAXA": "JAXA",
+    "INTERNATIONAL": "International"
+  },
+  "categories": {
+    "ALL": "All Missions",
+    "MOON": "Lunar",
+    "SUN": "Solar",
+    "PLANETS": "Planetary",
+    "TELESCOPE": "Observatories",
+    "OUTER_SOLAR": "Outer Solar System",
+    "HUMAN": "Human Spaceflight"
+  },
+  "resultsCount": "{{count}} Missions",
+  "emptyState": "No space missions matched your filters.",
+  "resetFilters": "Show All Missions",
+  "card": {
+    "agency": "Agency",
+    "launched": "Launched",
+    "destination": "Destination",
+    "rocket": "Launch Vehicle",
+    "status": "Status",
+    "viewDossier": "Inspect Mission Dossier"
+  },
+  "detail": {
+    "backToMissions": "Back to Space Missions Archive",
+    "notFound": "Space mission dossier not found.",
+    "loading": "Loading spacecraft telemetry…",
+    "objectives": "Primary Science Objectives",
+    "discoveries": "Landmark Discoveries",
+    "instruments": "Scientific Payload & Instruments",
+    "gallery": "Verified Mission Media",
+    "sources": "Official Agency Archives"
+  }
+}

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   ArrowRight,
   BookOpen,
@@ -18,6 +19,7 @@ import { StatusBadge } from '../components/AdminUI';
 import { GalaxySpiralIcon } from '../../components/AstronomyIcons';
 
 export const AdminDashboardPage: React.FC = () => {
+  const { t } = useTranslation(['admin']);
   const [data, setData] = useState<Awaited<ReturnType<typeof adminApi.getDashboard>> | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -55,15 +57,15 @@ export const AdminDashboardPage: React.FC = () => {
     data.statusBreakdown.published + data.statusBreakdown.draft + data.statusBreakdown.archived;
 
   const collections = [
-    { label: 'Astronomy Facts', count: data.counts.facts ?? 0, path: '/admin/facts', icon: BookOpen },
-    { label: 'Planets', count: data.counts.planets ?? 0, path: '/admin/planets', icon: Globe },
-    { label: 'Galaxies', count: data.counts.galaxies ?? 0, path: '/admin/galaxies', icon: GalaxySpiralIcon },
-    { label: 'Stars', count: data.counts.stars ?? 0, path: '/admin/stars', icon: Sun },
-    { label: 'Space Missions', count: data.counts.missions ?? 0, path: '/admin/missions', icon: Rocket },
-    { label: 'Species Explorer', count: (data.counts as any).species ?? 0, path: '/admin/species', icon: Dna },
-    { label: 'Evolution Epochs', count: (data.counts as any).evolutionEpochs ?? 0, path: '/admin/evolution', icon: History },
-    { label: 'Moons, Nebulae & Timeline', count: (data.counts as any).atlasItems ?? 0, path: '/admin/atlas', icon: CircleDot },
-    { label: 'Media Assets', count: data.counts.media ?? 0, path: '/admin/media', icon: ImageIcon },
+    { label: t('admin:nav.facts'), count: data.counts.facts ?? 0, path: '/admin/facts', icon: BookOpen },
+    { label: t('admin:nav.planets'), count: data.counts.planets ?? 0, path: '/admin/planets', icon: Globe },
+    { label: t('admin:nav.galaxies'), count: data.counts.galaxies ?? 0, path: '/admin/galaxies', icon: GalaxySpiralIcon },
+    { label: t('admin:nav.stars'), count: data.counts.stars ?? 0, path: '/admin/stars', icon: Sun },
+    { label: t('admin:nav.missions'), count: data.counts.missions ?? 0, path: '/admin/missions', icon: Rocket },
+    { label: t('admin:nav.species'), count: (data.counts as any).species ?? 0, path: '/admin/species', icon: Dna },
+    { label: t('admin:nav.evolution'), count: (data.counts as any).evolutionEpochs ?? 0, path: '/admin/evolution', icon: History },
+    { label: t('admin:nav.atlas'), count: (data.counts as any).atlasItems ?? 0, path: '/admin/atlas', icon: CircleDot },
+    { label: t('admin:nav.media'), count: data.counts.media ?? 0, path: '/admin/media', icon: ImageIcon },
   ];
 
   return (
@@ -72,10 +74,10 @@ export const AdminDashboardPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-            Observatory Control Overview
+            {t('admin:dashboard.title')}
           </h1>
           <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-            Live database inventory, publishing workflow, visitor telemetry, and security audit trail.
+            {t('admin:dashboard.subtitle')}
           </p>
         </div>
 

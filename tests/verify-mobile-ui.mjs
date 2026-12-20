@@ -234,7 +234,10 @@ try {
   );
 
   // Global search modal
-  await page.locator('button[aria-label="Search Atlas"]').first().click();
+  await page
+    .locator('header button[aria-label*="Search"]:visible')
+    .first()
+    .click();
   await page.waitForTimeout(200);
   await page.locator('input[placeholder*="Search"]').first().fill('Mars');
   await page.waitForTimeout(450);
@@ -245,11 +248,11 @@ try {
   // Contact form real submission
   await page.goto(`${baseUrl}/contact`, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(300);
-  await page.locator('input[placeholder*="Dr."]').first().fill('QA Verification');
-  await page.locator('input[type="email"]').first().fill('qa@universefacts.space');
-  await page.locator('select').first().selectOption('Scientific Data Correction');
-  await page.locator('textarea').first().fill('Automated Playwright mobile submission verification message.');
-  await page.locator('button[type="submit"]').first().click();
+  await page.locator('main form input[type="text"]').first().fill('QA Verification');
+  await page.locator('main form input[type="email"]').first().fill('qa@universefacts.space');
+  await page.locator('main form select').first().selectOption('Scientific Data Correction');
+  await page.locator('main form textarea').first().fill('Automated Playwright mobile submission verification message.');
+  await page.locator('main form button[type="submit"]').first().click();
   await page.waitForTimeout(600);
   const contactText = await page.evaluate(() => document.body.innerText);
   assert.ok(/received|thank|sent|submitted|dispatch/i.test(contactText), 'Contact form must confirm submission');
@@ -322,9 +325,9 @@ try {
   await page.getByRole('tab', { name: /All \(13\)/ }).click();
   await page.waitForTimeout(150);
 
-  await page.locator('button[aria-label="Open 3D model of Haumea"]').click();
+  await page.locator('button[aria-label="Interactive 3D Model — Haumea"], button[aria-label="Open 3D model of Haumea"]').first().click();
   await page.waitForSelector('[role="dialog"]', { timeout: 10000 });
-  await page.locator('button[aria-label="Close 3D model"]').click();
+  await page.locator('button[aria-label="Close 3D Viewer"], button[aria-label="Close 3D model"]').first().click();
 
   await inspectRoute('/planets/haumea', KEY_VIEWPORTS, true);
   await page.goto(`${baseUrl}/planets/haumea`, { waitUntil: 'load' });
@@ -334,9 +337,9 @@ try {
   assert.ok(haumeaBody.includes('Interior Structure'), 'Haumea profile should display Interior Structure section');
 
   await page.goto(`${baseUrl}/planet-compare`, { waitUntil: 'load' });
-  await page.waitForFunction(() => document.body.innerText.includes('Visual Relative Diameter Scale'), { timeout: 10000 });
+  await page.waitForFunction(() => /Diameter/i.test(document.body.innerText), { timeout: 10000 });
   const compareText = await page.evaluate(() => document.body.innerText);
-  assert.ok(compareText.includes('Haumea') && compareText.includes('Ceres') && compareText.includes('Visual Relative Diameter Scale'));
+  assert.ok(compareText.includes('Haumea') && compareText.includes('Ceres') && /Diameter/i.test(compareText));
 
   console.log('[4/4] Authenticating Admin Portal & verifying admin pages on mobile & desktop...');
   await page.setViewportSize({ width: 360, height: 800 });
@@ -384,6 +387,33 @@ try {
   await page.locator('button[title="Edit world"]').first().click();
   await page.waitForSelector('input[placeholder="12,742 km"]', { timeout: 5000 });
   await page.locator('button:has-text("Cancel")').click();
+
+  // Verify AdminAtlasPage -> Cosmic Timeline shows all 13 revised entries and expanded editor fields
+  await page.goto(`${baseUrl}/admin/atlas`, { waitUntil: 'load' });
+  await page.locator('button:has-text("Cosmic Timeline")').first().click();
+  await page.waitForFunction(() => document.body.innerText.includes('James Webb Space Telescope'), { timeout: 10000 });
+  const adminAtlasText = await page.evaluate(() => document.body.innerText);
+  assert.ok(adminAtlasText.includes('Cosmic Timeline (13)') || adminAtlasText.includes('(13)'), 'Admin Cosmic Timeline must show 13 entries');
+  assert.ok(adminAtlasText.includes('Milky Way Galaxy Assembly (Multi-Stage Process)'));
+  await page.locator('button[title="Edit entry"]').first().click();
+  await page.waitForSelector('textarea[placeholder*="13.4 billion"]', { timeout: 5000 });
+  await page.locator('button:has-text("Cancel")').click();
+
+  // Verify public /timeline renders all 13 revised entries, category filters, details, and Auto-Play Tour controls
+  await inspectRoute('/timeline', KEY_VIEWPORTS, true);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`${baseUrl}/timeline`, { waitUntil: 'load' });
+  await page.waitForFunction(() => document.body.innerText.includes('James Webb Space Telescope'), { timeout: 10000 });
+  await page.locator('button:has-text("Biological (3)")').click();
+  await page.waitForFunction(() => document.body.innerText.includes('Cambrian Explosion') && document.body.innerText.includes('Homo sapiens Appears'), { timeout: 5000 });
+  await page.locator('button:has-text("Human Spaceflight (3)")').click();
+  await page.waitForFunction(() => document.body.innerText.includes('Sputnik 1') && document.body.innerText.includes('James Webb Space Telescope'), { timeout: 5000 });
+  await page.locator('button:has-text("All (13)")').click();
+  await page.locator('button:has-text("Milky Way Galaxy Assembly")').first().click();
+  await page.waitForFunction(() => document.body.innerText.includes('Gaia-Sausage-Enceladus'), { timeout: 5000 });
+  await page.locator('button:has-text("Auto-Play Tour")').click();
+  await page.waitForSelector('button:has-text("Pause Tour")', { timeout: 5000 });
+  await page.locator('button:has-text("Pause Tour")').click();
 
   // 5. TWA Infrastructure Verification (Digital Asset Links, Manifest, Offline fallback & NetworkStatusBanner)
   const assetLinksRes = await fetch(`${baseUrl}/.well-known/assetlinks.json`, { redirect: 'manual' });

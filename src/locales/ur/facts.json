@@ -1,0 +1,13 @@
+{
+  "eyebrow": "تصدیق شدہ فلکیاتی علمی ذخیرہ",
+  "title": "کائناتی حقائق اور دریافتیں",
+  "subtitle": "NASA، ESA، ISRO اور فلکی طبیعیاتی ادب سے ماخوذ مستند فلکیاتی حقائق۔",
+  "spotlightBtn": "بے ترتیب حقیقت نمایاں کریں",
+  "spotlightPrefix": "نمایاں",
+  "searchPlaceholder": "کلیدی لفظ یا ادارے سے فلٹر کریں…",
+  "allCategory": "سب",
+  "sourceLabel": "ماخذ",
+  "noMatchesTitle": "کوئی مماثل حقیقت نہیں ملی",
+  "noMatchesDesc": "اپنا فلٹر صاف کریں یا دوسرا زمرہ منتخب کریں۔",
+  "factsCount": "{{count}} حقائق"
+}

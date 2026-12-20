@@ -1,0 +1,53 @@
+{
+  "eyebrow": "宇宙与生命起源",
+  "title": "演化与生物多样性",
+  "subtitle": "追溯从恒星核合成制造生命元素，到 LUCA、真核生物与现代智人长达 138 亿年的演进历程。",
+  "scaleTitle": "生命尺度与宇宙演化",
+  "mechanismsTitle": "生物演化的核心驱动力",
+  "epochsTitle": "演化纪元与古生物化石记录",
+  "exploreStoryCta": "开启《万物演化》（100 章）",
+  "eraFilterAll": "全部纪元",
+  "story": {
+    "eyebrow": "100 章互动科学纪录片",
+    "title": "万物演化",
+    "subtitle": "跨越 10 大纪元、100 个章节的互动编年史：从宇宙大爆炸到人工智能与星际文明。",
+    "searchPlaceholder": "搜索 100 个章节、纪元、科学家或主题…",
+    "viewGrid": "网格",
+    "viewList": "列表",
+    "viewRoadmap": "路线图",
+    "allChaptersBtn": "查看全部 100 章",
+    "randomChapterBtn": "随机章节",
+    "resetProgressBtn": "重置阅读进度",
+    "bookmarkAdd": "收藏",
+    "bookmarkRemove": "已收藏",
+    "readBadge": "已读",
+    "chapterShort": "第 {{number}} 章",
+    "progressSummary": "已完成 {{completed}} / {{total}} 章",
+    "eras": {
+      "1": "01. 万物伊始",
+      "2": "02. 恒星与星系",
+      "3": "03. 太阳系与地球",
+      "4": "04. 生命起源",
+      "5": "05. 生命演化",
+      "6": "06. 恐龙时代",
+      "7": "07. 人类演化",
+      "8": "08. 文明崛起",
+      "9": "09. 科学与工业",
+      "10": "10. 现代世界与未来",
+      "all": "全部 10 个纪元"
+    },
+    "empty": "没有符合搜索或所选纪元的章节。",
+    "detail": {
+      "backToStory": "返回《万物演化》",
+      "previousChapter": "上一章",
+      "nextChapter": "下一章",
+      "markRead": "标记本章已完成",
+      "completed": "已完成",
+      "keyTakeaways": "核心要点",
+      "quizTitle": "随堂知识自测",
+      "scientificSources": "权威科学文献",
+      "notFound": "未找到章节。",
+      "loading": "正在加载章节内容…"
+    }
+  }
+}

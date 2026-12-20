@@ -1,0 +1,160 @@
+{
+  "eyebrow": "SOLAR SYSTEM CATALOG & PLANETARY PROFILES",
+  "title": "Planets & Dwarf Worlds",
+  "subtitle": "Explore all 8 planets in heliocentric order plus all 5 IAU-recognized dwarf planets—with verified NASA/ESA/ESO imagery, interior cutaways, and interactive 3D WebGL models.",
+  "compareCta": "Compare Worlds Lab",
+  "filters": {
+    "All": "All",
+    "Terrestrial": "Terrestrial",
+    "Gas Giant": "Gas Giant",
+    "Ice Giant": "Ice Giant",
+    "Dwarf Planet": "Dwarf Planet"
+  },
+  "emptyFilter": "No worlds matched \"{{filter}}\".",
+  "showAllWorlds": "Show All Worlds",
+  "card": {
+    "diameter": "DIAMETER",
+    "distance": "DISTANCE",
+    "dayLength": "DAY LENGTH",
+    "moons": "MOONS",
+    "inspectProfile": "Inspect 3D Model & Profile",
+    "open3D": "3D",
+    "solarOrder": "Order #{{order}}"
+  },
+  "badgeLabels": {
+    "artistHaumea": "Artist Impression · NASA",
+    "artistEso": "Artist Impression · ESO",
+    "realNasaJpl": "Real Photo · NASA/JPL",
+    "hubble": "Hubble Photo · NASA/ESA",
+    "processedNasa": "Processed Image · NASA"
+  },
+  "modal3d": {
+    "title": "Interactive 3D Model — {{name}}",
+    "dragHint": "Drag to rotate · Scroll to zoom",
+    "close": "Close 3D Viewer"
+  },
+  "detail": {
+    "backToPlanets": "Back to Planets Catalog",
+    "notFound": "Planet profile not found.",
+    "overview": "Overview",
+    "physical": "Physical Characteristics",
+    "orbital": "Orbital Characteristics",
+    "atmosphere": "Atmosphere & Composition",
+    "interior": "Interior Structure Cross-Section",
+    "surface": "Surface & Geological Features",
+    "moons": "Moons & Satellite System",
+    "rings": "Ring System",
+    "missions": "Exploration Missions",
+    "discoveries": "Key Scientific Discoveries",
+    "verifiedFacts": "Verified Facts",
+    "references": "References & Image Credits",
+    "labels": {
+      "mass": "Mass",
+      "diameter": "Mean Diameter",
+      "gravity": "Surface Gravity",
+      "temperature": "Mean Temperature",
+      "escapeVelocity": "Escape Velocity",
+      "density": "Mean Density",
+      "orbitalPeriod": "Orbital Period (Year)",
+      "rotationPeriod": "Sidereal Rotation",
+      "solarDay": "Solar Day Length",
+      "axialTilt": "Axial Tilt",
+      "distanceFromSun": "Mean Distance from Sun",
+      "eccentricity": "Orbital Eccentricity",
+      "knownMoons": "Known Moons",
+      "moonsUpdated": "Dataset verified {{date}}",
+      "pressure": "Surface Pressure",
+      "discovery": "Discovery",
+      "classification": "Classification",
+      "view3DModel": "Inspect Interactive 3D Model",
+      "compareWorld": "Compare in Worlds Lab"
+    }
+  },
+  "compare": {
+    "eyebrow": "ASTRODYNAMICS ANALYZER",
+    "title": "Compare Celestial Bodies",
+    "subtitle": "Side-by-side comparison of planets and dwarf worlds across physical mass, surface gravity, surface temperatures, and day/year orbital lengths.",
+    "labTitle": "Compare Worlds Lab (All 13 Solar System Bodies)",
+    "labSubtitle": "Select between 2 and 4 planets or dwarf planets to inspect relative scale, mass, gravity, solar distance, rotation, orbital year, axial tilt, and moon counts.",
+    "selectedCount": "{{count}} of 4 Selected",
+    "metrics": {
+      "diameter": "Diameter",
+      "gravity": "Surface Gravity",
+      "distance": "Solar Distance (AU)",
+      "mass": "Mass",
+      "orbitalPeriod": "Orbital Period",
+      "rotationPeriod": "Rotation Period",
+      "temperature": "Temperature",
+      "moons": "Known Moons",
+      "axialTilt": "Axial Tilt"
+    },
+    "sizeChartTitle": "Relative Visual Diameter Comparison"
+  },
+  "worlds": {
+    "mercury": {
+      "name": "Mercury",
+      "subtitle": "The Sun-Scorched Swift Planet",
+      "description": "The smallest and innermost major planet, scarred by ancient impact basins and extreme day-night temperature swings."
+    },
+    "venus": {
+      "name": "Venus",
+      "subtitle": "Earth's Toxic Twin with Runaway Greenhouse Effect",
+      "description": "Shrouded in dense carbon dioxide and sulfuric acid clouds with crushing surface pressure and retrograde rotation."
+    },
+    "earth": {
+      "name": "Earth",
+      "subtitle": "Our Blue Marble & Only Known Haven for Life",
+      "description": "The third planet from the Sun and the only astronomical world confirmed to sustain liquid surface oceans and living ecosystems."
+    },
+    "mars": {
+      "name": "Mars",
+      "subtitle": "The Iron-Oxide Red Planet & Ancient Lakebed World",
+      "description": "Home to Olympus Mons, Valles Marineris, polar ice caps, and preserved ancient river deltas explored by NASA rovers."
+    },
+    "jupiter": {
+      "name": "Jupiter",
+      "subtitle": "King of Planets & Turbulent Gas Giant",
+      "description": "More massive than all other Solar System planets combined, crowned by the centuries-old Great Red Spot and 95 known moons."
+    },
+    "saturn": {
+      "name": "Saturn",
+      "subtitle": "The Ringed Jewel & Low-Density Gas Giant",
+      "description": "Adorned with dazzling water-ice rings spanning 282,000 km and orbited by Titan and ocean-bearing Enceladus."
+    },
+    "uranus": {
+      "name": "Uranus",
+      "subtitle": "The Sideways-Spinning Cyan Ice Giant",
+      "description": "Tilted 97.77 degrees on its side, rolling around the Sun every 84 Earth years with a cold methane-tinted atmosphere."
+    },
+    "neptune": {
+      "name": "Neptune",
+      "subtitle": "The Supersonic Cobalt-Blue Ice Giant",
+      "description": "The outermost major planet, swept by the fastest planetary winds in the Solar System and orbited by geyser-active Triton."
+    },
+    "ceres": {
+      "name": "Ceres",
+      "subtitle": "Largest Body & Dwarf Planet of the Asteroid Belt",
+      "description": "A rocky-icy dwarf world in the main asteroid belt featuring bright sodium carbonate deposits inside Occator Crater."
+    },
+    "pluto": {
+      "name": "Pluto",
+      "subtitle": "Heart-Shaped Nitrogen-Glacier Dwarf World",
+      "description": "An intricate Kuiper Belt world revealed by New Horizons with Tombaugh Regio's vast nitrogen-ice plains and towering water-ice mountains."
+    },
+    "haumea": {
+      "name": "Haumea",
+      "subtitle": "Fast-Spinning Ellipsoidal Ringed Dwarf Planet",
+      "description": "Rapid 3.9-hour rotation stretches Haumea into a triaxial ellipsoid orbited by two moons and a tenuous ring."
+    },
+    "makemake": {
+      "name": "Makemake",
+      "subtitle": "Reddish Methane-Covered Kuiper Belt World",
+      "description": "A cold, bright Kuiper Belt dwarf planet surfaced with tholin-tinted frozen methane and ethane."
+    },
+    "eris": {
+      "name": "Eris",
+      "subtitle": "Massive Scattered-Disc Ice Dwarf World",
+      "description": "Among the most massive known dwarf planets, whose 2005 discovery reshaped modern planetary classification."
+    }
+  }
+}

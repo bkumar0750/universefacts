@@ -1,0 +1,171 @@
+{
+  "universe": {
+    "eyebrow": "COSMOLOGIA E UNIVERSO OBSERVÁVEL",
+    "title": "O Universo Observável",
+    "subtitle": "Explore a expansão cósmica, a radiação cósmica de fundo, superaglomerados, matéria escura e energia escura.",
+    "filterBanner": "Tópicos filtrados por confiança científica:",
+    "confidence": {
+      "ALL": "Todos os níveis",
+      "MEASURED": "Medido",
+      "OBSERVED": "Observado",
+      "ESTIMATED": "Estimado",
+      "HYPOTHESIS": "Hipótese"
+    }
+  },
+  "galaxies": {
+    "eyebrow": "ASTROFÍSICA EXTRAGALÁCTICA",
+    "title": "Galáxias e Teia Cósmica",
+    "subtitle": "Inspecione a Via Láctea em 3D, Andrômeda, curvas de rotação de matéria escura e fusões galácticas.",
+    "profilesEyebrow": "PERFIS DE GALÁXIAS",
+    "profilesTitle": "Explorar páginas de galáxias",
+    "countSuffix": "{{count}} Galáxias",
+    "backToGalaxies": "Voltar às galáxias",
+    "notFound": "Galáxia não encontrada",
+    "loading": "Carregando perfil galáctico…",
+    "metrics": {
+      "distance": "DISTÂNCIA",
+      "diameter": "DIÂMETRO",
+      "stars": "ESTRELAS EST.",
+      "constellation": "CONSTELAÇÃO",
+      "centralBlackHole": "BURACO NEGRO CENTRAL"
+    }
+  },
+  "stars": {
+    "eyebrow": "ASTROFÍSICA E EVOLUÇÃO ESTELAR",
+    "title": "Estrelas e Evolução Estelar",
+    "subtitle": "De anãs vermelhas longevas a supergigantes azuis que forjam elementos pesados antes de explodir como supernovas.",
+    "lifecycleTitle": "Cinco estágios da vida estelar",
+    "stages": {
+      "1": {
+        "title": "1. Berçário estelar / Protoestrela",
+        "desc": "O colapso gravitacional de uma nuvem molecular de hidrogênio forma um núcleo protoestelar denso e quente."
+      },
+      "2": {
+        "title": "2. Fusão na sequência principal",
+        "desc": "O hidrogênio do núcleo funde-se em hélio acima de 10 milhões de kelvins."
+      },
+      "3": {
+        "title": "3. Fase de gigante / supergigante vermelha",
+        "desc": "As camadas externas se expandem enquanto o hélio do núcleo se funde em carbono e oxigênio."
+      },
+      "4": {
+        "title": "4. Supernova ou nebulosa planetária",
+        "desc": "Estrelas massivas explodem como supernovas; estrelas tipo Sol ejetam envoltórios ionizados."
+      },
+      "5": {
+        "title": "5. Remanescente estelar",
+        "desc": "O núcleo degenerado permanece como anã branca, estrela de nêutrons (pulsar) ou buraco negro."
+      }
+    },
+    "filters": {
+      "All": "Todas",
+      "Yellow Star": "Estrela amarela",
+      "Red Dwarf": "Anã vermelha",
+      "Supergiant": "Supergigante",
+      "Blue Giant": "Gigante azul",
+      "White Dwarf": "Anã branca",
+      "Neutron Star": "Estrela de nêutrons"
+    },
+    "emptyFilter": "Nenhuma estrela corresponde a \"{{filter}}\".",
+    "showAllStars": "Mostrar todas as estrelas",
+    "metrics": {
+      "spectralClass": "Classe espectral",
+      "mass": "Massa",
+      "temperature": "Temp. superficial",
+      "luminosity": "Luminosidade"
+    }
+  },
+  "nebulae": {
+    "eyebrow": "BERÇÁRIOS ESTELARES INTERESTELARES",
+    "title": "Galeria de Nebulosas",
+    "subtitle": "Vastas nuvens de hidrogênio ionizado, gás molecular e poeira cósmica onde nascem novas estrelas.",
+    "filters": {
+      "All": "Todas",
+      "Emission": "Emissão",
+      "Planetary": "Planetária",
+      "Supernova Remnant": "Remanescente de supernova"
+    },
+    "emptyFilter": "Nenhuma nebulosa para \"{{filter}}\".",
+    "showAllNebulae": "Todas as nebulosas",
+    "constellation": "Constelação",
+    "physicalSpan": "Extensão física"
+  },
+  "exoplanets": {
+    "eyebrow": "FLUXO API NASA EXOPLANET ARCHIVE",
+    "title": "Catálogo de Exoplanetas Confirmados",
+    "subtitle": "Mundos verificados em órbita de estrelas distantes descobertos por Kepler, TESS, Spitzer e James Webb.",
+    "archiveLink": "NASA Exoplanet Archive",
+    "confirmedLabel": "Exoplanetas confirmados",
+    "lastUpdated": "Atualizado: {{date}}",
+    "esiTitle": "Simulador do Índice de Similaridade com a Terra (ESI)",
+    "esiRange": "Faixa ESI: 0,00 a 1,00",
+    "esiRadius": "Raio planetário",
+    "esiTemp": "Temp. de equilíbrio",
+    "esiScore": "Pontuação ESI",
+    "methods": {
+      "All": "Todos",
+      "Transit": "Trânsito",
+      "Radial Velocity": "Velocidade radial",
+      "Direct Imaging": "Imagem direta",
+      "Microlensing": "Microlente"
+    },
+    "habitableOnly": "Apenas zona habitável",
+    "searchPlaceholder": "Pesquisar exoplanetas ou estrelas…",
+    "loading": "Carregando exoplanetas…",
+    "noMatches": "Nenhum exoplaneta encontrado."
+  },
+  "moons": {
+    "eyebrow": "CATÁLOGO DE SATÉLITES NATURAIS",
+    "title": "Luas do Sistema Solar",
+    "subtitle": "Mais de 290 luas orbitam planetas e mundos anões—do vulcânico Io aos oceanos sob Europa e Encélado.",
+    "parents": {
+      "All": "Todas",
+      "Earth": "Terra",
+      "Jupiter": "Júpiter",
+      "Saturn": "Saturno",
+      "Neptune": "Netuno",
+      "Mars": "Marte",
+      "Pluto": "Plutão"
+    },
+    "emptyFilter": "Nenhuma lua listada para {{filter}}.",
+    "showAllMoons": "Todas as luas",
+    "orbitPeriod": "Período orbital",
+    "orbitRadius": "Raio orbital",
+    "measuredFallback": "Medido"
+  },
+  "multiverse": {
+    "eyebrow": "COSMOLOGIA TEÓRICA DE ALTAS ENERGIAS",
+    "title": "Hipóteses do Multiverso",
+    "subtitle": "Propostas matemáticas baseadas em inflação eterna, paisagem das cordas e decoerência quântica.",
+    "disclaimerTitle": "Rigor científico: apenas modelos hipotéticos",
+    "disclaimerBody": "Estas são discussões da física teórica, NÃO observações empíricas diretas fora do nosso horizonte observável.",
+    "diagramTitle": "Volume de Hubble observável vs Inflação eterna teórica",
+    "proponents": "Proponente(s)",
+    "keyArguments": "Argumentos teóricos",
+    "scientificCritiques": "Críticas científicas"
+  },
+  "timeline": {
+    "eyebrow": "CRONOLOGIA DO COSMOS",
+    "title": "A Linha do Tempo Cósmica",
+    "subtitle": "Percorra 13,8 bilhões de anos da nucleossíntese primordial à biosfera terrestre e aos observatórios espaciais.",
+    "categories": {
+      "All": "Tudo",
+      "Cosmic": "Cósmico",
+      "Stellar": "Estelar",
+      "Planetary": "Planetário",
+      "Biological": "Biológico",
+      "Human Spaceflight": "Voo espacial humano"
+    },
+    "statusLabel": "Status",
+    "significance": "Importância cósmica",
+    "playTour": "Tour automático",
+    "pauseTour": "Pausar",
+    "prevMilestone": "Anterior",
+    "nextMilestone": "Próximo",
+    "milestonesTitle": "Etapas cronológicas e marcos",
+    "evidenceTitle": "Evidências observacionais e radiométricas",
+    "constraintLabel": "Restrição",
+    "eraLabel": "Época",
+    "stepCounter": "{{current}} / {{total}}"
+  }
+}

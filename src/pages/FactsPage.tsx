@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, ExternalLink, Search, Shuffle } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { getPublicFacts, getRandomPublicFact, type PublicFact } from '../lib/api/publicApi';
 
 export const FactsPage: React.FC = () => {
+  const { t } = useTranslation(['facts', 'common']);
   const [searchParams] = useSearchParams();
   const highlightId = searchParams.get('highlight');
 
@@ -55,13 +57,13 @@ export const FactsPage: React.FC = () => {
         <div className="space-y-2">
           <div className="eyebrow">
             <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span>VERIFIED ASTRONOMY KNOWLEDGE BASE</span>
+            <span>{t('facts:eyebrow')}</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white">
-            Cosmic Facts &amp; Discoveries
+            {t('facts:title')}
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
-            Peer-reviewed astronomy facts sourced from NASA, ESA, ISRO, and astrophysics literature.
+            {t('facts:subtitle')}
           </p>
         </div>
 
@@ -70,7 +72,7 @@ export const FactsPage: React.FC = () => {
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-bold bg-amber-600 hover:bg-amber-500 text-white shadow-sm self-start md:self-auto"
         >
           <Shuffle className="w-4 h-4" />
-          <span>Spotlight Random Fact</span>
+          <span>{t('facts:spotlightBtn')}</span>
         </button>
       </div>
 
@@ -78,7 +80,7 @@ export const FactsPage: React.FC = () => {
         <div className="glass-panel rounded-2xl p-5 sm:p-6 border border-amber-500/35 bg-amber-500/5 space-y-3">
           <div className="flex items-center justify-between text-xs font-mono">
             <span className="px-3 py-1 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 font-bold border border-amber-500/30">
-              SPOTLIGHT • {spotlight.category}
+              {t('facts:spotlightPrefix')} • {spotlight.category}
             </span>
             <a
               href={spotlight.source.url}
@@ -99,12 +101,12 @@ export const FactsPage: React.FC = () => {
       {/* Search & Category Filters */}
       <div className="space-y-4">
         <div className="relative max-w-md">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter facts by keyword or agency…"
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:border-cyan-500"
+            placeholder={t('facts:searchPlaceholder')}
+            className="w-full ps-10 pe-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:border-cyan-500"
           />
         </div>
 
@@ -118,7 +120,7 @@ export const FactsPage: React.FC = () => {
                 : 'glass-button text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
             >
-              {cat}
+              {cat === 'All' ? t('facts:allCategory') : cat}
             </button>
           ))}
         </div>
@@ -133,8 +135,8 @@ export const FactsPage: React.FC = () => {
         </div>
       ) : filtered.length === 0 ? (
         <div className="glass-panel rounded-2xl p-12 text-center space-y-2">
-          <p className="font-display font-bold text-lg text-slate-900 dark:text-white">No Matching Facts Found</p>
-          <p className="text-xs text-slate-500">Try clearing your filter or selecting another category.</p>
+          <p className="font-display font-bold text-lg text-slate-900 dark:text-white">{t('facts:noMatchesTitle')}</p>
+          <p className="text-xs text-slate-500">{t('facts:noMatchesDesc')}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -152,7 +154,7 @@ export const FactsPage: React.FC = () => {
                 </p>
               </div>
               <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex items-center justify-between text-[11px] font-mono">
-                <span className="text-slate-500">Source</span>
+                <span className="text-slate-500">{t('facts:sourceLabel')}</span>
                 <a
                   href={item.source.url}
                   target="_blank"

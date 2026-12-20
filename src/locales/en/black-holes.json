@@ -1,0 +1,24 @@
+{
+  "eyebrow": "EXTREME GRAVITATIONAL ASTROPHYSICS",
+  "title": "Black Holes",
+  "subtitle": "Regions of spacetime where gravitational curvature prevents even photons from escaping beyond the event horizon—confirmed via Event Horizon Telescope VLBI imaging and LIGO/Virgo gravitational waves.",
+  "catalogTitle": "Cataloged & Imaged Black Holes",
+  "ehtSource": "EHT VLBI",
+  "simSource": "NASA Simulation",
+  "metrics": {
+    "mass": "Mass",
+    "horizon": "Horizon",
+    "distance": "Distance",
+    "location": "Location",
+    "type": "Classification"
+  },
+  "visualizer": {
+    "title": "Interactive Event Horizon & Relativistic Structure Simulator",
+    "massLabel": "Black Hole Mass",
+    "spinLabel": "Kerr Spin Parameter",
+    "schwarzschildRadius": "Schwarzschild Radius",
+    "photonSphere": "Photon Sphere",
+    "iskoRadius": "ISCO Orbit",
+    "hawkingTemp": "Hawking Temperature"
+  }
+}

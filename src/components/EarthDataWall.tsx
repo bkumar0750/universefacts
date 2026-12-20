@@ -30,7 +30,7 @@ const EARTH_METRICS: DataMetric[] = [
     value: '5.972 × 10²⁴ kg',
     unit: 'Kilograms (5.97 Sextillion Tonnes)',
     category: 'Mass & Density',
-    explanation: 'Calculated using Cavendish gravitational constant experiments and orbital satellite mechanics ($G \cdot M$). Earth is the densest planet in the Solar System (5.514 g/cm³).',
+    explanation: 'Calculated using Cavendish gravitational constant experiments and orbital satellite mechanics (G·M). Earth is the densest planet in the Solar System (5.514 g/cm³).',
     source: 'NASA Earth Facts',
     sourceUrl: 'https://science.nasa.gov/earth/facts/'
   },
@@ -38,7 +38,7 @@ const EARTH_METRICS: DataMetric[] = [
     id: 'm-3',
     label: 'Surface Gravity',
     value: '9.80665 m/s²',
-    unit: 'Standard Gravity ($1.0\,g$)',
+    unit: 'Standard Gravity (1.0 g)',
     category: 'Gravitational Field',
     explanation: 'Standard acceleration due to gravity at sea level. Varies slightly from 9.78 m/s² at the equator to 9.83 m/s² at the poles.',
     source: 'USGS Geophysics',
@@ -117,26 +117,34 @@ const LIFE_SUPPORT_MATRIX: LifeSupportPoint[] = [
   {
     title: 'Stable Energy Source',
     icon: <Sun className="w-5 h-5 text-amber-500" />,
-    whatItIs: 'Continuous solar flux at 1 AU distance ($1,361\,\text{W/m}^2$) plus mantle geothermal radiogenic heat.',
-    whyItMatters: 'Powers photosynthetic primary production ($CO_2 \rightarrow O_2$) and ocean hydrothermal chemosynthesis.',
-    evidence: '3.5 billion year old stromatolite fossils prove continuous solar energy utilization.',
-    unknowns: 'How early life survived during the Faint Young Sun era when solar output was 30% dimmer.'
+    whatItIs: 'Continuous solar flux at 1 AU distance (1,361 W/m²) plus mantle geothermal radiogenic heat.',
+    whyItMatters: 'Powers photosynthetic primary production (CO₂ → O₂) and ocean hydrothermal chemosynthesis.',
+    evidence: '3.5-billion-year-old stromatolite fossils prove continuous solar energy utilization.',
+    unknowns: 'How early life survived during the Faint Young Sun era when solar output was ~30% dimmer.'
   },
   {
     title: 'Protective Atmosphere',
     icon: <Wind className="w-5 h-5 text-indigo-400" />,
-    whatItIs: '78% Nitrogen, 21% Oxygen, and trace greenhouse gases bound by 1g surface gravity.',
-    whyItMatters: 'Provides $O_2$ respiration, $CO_2$ carbon fixation, surface pressure, and UV ozone shielding.',
-    evidence: 'Ice core gas bubbles record atmospheric evolution back 800,000 years.',
-    unknowns: 'Exact tipping points governing atmospheric oxygen stability over multi-million year timescales.'
+    whatItIs: '78% Nitrogen, 21% Oxygen, and trace greenhouse gases bound by 1.0 g surface gravity.',
+    whyItMatters: 'Provides O₂ respiration, CO₂ carbon fixation, surface pressure, and livable heat retention.',
+    evidence: 'Antarctic ice core gas bubbles record atmospheric composition back 800,000 years.',
+    unknowns: 'Exact tipping points governing atmospheric oxygen stability over multi-million-year timescales.'
+  },
+  {
+    title: 'Stratospheric Ozone Shield',
+    icon: <Shield className="w-5 h-5 text-cyan-400" />,
+    whatItIs: 'Triatomic oxygen (O₃) concentration peak roughly 15–35 km above Earth surface.',
+    whyItMatters: 'Absorbs 97–99% of high-energy solar ultraviolet (UV-B and UV-C) radiation that damages DNA.',
+    evidence: 'UV spectrophotometry and satellite ozone column monitoring show terrestrial life flourished after ozone formation.',
+    unknowns: 'Fine-scale stratospheric chemistry responses to extreme solar proton events.'
   },
   {
     title: 'Carbon Chemistry Environment',
     icon: <TestTube className="w-5 h-5 text-emerald-500" />,
-    whatItIs: 'Abundant tetravalent carbon bonding with $H, O, N, P, S$ across surface reservoirs.',
+    whatItIs: 'Abundant tetravalent carbon bonding with H, O, N, P, S across surface reservoirs.',
     whyItMatters: 'Carbon forms stable complex organic polymer chains (DNA, RNA, proteins, lipids).',
-    evidence: 'Organic carbon isotope ratios ($^{13}C/^{12}C$) preserved in ancient metamorphic rocks.',
-    unknowns: 'Whether alternative non-carbon biochemistries (e.g. silicon) could function under extreme conditions.'
+    evidence: 'Organic carbon isotope ratios (¹³C/¹²C) preserved in ancient metamorphic rocks.',
+    unknowns: 'Whether alternative non-carbon biochemistries could function under exotic planetary conditions.'
   },
   {
     title: 'Geodynamo Magnetic Shield',
@@ -169,17 +177,17 @@ export const EarthDataWall: React.FC = () => {
   const [selectedMetric, setSelectedMetric] = useState<DataMetric | null>(null);
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-6 sm:space-y-8">
       
       {/* 🌐 SECTION 1: EARTH DATA WALL */}
-      <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="glass-panel p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-white/10 space-y-4 sm:space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300">
               <Table className="w-3.5 h-3.5 text-cyan-500" />
               <span>INTERACTIVE DATA WALL</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
+            <h2 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
               Earth Baseline Physical Measurements
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans mt-0.5">
@@ -189,17 +197,17 @@ export const EarthDataWall: React.FC = () => {
         </div>
 
         {/* Metrics Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 font-mono text-xs">
           {EARTH_METRICS.map((metric) => (
             <button
               key={metric.id}
               onClick={() => setSelectedMetric(metric)}
-              className="glass-panel p-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/60 hover:border-cyan-500/50 transition-all text-left space-y-1.5 shadow-sm group"
+              className="glass-panel p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/60 hover:border-cyan-500/50 transition-all text-left space-y-1 shadow-sm group"
             >
               <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold uppercase block truncate">
                 {metric.label}
               </span>
-              <div className="text-lg font-extrabold font-display text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+              <div className="text-sm sm:text-lg font-extrabold font-display text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors truncate">
                 {metric.value}
               </div>
               <span className="text-[10px] text-cyan-700 dark:text-cyan-300 font-semibold block truncate">
@@ -211,7 +219,7 @@ export const EarthDataWall: React.FC = () => {
 
         {/* Modal / Inspection Box */}
         {selectedMetric && (
-          <div className="glass-panel p-6 rounded-2xl border border-cyan-500/40 bg-slate-950 text-white space-y-4 animate-fade-in-up shadow-2xl">
+          <div className="p-6 rounded-2xl border border-cyan-500/40 bg-slate-950 text-white space-y-4 animate-fade-in-up shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
                 <span className="text-xs font-mono text-cyan-400 font-bold uppercase">{selectedMetric.category}</span>
@@ -245,15 +253,15 @@ export const EarthDataWall: React.FC = () => {
       </section>
 
       {/* 🧬 SECTION 2: WHY EARTH CAN SUPPORT LIFE MATRIX */}
-      <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="glass-panel p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-white/10 space-y-4 sm:space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300">
               <Globe className="w-3.5 h-3.5 text-emerald-500" />
               <span>EVIDENCE-BASED ASTROBIOLOGY</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
-              Why Earth Can Support Life — 7 Core Pillars
+            <h2 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
+              Why Earth Can Support Life — 8 Core Pillars
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans mt-0.5">
               An evidence-based scientific breakdown of physical, chemical, and astronomical habitability factors.
@@ -261,11 +269,11 @@ export const EarthDataWall: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-1 px-1 md:mx-0 md:px-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-4">
           {LIFE_SUPPORT_MATRIX.map((item, idx) => (
             <div
               key={idx}
-              className="glass-panel p-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/60 space-y-4 shadow-md flex flex-col justify-between"
+              className="w-[82vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 snap-start glass-panel p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/60 space-y-3 shadow-md flex flex-col justify-between"
             >
               <div className="space-y-3">
                 <div className="flex items-center gap-2.5">
@@ -279,19 +287,19 @@ export const EarthDataWall: React.FC = () => {
 
                 <div className="space-y-2 text-xs font-sans">
                   <div>
-                    <span className="font-mono text-[10px] text-slate-400 font-bold uppercase block">WHAT IT IS</span>
+                    <span className="font-mono text-[10px] text-slate-600 dark:text-slate-400 font-bold uppercase block">WHAT IT IS</span>
                     <p className="text-slate-700 dark:text-slate-300">{item.whatItIs}</p>
                   </div>
                   <div>
-                    <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-bold uppercase block">WHY IT MATTERS</span>
+                    <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-400 font-bold uppercase block">WHY IT MATTERS</span>
                     <p className="text-slate-700 dark:text-slate-300">{item.whyItMatters}</p>
                   </div>
                   <div>
-                    <span className="font-mono text-[10px] text-cyan-600 dark:text-cyan-400 font-bold uppercase block">EMPIRICAL EVIDENCE</span>
+                    <span className="font-mono text-[10px] text-cyan-700 dark:text-cyan-400 font-bold uppercase block">EMPIRICAL EVIDENCE</span>
                     <p className="text-slate-700 dark:text-slate-300">{item.evidence}</p>
                   </div>
                   <div>
-                    <span className="font-mono text-[10px] text-amber-600 dark:text-amber-400 font-bold uppercase block">WHAT IS STILL UNKNOWN</span>
+                    <span className="font-mono text-[10px] text-amber-700 dark:text-amber-400 font-bold uppercase block">WHAT IS STILL UNKNOWN</span>
                     <p className="text-slate-700 dark:text-slate-300 italic">{item.unknowns}</p>
                   </div>
                 </div>
@@ -303,7 +311,7 @@ export const EarthDataWall: React.FC = () => {
       </section>
 
       {/* ⭐ SECTION 3: BEAUTIFUL FINALE SECTION */}
-      <section className="glass-panel p-8 sm:p-12 rounded-3xl border border-slate-200 dark:border-cyan-500/30 bg-white/90 dark:bg-gradient-to-br dark:from-slate-950 dark:via-slate-900 dark:to-cyan-950 text-slate-900 dark:text-white text-center space-y-6 shadow-2xl relative overflow-hidden">
+      <section className="glass-panel p-5 sm:p-10 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-cyan-500/30 dark:bg-slate-950 dark:bg-gradient-to-br dark:from-slate-950 dark:via-slate-900 dark:to-cyan-950 text-slate-900 dark:text-white text-center space-y-4 sm:space-y-5 shadow-2xl relative overflow-hidden">
         <div className="absolute -top-24 -left-24 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-500/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-cyan-500/10 dark:bg-cyan-500/20 border border-cyan-500/30 text-cyan-800 dark:text-cyan-300">
@@ -322,7 +330,7 @@ export const EarthDataWall: React.FC = () => {
         <div className="pt-4 flex justify-center">
           <button
             onClick={() => navigate('/planets')}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-mono font-bold bg-gradient-to-r from-cyan-600 to-indigo-600 text-white hover:from-cyan-500 hover:to-indigo-500 transition-all shadow-xl hover:scale-105"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-mono font-bold bg-cyan-700 bg-gradient-to-r from-cyan-600 to-indigo-600 text-white hover:from-cyan-500 hover:to-indigo-500 transition-all shadow-xl hover:scale-105"
           >
             <span>CONTINUE OUTWARD → EXPLORE PLANETS & SOLAR SYSTEM</span>
             <ChevronRight className="w-4 h-4" />

@@ -1,0 +1,84 @@
+{
+  "eyebrow": "حیاتیاتی تنوع اور درجہ بندی اٹلس",
+  "title": "زمینی انواع ایکسپلورر",
+  "subtitle": "IUCN حیثیت اور لائیو GBIF/iNaturalist ڈیٹا کے ساتھ ممالیہ، پرندے، رینگنے والے، جل تھلیے، مچھلیاں، حشرات، مکڑیاں، سمندری جانور، پودے، فنجائی اور خردبینی جاندار دیکھیں۔",
+  "searchPlaceholder": "عام یا سائنسی نام سے نوع تلاش کریں…",
+  "liveSearch": {
+    "eyebrow": "لائیو عالمی حیاتیاتی تلاش",
+    "title": "GBIF اور iNaturalist عالمی انواع تلاش کریں",
+    "subtitle": "عالمی حیاتیاتی تنوع کے آرکائیوز سے براہِ راست درجہ بندی اور میدانی مشاہدات تلاش کریں۔",
+    "placeholder": "کوئی نوع لکھیں (مثلاً Panthera tigris, Octopus vulgaris)…",
+    "button": "لائیو تلاش",
+    "searching": "آرکائیو تلاش ہو رہا ہے…",
+    "degradedNotice": "بیرونی آرکائیو عارضی طور پر محدود ہے؛ کیش شدہ نتائج دکھائے جا رہے ہیں۔"
+  },
+  "randomSpotlight": {
+    "button": "بے ترتیب نوع",
+    "badge": "نمایاں نوع اسپاٹ لائٹ",
+    "close": "بند کریں"
+  },
+  "filters": {
+    "category": "زمرہ",
+    "habitat": "مسکن",
+    "continent": "براعظم",
+    "conservation": "تحفظ کی حیثیت",
+    "collection": "مجموعہ",
+    "sort": "ترتیب",
+    "reset": "فلٹر ری سیٹ",
+    "allCategories": "تمام گروہ",
+    "allHabitats": "تمام مساکن",
+    "allContinents": "تمام براعظم",
+    "allStatuses": "تمام IUCN درجات",
+    "allCollections": "تمام مجموعے"
+  },
+  "categories": {
+    "All": "سب",
+    "Mammals": "ممالیہ",
+    "Birds": "پرندے",
+    "Reptiles": "رینگنے والے",
+    "Amphibians": "جل تھلیے",
+    "Fish": "مچھلیاں",
+    "Insects": "حشرات",
+    "Arachnids": "عنکبوتیے",
+    "Marine Animals": "سمندری جانور",
+    "Plants": "پودے",
+    "Fungi": "فنجائی",
+    "Microorganisms": "خوردبینی جاندار",
+    "Spices & Botanicals": "مصالحے اور نباتات"
+  },
+  "sortOptions": {
+    "featured": "نمایاں پہلے",
+    "name-asc": "نام (A–Z)",
+    "name-desc": "نام (Z–A)",
+    "endangered": "تحفظ ترجیح"
+  },
+  "pagination": {
+    "showing": "{{total}} انواع میں سے {{from}}–{{to}} دکھائی جا رہی ہیں",
+    "page": "صفحہ {{current}} از {{pages}}",
+    "prev": "پچھلا",
+    "next": "اگلا",
+    "perPage": "فی صفحہ"
+  },
+  "card": {
+    "habitat": "مسکن",
+    "diet": "خوراک",
+    "lifespan": "عمر",
+    "viewDetails": "تفصیل دیکھیں"
+  },
+  "referenceAtlasesTitle": "خصوصی درجہ بندی کے حوالہ جاتی اٹلس",
+  "detail": {
+    "backToSpecies": "انواع ایکسپلورر پر واپس",
+    "observations": "{{count}} iNaturalist مشاہدات",
+    "alsoKnownAs": "دیگر نام",
+    "taxonomy": "سائنسی درجہ بندی",
+    "discoveryHistory": "دریافت و درجہ بندی کی تاریخ",
+    "sensoryBiology": "حسی حیاتیات اور مطابقت",
+    "distribution": "عالمی پھیلاؤ اور مسکن",
+    "gallery": "تصدیق شدہ میدانی تصاویر",
+    "sources": "حیاتیاتی تنوع کے ذرائع",
+    "notFound": "نوع کا ریکارڈ نہیں ملا۔",
+    "loading": "پروفائل لوڈ ہو رہا ہے…"
+  },
+  "emptyState": "آپ کے فلٹرز سے کوئی نوع نہیں ملی۔",
+  "loadError": "اس وقت انواع کا کیٹلاگ لوڈ نہیں ہو سکا۔"
+}

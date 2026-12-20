@@ -1,0 +1,13 @@
+{
+  "eyebrow": "検証済み天文学ナレッジベース",
+  "title": "宇宙の豆知識と発見",
+  "subtitle": "NASA・ESA・ISROおよび天体物理学文献に基づく検証済み天文ファクト。",
+  "spotlightBtn": "ランダムに1つ表示",
+  "spotlightPrefix": "注目",
+  "searchPlaceholder": "キーワードや宇宙機関で絞り込み…",
+  "allCategory": "すべて",
+  "sourceLabel": "出典",
+  "noMatchesTitle": "一致する豆知識がありません",
+  "noMatchesDesc": "検索語句を消去するか別のカテゴリをお選びください。",
+  "factsCount": "{{count}} 件"
+}

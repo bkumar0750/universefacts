@@ -5,7 +5,9 @@ import { SUN_LAYERS_DATA, SUN_10_WOW_FACTS } from '../../data/solarSystemData';
 export const SunSection: React.FC = () => {
   const [activeLayerId, setActiveLayerId] = useState<string>('core');
   const [showSolarWindModal, setShowSolarWindModal] = useState<boolean>(false);
+  const [showAllSunFacts, setShowAllSunFacts] = useState<boolean>(false);
   const activeLayer = SUN_LAYERS_DATA.find((l) => l.id === activeLayerId) || SUN_LAYERS_DATA[0];
+  const visibleSunFacts = showAllSunFacts ? SUN_10_WOW_FACTS : SUN_10_WOW_FACTS.slice(0, 4);
 
   const particleCanvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -86,7 +88,7 @@ export const SunSection: React.FC = () => {
   }, []);
 
   return (
-    <section id="sun-section" className="glass-panel p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-amber-500/20 bg-white/90 dark:bg-slate-900/80 space-y-8 shadow-xl">
+    <section id="sun-section" className="glass-panel p-4 sm:p-8 rounded-3xl border border-slate-200 dark:border-amber-500/20 bg-white/90 dark:bg-slate-900/80 space-y-6 shadow-xl">
       
       {/* Sun Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-4">
@@ -153,14 +155,14 @@ export const SunSection: React.FC = () => {
         </div>
 
         {/* Layer Tabs */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex overflow-x-auto snap-x gap-2 pb-1 sm:flex-wrap sm:overflow-visible">
           {SUN_LAYERS_DATA.map((layer) => (
             <button
               key={layer.id}
               onClick={() => setActiveLayerId(layer.id)}
-              className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all border ${
+              className={`shrink-0 snap-start px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition-all border ${
                 activeLayerId === layer.id
-                  ? 'bg-amber-600 dark:bg-amber-500/20 text-white dark:text-amber-300 border-amber-600 dark:border-amber-500/60 shadow-md'
+                  ? 'bg-amber-700 dark:bg-amber-500/20 text-white dark:text-amber-300 border-amber-700 dark:border-amber-500/60 shadow-md'
                   : 'bg-slate-100 dark:bg-slate-950/60 text-slate-700 dark:text-slate-400 border-slate-200 dark:border-white/10 hover:border-amber-500/40'
               }`}
             >
@@ -169,8 +171,8 @@ export const SunSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Selected Layer Content Box */}
-        <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-amber-500/40 bg-slate-950 text-white space-y-4 animate-fade-in-up shadow-2xl">
+        {/* Selected Layer Content Box (pure dark surface—never glass-panel) */}
+        <div className="p-5 sm:p-7 rounded-2xl border border-amber-500/40 bg-slate-950 text-white space-y-4 animate-fade-in-up shadow-xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
             <div>
               <span className="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider block">
@@ -250,15 +252,24 @@ export const SunSection: React.FC = () => {
         )}
       </div>
 
-      {/* 🌟 10 SUN WOW FACTS CARDS */}
+      {/* 🌟 10 SUN WOW FACTS CARDS (Compact initial view with Expand toggle) */}
       <div className="space-y-4">
-        <h3 className="text-xl font-display font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-          <Zap className="w-5 h-5 text-amber-500" />
-          <span>"THE SUN IS STRANGER THAN IT LOOKS" — 10 VERIFIED WOW FACTS</span>
-        </h3>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-lg sm:text-xl font-display font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+            <Zap className="w-5 h-5 text-amber-500 shrink-0" />
+            <span>"The Sun Is Stranger Than It Looks" — 10 Verified Facts</span>
+          </h3>
+          <button
+            type="button"
+            onClick={() => setShowAllSunFacts((v) => !v)}
+            className="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-amber-500/10 border border-amber-500/35 text-amber-800 dark:text-amber-300 hover:bg-amber-500/20 transition-colors"
+          >
+            {showAllSunFacts ? 'Show Compact (4)' : `Show All ${SUN_10_WOW_FACTS.length} Sun Facts`}
+          </button>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {SUN_10_WOW_FACTS.map((fact, idx) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          {visibleSunFacts.map((fact, idx) => (
             <div
               key={fact.id}
               className="glass-panel p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/60 space-y-2.5 shadow-sm"

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin } from 'lucide-react';
 import type { SpeciesRecord } from '../../types/species';
@@ -10,6 +11,7 @@ interface SpeciesCardProps {
 }
 
 export const SpeciesCard: React.FC<SpeciesCardProps> = ({ species }) => {
+  const { t } = useTranslation(['species']);
   const heroMedia = species.media[0];
   const CategoryIcon = CATEGORY_ICONS[species.category];
 
@@ -37,15 +39,15 @@ export const SpeciesCard: React.FC<SpeciesCardProps> = ({ species }) => {
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent pointer-events-none" />
 
         {/* Top Left Category Pill */}
-        <div className="absolute top-2.5 left-2.5 flex items-center gap-1">
+        <div className="absolute top-2.5 start-2.5 flex items-center gap-1">
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-950/80 backdrop-blur-sm border border-white/15 text-[10px] font-mono font-semibold text-white">
             <CategoryIcon className="w-2.5 h-2.5 text-sky-400" strokeWidth={1.75} />
-            <span>{species.category}</span>
+            <span>{t(`species:categories.${species.category}`, { defaultValue: species.category })}</span>
           </span>
         </div>
 
         {/* Top Right IUCN Conservation Badge */}
-        <div className="absolute top-2.5 right-2.5">
+        <div className="absolute top-2.5 end-2.5">
           <span
             className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold border backdrop-blur-sm ${getConservationBadgeStyle(
               species.conservation.code,
@@ -57,7 +59,7 @@ export const SpeciesCard: React.FC<SpeciesCardProps> = ({ species }) => {
         </div>
 
         {/* Bottom Title Overlay */}
-        <div className="absolute bottom-2.5 left-2.5 right-2.5">
+        <div className="absolute bottom-2.5 start-2.5 end-2.5">
           <h3 className="font-display font-bold text-sm sm:text-base text-white leading-snug line-clamp-1 group-hover:text-sky-300 transition-colors">
             {species.commonName}
           </h3>
@@ -82,9 +84,9 @@ export const SpeciesCard: React.FC<SpeciesCardProps> = ({ species }) => {
           <span className="text-slate-500 dark:text-slate-400 truncate">
             {species.taxonomy.family || species.conservation.status}
           </span>
-          <span className="inline-flex items-center gap-0.5 text-sky-600 dark:text-sky-400 font-semibold shrink-0 group-hover:translate-x-0.5 transition-transform">
-            <span>Inspect</span>
-            <ArrowRight className="w-3 h-3" strokeWidth={1.75} />
+          <span className="inline-flex items-center gap-0.5 text-sky-600 dark:text-sky-400 font-semibold shrink-0 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform">
+            <span>{t('species:card.viewDetails')}</span>
+            <ArrowRight className="w-3 h-3 rtl:rotate-180" strokeWidth={1.75} />
           </span>
         </div>
       </div>

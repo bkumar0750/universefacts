@@ -1,0 +1,171 @@
+{
+  "universe": {
+    "eyebrow": "宇宙学与可观测宇宙",
+    "title": "可观测宇宙",
+    "subtitle": "探索宇宙膨胀、宇宙微波背景辐射、超星系团、暗物质与暗能量观测前沿。",
+    "filterBanner": "按科学置信度筛选的主题：",
+    "confidence": {
+      "ALL": "全部证据等级",
+      "MEASURED": "已实测",
+      "OBSERVED": "已观测",
+      "ESTIMATED": "推算",
+      "HYPOTHESIS": "假说"
+    }
+  },
+  "galaxies": {
+    "eyebrow": "河外天体物理学",
+    "title": "星系与宇宙网",
+    "subtitle": "查看 3D 银河系、仙女座星系、暗物质旋转曲线以及历时数十亿年的星系并合。",
+    "profilesEyebrow": "星系档案",
+    "profilesTitle": "浏览星系详情页",
+    "countSuffix": "{{count}} 个星系",
+    "backToGalaxies": "返回星系目录",
+    "notFound": "未找到星系",
+    "loading": "正在加载星系档案…",
+    "metrics": {
+      "distance": "距离",
+      "diameter": "直径",
+      "stars": "估算恒星数",
+      "constellation": "星座",
+      "centralBlackHole": "中心黑洞"
+    }
+  },
+  "stars": {
+    "eyebrow": "恒星天体物理与演化",
+    "title": "恒星与恒星演化",
+    "subtitle": "从寿命达数万亿年的红矮星，到锻造重元素并爆发为超新星的蓝超巨星。",
+    "lifecycleTitle": "恒星生命的五个阶段",
+    "stages": {
+      "1": {
+        "title": "1. 恒星摇篮 / 原恒星云",
+        "desc": "星际分子氢云在引力下坍缩，形成炽热致密的原恒星核。"
+      },
+      "2": {
+        "title": "2. 主序星核聚变",
+        "desc": "核心温度超过 1000 万开尔文时，氢聚变为氦释放辐射能量。"
+      },
+      "3": {
+        "title": "3. 红巨星 / 超巨星阶段",
+        "desc": "核心氢耗尽后外层急剧膨胀，核心氦聚变为碳和氧。"
+      },
+      "4": {
+        "title": "4. 超新星或行星状星云",
+        "desc": "大质量恒星发生核坍缩超新星爆发；类太阳恒星抛射电离外壳。"
+      },
+      "5": {
+        "title": "5. 恒星残骸",
+        "desc": "简并核心最终演化为白矮星、中子星（脉冲星）或黑洞。"
+      }
+    },
+    "filters": {
+      "All": "全部",
+      "Yellow Star": "黄矮星",
+      "Red Dwarf": "红矮星",
+      "Supergiant": "超巨星",
+      "Blue Giant": "蓝巨星",
+      "White Dwarf": "白矮星",
+      "Neutron Star": "中子星"
+    },
+    "emptyFilter": "没有匹配“{{filter}}”的恒星。",
+    "showAllStars": "显示全部恒星",
+    "metrics": {
+      "spectralClass": "光谱型",
+      "mass": "质量",
+      "temperature": "表面温度",
+      "luminosity": "光度"
+    }
+  },
+  "nebulae": {
+    "eyebrow": "星际恒星育婴室",
+    "title": "星云画廊",
+    "subtitle": "由电离氢、分子气体与宇宙尘埃构成的广袤云团，既是恒星诞生地也是恒星演化的光芒遗迹。",
+    "filters": {
+      "All": "全部",
+      "Emission": "发射星云",
+      "Planetary": "行星状星云",
+      "Supernova Remnant": "超新星遗迹"
+    },
+    "emptyFilter": "没有匹配“{{filter}}”的星云。",
+    "showAllNebulae": "显示全部星云",
+    "constellation": "星座",
+    "physicalSpan": "物理跨度"
+  },
+  "exoplanets": {
+    "eyebrow": "NASA 系外行星档案馆实时数据流",
+    "title": "已确认系外行星目录",
+    "subtitle": "探索由开普勒、TESS、斯皮策及詹姆斯·韦布望远镜发现的遥远恒星系行星。",
+    "archiveLink": "NASA 系外行星档案馆",
+    "confirmedLabel": "已确认系外行星",
+    "lastUpdated": "更新于：{{date}}",
+    "esiTitle": "地球相似指数 (ESI) 交互模拟器",
+    "esiRange": "ESI 指标范围：0.00 至 1.00",
+    "esiRadius": "行星半径",
+    "esiTemp": "平衡温度",
+    "esiScore": "计算所得 ESI 分值",
+    "methods": {
+      "All": "全部",
+      "Transit": "凌日法",
+      "Radial Velocity": "视向速度法",
+      "Direct Imaging": "直接成像法",
+      "Microlensing": "微引力透镜法"
+    },
+    "habitableOnly": "仅看宜居带",
+    "searchPlaceholder": "搜索系外行星或宿主恒星…",
+    "loading": "正在加载系外行星数据…",
+    "noMatches": "没有符合筛选条件的系外行星。"
+  },
+  "moons": {
+    "eyebrow": "天然卫星目录",
+    "title": "太阳系卫星",
+    "subtitle": "290 多颗天然卫星环绕主行星与矮行星运行——从火山活跃的木卫一到木卫二与土卫二的冰下海洋。",
+    "parents": {
+      "All": "全部",
+      "Earth": "地球",
+      "Jupiter": "木星",
+      "Saturn": "土星",
+      "Neptune": "海王星",
+      "Mars": "火星",
+      "Pluto": "冥王星"
+    },
+    "emptyFilter": "未列出 {{filter}} 的卫星。",
+    "showAllMoons": "显示全部卫星",
+    "orbitPeriod": "公转周期",
+    "orbitRadius": "轨道半径",
+    "measuredFallback": "实测值"
+  },
+  "multiverse": {
+    "eyebrow": "高能理论宇宙学",
+    "title": "多重宇宙假说",
+    "subtitle": "源自永恒宇宙暴胀、弦论景观与量子退相干的数学物理理论探讨。",
+    "disclaimerTitle": "科学严谨提示：仅为理论假说",
+    "disclaimerBody": "这些假说属于数学物理与理论探讨范畴，并非可观测视界之外宇宙的直接实证。",
+    "diagramTitle": "可观测哈勃体积与永恒暴胀模型对比",
+    "proponents": "提出者",
+    "keyArguments": "核心理论论据",
+    "scientificCritiques": "科学界质疑"
+  },
+  "timeline": {
+    "eyebrow": "宇宙编年史",
+    "title": "宇宙时间线",
+    "subtitle": "纵览从原初核合成、首批恒星到地球生物圈和现代空间天文台的 138 亿年历史。",
+    "categories": {
+      "All": "全部",
+      "Cosmic": "宇宙",
+      "Stellar": "恒星",
+      "Planetary": "行星",
+      "Biological": "生物",
+      "Human Spaceflight": "载人航天"
+    },
+    "statusLabel": "证据状态",
+    "significance": "宇宙学意义",
+    "playTour": "自动播放历程",
+    "pauseTour": "暂停",
+    "prevMilestone": "上一阶段",
+    "nextMilestone": "下一阶段",
+    "milestonesTitle": "时间阶段与关键里程碑",
+    "evidenceTitle": "观测与放射性同位素证据",
+    "constraintLabel": "约束条件",
+    "eraLabel": "纪元",
+    "stepCounter": "{{current}} / {{total}}"
+  }
+}

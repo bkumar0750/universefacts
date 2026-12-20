@@ -112,7 +112,7 @@ export const DwarfPlanetsAndKuiperBelt: React.FC = () => {
                 <span className="text-[10px] font-mono font-bold text-cyan-700 dark:text-cyan-300 bg-cyan-500/10 px-2.5 py-0.5 rounded-full border border-cyan-500/30">
                   FAST-SPINNING ELLIPSOID
                 </span>
-                <span className="text-[10px] font-mono text-slate-400">Kuiper Belt</span>
+                <span className="text-[10px] font-mono text-slate-600 dark:text-slate-400">Kuiper Belt</span>
               </div>
               <h4 className="text-2xl font-display font-bold text-slate-900 dark:text-white">Haumea</h4>
               <p className="text-xs font-sans text-slate-700 dark:text-slate-300 leading-relaxed font-semibold">
@@ -135,7 +135,7 @@ export const DwarfPlanetsAndKuiperBelt: React.FC = () => {
                 <span className="text-[10px] font-mono font-bold text-rose-700 dark:text-rose-300 bg-rose-500/10 px-2.5 py-0.5 rounded-full border border-rose-500/30">
                   SCATTERED DISK WORLD
                 </span>
-                <span className="text-[10px] font-mono text-slate-400">68 AU Distance</span>
+                <span className="text-[10px] font-mono text-slate-600 dark:text-slate-400">68 AU Distance</span>
               </div>
               <h4 className="text-2xl font-display font-bold text-slate-900 dark:text-white">Eris</h4>
               <p className="text-xs font-sans text-slate-700 dark:text-slate-300 leading-relaxed font-semibold">
@@ -155,7 +155,7 @@ export const DwarfPlanetsAndKuiperBelt: React.FC = () => {
       </div>
 
       {/* 🥜 ARROKOTH FEATURE CARD */}
-      <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-cyan-500/30 bg-slate-950 text-white space-y-4 shadow-2xl">
+      <div className="p-5 sm:p-8 rounded-2xl border border-cyan-500/30 bg-slate-950 text-white space-y-4 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
           <div>
             <span className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider block">

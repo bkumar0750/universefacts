@@ -1,0 +1,65 @@
+{
+  "eyebrow": "お問い合わせ",
+  "titleLine1": "ご質問がありますか？",
+  "titleLine2": "Universe Factsへ連絡する",
+  "subtitle": "宇宙テレメトリに関する疑問、データ修正提案、連携のご相談などお気軽にお送りください。メール先：",
+  "subtitleEnd": "または下記フォームをご利用ください。",
+  "directEmail": {
+    "title": "ダイレクトメール",
+    "subtitle": "24時間受付チャンネル",
+    "primaryLabel": "主要連絡先アドレス",
+    "copiedMsg": "メールアドレスをコピーしました！",
+    "openApp": "メールアプリで開く",
+    "responseTime": "返信目安：24〜48時間以内",
+    "globalSupport": "グローバル対応：教育・研究のお問い合わせ",
+    "corrections": "査読に基づく科学訂正を歓迎します"
+  },
+  "form": {
+    "eyebrow": "メッセージ・お問い合わせ送信",
+    "title": "お問い合わせを送信",
+    "subtitle": "必要事項をご記入のうえ科学編集チームへお送りください。",
+    "nameLabel": "お名前",
+    "namePlaceholder": "山田 太郎",
+    "emailLabel": "メールアドレス",
+    "emailPlaceholder": "you@example.com",
+    "subjectLabel": "件名",
+    "messageLabel": "メッセージ",
+    "messagePlaceholder": "ご質問やデータ修正内容をご記入ください…",
+    "subjects": {
+      "general": "一般的なご質問",
+      "correction": "科学データの訂正提案",
+      "mission": "宇宙ミッションのリクエスト",
+      "education": "教育・研究利用について",
+      "partnership": "技術・取材のお問い合わせ"
+    },
+    "submit": "送信する",
+    "submitting": "送信中…",
+    "validationError": "お名前、有効なメールアドレス、および10文字以上のメッセージを入力してください。",
+    "submitError": "現在送信できませんでした。時間をおいて再度お試しください。",
+    "successTitle": "お問い合わせを受け付けました！",
+    "successBody": "{{name}}様、ありがとうございます。正常に送信されました。{{email}}宛てに追ってご連絡いたします。",
+    "sendAnother": "別のメッセージを送る"
+  },
+  "faq": {
+    "eyebrow": "よくあるご質問",
+    "title": "よくある質問",
+    "items": {
+      "dataSource": {
+        "q": "UniverseFactsの宇宙データはどこから取得していますか？",
+        "a": "NASA Exoplanet Archive、ISRO、ESA Gaia、Event Horizon Telescope (EHT)、USGSなどの公的データベースから収集しています。"
+      },
+      "correction": {
+        "q": "誤りの報告や科学的訂正を送るにはどうすればよいですか？",
+        "a": "imbhuvi91@gmail.com へメールいただくか、このページのフォームからお送りください。"
+      },
+      "academic": {
+        "q": "学校の課題や研究プロジェクトに利用できますか？",
+        "a": "はい。オープンサイエンス教育を目的としており、出典明記のうえご利用いただけます。"
+      },
+      "speed": {
+        "q": "返信にはどのくらいかかりますか？",
+        "a": "imbhuvi91@gmail.com 宛てのお問い合わせは通常24〜48時間以内に回答しております。"
+      }
+    }
+  }
+}

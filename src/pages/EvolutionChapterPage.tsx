@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft,
   ArrowRight,
@@ -23,6 +24,7 @@ import {
 import type { EvolutionChapter, EvolutionEra, LocalEvolutionProgress } from '../types/evolution';
 
 export const EvolutionChapterPage: React.FC = () => {
+  const { t } = useTranslation(['evolution', 'common']);
   const { chapterSlug = '' } = useParams<{ chapterSlug: string }>();
   const navigate = useNavigate();
 
@@ -256,17 +258,17 @@ export const EvolutionChapterPage: React.FC = () => {
       <div className="max-w-2xl mx-auto my-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center space-y-4">
         <BookOpen className="w-10 h-10 text-sky-500 mx-auto" />
         <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-          Chapter Not Found or Unpublished
+          {t('evolution:story.detail.notFound')}
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-300">
-          This chapter is either still in editorial draft or unavailable at this address.
+          {chapterSlug}
         </p>
         <Link
           to="/evolution-of-everything"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Return to Evolution of Everything Hub</span>
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
+          <span>{t('evolution:story.detail.backToStory')}</span>
         </Link>
       </div>
     );
@@ -284,10 +286,10 @@ export const EvolutionChapterPage: React.FC = () => {
             <Link
               to="/evolution-of-everything"
               className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200"
-              aria-label="Back to Evolution of Everything Index"
-              title="Back to All Chapters"
+              aria-label={t('evolution:story.detail.backToStory')}
+              title={t('evolution:story.detail.backToStory')}
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
             </Link>
             <button
               type="button"
@@ -296,7 +298,7 @@ export const EvolutionChapterPage: React.FC = () => {
             >
               <List className="w-3.5 h-3.5 text-sky-500 shrink-0" />
               <span className="truncate">
-                Ch. {chapter.chapterNumber} ({chapterIndex}/{totalChapters || allChaptersMenu.length || 1})
+                {t('evolution:story.chapterShort', { number: chapter.chapterNumber })} ({chapterIndex}/{totalChapters || allChaptersMenu.length || 1})
               </span>
             </button>
           </div>
@@ -305,7 +307,7 @@ export const EvolutionChapterPage: React.FC = () => {
             <button
               type="button"
               onClick={toggleBookmark}
-              aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark chapter'}
+              aria-label={isBookmarked ? t('evolution:story.bookmarkRemove') : t('evolution:story.bookmarkAdd')}
               className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                 isBookmarked
                   ? 'bg-amber-500 text-white border-amber-500'
@@ -313,34 +315,34 @@ export const EvolutionChapterPage: React.FC = () => {
               }`}
             >
               <Bookmark className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">{isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
+              <span className="hidden sm:inline">{isBookmarked ? t('evolution:story.bookmarkRemove') : t('evolution:story.bookmarkAdd')}</span>
             </button>
 
             {isCompleted && (
               <span className="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Read</span>
+                <span>{t('evolution:story.detail.completed')}</span>
               </span>
             )}
 
-            <div className="flex items-center gap-1 pl-1">
+            <div className="flex items-center gap-1 ps-1">
               <button
                 type="button"
                 disabled={!prevChapter}
                 onClick={() => prevChapter && navigate(`/evolution-of-everything/${prevChapter.slug}`)}
-                aria-label="Previous chapter"
+                aria-label={t('evolution:story.detail.previousChapter')}
                 className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-35 text-slate-800 dark:text-slate-100"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
               </button>
               <button
                 type="button"
                 disabled={!nextChapter}
                 onClick={() => nextChapter && navigate(`/evolution-of-everything/${nextChapter.slug}`)}
-                aria-label="Next chapter"
+                aria-label={t('evolution:story.detail.nextChapter')}
                 className="p-2 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-35 text-white"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4 rtl:rotate-180" />
               </button>
             </div>
           </div>
@@ -377,8 +379,8 @@ export const EvolutionChapterPage: React.FC = () => {
               to={`/evolution-of-everything/${nextChapter.slug}`}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold shadow-lg transition-colors"
             >
-              <span>Next: {nextChapter.title}</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>{t('evolution:story.detail.nextChapter')}: {nextChapter.title}</span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             </Link>
           </div>
         )}
@@ -390,10 +392,10 @@ export const EvolutionChapterPage: React.FC = () => {
               to={`/evolution-of-everything/${prevChapter.slug}`}
               className="p-4 rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 flex items-center gap-3 transition-colors"
             >
-              <ChevronLeft className="w-5 h-5 text-sky-500 shrink-0" />
+              <ChevronLeft className="w-5 h-5 text-sky-500 shrink-0 rtl:rotate-180" />
               <div className="min-w-0">
                 <span className="text-[10px] font-mono uppercase text-slate-500 block">
-                  Previous · Ch. {prevChapter.chapterNumber}
+                  {t('evolution:story.detail.previousChapter')} · {t('evolution:story.chapterShort', { number: prevChapter.chapterNumber })}
                 </span>
                 <span className="font-display font-bold text-sm text-slate-900 dark:text-white truncate block">
                   {prevChapter.title}
@@ -402,31 +404,31 @@ export const EvolutionChapterPage: React.FC = () => {
             </Link>
           ) : (
             <div className="p-4 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-400 flex items-center">
-              Beginning of Evolution of Everything
+              {t('evolution:story.title')}
             </div>
           )}
 
           {nextChapter ? (
             <Link
               to={`/evolution-of-everything/${nextChapter.slug}`}
-              className="p-4 rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 flex items-center justify-between gap-3 text-right transition-colors"
+              className="p-4 rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 flex items-center justify-between gap-3 text-end transition-colors"
             >
               <div className="min-w-0 flex-1">
                 <span className="text-[10px] font-mono uppercase text-sky-600 dark:text-sky-400 block font-semibold">
-                  Next · Ch. {nextChapter.chapterNumber}
+                  {t('evolution:story.detail.nextChapter')} · {t('evolution:story.chapterShort', { number: nextChapter.chapterNumber })}
                 </span>
                 <span className="font-display font-bold text-sm text-slate-900 dark:text-white truncate block">
                   {nextChapter.title}
                 </span>
               </div>
-              <ChevronRight className="w-5 h-5 text-sky-500 shrink-0" />
+              <ChevronRight className="w-5 h-5 text-sky-500 shrink-0 rtl:rotate-180" />
             </Link>
           ) : (
             <Link
               to="/evolution-of-everything"
               className="p-4 rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 flex items-center justify-end gap-2 text-xs font-mono font-semibold text-sky-600 dark:text-sky-400"
             >
-              <span>Return to All 10 Eras →</span>
+              <span>{t('evolution:story.detail.backToStory')}</span>
             </Link>
           )}
         </div>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Satellite, Eye, ExternalLink, ShieldCheck, Sun, Moon, Cloud, Waves, Trees, Thermometer, Snowflake } from 'lucide-react';
+import { SafeImage } from './SafeImage';
 
 export type SatelliteViewMode = 'natural' | 'night' | 'clouds' | 'ocean' | 'vegetation' | 'temperature' | 'ice';
 
@@ -93,57 +94,57 @@ export const EarthSatelliteControlRoom: React.FC = () => {
       id: 'natural',
       label: 'Natural Color',
       icon: <Sun className="w-3.5 h-3.5" />,
-      image: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1200&q=80',
-      caption: 'NASA Blue Marble composite showing true-color atmosphere, oceans, and continents',
+      image: '/images/planets/earth.webp',
+      caption: 'NASA Blue Marble true-color global view showing oceans, clouds, and continents',
       statusBadge: 'REAL OBSERVATION • NASA BLUE MARBLE'
     },
     {
       id: 'night',
-      label: 'Night Lights',
+      label: 'Orbital Monitoring',
       icon: <Moon className="w-3.5 h-3.5" />,
-      image: 'https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?auto=format&fit=crop&w=1200&q=80',
-      caption: 'NOAA/NASA Suomi NPP Black Marble showing artificial city light illumination at night',
-      statusBadge: 'REAL OBSERVATION • NASA BLACK MARBLE'
+      image: '/images/evolution/ch93-satellites-observing-understanding-planet.jpg',
+      caption: 'Continuous orbital sensor constellation observing Earth nighttime & surface changes',
+      statusBadge: 'SCIENTIFIC VISUALIZATION • ORBITAL NETWORK'
     },
     {
       id: 'clouds',
-      label: 'Clouds & Atmosphere',
+      label: 'Atmosphere & Horizon',
       icon: <Cloud className="w-3.5 h-3.5" />,
-      image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=80',
-      caption: 'GOES geostationary atmospheric cloud circulation and storm systems',
-      statusBadge: 'REAL OBSERVATION • GOES WEATHER'
+      image: '/images/evolution/ch100-earth-horizon.jpg',
+      caption: 'Thin blue atmospheric limb, cloud decks, and tropospheric weather circulation',
+      statusBadge: 'REAL OBSERVATION • ORBITAL HORIZON'
     },
     {
       id: 'ocean',
-      label: 'Ocean Currents',
+      label: 'Ocean Hydrosphere',
       icon: <Waves className="w-3.5 h-3.5" />,
-      image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80',
-      caption: 'Hyperspectral sea surface temperature and ocean current circulation telemetry',
+      image: '/images/evolution/ch28-hadean-oceans.jpg',
+      caption: 'Global liquid ocean basins holding 97% of Earth planetary water reservoir',
       statusBadge: 'SCIENTIFIC VISUALIZATION • PACE / MODIS'
     },
     {
       id: 'vegetation',
-      label: 'Vegetation Index',
+      label: 'Global Biosphere',
       icon: <Trees className="w-3.5 h-3.5" />,
-      image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
-      caption: 'Normalized Difference Vegetation Index (NDVI) monitoring global photosynthesis',
+      image: '/images/evolution/ch98-climate-change-biodiversity-anthropocene.jpg',
+      caption: 'Continental forests, land ecosystems, and global photosynthetic canopy patterns',
       statusBadge: 'SCIENTIFIC VISUALIZATION • LANDSAT / MODIS'
     },
     {
       id: 'temperature',
-      label: 'Thermal Patterns',
+      label: 'Atmosphere & Radiative Heat',
       icon: <Thermometer className="w-3.5 h-3.5" />,
-      image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
-      caption: 'Global surface thermal telemetry showing equatorial warmth and polar cooling',
+      image: '/images/evolution/ch29-evolution-of-earths-early-atmosphere.jpg',
+      caption: 'Atmospheric heat retention, greenhouse gas balance, and global surface thermodynamics',
       statusBadge: 'SCIENTIFIC VISUALIZATION • NASA ECOSTRESS'
     },
     {
       id: 'ice',
-      label: 'Polar Ice & Glaciers',
+      label: 'Polar Cryosphere',
       icon: <Snowflake className="w-3.5 h-3.5" />,
-      image: 'https://images.unsplash.com/photo-1541845157-a6d2d100c931?auto=format&fit=crop&w=1200&q=80',
-      caption: 'ICESat-2 laser altimetry tracking sea ice thickness and glacial mass balance',
-      statusBadge: 'REAL OBSERVATION • NASA ICESat-2'
+      image: '/images/evolution/ch70-ice-age-ends-changing-human-world.jpg',
+      caption: 'High-latitude ice sheets, polar glaciers, and global freshwater cryosphere storage',
+      statusBadge: 'SCIENTIFIC VISUALIZATION • NASA ICESat-2'
     }
   ];
 
@@ -151,17 +152,17 @@ export const EarthSatelliteControlRoom: React.FC = () => {
   const currentSatellite = SATELLITE_MISSIONS.find(s => s.id === selectedSatelliteId)!;
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6 sm:space-y-8">
       
       {/* 🛰️ SECTION 1: EARTH FROM SPACE VIEW SWITCHER */}
-      <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="glass-panel p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-white/10 space-y-4 sm:space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300">
               <Satellite className="w-3.5 h-3.5 text-cyan-500" />
               <span>PLANETARY CONTROL ROOM</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
+            <h2 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
               Earth From Space — Multi-Spectral Views
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans mt-0.5">
@@ -169,18 +170,18 @@ export const EarthSatelliteControlRoom: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5 text-xs font-mono text-cyan-700 dark:text-cyan-300 font-bold bg-cyan-500/10 px-3 py-1.5 rounded-xl border border-cyan-500/30">
+          <div className="flex items-center gap-1.5 text-[11px] font-mono text-cyan-700 dark:text-cyan-300 font-bold bg-cyan-500/10 px-2.5 py-1 rounded-xl border border-cyan-500/30 self-start md:self-auto">
             <span>{currentView.statusBadge}</span>
           </div>
         </div>
 
-        {/* View Mode Buttons */}
-        <div className="flex flex-wrap gap-2">
+        {/* View Mode Buttons (single horizontally scrollable strip on mobile) */}
+        <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 sm:gap-2 pb-1">
           {satelliteViews.map((mode) => (
             <button
               key={mode.id}
               onClick={() => setActiveView(mode.id)}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono transition-all ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-xl text-xs font-mono transition-all whitespace-nowrap shrink-0 ${
                 activeView === mode.id
                   ? 'bg-cyan-600 dark:bg-cyan-500/20 text-white dark:text-cyan-300 border border-cyan-600 dark:border-cyan-500/50 font-bold shadow-md'
                   : 'bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-cyan-500/40'
@@ -194,10 +195,11 @@ export const EarthSatelliteControlRoom: React.FC = () => {
 
         {/* Satellite Imagery Viewport */}
         <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-white/15 bg-slate-950 shadow-2xl group">
-          <img
+          <SafeImage
             src={currentView.image}
-            alt={currentView.label}
-            className="w-full h-[360px] sm:h-[480px] object-cover transition-transform duration-700 group-hover:scale-105"
+            fallbackSrc="/images/planets/earth.webp"
+            alt={`${currentView.label} — ${currentView.caption}`}
+            className="w-full h-[220px] sm:h-[360px] object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
 
@@ -212,21 +214,21 @@ export const EarthSatelliteControlRoom: React.FC = () => {
       </section>
 
       {/* 🛰️ SECTION 2: EYES ON EARTH SATELLITE MISSIONS */}
-      <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="glass-panel p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-white/10 space-y-4 sm:space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-indigo-500/10 border border-indigo-500/30 text-indigo-700 dark:text-indigo-300">
               <Eye className="w-3.5 h-3.5 text-indigo-500" />
               <span>INSPIRED BY NASA'S EYES ON THE EARTH</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
+            <h2 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
               Eyes on Earth — Satellite Mission Telemetry
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans mt-0.5">
               Click an orbiting satellite mission to inspect altitude, objectives, and what vital signs it monitors in real time.
             </p>
           </div>
-          <span className="text-xs font-mono text-indigo-400 font-bold bg-indigo-500/10 px-3 py-1.5 rounded-xl border border-indigo-500/30">
+          <span className="text-xs font-mono text-indigo-700 dark:text-indigo-300 font-bold bg-indigo-500/10 px-3 py-1.5 rounded-xl border border-indigo-500/30 self-start md:self-auto">
             6 Orbiting Observatories Tracked
           </span>
         </div>
@@ -243,7 +245,11 @@ export const EarthSatelliteControlRoom: React.FC = () => {
                   : 'bg-white dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-indigo-500/40'
               }`}
             >
-              <span className="text-[10px] text-indigo-400 uppercase font-semibold">{sat.agency}</span>
+              <span className={`text-[10px] uppercase font-semibold ${
+                selectedSatelliteId === sat.id
+                  ? 'text-indigo-100 dark:text-indigo-300'
+                  : 'text-indigo-600 dark:text-indigo-400'
+              }`}>{sat.agency}</span>
               <span className="font-display text-xs font-extrabold truncate">{sat.id.toUpperCase()}</span>
             </button>
           ))}

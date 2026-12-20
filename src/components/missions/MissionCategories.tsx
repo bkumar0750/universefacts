@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Filter, Globe, Moon, Orbit, Rocket, Search, Sun, Telescope, Users } from 'lucide-react';
 
 interface Props {
@@ -20,24 +21,25 @@ export const MissionCategories: React.FC<Props> = ({
   onSearchChange,
   totalCount,
 }) => {
+  const { t } = useTranslation(['missions']);
   const AGENCIES = [
-    { id: 'ALL', label: 'All Agencies' },
-    { id: 'ISRO', label: 'ISRO' },
-    { id: 'NASA', label: 'NASA' },
-    { id: 'ESA', label: 'ESA' },
-    { id: 'JAXA', label: 'JAXA' },
+    { id: 'ALL', label: t('missions:agencies.ALL') },
+    { id: 'ISRO', label: t('missions:agencies.ISRO') },
+    { id: 'NASA', label: t('missions:agencies.NASA') },
+    { id: 'ESA', label: t('missions:agencies.ESA') },
+    { id: 'JAXA', label: t('missions:agencies.JAXA') },
     { id: 'CSA', label: 'CSA' },
-    { id: 'INTERNATIONAL', label: 'Multi-Agency' },
+    { id: 'INTERNATIONAL', label: t('missions:agencies.INTERNATIONAL') },
   ];
 
   const CATEGORIES = [
-    { id: 'ALL', label: 'All Destinations', icon: Orbit },
-    { id: 'MOON', label: 'Lunar', icon: Moon },
-    { id: 'SUN', label: 'Solar', icon: Sun },
-    { id: 'PLANETS', label: 'Planetary', icon: Globe },
-    { id: 'TELESCOPE', label: 'Observatories', icon: Telescope },
-    { id: 'OUTER_SOLAR', label: 'Outer System', icon: Rocket },
-    { id: 'HUMAN', label: 'Crewed', icon: Users },
+    { id: 'ALL', label: t('missions:categories.ALL'), icon: Orbit },
+    { id: 'MOON', label: t('missions:categories.MOON'), icon: Moon },
+    { id: 'SUN', label: t('missions:categories.SUN'), icon: Sun },
+    { id: 'PLANETS', label: t('missions:categories.PLANETS'), icon: Globe },
+    { id: 'TELESCOPE', label: t('missions:categories.TELESCOPE'), icon: Telescope },
+    { id: 'OUTER_SOLAR', label: t('missions:categories.OUTER_SOLAR'), icon: Rocket },
+    { id: 'HUMAN', label: t('missions:categories.HUMAN'), icon: Users },
   ];
 
   return (
@@ -48,17 +50,17 @@ export const MissionCategories: React.FC<Props> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-3.5">
         <div className="flex items-center gap-2 text-sky-700 dark:text-sky-400 font-mono font-semibold">
           <Filter className="w-4 h-4" strokeWidth={1.75} />
-          <span>Mission Directory Filters ({totalCount} shown)</span>
+          <span>{t('missions:resultsCount', { count: totalCount })}</span>
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" strokeWidth={1.75} />
+          <Search className="w-4 h-4 absolute start-3 top-1/2 -translate-y-1/2 text-slate-400" strokeWidth={1.75} />
           <input
             type="text"
-            placeholder="Search missions, targets, rockets…"
+            placeholder={t('missions:searchPlaceholder')}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 text-xs"
+            className="w-full ps-9 pe-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-sky-500 text-xs"
           />
         </div>
       </div>
@@ -66,7 +68,7 @@ export const MissionCategories: React.FC<Props> = ({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="space-y-2">
           <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase font-semibold block">
-            Space Agency
+            {t('missions:card.agency')}
           </span>
           <div className="flex flex-wrap gap-1.5">
             {AGENCIES.map((agency) => (

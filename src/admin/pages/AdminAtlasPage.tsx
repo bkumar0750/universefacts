@@ -55,6 +55,10 @@ interface AtlasFormState {
   timeAgo: string;
   yearsAgoValue: string;
   era: string;
+  redshiftOrConstraint: string;
+  milestonesText: string;
+  keyEvidence: string;
+  statusLabel: string;
   significance: string;
 }
 
@@ -63,7 +67,7 @@ function emptyAtlasForm(itemType: AtlasType, sortOrder = 1): AtlasFormState {
     itemType,
     title: '',
     subtitle: '',
-    category: itemType === 'moon' ? 'Jupiter' : itemType === 'nebula' ? 'Emission' : itemType === 'black-hole' ? 'Supermassive' : 'Cosmic Era',
+    category: itemType === 'moon' ? 'Jupiter' : itemType === 'nebula' ? 'Emission' : itemType === 'black-hole' ? 'Supermassive' : 'Cosmic',
     description: '',
     image: '',
     sortOrder,
@@ -87,6 +91,10 @@ function emptyAtlasForm(itemType: AtlasType, sortOrder = 1): AtlasFormState {
     timeAgo: '',
     yearsAgoValue: '0',
     era: '',
+    redshiftOrConstraint: '',
+    milestonesText: '',
+    keyEvidence: '',
+    statusLabel: 'Observed',
     significance: '',
   };
 }
@@ -178,7 +186,11 @@ export const AdminAtlasPage: React.FC = () => {
       isObserved: Boolean(meta.isObserved ?? true),
       timeAgo: String(meta.timeAgo || item.subtitle || ''),
       yearsAgoValue: String(meta.yearsAgoValue || 0),
-      era: String(meta.era || item.category || ''),
+      era: String(meta.era || ''),
+      redshiftOrConstraint: String(meta.redshiftOrConstraint || ''),
+      milestonesText: Array.isArray(meta.milestones) ? (meta.milestones as string[]).join('\n') : '',
+      keyEvidence: String(meta.keyEvidence || ''),
+      statusLabel: String(meta.statusLabel || 'Observed'),
       significance: String(meta.significance || ''),
     });
     setModalOpen(true);
@@ -217,7 +229,14 @@ export const AdminAtlasPage: React.FC = () => {
         metadata = {
           timeAgo: form.timeAgo || form.subtitle,
           yearsAgoValue: Number(form.yearsAgoValue) || 0,
-          era: form.era || form.category,
+          era: form.era || '',
+          redshiftOrConstraint: form.redshiftOrConstraint || '',
+          milestones: form.milestonesText
+            .split('\n')
+            .map((s) => s.trim())
+            .filter(Boolean),
+          keyEvidence: form.keyEvidence || '',
+          statusLabel: form.statusLabel || 'Observed',
           significance: form.significance,
         };
       }
@@ -230,7 +249,7 @@ export const AdminAtlasPage: React.FC = () => {
           form.itemType === 'moon'
             ? form.parentPlanet || form.category
             : form.itemType === 'timeline'
-              ? form.era || form.category
+              ? form.category || 'Cosmic'
               : form.classificationType || form.category,
         description: form.description,
         image: form.image,
@@ -525,12 +544,47 @@ export const AdminAtlasPage: React.FC = () => {
             {form.itemType === 'timeline' && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold">Time Ago Label</label>
-                  <input value={form.timeAgo} onChange={(e) => setForm({ ...form, timeAgo: e.target.value })} placeholder="13.8 Billion Years Ago" className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  <label className="text-xs font-semibold">Time Ago Label *</label>
+                  <input required value={form.timeAgo} onChange={(e) => setForm({ ...form, timeAgo: e.target.value })} placeholder="13.8 Billion Years Ago" className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold">Cosmic Era</label>
-                  <input value={form.era} onChange={(e) => setForm({ ...form, era: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                  <label className="text-xs font-semibold">Timeline Category</label>
+                  <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs">
+                    <option value="Cosmic">Cosmic</option>
+                    <option value="Stellar">Stellar</option>
+                    <option value="Planetary">Planetary</option>
+                    <option value="Biological">Biological</option>
+                    <option value="Human Spaceflight">Human Spaceflight</option>
+                  </select>
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold">Cosmic Era / Epoch Subtitle</label>
+                  <input value={form.era} onChange={(e) => setForm({ ...form, era: e.target.value })} placeholder="Three-Stage Galactic Disk & Halo Assembly" className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold">Confidence Status</label>
+                  <select value={form.statusLabel} onChange={(e) => setForm({ ...form, statusLabel: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs">
+                    <option value="Measured">Measured</option>
+                    <option value="Observed">Observed</option>
+                    <option value="Modelled">Modelled</option>
+                    <option value="Theory">Theory</option>
+                  </select>
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold">Redshift / Radiometric Constraint</label>
+                  <input value={form.redshiftOrConstraint} onChange={(e) => setForm({ ...form, redshiftOrConstraint: e.target.value })} placeholder="z ≈ 2–20 | 40–90 Myr Post-CAIs" className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono" />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold">Years Ago Numeric (Sort Metric)</label>
+                  <input type="number" value={form.yearsAgoValue} onChange={(e) => setForm({ ...form, yearsAgoValue: e.target.value })} className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono" />
+                </div>
+                <div className="space-y-1 sm:col-span-2">
+                  <label className="text-xs font-semibold">Key Stages / Sub-Milestones (one per line)</label>
+                  <textarea rows={3} value={form.milestonesText} onChange={(e) => setForm({ ...form, milestonesText: e.target.value })} placeholder="~13.4 billion years ago: Earliest halo stars form..." className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
+                </div>
+                <div className="space-y-1 sm:col-span-2">
+                  <label className="text-xs font-semibold">Observational / Radiometric Evidence</label>
+                  <input value={form.keyEvidence} onChange={(e) => setForm({ ...form, keyEvidence: e.target.value })} placeholder="ESA Gaia DR3 kinematics & [α/Fe] abundance maps..." className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs" />
                 </div>
                 <div className="space-y-1 sm:col-span-2">
                   <label className="text-xs font-semibold">Scientific Significance</label>
@@ -551,26 +605,24 @@ export const AdminAtlasPage: React.FC = () => {
               />
             </div>
 
-            {form.itemType !== 'timeline' && (
-              <div className="space-y-1">
-                <label className="text-xs font-semibold">Image URL</label>
-                <div className="flex flex-wrap sm:flex-nowrap gap-2">
-                  <input
-                    value={form.image}
-                    onChange={(e) => setForm({ ...form, image: e.target.value })}
-                    className="flex-1 min-w-0 w-full sm:w-auto p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setMediaOpen(true)}
-                    className="px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-semibold inline-flex items-center gap-1"
-                  >
-                    <ImageIcon className="w-3.5 h-3.5" />
-                    <span>Media</span>
-                  </button>
-                </div>
+            <div className="space-y-1">
+              <label className="text-xs font-semibold">Image URL</label>
+              <div className="flex flex-wrap sm:flex-nowrap gap-2">
+                <input
+                  value={form.image}
+                  onChange={(e) => setForm({ ...form, image: e.target.value })}
+                  className="flex-1 min-w-0 w-full sm:w-auto p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 text-xs font-mono"
+                />
+                <button
+                  type="button"
+                  onClick={() => setMediaOpen(true)}
+                  className="px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-semibold inline-flex items-center gap-1"
+                >
+                  <ImageIcon className="w-3.5 h-3.5" />
+                  <span>Media</span>
+                </button>
               </div>
-            )}
+            </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="space-y-1">

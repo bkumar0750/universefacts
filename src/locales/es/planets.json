@@ -1,0 +1,160 @@
+{
+  "eyebrow": "CATÁLOGO DEL SISTEMA SOLAR Y PERFILES",
+  "title": "Planetas y Mundos Enanos",
+  "subtitle": "Explora los 8 planetas en orden heliocéntrico y los 5 planetas enanos reconocidos por la UAI, con imágenes NASA/ESA/ESO, cortes internos y modelos WebGL 3D.",
+  "compareCta": "Comparador de Mundos",
+  "filters": {
+    "All": "Todos",
+    "Terrestrial": "Terrestre",
+    "Gas Giant": "Gigante gaseoso",
+    "Ice Giant": "Gigante helado",
+    "Dwarf Planet": "Planeta enano"
+  },
+  "emptyFilter": "Ningún mundo coincide con \"{{filter}}\".",
+  "showAllWorlds": "Mostrar todos los mundos",
+  "card": {
+    "diameter": "DIÁMETRO",
+    "distance": "DISTANCIA",
+    "dayLength": "DURACIÓN DÍA",
+    "moons": "LUNAS",
+    "inspectProfile": "Inspeccionar 3D y perfil",
+    "open3D": "3D",
+    "solarOrder": "Orden #{{order}}"
+  },
+  "badgeLabels": {
+    "artistHaumea": "Concepción artística · NASA",
+    "artistEso": "Concepción artística · ESO",
+    "realNasaJpl": "Foto real · NASA/JPL",
+    "hubble": "Foto Hubble · NASA/ESA",
+    "processedNasa": "Imagen procesada · NASA"
+  },
+  "modal3d": {
+    "title": "Modelo 3D Interactivo — {{name}}",
+    "dragHint": "Arrastra para rotar · Rueda para zoom",
+    "close": "Cerrar visor 3D"
+  },
+  "detail": {
+    "backToPlanets": "Volver al catálogo de planetas",
+    "notFound": "Perfil del planeta no encontrado.",
+    "overview": "Resumen",
+    "physical": "Características físicas",
+    "orbital": "Características orbitales",
+    "atmosphere": "Atmósfera y composición",
+    "interior": "Corte transversal de estructura interna",
+    "surface": "Superficie y rasgos geológicos",
+    "moons": "Lunas y sistema satelital",
+    "rings": "Sistema de anillos",
+    "missions": "Misiones de exploración",
+    "discoveries": "Descubrimientos científicos clave",
+    "verifiedFacts": "Datos verificados",
+    "references": "Referencias y créditos de imagen",
+    "labels": {
+      "mass": "Masa",
+      "diameter": "Diámetro medio",
+      "gravity": "Gravedad superficial",
+      "temperature": "Temperatura media",
+      "escapeVelocity": "Velocidad de escape",
+      "density": "Densidad media",
+      "orbitalPeriod": "Período orbital (año)",
+      "rotationPeriod": "Rotación sideral",
+      "solarDay": "Duración del día solar",
+      "axialTilt": "Inclinación axial",
+      "distanceFromSun": "Distancia media al Sol",
+      "eccentricity": "Excentricidad orbital",
+      "knownMoons": "Lunas conocidas",
+      "moonsUpdated": "Datos verificados {{date}}",
+      "pressure": "Presión superficial",
+      "discovery": "Descubrimiento",
+      "classification": "Clasificación",
+      "view3DModel": "Ver modelo 3D interactivo",
+      "compareWorld": "Comparar en el laboratorio"
+    }
+  },
+  "compare": {
+    "eyebrow": "ANALIZADOR ASTRODINÁMICO",
+    "title": "Comparar Cuerpos Celestes",
+    "subtitle": "Comparación lado a lado de planetas y mundos enanos en masa, gravedad superficial, temperaturas y duración orbital.",
+    "labTitle": "Laboratorio Comparador de Mundos (13 Cuerpos)",
+    "labSubtitle": "Selecciona entre 2 y 4 planetas o planetas enanos para inspeccionar tamaño relativo, masa, gravedad, distancia solar, rotación y lunas.",
+    "selectedCount": "{{count}} de 4 seleccionados",
+    "metrics": {
+      "diameter": "Diámetro",
+      "gravity": "Gravedad superficial",
+      "distance": "Distancia solar (UA)",
+      "mass": "Masa",
+      "orbitalPeriod": "Período orbital",
+      "rotationPeriod": "Período de rotación",
+      "temperature": "Temperatura",
+      "moons": "Lunas conocidas",
+      "axialTilt": "Inclinación axial"
+    },
+    "sizeChartTitle": "Comparación visual de diámetros"
+  },
+  "worlds": {
+    "mercury": {
+      "name": "Mercurio",
+      "subtitle": "El veloz planeta abrasado por el Sol",
+      "description": "El planeta principal más pequeño e interno, marcado por cráteres antiguos y oscilaciones térmicas extremas."
+    },
+    "venus": {
+      "name": "Venus",
+      "subtitle": "El gemelo tóxico con efecto invernadero desbocado",
+      "description": "Envuelto en densas nubes de CO₂ y ácido sulfúrico, con presión aplastante y rotación retrógrada."
+    },
+    "earth": {
+      "name": "Tierra",
+      "subtitle": "Nuestro mármol azul y refugio de vida",
+      "description": "Tercer planeta desde el Sol y único mundo confirmado con océanos líquidos superficiales y ecosistemas vivos."
+    },
+    "mars": {
+      "name": "Marte",
+      "subtitle": "El planeta rojo de óxido de hierro",
+      "description": "Hogar del Monte Olimpo, Valles Marineris, casquetes polares y antiguos deltas fluviales estudiados por rovers de la NASA."
+    },
+    "jupiter": {
+      "name": "Júpiter",
+      "subtitle": "El gigante gaseoso rey del Sistema Solar",
+      "description": "Más masivo que todos los demás planetas juntos, coronado por la Gran Mancha Roja y 95 lunas conocidas."
+    },
+    "saturn": {
+      "name": "Saturno",
+      "subtitle": "La joya anillada de baja densidad",
+      "description": "Adornado por espectaculares anillos de hielo de agua de 282.000 km y orbitado por Titán y Encélado."
+    },
+    "uranus": {
+      "name": "Urano",
+      "subtitle": "El gigante helado cian inclinado de lado",
+      "description": "Inclinado 97,77 grados, rueda alrededor del Sol cada 84 años terrestres bajo una atmósfera fría con metano."
+    },
+    "neptune": {
+      "name": "Neptuno",
+      "subtitle": "El gigante helado azul de vientos supersónicos",
+      "description": "El planeta principal más exterior, azotado por los vientos más rápidos del Sistema Solar y orbitado por Tritón."
+    },
+    "ceres": {
+      "name": "Ceres",
+      "subtitle": "El mayor cuerpo y planeta enano del cinturón de asteroides",
+      "description": "Mundo rocoso-helado con brillantes depósitos de carbonato sódico en el cráter Occator."
+    },
+    "pluto": {
+      "name": "Plutón",
+      "subtitle": "Mundo enano de glaciares de nitrógeno con corazón",
+      "description": "Complejo mundo del cinturón de Kuiper revelado por New Horizons con las llanuras de Tombaugh Regio."
+    },
+    "haumea": {
+      "name": "Haumea",
+      "subtitle": "Planeta enano elipsoidal de rápida rotación y anillo",
+      "description": "Su rápida rotación de 3,9 horas lo alarga en un elipsoide triaxial con dos lunas y un tenue anillo."
+    },
+    "makemake": {
+      "name": "Makemake",
+      "subtitle": "Mundo helado rojizo rico en metano del cinturón de Kuiper",
+      "description": "Planeta enano brillante del cinturón de Kuiper cubierto de metano y etano congelados con tolinas."
+    },
+    "eris": {
+      "name": "Eris",
+      "subtitle": "Masivo planeta enano del disco disperso",
+      "description": "Uno de los planetas enanos más masivos conocidos; su hallazgo en 2005 redefinió la clasificación planetaria."
+    }
+  }
+}

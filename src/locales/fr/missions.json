@@ -1,0 +1,44 @@
+{
+  "eyebrow": "VOLS SPATIAUX & EXPLORATION ROBOTIQUE",
+  "title": "Archives des Missions Spatiales",
+  "subtitle": "Dossiers vérifiés NASA, ISRO, ESA et JAXA : sondes historiques, télescopes profonds, atterrisseurs et télémétrie active.",
+  "searchPlaceholder": "Rechercher missions, agences, destinations ou lanceurs…",
+  "agencies": {
+    "ALL": "Toutes les agences",
+    "NASA": "NASA",
+    "ISRO": "ISRO",
+    "ESA": "ESA",
+    "JAXA": "JAXA",
+    "INTERNATIONAL": "International"
+  },
+  "categories": {
+    "ALL": "Toutes les missions",
+    "MOON": "Lunaire",
+    "SUN": "Solaire",
+    "PLANETS": "Planétaires",
+    "TELESCOPE": "Observatoires",
+    "OUTER_SOLAR": "Système externe",
+    "HUMAN": "Vols habités"
+  },
+  "resultsCount": "{{count}} Missions",
+  "emptyState": "Aucune mission spatiale ne correspond à vos filtres.",
+  "resetFilters": "Afficher toutes les missions",
+  "card": {
+    "agency": "Agence",
+    "launched": "Lancement",
+    "destination": "Destination",
+    "rocket": "Lanceur",
+    "status": "Statut",
+    "viewDossier": "Inspecter le dossier"
+  },
+  "detail": {
+    "backToMissions": "Retour aux archives missions",
+    "notFound": "Dossier de mission introuvable.",
+    "loading": "Chargement télémétrie…",
+    "objectives": "Objectifs scientifiques",
+    "discoveries": "Découvertes majeures",
+    "instruments": "Instruments scientifiques",
+    "gallery": "Médias officiels",
+    "sources": "Archives d’agences"
+  }
+}

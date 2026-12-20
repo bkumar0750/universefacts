@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { fetchLiveExoplanets, type NormalizedExoplanet } from '../lib/api/exoplanets';
 import { Disc, Sparkles, CheckCircle, Search, Sliders } from 'lucide-react';
 import { SourceBadge, ConfidenceBadge } from '../components/ImageWithAttribution';
 
 export const ExoplanetsPage: React.FC = () => {
+  const { t } = useTranslation(['deep-space', 'common']);
   const [exoplanets, setExoplanets] = useState<NormalizedExoplanet[]>([]);
   const [totalCount, setTotalCount] = useState<number>(5600);
-  const [lastUpdated, setLastUpdated] = useState<string>('Loading…');
+  const [lastUpdated, setLastUpdated] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(true);
   const [methodFilter, setMethodFilter] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -60,7 +62,7 @@ export const ExoplanetsPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300">
             <Disc className="w-3.5 h-3.5" />
-            <span>NASA EXOPLANET ARCHIVE API STREAM</span>
+            <span>{t('deep-space:exoplanets.eyebrow')}</span>
           </div>
 
           <a
@@ -69,27 +71,27 @@ export const ExoplanetsPage: React.FC = () => {
             rel="noopener noreferrer"
             className="flex items-center gap-1 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:text-cyan-500"
           >
-            NASA Exoplanet Archive ↗
+            {t('deep-space:exoplanets.archiveLink')} ↗
           </a>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <h1 className="text-4xl font-display font-extrabold text-slate-900 dark:text-white">
-              Confirmed Exoplanets Catalog
+              {t('deep-space:exoplanets.title')}
             </h1>
             <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-sans max-w-3xl leading-relaxed mt-2">
-              Explore humanity's catalog of verified worlds orbiting distant stars, discovered by Kepler, TESS, Spitzer, and James Webb Space Telescope.
+              {t('deep-space:exoplanets.subtitle')}
             </p>
           </div>
 
           <div className="glass-panel p-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 font-mono text-xs space-y-1 flex-shrink-0">
-            <div className="text-slate-500 text-[10px] uppercase font-semibold">Confirmed Exoplanets</div>
+            <div className="text-slate-500 text-[10px] uppercase font-semibold">{t('deep-space:exoplanets.confirmedLabel')}</div>
             <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 font-display">
               {totalCount.toLocaleString()}+
             </div>
             <div className="text-[10px] text-slate-500">
-              Last updated: {lastUpdated}
+              {t('deep-space:exoplanets.lastUpdated', { date: lastUpdated || t('common:status.loading') })}
             </div>
           </div>
         </div>
@@ -100,15 +102,15 @@ export const ExoplanetsPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Sliders className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
-            <span>Interactive Earth Similarity Index (ESI) Simulator</span>
+            <span>{t('deep-space:exoplanets.esiTitle')}</span>
           </h2>
-          <span className="text-xs font-mono text-cyan-700 dark:text-cyan-300 font-bold">ESI Metric Range: 0.00 to 1.00</span>
+          <span className="text-xs font-mono text-cyan-700 dark:text-cyan-300 font-bold">{t('deep-space:exoplanets.esiRange')}</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center font-mono text-xs">
           <div className="space-y-2">
             <label className="text-slate-700 dark:text-slate-300 font-semibold block">
-              Planetary Radius: <strong className="text-cyan-600 dark:text-cyan-400">{calcEsiRadius} Earth Radii (R⊕)</strong>
+              {t('deep-space:exoplanets.esiRadius')}: <strong className="text-cyan-600 dark:text-cyan-400">{calcEsiRadius} R⊕</strong>
             </label>
             <input
               type="range"
@@ -123,7 +125,7 @@ export const ExoplanetsPage: React.FC = () => {
 
           <div className="space-y-2">
             <label className="text-slate-700 dark:text-slate-300 font-semibold block">
-              Equilibrium Temp: <strong className="text-amber-600 dark:text-amber-400">{calcEsiTemp} K ({Math.round(calcEsiTemp - 273.15)}°C)</strong>
+              {t('deep-space:exoplanets.esiTemp')}: <strong className="text-amber-600 dark:text-amber-400">{calcEsiTemp} K ({Math.round(calcEsiTemp - 273.15)}°C)</strong>
             </label>
             <input
               type="range"
@@ -137,7 +139,7 @@ export const ExoplanetsPage: React.FC = () => {
           </div>
 
           <div className="bg-slate-100 dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-white/10 space-y-1">
-            <span className="text-[10px] text-slate-500 uppercase font-semibold">Calculated ESI Score</span>
+            <span className="text-[10px] text-slate-500 uppercase font-semibold">{t('deep-space:exoplanets.esiScore')}</span>
             <div className={`text-2xl font-bold font-display ${Number(esiScore) >= 0.8 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>
               ESI = {esiScore} / 1.00
             </div>
@@ -153,13 +155,13 @@ export const ExoplanetsPage: React.FC = () => {
         
         {/* Search Input */}
         <div className="relative flex-1 max-w-xs">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+          <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search exoplanet or host star..."
-            className="w-full glass-button rounded-xl pl-10 pr-4 py-2 text-xs font-mono text-slate-900 dark:text-white placeholder:text-slate-500 outline-none focus:border-cyan-500/40"
+            placeholder={t('deep-space:exoplanets.searchPlaceholder')}
+            className="w-full glass-button rounded-xl ps-10 pe-4 py-2 text-xs font-mono text-slate-900 dark:text-white placeholder:text-slate-500 outline-none focus:border-cyan-500/40"
           />
         </div>
 
@@ -175,7 +177,7 @@ export const ExoplanetsPage: React.FC = () => {
                   : 'glass-button text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              {method}
+              {t(`deep-space:exoplanets.methods.${method}`, { defaultValue: method })}
             </button>
           ))}
 
@@ -188,7 +190,7 @@ export const ExoplanetsPage: React.FC = () => {
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Habitable Zone</span>
+            <span>{t('deep-space:exoplanets.habitableOnly')}</span>
           </button>
         </div>
       </div>
@@ -203,7 +205,7 @@ export const ExoplanetsPage: React.FC = () => {
       ) : filtered.length === 0 ? (
         <div className="glass-panel rounded-2xl p-8 text-center space-y-3 border border-slate-200 dark:border-white/10">
           <p className="text-sm font-semibold text-slate-900 dark:text-white">
-            No exoplanets matched your current search or filter.
+            {t('deep-space:exoplanets.noMatches')}
           </p>
           <button
             type="button"
@@ -214,7 +216,7 @@ export const ExoplanetsPage: React.FC = () => {
             }}
             className="px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-600 text-white hover:bg-cyan-500"
           >
-            Show All Exoplanets
+            {t('common:actions.resetFilters')}
           </button>
         </div>
       ) : (

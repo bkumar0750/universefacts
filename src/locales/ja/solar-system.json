@@ -1,0 +1,32 @@
+{
+  "eyebrow": "インタラクティブ太陽中心アトラス",
+  "title": "太陽系",
+  "subtitle": "G型恒星である太陽、8つの主惑星、準惑星、ラグランジュ点、軌道共鳴、地球近傍小惑星、氷下海衛星を探検しましょう。",
+  "ctaExploreOrbits": "天体を探る",
+  "ctaInspectSun": "太陽を調べる",
+  "ctaRandomWorld": "ランダム探検",
+  "modelSelectorTitle": "インタラクティブ3D太陽系モデル",
+  "sections": {
+    "architecture": "太陽系構造マップ",
+    "zoomOut": "対数ズームアウト視点",
+    "scaleSim": "実寸 vs 視覚スケールシミュレーター",
+    "sun": "太陽（ソル）— 太陽物理学",
+    "planetaryJourney": "8大惑星の旅",
+    "worldComparator": "惑星並置比較",
+    "interstellarNeo": "恒星間天体と地球近傍天体 (NEO)",
+    "dwarfPlanets": "準惑星とカイパーベルト",
+    "cometsAsteroids": "彗星・小惑星・共鳴",
+    "lagrangeEclipses": "ラグランジュ点と日食・月食",
+    "meteors": "流星群と惑星の環",
+    "resonanceLab": "軌道共鳴ラボ",
+    "galacticJourney": "天の川銀河内での太陽系速度",
+    "spaceAudio": "探査機テレメトリと音の科学化",
+    "spaceWeather": "宇宙天気と磁気圏",
+    "oceanWorlds": "地下海を持つ天体",
+    "thermalGravity": "温度プロファイルと重力井戸",
+    "missions": "太陽系探査ミッション",
+    "calculators": "太陽系インタラクティブ計算機",
+    "discoveryMap": "発見年表と画像ライブラリ",
+    "mysteries": "未解明の惑星ミステリー"
+  }
+}

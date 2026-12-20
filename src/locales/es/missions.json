@@ -1,0 +1,44 @@
+{
+  "eyebrow": "VUELOS ESPACIALES Y EXPLORACIÓN ROBÓTICA",
+  "title": "Archivo de Misiones Espaciales",
+  "subtitle": "Expedientes verificados de NASA, ISRO, ESA y JAXA con trayectorias históricas, observatorios profundos, aterrizadores planetarios y telemetría activa.",
+  "searchPlaceholder": "Buscar misiones, agencias, destinos o cohetes…",
+  "agencies": {
+    "ALL": "Todas las agencias",
+    "NASA": "NASA",
+    "ISRO": "ISRO",
+    "ESA": "ESA",
+    "JAXA": "JAXA",
+    "INTERNATIONAL": "Internacional"
+  },
+  "categories": {
+    "ALL": "Todas las misiones",
+    "MOON": "Lunar",
+    "SUN": "Solar",
+    "PLANETS": "Planetarias",
+    "TELESCOPE": "Observatorios",
+    "OUTER_SOLAR": "Sistema Solar Exterior",
+    "HUMAN": "Vuelo tripulado"
+  },
+  "resultsCount": "{{count}} Misiones",
+  "emptyState": "Ninguna misión coincide con tus filtros.",
+  "resetFilters": "Mostrar todas las misiones",
+  "card": {
+    "agency": "Agencia",
+    "launched": "Lanzamiento",
+    "destination": "Destino",
+    "rocket": "Vehículo",
+    "status": "Estado",
+    "viewDossier": "Ver expediente"
+  },
+  "detail": {
+    "backToMissions": "Volver al archivo de misiones",
+    "notFound": "Expediente de misión no encontrado.",
+    "loading": "Cargando telemetría de la nave…",
+    "objectives": "Objetivos científicos principales",
+    "discoveries": "Descubrimientos históricos",
+    "instruments": "Carga útil e instrumentos",
+    "gallery": "Galería verificada de la misión",
+    "sources": "Archivos oficiales de agencias"
+  }
+}

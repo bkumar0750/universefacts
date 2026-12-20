@@ -23,6 +23,7 @@ import {
 import { GalaxySpiralIcon, RingedPlanetIcon } from '../components/AstronomyIcons';
 
 export interface NavSubLink {
+  navKey?: string;
   label: string;
   path: string;
   description: string;
@@ -40,6 +41,8 @@ export interface HeaderDropdownGroup {
 }
 
 export interface AtlasDirectoryEntry {
+  navKey?: string;
+  footerKey?: string;
   title: string;
   path: string;
   category: 'Earth & Life' | 'Solar System' | 'Deep Space' | 'Missions' | 'Knowledge Base';
@@ -56,12 +59,12 @@ export const HEADER_NAV_GROUPS: HeaderDropdownGroup[] = [
     matchPaths: ['/', '/facts', '/timeline', '/planet-compare', '/sources'],
     icon: Compass,
     items: [
-      { label: 'Home / Explore All', path: '/', description: 'Main Cosmic Atlas discovery hub and live feeds' },
-      { label: 'Facts', path: '/facts', description: 'Browse peer-reviewed astronomy & space facts' },
-      { label: 'Timeline', path: '/timeline', description: '13.8 billion years from Big Bang to the Space Age' },
-      { label: 'Evolution of Everything', path: '/evolution-of-everything', description: 'Chapter-by-chapter 13.8B year interactive science documentary', badge: 'Series' },
-      { label: 'Compare', path: '/planet-compare', description: 'Side-by-side planetary size, mass, and gravity lab' },
-      { label: 'Scientific Sources', path: '/sources', description: 'Agency citations and reference data provenance' },
+      { navKey: 'home', label: 'Home / Explore All', path: '/', description: 'Main Cosmic Atlas discovery hub and live feeds' },
+      { navKey: 'facts', label: 'Facts', path: '/facts', description: 'Browse peer-reviewed astronomy & space facts' },
+      { navKey: 'timeline', label: 'Timeline', path: '/timeline', description: '13.8 billion years from Big Bang to the Space Age' },
+      { navKey: 'evolutionOfEverything', label: 'Evolution of Everything', path: '/evolution-of-everything', description: 'Chapter-by-chapter 13.8B year interactive science documentary', badge: 'Series' },
+      { navKey: 'compare', label: 'Compare', path: '/planet-compare', description: 'Side-by-side planetary size, mass, and gravity lab' },
+      { navKey: 'sources', label: 'Scientific Sources', path: '/sources', description: 'Agency citations and reference data provenance' },
     ],
   },
   {
@@ -71,11 +74,11 @@ export const HEADER_NAV_GROUPS: HeaderDropdownGroup[] = [
     matchPaths: ['/earth'],
     icon: Globe,
     items: [
-      { label: 'Earth 3D Digital Twin', path: '/earth', description: 'Interactive globe, atmosphere, and orbital telemetry' },
-      { label: 'Satellite Control Room', path: '/earth#satellites', description: 'NASA & NOAA active Earth-observing satellites' },
-      { label: 'Deep Oceans & Geology', path: '/earth#oceans', description: 'Bathymetry, mid-ocean ridges, and plate tectonics' },
-      { label: 'Earth Biosphere (Species)', path: '/species', description: 'Biodiversity across Earth habitats & biomes' },
-      { label: 'Evolution of Life', path: '/evolution', description: '4+ billion years from prebiotic oceans to Homo sapiens' },
+      { navKey: 'earth3d', label: 'Earth 3D Digital Twin', path: '/earth', description: 'Interactive globe, atmosphere, and orbital telemetry' },
+      { navKey: 'satellites', label: 'Satellite Control Room', path: '/earth#satellites', description: 'NASA & NOAA active Earth-observing satellites' },
+      { navKey: 'oceans', label: 'Deep Oceans & Geology', path: '/earth#oceans', description: 'Bathymetry, mid-ocean ridges, and plate tectonics' },
+      { navKey: 'earthSpecies', label: 'Earth Biosphere (Species)', path: '/species', description: 'Biodiversity across Earth habitats & biomes' },
+      { navKey: 'evolutionOfLife', label: 'Evolution of Life', path: '/evolution', description: '4+ billion years from prebiotic oceans to Homo sapiens' },
     ],
   },
   {
@@ -85,10 +88,10 @@ export const HEADER_NAV_GROUPS: HeaderDropdownGroup[] = [
     matchPaths: ['/solar-system', '/planets', '/moons'],
     icon: RingedPlanetIcon,
     items: [
-      { label: 'Solar System', path: '/solar-system', description: 'Interactive 3D orbits, Sun physics, and belts' },
-      { label: 'Planets', path: '/planets', description: 'Mercury through Neptune plus dwarf worlds' },
-      { label: 'Moons', path: '/moons', description: 'Ocean worlds, Titan, Europa, Io, and Earth’s Moon' },
-      { label: 'Planet Compare', path: '/planet-compare', description: 'Quantitative planetary engineering comparison' },
+      { navKey: 'solarSystem', label: 'Solar System', path: '/solar-system', description: 'Interactive 3D orbits, Sun physics, and belts' },
+      { navKey: 'planets', label: 'Planets', path: '/planets', description: 'Mercury through Neptune plus dwarf worlds' },
+      { navKey: 'moons', label: 'Moons', path: '/moons', description: 'Ocean worlds, Titan, Europa, Io, and Earth’s Moon' },
+      { navKey: 'planetCompare', label: 'Planet Compare', path: '/planet-compare', description: 'Quantitative planetary engineering comparison' },
     ],
   },
   {
@@ -98,10 +101,10 @@ export const HEADER_NAV_GROUPS: HeaderDropdownGroup[] = [
     matchPaths: ['/species', '/evolution', '/evolution-of-everything'],
     icon: PawPrint,
     items: [
-      { label: 'Species Explorer', path: '/species', description: 'Taxonomy, senses, adaptations, and IUCN status' },
-      { label: 'Evolution and Biodiversity', path: '/evolution', description: 'Scale chart & deep-time evolutionary milestones' },
-      { label: 'Evolution of Everything', path: '/evolution-of-everything', description: '10 eras, interactive chapters, quizzes & timelines', badge: 'New' },
-      { label: 'Planet Earth', path: '/earth', description: 'Planetary environment supporting terrestrial life' },
+      { navKey: 'speciesExplorer', label: 'Species Explorer', path: '/species', description: 'Taxonomy, senses, adaptations, and IUCN status' },
+      { navKey: 'evolutionBiodiversity', label: 'Evolution and Biodiversity', path: '/evolution', description: 'Scale chart & deep-time evolutionary milestones' },
+      { navKey: 'evolutionNew', label: 'Evolution of Everything', path: '/evolution-of-everything', description: '10 eras, interactive chapters, quizzes & timelines', badge: 'New' },
+      { navKey: 'planetEarth', label: 'Planet Earth', path: '/earth', description: 'Planetary environment supporting terrestrial life' },
     ],
   },
   {
@@ -112,13 +115,13 @@ export const HEADER_NAV_GROUPS: HeaderDropdownGroup[] = [
     icon: Telescope,
     alignRight: true,
     items: [
-      { label: 'Stars', path: '/stars', description: 'Main-sequence dwarfs, supergiants, and pulsars' },
-      { label: 'Galaxies', path: '/galaxies', description: 'Milky Way, Andromeda, clusters, and rotation labs' },
-      { label: 'Nebulae', path: '/nebulae', description: 'Star-forming pillars, planetary shells, and remnants' },
-      { label: 'Black Holes', path: '/black-holes', description: 'Event horizons, EHT shadows, and Sagittarius A*' },
-      { label: 'Exoplanets', path: '/exoplanets', description: '5,600+ confirmed alien worlds from Caltech TAP' },
-      { label: 'Universe', path: '/universe', description: 'Observable 93B ly horizon, CMB, and dark energy' },
-      { label: 'Multiverse', path: '/multiverse', description: 'Eternal inflation & theoretical physics models' },
+      { navKey: 'stars', label: 'Stars', path: '/stars', description: 'Main-sequence dwarfs, supergiants, and pulsars' },
+      { navKey: 'galaxies', label: 'Galaxies', path: '/galaxies', description: 'Milky Way, Andromeda, clusters, and rotation labs' },
+      { navKey: 'nebulae', label: 'Nebulae', path: '/nebulae', description: 'Star-forming pillars, planetary shells, and remnants' },
+      { navKey: 'blackHoles', label: 'Black Holes', path: '/black-holes', description: 'Event horizons, EHT shadows, and Sagittarius A*' },
+      { navKey: 'exoplanets', label: 'Exoplanets', path: '/exoplanets', description: '5,600+ confirmed alien worlds from Caltech TAP' },
+      { navKey: 'universe', label: 'Universe', path: '/universe', description: 'Observable 93B ly horizon, CMB, and dark energy' },
+      { navKey: 'multiverse', label: 'Multiverse', path: '/multiverse', description: 'Eternal inflation & theoretical physics models' },
     ],
   },
   {
@@ -129,18 +132,20 @@ export const HEADER_NAV_GROUPS: HeaderDropdownGroup[] = [
     icon: Rocket,
     alignRight: true,
     items: [
-      { label: 'Missions Archive', path: '/missions', description: 'All NASA, ESA, ISRO & JAXA spacecraft dossiers' },
-      { label: 'James Webb Space Telescope', path: '/missions/james-webb', badge: 'NASA/ESA', description: 'Infrared deep-field observatory at Sun-Earth L2' },
-      { label: 'Chandrayaan-3', path: '/missions/chandrayaan-3', badge: 'ISRO', description: 'Historic lunar south pole soft-landing mission' },
-      { label: 'Mars Perseverance', path: '/missions/perseverance-rover', badge: 'NASA', description: 'Jezero Crater astrobiology & sample cache rover' },
-      { label: 'Aditya-L1', path: '/missions/aditya-l1', badge: 'ISRO', description: 'Continuous solar corona & space weather observatory' },
-      { label: 'Voyager 1', path: '/missions/voyager-1', badge: 'NASA', description: 'Farthest human-made spacecraft in interstellar space' },
+      { navKey: 'missionsArchive', label: 'Missions Archive', path: '/missions', description: 'All NASA, ESA, ISRO & JAXA spacecraft dossiers' },
+      { navKey: 'jwst', label: 'James Webb Space Telescope', path: '/missions/james-webb', badge: 'NASA/ESA', description: 'Infrared deep-field observatory at Sun-Earth L2' },
+      { navKey: 'chandrayaan3', label: 'Chandrayaan-3', path: '/missions/chandrayaan-3', badge: 'ISRO', description: 'Historic lunar south pole soft-landing mission' },
+      { navKey: 'perseverance', label: 'Mars Perseverance', path: '/missions/perseverance-rover', badge: 'NASA', description: 'Jezero Crater astrobiology & sample cache rover' },
+      { navKey: 'adityaL1', label: 'Aditya-L1', path: '/missions/aditya-l1', badge: 'ISRO', description: 'Continuous solar corona & space weather observatory' },
+      { navKey: 'voyager1', label: 'Voyager 1', path: '/missions/voyager-1', badge: 'NASA', description: 'Farthest human-made spacecraft in interstellar space' },
     ],
   },
 ];
 
 export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
   {
+    navKey: 'earth3d',
+    footerKey: 'earth3d',
     title: 'Planet Earth 3D',
     path: '/earth',
     category: 'Earth & Life',
@@ -149,6 +154,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: Globe,
   },
   {
+    navKey: 'speciesExplorer',
+    footerKey: 'species',
     title: 'Species Explorer',
     path: '/species',
     category: 'Earth & Life',
@@ -157,6 +164,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: PawPrint,
   },
   {
+    navKey: 'evolutionBiodiversity',
+    footerKey: 'evolution',
     title: 'Evolution & Biodiversity',
     path: '/evolution',
     category: 'Earth & Life',
@@ -165,6 +174,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: Dna,
   },
   {
+    navKey: 'solarSystem',
+    footerKey: 'solarSystem',
     title: 'Solar System Atlas',
     path: '/solar-system',
     category: 'Solar System',
@@ -173,6 +184,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: Orbit,
   },
   {
+    navKey: 'planets',
+    footerKey: 'planets',
     title: 'Planets Catalog',
     path: '/planets',
     category: 'Solar System',
@@ -181,6 +194,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: RingedPlanetIcon,
   },
   {
+    navKey: 'moons',
+    footerKey: 'moons',
     title: 'Moons Explorer',
     path: '/moons',
     category: 'Solar System',
@@ -189,6 +204,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: Moon,
   },
   {
+    navKey: 'compare',
+    footerKey: 'compare',
     title: 'Planet Comparison Lab',
     path: '/planet-compare',
     category: 'Solar System',
@@ -197,6 +214,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: Layers,
   },
   {
+    navKey: 'stars',
+    footerKey: 'stars',
     title: 'Stars & Stellar Evolution',
     path: '/stars',
     category: 'Deep Space',
@@ -205,6 +224,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: Sun,
   },
   {
+    navKey: 'galaxies',
+    footerKey: 'galaxies',
     title: 'Galaxies & Extragalactic Atlas',
     path: '/galaxies',
     category: 'Deep Space',
@@ -213,6 +234,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: GalaxySpiralIcon,
   },
   {
+    navKey: 'nebulae',
+    footerKey: 'nebulae',
     title: 'Nebulae & Nurseries',
     path: '/nebulae',
     category: 'Deep Space',
@@ -221,6 +244,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: Sparkles,
   },
   {
+    navKey: 'blackHoles',
+    footerKey: 'blackHoles',
     title: 'Black Holes Archive',
     path: '/black-holes',
     category: 'Deep Space',
@@ -229,6 +254,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: CircleDot,
   },
   {
+    navKey: 'exoplanets',
+    footerKey: 'exoplanets',
     title: 'Confirmed Exoplanets',
     path: '/exoplanets',
     category: 'Deep Space',
@@ -237,6 +264,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: Atom,
   },
   {
+    navKey: 'universe',
+    footerKey: 'universe',
     title: 'Observable Universe',
     path: '/universe',
     category: 'Deep Space',
@@ -245,6 +274,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: Telescope,
   },
   {
+    navKey: 'multiverse',
+    footerKey: 'multiverse',
     title: 'Multiverse Hypotheses',
     path: '/multiverse',
     category: 'Deep Space',
@@ -253,6 +284,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: Flame,
   },
   {
+    navKey: 'missionsArchive',
+    footerKey: 'missions',
     title: 'Space Missions Archive',
     path: '/missions',
     category: 'Missions',
@@ -261,6 +294,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: Rocket,
   },
   {
+    navKey: 'facts',
+    footerKey: 'facts',
     title: 'Verified Astronomy Facts',
     path: '/facts',
     category: 'Knowledge Base',
@@ -269,6 +304,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: BookOpen,
   },
   {
+    navKey: 'timeline',
+    footerKey: 'timeline',
     title: '13.8B Year Cosmic Timeline',
     path: '/timeline',
     category: 'Knowledge Base',
@@ -277,6 +314,7 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: Clock,
   },
   {
+    navKey: 'evolutionNew',
     title: 'Evolution of Everything (Documentary)',
     path: '/evolution-of-everything',
     category: 'Earth & Life',
@@ -285,6 +323,8 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: Dna,
   },
   {
+    navKey: 'sources',
+    footerKey: 'sources',
     title: 'Scientific Data Sources',
     path: '/sources',
     category: 'Knowledge Base',
@@ -293,6 +333,7 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: ShieldCheck,
   },
   {
+    footerKey: 'about',
     title: 'About UniverseFacts',
     path: '/about',
     category: 'Knowledge Base',
@@ -301,6 +342,7 @@ export const ATLAS_DIRECTORY_ITEMS: AtlasDirectoryEntry[] = [
     icon: Info,
   },
   {
+    footerKey: 'contact',
     title: 'Contact & Inquiries',
     path: '/contact',
     category: 'Knowledge Base',

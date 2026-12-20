@@ -139,7 +139,7 @@ export const CometsAsteroidsResonance: React.FC = () => {
       </div>
 
       {/* 🎯 4. INTERACTIVE GRAVITY SLINGSHOT SIMULATOR */}
-      <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-cyan-500/40 bg-slate-950 text-white space-y-6 shadow-2xl">
+      <div className="p-5 sm:p-8 rounded-2xl border border-cyan-500/40 bg-slate-950 text-white space-y-6 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
           <div>
             <span className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider block">

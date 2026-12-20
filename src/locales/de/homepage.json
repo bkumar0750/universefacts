@@ -1,0 +1,166 @@
+{
+  "eyebrow": "Universe Facts · Unabhängige Astronomie & Kosmos-Atlas",
+  "hero": {
+    "titleStart": "Das Universum",
+    "titleHighlight": "Ist Unendlich",
+    "description": "Universe Facts ist eine unabhängige Wissenschafts- und Bildungsplattform für Raumfahrt, Planeten, Sterne, Galaxien, Missionen und Biodiversität der Erde auf Basis verifizierter Daten von NASA, ESA, ISRO und GBIF.",
+    "searchPlaceholder": "Suche Mars, JWST, Andromeda, Tiger, Schwarze Löcher…",
+    "searchButton": "Atlas durchsuchen",
+    "ctaExplorePlanets": "Planeten entdecken",
+    "ctaEarth3D": "Erde 3D Digital Twin",
+    "ctaRandomFact": "Zufallsfakt"
+  },
+  "discovery": {
+    "eyebrow": "KERNMODULE",
+    "title": "Entdecke jede Dimension der Wirklichkeit",
+    "subtitle": "Von der lebendigen Biosphäre der Erde bis zum kosmischen Netz über 93 Milliarden Lichtjahre.",
+    "openSection": "Öffnen",
+    "cards": {
+      "earth": {
+        "eyebrow": "Heimatplanet",
+        "title": "Erde",
+        "sub": "Interaktiver 3D-Globus, Ozeane, Atmosphäre, Satelliten und Plattentektonik."
+      },
+      "solarSystem": {
+        "eyebrow": "Orbital-Atlas",
+        "title": "Sonnensystem",
+        "sub": "Acht Hauptplaneten, Zwergwelten, Monde-Explorer und Echtzeit-Planetenvergleiche."
+      },
+      "species": {
+        "eyebrow": "Leben auf der Erde",
+        "title": "Arten-Explorer",
+        "sub": "Tiere, Pflanzen, Pilze, Mikroorganismen, Sinnesbiologie und Live-Daten von GBIF/iNaturalist."
+      },
+      "galaxies": {
+        "eyebrow": "Extragalaktisch",
+        "title": "Galaxien",
+        "sub": "3D-Struktur der Milchstraße, Andromeda, Dunkle-Materie-Kurven und Galaxienkollisionen."
+      },
+      "deepSpace": {
+        "eyebrow": "Kosmologie",
+        "title": "Deep Space",
+        "sub": "93 Mrd. Lj. beobachtbares Universum, Sterne, Nebel, Schwarze Löcher und 5.600+ Exoplaneten."
+      },
+      "missions": {
+        "eyebrow": "Raumfahrt",
+        "title": "Raummissionen",
+        "sub": "Aktive Sonden von NASA, ESA, ISRO & JAXA, Startdaten und Forschungsziele."
+      }
+    }
+  },
+  "scales": {
+    "eyebrow": "KOSMISCHE ARCHITEKTUR",
+    "title": "Von der Erde bis zum kosmischen Horizont",
+    "subtitle": "Verfolge deine genaue kosmische Adresse über vier astrophysikalische Größenskalen.",
+    "items": {
+      "earth": {
+        "name": "Erde",
+        "span": "12.756 km",
+        "summary": "Bewohnbare Gesteinswelt, geschützt durch ein Dipol-Magnetfeld, flüssige Ozeane und Stickstoff-Sauerstoff-Atmosphäre.",
+        "cta": "Erde 3D öffnen"
+      },
+      "solarSystem": {
+        "name": "Sonnensystem",
+        "span": "~100+ AE",
+        "summary": "Ein G-Hauptreihenstern mit 8 Planeten, über 290 Monden, Asteroidengürteln und Kuipergürtel-Objekten.",
+        "cta": "Orbital-Atlas öffnen"
+      },
+      "milkyWay": {
+        "name": "Milchstraße",
+        "span": "105.700 Lj",
+        "summary": "Balkenspiralgalaxie mit 100–400 Milliarden Sternen rund um Sagittarius A*.",
+        "cta": "Milchstraße ansehen"
+      },
+      "universe": {
+        "name": "Beobachtbares Universum",
+        "span": "93 Mrd. Lj",
+        "summary": "Gigantisches kosmisches Netz aus Galaxienfilamenten, Superhaufen und Leerräumen seit dem Urknall.",
+        "cta": "Universum entdecken"
+      }
+    }
+  },
+  "spotlight": {
+    "eyebrow": "GEPRÜFTER FAKT IM FOKUS",
+    "title": "Wussten Sie schon?",
+    "nextFact": "Nächster Fakt",
+    "openLibrary": "Faktenbibliothek"
+  },
+  "shortcuts": {
+    "eyebrow": "SCHNELLZUGRIFF",
+    "title": "Beliebte Forschungsbereiche",
+    "items": {
+      "planets": {
+        "label": "Planetenkatalog",
+        "sub": "8 Planeten + Zwergplaneten"
+      },
+      "moons": {
+        "label": "Monde-Explorer",
+        "sub": "Titan, Europa, Enceladus, Io"
+      },
+      "compare": {
+        "label": "Planetenvergleich",
+        "sub": "Größe, Schwerkraft & Orbit"
+      },
+      "blackHoles": {
+        "label": "Schwarze Löcher",
+        "sub": "M87*, Sgr A* & Horizonte"
+      },
+      "nebulae": {
+        "label": "Nebel-Galerie",
+        "sub": "Sternwiegen & Säulen"
+      },
+      "exoplanets": {
+        "label": "Bestätigte Exoplaneten",
+        "sub": "Caltech NASA TAP Archiv"
+      },
+      "evolution": {
+        "label": "Evolution des Lebens",
+        "sub": "Von Sternenstaub bis zum Menschen"
+      },
+      "facts": {
+        "label": "Geprüfte Fakten",
+        "sub": "Wissenschaftliche Bibliothek"
+      }
+    }
+  },
+  "liveFeeds": {
+    "eyebrow": "LIVE-AGENTUR-TELEMETRIE",
+    "title": "NASA Astronomy Picture of the Day & Erdnahe Asteroiden"
+  },
+  "timeline": {
+    "eyebrow": "13,8 MILLIARDEN JAHRE",
+    "title": "Kosmischer & biologischer Zeitstrahl",
+    "cta": "Vollständigen Zeitstrahl öffnen",
+    "nodes": {
+      "bigBang": "Urknall",
+      "firstStars": "Erste Sterne",
+      "milkyWay": "Milchstraße",
+      "solarSystem": "Sonnensystem",
+      "earthForms": "Erde entsteht",
+      "firstLife": "Erstes Leben",
+      "complexEukarya": "Eukaryoten",
+      "homoSapiens": "Homo sapiens",
+      "spaceAge": "Raumfahrtzeitalter"
+    }
+  },
+  "missions": {
+    "eyebrow": "AKTIVE & HISTORISCHE SONDEN",
+    "title": "Ausgewählte Raummissionen",
+    "viewAll": "Alle Missionen"
+  },
+  "directory": {
+    "eyebrow": "VOLLSTÄNDIGES ATLAS-VERZEICHNIS",
+    "title": "Alle Universe-Facts-Module durchsuchen",
+    "searchPlaceholder": "Module nach Stichwort filtern…",
+    "categories": {
+      "All": "Alle",
+      "Earth & Life": "Erde & Leben",
+      "Solar System": "Sonnensystem",
+      "Deep Space": "Deep Space",
+      "Missions": "Missionen",
+      "Knowledge Base": "Wissensbasis"
+    },
+    "empty": "Keine Atlas-Module entsprechen Ihrem Filter.",
+    "reset": "Alle Module anzeigen"
+  }
+}

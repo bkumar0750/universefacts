@@ -1,0 +1,171 @@
+{
+  "universe": {
+    "eyebrow": "COSMOLOGIE & UNIVERS OBSERVABLE",
+    "title": "L’Univers Observable",
+    "subtitle": "Explorez l’expansion cosmique, le fond diffus cosmologique, les superamas, la matière noire et l’énergie noire.",
+    "filterBanner": "Sujets filtrés par niveau de confiance scientifique :",
+    "confidence": {
+      "ALL": "Tous les niveaux",
+      "MEASURED": "Mesuré",
+      "OBSERVED": "Observé",
+      "ESTIMATED": "Estimé",
+      "HYPOTHESIS": "Hypothèse"
+    }
+  },
+  "galaxies": {
+    "eyebrow": "ASTROPHYSIQUE EXTRAGALACTIQUE",
+    "title": "Galaxies & Toile Cosmique",
+    "subtitle": "Inspectez la Voie lactée en 3D, Andromède, la matière noire et les collisions galactiques.",
+    "profilesEyebrow": "PROFILS DE GALAXIES",
+    "profilesTitle": "Explorer les fiches détaillées",
+    "countSuffix": "{{count}} Galaxies",
+    "backToGalaxies": "Retour aux galaxies",
+    "notFound": "Galaxie introuvable",
+    "loading": "Chargement du profil galactique…",
+    "metrics": {
+      "distance": "DISTANCE",
+      "diameter": "DIAMÈTRE",
+      "stars": "ÉTOILES EST.",
+      "constellation": "CONSTELLATION",
+      "centralBlackHole": "TROU NOIR CENTRAL"
+    }
+  },
+  "stars": {
+    "eyebrow": "ASTROPHYSIQUE & ÉVOLUTION STELLAIRE",
+    "title": "Étoiles & Évolution Stellaire",
+    "subtitle": "Des naines rouges millénaires aux supergéantes bleues et rouges forgeant les éléments lourds.",
+    "lifecycleTitle": "Cinq étapes de la vie d’une étoile",
+    "stages": {
+      "1": {
+        "title": "1. Pouponnière stellaire / Protoétoile",
+        "desc": "L’effondrement gravitationnel d’un nuage moléculaire forme un cœur protostellaire dense."
+      },
+      "2": {
+        "title": "2. Séquence principale",
+        "desc": "La fusion de l’hydrogène en hélium libère l’énergie au-delà de 10 millions de kelvins."
+      },
+      "3": {
+        "title": "3. Phase géante / supergéante rouge",
+        "desc": "L’enveloppe se dilate tandis que l’hélium du cœur fusionne en carbone et oxygène."
+      },
+      "4": {
+        "title": "4. Supernova ou nébuleuse planétaire",
+        "desc": "Les étoiles massives explosent en supernova ; les étoiles solaires éjectent leurs couches."
+      },
+      "5": {
+        "title": "5. Rémanent stellaire",
+        "desc": "Le cœur dégénéré devient naine blanche, étoile à neutrons (pulsar) ou trou noir."
+      }
+    },
+    "filters": {
+      "All": "Toutes",
+      "Yellow Star": "Étoile jaune",
+      "Red Dwarf": "Naine rouge",
+      "Supergiant": "Supergéante",
+      "Blue Giant": "Géante bleue",
+      "White Dwarf": "Naine blanche",
+      "Neutron Star": "Étoile à neutrons"
+    },
+    "emptyFilter": "Aucune étoile ne correspond à « {{filter}} ».",
+    "showAllStars": "Afficher toutes les étoiles",
+    "metrics": {
+      "spectralClass": "Type spectral",
+      "mass": "Masse",
+      "temperature": "Temp. surface",
+      "luminosity": "Luminosité"
+    }
+  },
+  "nebulae": {
+    "eyebrow": "POUPONNIÈRES STELLAIRES INTERSTELLAIRES",
+    "title": "Galerie des Nébuleuses",
+    "subtitle": "Immenses nuages d’hydrogène ionisé, de gaz moléculaire et de poussières cosmiques.",
+    "filters": {
+      "All": "Toutes",
+      "Emission": "Émission",
+      "Planetary": "Planétaire",
+      "Supernova Remnant": "Rémanent de supernova"
+    },
+    "emptyFilter": "Aucune nébuleuse pour « {{filter}} ».",
+    "showAllNebulae": "Toutes les nébuleuses",
+    "constellation": "Constellation",
+    "physicalSpan": "Envergure"
+  },
+  "exoplanets": {
+    "eyebrow": "FLUX API NASA EXOPLANET ARCHIVE",
+    "title": "Catalogue des Exoplanètes Confirmées",
+    "subtitle": "Mondes vérifiés autour d’étoiles lointaines découverts par Kepler, TESS, Spitzer et James Webb.",
+    "archiveLink": "NASA Exoplanet Archive",
+    "confirmedLabel": "Exoplanètes confirmées",
+    "lastUpdated": "Mise à jour : {{date}}",
+    "esiTitle": "Simulateur d’indice de similarité avec la Terre (ESI)",
+    "esiRange": "Plage ESI : 0.00 à 1.00",
+    "esiRadius": "Rayon planétaire",
+    "esiTemp": "Temp. d’équilibre",
+    "esiScore": "Score ESI calculé",
+    "methods": {
+      "All": "Toutes",
+      "Transit": "Transit",
+      "Radial Velocity": "Vitesse radiale",
+      "Direct Imaging": "Imagerie directe",
+      "Microlensing": "Microlentille"
+    },
+    "habitableOnly": "Zone habitable seule",
+    "searchPlaceholder": "Rechercher exoplanètes ou étoiles hôtes…",
+    "loading": "Chargement des exoplanètes…",
+    "noMatches": "Aucune exoplanète trouvée."
+  },
+  "moons": {
+    "eyebrow": "CATALOGUE DES SATELLITES NATURELS",
+    "title": "Lunes du Système Solaire",
+    "subtitle": "Plus de 290 satellites naturels autour des planètes et mondes nains—d’Io volcanique aux océans d’Europe et Encelade.",
+    "parents": {
+      "All": "Toutes",
+      "Earth": "Terre",
+      "Jupiter": "Jupiter",
+      "Saturn": "Saturne",
+      "Neptune": "Neptune",
+      "Mars": "Mars",
+      "Pluto": "Pluton"
+    },
+    "emptyFilter": "Aucune lune répertoriée pour {{filter}}.",
+    "showAllMoons": "Toutes les lunes",
+    "orbitPeriod": "Période orbitale",
+    "orbitRadius": "Rayon orbital",
+    "measuredFallback": "Mesuré"
+  },
+  "multiverse": {
+    "eyebrow": "COSMOLOGIE THÉORIQUE DES HAUTES ÉNERGIES",
+    "title": "Hypothèses du Multivers",
+    "subtitle": "Propositions mathématiques issues de l’inflation éternelle, de la théorie des cordes et de la décohérence quantique.",
+    "disclaimerTitle": "Rigueur scientifique : modèles hypothétiques uniquement",
+    "disclaimerBody": "Ces propositions relèvent de la physique théorique et ne constituent pas des observations empiriques directes.",
+    "diagramTitle": "Volume de Hubble observable vs inflation éternelle théorique",
+    "proponents": "Auteur(s)",
+    "keyArguments": "Arguments théoriques clés",
+    "scientificCritiques": "Critiques scientifiques"
+  },
+  "timeline": {
+    "eyebrow": "CHRONOLOGIE DU COSMOS",
+    "title": "Chronologie Cosmique",
+    "subtitle": "Parcourez 13,8 milliards d’années de la nucléosynthèse primordiale aux observatoires spatiaux.",
+    "categories": {
+      "All": "Tout",
+      "Cosmic": "Cosmique",
+      "Stellar": "Stellaire",
+      "Planetary": "Planétaire",
+      "Biological": "Biologique",
+      "Human Spaceflight": "Vol spatial humain"
+    },
+    "statusLabel": "Statut",
+    "significance": "Portée cosmique",
+    "playTour": "Lecture auto",
+    "pauseTour": "Pause",
+    "prevMilestone": "Précédent",
+    "nextMilestone": "Suivant",
+    "milestonesTitle": "Étapes chronologiques et jalons",
+    "evidenceTitle": "Preuves observationnelles et radiométriques",
+    "constraintLabel": "Contrainte",
+    "eraLabel": "Époque",
+    "stepCounter": "{{current}} / {{total}}"
+  }
+}

@@ -7,7 +7,7 @@ export const SolarSystemZoomOut: React.FC = () => {
   const currentStage = SOLAR_SYSTEM_ZOOM_STAGES[activeStageIndex];
 
   return (
-    <section className="glass-panel p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-cyan-500/20 bg-white/90 dark:bg-slate-900/80 space-y-6 shadow-xl">
+    <section className="glass-panel p-4 sm:p-8 rounded-3xl border border-slate-200 dark:border-cyan-500/20 bg-white/90 dark:bg-slate-900/80 space-y-5 shadow-xl">
       
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-4">
         <div>
@@ -31,13 +31,13 @@ export const SolarSystemZoomOut: React.FC = () => {
         </div>
       </div>
 
-      {/* Stage Selector Stepper */}
-      <div className="grid grid-cols-2 sm:grid-cols-7 gap-2">
+      {/* Stage Selector Stepper (horizontal swipe on mobile to eliminate orphan grids) */}
+      <div className="flex overflow-x-auto snap-x snap-mandatory gap-2 pb-1 sm:grid sm:grid-cols-4 lg:grid-cols-7 sm:overflow-visible">
         {SOLAR_SYSTEM_ZOOM_STAGES.map((stage, idx) => (
           <button
             key={stage.id}
             onClick={() => setActiveStageIndex(idx)}
-            className={`p-3 rounded-2xl text-xs font-mono text-left transition-all border ${
+            className={`shrink-0 w-[136px] sm:w-auto snap-start p-2.5 sm:p-3 rounded-2xl text-xs font-mono text-left transition-all border ${
               activeStageIndex === idx
                 ? 'bg-cyan-600 dark:bg-cyan-500/20 text-white dark:text-cyan-300 border-cyan-600 dark:border-cyan-500/60 font-bold shadow-md'
                 : 'bg-slate-100 dark:bg-slate-950/60 text-slate-700 dark:text-slate-400 border-slate-200 dark:border-white/10 hover:border-cyan-500/40'
@@ -50,7 +50,7 @@ export const SolarSystemZoomOut: React.FC = () => {
       </div>
 
       {/* Active Stage Interactive Telemetry Card */}
-      <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-cyan-500/30 bg-slate-50 dark:bg-slate-950/90 text-slate-900 dark:text-white space-y-6 animate-fade-in-up">
+      <div className="p-4 sm:p-7 rounded-2xl border border-slate-200 dark:border-cyan-500/30 bg-slate-50 dark:bg-slate-950/90 text-slate-900 dark:text-white space-y-4 animate-fade-in-up">
         
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-4">
           <div>

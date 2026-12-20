@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Compass } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { WORLDS_COMPARISON_DATA } from '../../data/solarSystemData';
+import { SafeImage } from '../SafeImage';
 
 export const PlanetaryJourney: React.FC = () => {
   const navigate = useNavigate();
@@ -34,15 +35,15 @@ export const PlanetaryJourney: React.FC = () => {
         </div>
       </div>
 
-      {/* Planet Selection Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 font-mono text-xs">
+      {/* Planet Selection Bar (horizontal swipe strip on mobile, full 8-col grid on desktop) */}
+      <div className="flex overflow-x-auto snap-x snap-mandatory gap-2 pb-1 sm:grid sm:grid-cols-4 lg:grid-cols-8 sm:overflow-visible font-mono text-xs">
         {planets.map((planet) => (
           <button
             key={planet.id}
             onClick={() => setActivePlanetId(planet.id)}
-            className={`p-3 rounded-2xl text-left transition-all border ${
+            className={`shrink-0 w-[124px] sm:w-auto snap-start p-2.5 sm:p-3 rounded-2xl text-left transition-all border ${
               activePlanetId === planet.id
-                ? 'bg-cyan-600 dark:bg-cyan-500/20 text-white dark:text-cyan-300 border-cyan-600 dark:border-cyan-500/60 font-bold shadow-md'
+                ? 'bg-cyan-700 dark:bg-cyan-500/20 text-white dark:text-cyan-300 border-cyan-700 dark:border-cyan-500/60 font-bold shadow-md'
                 : 'bg-slate-100 dark:bg-slate-950/60 text-slate-700 dark:text-slate-400 border-slate-200 dark:border-white/10 hover:border-cyan-500/40'
             }`}
           >
@@ -53,16 +54,18 @@ export const PlanetaryJourney: React.FC = () => {
       </div>
 
       {/* Active Planet Showcase Card */}
-      <div className="glass-panel p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-cyan-500/30 bg-slate-50 dark:bg-slate-950/90 text-slate-900 dark:text-white space-y-6 shadow-2xl animate-fade-in-up">
+      <div className="p-4 sm:p-8 rounded-3xl border border-slate-200 dark:border-cyan-500/30 bg-slate-50 dark:bg-slate-950/90 text-slate-900 dark:text-white space-y-6 shadow-xl animate-fade-in-up">
         
         {/* Top Banner */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-slate-200 dark:border-white/10 pb-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border-b border-slate-200 dark:border-white/10 pb-5">
           
           {/* Planet Image & Tag */}
-          <div className="lg:col-span-5 relative h-64 sm:h-80 rounded-2xl overflow-hidden bg-slate-900 border border-slate-300 dark:border-white/10 group shadow-lg">
-            <img
+          <div className="lg:col-span-5 relative h-56 sm:h-72 rounded-2xl overflow-hidden bg-slate-950 border border-slate-300 dark:border-white/10 group shadow-lg">
+            <SafeImage
               src={activePlanet.imageUrl}
+              fallbackSrc="/images/planets/earth.webp"
               alt={activePlanet.name}
+              loading="lazy"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
@@ -126,7 +129,7 @@ export const PlanetaryJourney: React.FC = () => {
                     <span className="font-bold text-cyan-700 dark:text-cyan-400">Valles Marineris Canyon Scale Comparison:</span>
                     <button
                       onClick={() => setCanyonScaleUnit(canyonScaleUnit === 'usa' ? 'europe' : 'usa')}
-                      className="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-[10px] font-bold"
+                      className="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-800 dark:text-cyan-300 text-[10px] font-bold"
                     >
                       Compare vs: {canyonScaleUnit === 'usa' ? 'USA (New York to LA)' : 'Europe'}
                     </button>

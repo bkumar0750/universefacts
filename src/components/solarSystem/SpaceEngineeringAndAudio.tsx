@@ -107,7 +107,7 @@ export const SpaceEngineeringAndAudio: React.FC = () => {
       </div>
 
       {/* 📻 2. "HEAR THE SOLAR SYSTEM" (DATA SONIFICATION PLAYER) */}
-      <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-purple-500/40 bg-slate-950 text-white space-y-6 shadow-2xl">
+      <div className="p-5 sm:p-8 rounded-2xl border border-purple-500/40 bg-slate-950 text-white space-y-6 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">

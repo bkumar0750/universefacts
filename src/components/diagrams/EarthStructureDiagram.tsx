@@ -99,14 +99,14 @@ export const EarthStructureDiagram: React.FC = () => {
   const activeAtmo = ATMOSPHERE_LAYERS.find((l) => l.id === selectedAtmo) || ATMOSPHERE_LAYERS[0];
 
   return (
-    <section className="glass-panel rounded-2xl p-5 sm:p-6 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+    <section className="glass-panel rounded-2xl p-4 sm:p-6 space-y-4 sm:space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
         <div>
           <span className="text-[11px] font-mono font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wider">
             Planetary Cross-Section &amp; Geophysics
           </span>
-          <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2 mt-0.5">
-            <Layers className="w-5 h-5 text-sky-600 dark:text-sky-400" />
+          <h2 className="text-lg sm:text-2xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2 mt-0.5">
+            <Layers className="w-5 h-5 text-sky-600 dark:text-sky-400 shrink-0" />
             <span>Earth Interior Structure, Atmosphere &amp; Magnetosphere</span>
           </h2>
         </div>

@@ -382,7 +382,7 @@ export const WORLDS_COMPARISON_DATA: WorldComparisonData[] = [
     surfaceType: 'Heavily cratered silicates & massive iron core',
     magneticField: 'Weak global dipole (~1% of Earth)',
     notableMissions: 'Mariner 10, MESSENGER, BepiColombo',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA16853/PIA16853~orig.jpg',
+    imageUrl: '/images/planets/mercury.webp',
     imageCaption: 'NASA MESSENGER enhanced false-color view of Mercury cratered surface.'
   },
   {
@@ -411,7 +411,7 @@ export const WORLDS_COMPARISON_DATA: WorldComparisonData[] = [
     surfaceType: 'Volcanic basaltic plains, lava flows, rift valleys',
     magneticField: 'No internal dynamo (induced ionospheric field only)',
     notableMissions: 'Venera series, Magellan, Venus Express, Akatsuki, VERITAS',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA00104/PIA00104~orig.jpg',
+    imageUrl: '/images/planets/venus.webp',
     imageCaption: 'Magellan radar synthesis of Venus cloud-shrouded volcanic surface.'
   },
   {
@@ -440,7 +440,7 @@ export const WORLDS_COMPARISON_DATA: WorldComparisonData[] = [
     surfaceType: '71% Ocean, Continental Granitic & Oceanic Basalt Crust',
     magneticField: 'Strong liquid-core geodynamo magnetosphere',
     notableMissions: 'ISS, Terra, Aqua, Suomi NPP, Landsat, Sentinel',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA18033/PIA18033~orig.jpg',
+    imageUrl: '/images/planets/earth.webp',
     imageCaption: 'NASA Blue Marble photorealistic view of Earth active biosphere.'
   },
   {
@@ -469,7 +469,7 @@ export const WORLDS_COMPARISON_DATA: WorldComparisonData[] = [
     surfaceType: 'Iron-oxide dust, basaltic rock, giant volcanoes, dry river beds',
     magneticField: 'Localized crustal remanent magnetization patches',
     notableMissions: 'Viking, Pathfinder, Spirit & Opportunity, Curiosity, Perseverance',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA04304/PIA04304~orig.jpg',
+    imageUrl: '/images/planets/mars.webp',
     imageCaption: 'NASA Viking mosaic of Mars showing Valles Marineris canyon system.'
   },
   {
@@ -491,14 +491,14 @@ export const WORLDS_COMPARISON_DATA: WorldComparisonData[] = [
     axialTiltDegrees: 3.13,
     meanTemperatureC: -110,
     tempFormatted: '-110°C (at 1 bar pressure level)',
-    moonCount: 95,
+    moonCount: 115,
     atmosphereGases: '89% Hydrogen, 10% Helium, trace Methane & Ammonia',
     hasRings: true,
     ringDescription: 'Faint 4-component dusty ring system (Halo, Main, Gossamer)',
     surfaceType: 'No solid surface (fluid hydrogen-helium envelope)',
     magneticField: 'Immense magnetosphere 20,000x stronger than Earth',
     notableMissions: 'Pioneer 10/11, Voyager 1/2, Galileo, Cassini, Juno',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA22946/PIA22946~orig.jpg',
+    imageUrl: '/images/planets/jupiter.webp',
     imageCaption: 'NASA Juno mission view of Jupiter swirling turbulent cloud bands.'
   },
   {
@@ -520,14 +520,14 @@ export const WORLDS_COMPARISON_DATA: WorldComparisonData[] = [
     axialTiltDegrees: 26.73,
     meanTemperatureC: -140,
     tempFormatted: '-140°C (at 1 bar pressure level)',
-    moonCount: 146,
+    moonCount: 293,
     atmosphereGases: '96.3% Hydrogen, 3.2% Helium, trace Methane & Ammonia',
     hasRings: true,
     ringDescription: 'Spectacular ice ring system spanning 282,000 km (~10m thick)',
     surfaceType: 'No solid surface (average density 0.687 g/cm³—less than water)',
     magneticField: 'Strong intrinsic dipolar magnetic field aligned with spin axis',
     notableMissions: 'Pioneer 11, Voyager 1/2, Cassini-Huygens',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA14922/PIA14922~orig.jpg',
+    imageUrl: '/images/planets/saturn.webp',
     imageCaption: 'NASA Cassini spacecraft view of Saturn rings and atmospheric storm bands.'
   },
   {
@@ -549,14 +549,14 @@ export const WORLDS_COMPARISON_DATA: WorldComparisonData[] = [
     axialTiltDegrees: 97.77,
     meanTemperatureC: -195,
     tempFormatted: '-195°C down to -224°C (Coldest atmosphere)',
-    moonCount: 28,
+    moonCount: 29,
     atmosphereGases: '83% Hydrogen, 15% Helium, 2.3% Methane (gives cyan tint)',
     hasRings: true,
     ringDescription: '13 dark, narrow icy rings (Epsilon ring is thickest)',
     surfaceType: 'Fluid ice mantle of Water, Ammonia, and Methane ices',
     magneticField: 'Tilted 59° from spin axis and offset from planet center by 1/3 radius',
     notableMissions: 'Voyager 2 (1986 flyby), James Webb Space Telescope',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA18182/PIA18182~orig.jpg',
+    imageUrl: '/images/planets/uranus.webp',
     imageCaption: 'Voyager 2 true-color cyan image of Uranus smooth atmosphere.'
   },
   {
@@ -585,7 +585,7 @@ export const WORLDS_COMPARISON_DATA: WorldComparisonData[] = [
     surfaceType: 'Water, Ammonia, Methane ice mantle around silicate-iron core',
     magneticField: 'Tilted 47° from spin axis and offset by 13,500 km',
     notableMissions: 'Voyager 2 (1989 flyby), Hubble Space Telescope, JWST',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA01142/PIA01142~orig.jpg',
+    imageUrl: '/images/planets/neptune.webp',
     imageCaption: 'Voyager 2 view of Neptune showing the Great Dark Spot and white clouds.'
   },
   {
@@ -614,7 +614,7 @@ export const WORLDS_COMPARISON_DATA: WorldComparisonData[] = [
     surfaceType: 'Clay, carbonates, sodium carbonate bright salt deposits (Occator)',
     magneticField: 'No magnetic field',
     notableMissions: 'NASA Dawn Mission (Orbit 2015-2018)',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA19567/PIA19567~orig.jpg',
+    imageUrl: '/images/planets/ceres.webp',
     imageCaption: 'NASA Dawn spacecraft global view of dwarf planet Ceres and Occator crater.'
   },
   {
@@ -643,7 +643,7 @@ export const WORLDS_COMPARISON_DATA: WorldComparisonData[] = [
     surfaceType: 'Nitrogen ice glaciers (Sputnik Planitia), water-ice mountains',
     magneticField: 'No intrinsic magnetic field',
     notableMissions: 'NASA New Horizons (2015 Flyby)',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA19857/PIA19857~orig.jpg',
+    imageUrl: '/images/planets/pluto.webp',
     imageCaption: 'NASA New Horizons high-resolution portrait of Pluto heart-shaped glacier.'
   }
 ];
@@ -673,7 +673,7 @@ export const ASTROBIOLOGY_MOONS: AstrobiologyMoon[] = [
       'Exact salinity, pH, and chemical redox balance of ocean water',
       'Thickness variations of the ice shell across polar vs equatorial regions'
     ],
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA00502/PIA00502~orig.jpg',
+    imageUrl: '/images/planets/jupiter.webp',
     source: 'NASA Europa Clipper Mission',
     sourceUrl: 'https://www.jpl.nasa.gov/missions/europa-clipper'
   },
@@ -698,7 +698,7 @@ export const ASTROBIOLOGY_MOONS: AstrobiologyMoon[] = [
       'Whether methanogenic or chemosynthetic microbial life exists',
       'Age of the subsurface ocean and how long tidal heating will persist'
     ],
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA17202/PIA17202~orig.jpg',
+    imageUrl: '/images/planets/saturn.webp',
     source: 'NASA Cassini Mission Results',
     sourceUrl: 'https://science.nasa.gov/mission/cassini/'
   },
@@ -723,7 +723,7 @@ export const ASTROBIOLOGY_MOONS: AstrobiologyMoon[] = [
       'Whether non-water-based life ("life as we do not know it") could exist in methane lakes',
       'Rate of organic exchange between the surface and deep internal ocean'
     ],
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA20016/PIA20016~orig.jpg',
+    imageUrl: '/images/planets/saturn.webp',
     source: 'NASA Dragonfly Mission',
     sourceUrl: 'https://www.jpl.nasa.gov/missions/dragonfly'
   },
@@ -748,7 +748,7 @@ export const ASTROBIOLOGY_MOONS: AstrobiologyMoon[] = [
       'Exact proportion of tidal heating occurring in the asthenosphere vs core',
       'How Io internal thermal budget evolved over 4.5 billion years'
     ],
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA02308/PIA02308~orig.jpg',
+    imageUrl: '/images/planets/jupiter.webp',
     source: 'NASA Galileo Mission',
     sourceUrl: 'https://science.nasa.gov/mission/galileo/'
   },
@@ -772,7 +772,7 @@ export const ASTROBIOLOGY_MOONS: AstrobiologyMoon[] = [
       'Degree of mineral interaction between the deepest ocean layer and rock core',
       'Exact composition of dark cratered terrain vs bright grooved terrain'
     ],
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA00716/PIA00716~orig.jpg',
+    imageUrl: '/images/planets/jupiter.webp',
     source: 'ESA JUICE Mission & NASA Juno',
     sourceUrl: 'https://www.esa.int/Science_Exploration/Space_Science/JUICE'
   },
@@ -797,7 +797,7 @@ export const ASTROBIOLOGY_MOONS: AstrobiologyMoon[] = [
       'Exact capture mechanism and orbital circularization timescale',
       'Composition of nitrogen-methane frost polar cap seasonal changes'
     ],
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA00317/PIA00317~orig.jpg',
+    imageUrl: '/images/planets/neptune.webp',
     source: 'NASA Voyager 2 Mission',
     sourceUrl: 'https://voyager.jpl.nasa.gov/'
   }
@@ -816,7 +816,7 @@ export const SOLAR_SYSTEM_MISSIONS: SolarMissionItem[] = [
     majorDiscoveries: 'Discovered Jupiter rings, active volcanoes on Io, complex structure of Saturn rings; first spacecraft to enter interstellar space (~162 AU distant).',
     status: 'Active',
     sourceUrl: 'https://voyager.jpl.nasa.gov/',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA21752/PIA21752~orig.jpg'
+    imageUrl: '/images/planets/saturn.webp'
   },
   {
     id: 'voyager-2',
@@ -829,7 +829,7 @@ export const SOLAR_SYSTEM_MISSIONS: SolarMissionItem[] = [
     majorDiscoveries: 'Only close flyby of Uranus (1986) and Neptune (1989); discovered Neptune Great Dark Spot, Triton geysers, Uranus 10 new moons and rings.',
     status: 'Active',
     sourceUrl: 'https://voyager.jpl.nasa.gov/',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA22849/PIA22849~orig.jpg'
+    imageUrl: '/images/planets/uranus.webp'
   },
   {
     id: 'cassini',
@@ -842,7 +842,7 @@ export const SOLAR_SYSTEM_MISSIONS: SolarMissionItem[] = [
     majorDiscoveries: 'Discovered Enceladus ocean plumes, methane lakes on Titan, Saturn hexagonal polar jet, ring particle dynamics; ended in Grand Finale dive into Saturn.',
     status: 'Completed',
     sourceUrl: 'https://science.nasa.gov/mission/cassini/',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA03883/PIA03883~orig.jpg'
+    imageUrl: '/images/planets/saturn.webp'
   },
   {
     id: 'new-horizons',
@@ -855,7 +855,7 @@ export const SOLAR_SYSTEM_MISSIONS: SolarMissionItem[] = [
     majorDiscoveries: 'Revealed Pluto nitrogen glaciers, water-ice mountains, complex atmosphere, Charon red polar cap; imaged contact binary Arrokoth at 44 AU.',
     status: 'Active',
     sourceUrl: 'https://science.nasa.gov/mission/new-horizons/',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA19952/PIA19952~orig.jpg'
+    imageUrl: '/images/evolution/ch23-arrokoth-new-horizons.jpg'
   },
   {
     id: 'juno',
@@ -868,7 +868,7 @@ export const SOLAR_SYSTEM_MISSIONS: SolarMissionItem[] = [
     majorDiscoveries: 'Mapped polar cyclone clusters, measured water abundance in equatorial atmosphere, discovered dilute metallic core.',
     status: 'Active',
     sourceUrl: 'https://www.jpl.nasa.gov/missions/juno',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA21974/PIA21974~orig.jpg'
+    imageUrl: '/images/planets/jupiter.webp'
   },
   {
     id: 'perseverance',
@@ -881,7 +881,7 @@ export const SOLAR_SYSTEM_MISSIONS: SolarMissionItem[] = [
     majorDiscoveries: 'Confirmed ancient river delta sediments in Jezero crater; Ingenuity helicopter completed 72 powered flights on Mars.',
     status: 'Active',
     sourceUrl: 'https://mars.nasa.gov/mars2020/',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA23764/PIA23764~orig.jpg'
+    imageUrl: '/images/planets/mars.webp'
   },
   {
     id: 'dawn',
@@ -894,7 +894,7 @@ export const SOLAR_SYSTEM_MISSIONS: SolarMissionItem[] = [
     majorDiscoveries: 'Proved Ceres is a water-rich dwarf planet with sodium carbonate deposits; mapped Vesta metallic differentiated interior.',
     status: 'Completed',
     sourceUrl: 'https://science.nasa.gov/mission/dawn/',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA19567/PIA19567~orig.jpg'
+    imageUrl: '/images/evolution/ch23-vesta-dawn.jpg'
   },
   {
     id: 'europa-clipper',
@@ -907,7 +907,7 @@ export const SOLAR_SYSTEM_MISSIONS: SolarMissionItem[] = [
     majorDiscoveries: 'Will measure ice shell thickness, ocean depth, surface organic composition, and active plume activity.',
     status: 'En Route',
     sourceUrl: 'https://www.jpl.nasa.gov/missions/europa-clipper',
-    imageUrl: 'https://images-assets.nasa.gov/image/PIA26300/PIA26300~orig.jpg'
+    imageUrl: '/images/evolution/ch99-interplanetary-civilization-cosmic-expansion.jpg'
   }
 ];
 
@@ -1307,6 +1307,14 @@ export const SOLAR_SYSTEM_MYTH_VS_REALITY: SolarMythVsReality[] = [
     explanation: 'NASA New Horizons 2015 flyby revealed dynamic surface convection, atmospheric hazes, and a complex binary relationship with Charon.',
     sourceName: 'NASA New Horizons Mission',
     sourceUrl: 'https://science.nasa.gov/mission/new-horizons/'
+  },
+  {
+    id: 'myth-6',
+    myth: 'The Sun Burns Oxygen Like a Giant Chemical Fire.',
+    reality: 'The Sun shines via nuclear proton-proton fusion in its ~15 million °C core, converting ~600 million metric tons of hydrogen into helium every second.',
+    explanation: 'Chemical combustion requires oxygen and could last only a few thousand years, whereas thermonuclear fusion sustains solar luminosity for ~10 billion years.',
+    sourceName: 'NASA Sun Facts',
+    sourceUrl: 'https://science.nasa.gov/sun/facts/'
   }
 ];
 

@@ -76,11 +76,11 @@ export interface NASASearchResult {
 
 const OFFLINE_FALLBACK_APOD: APODResponse = {
   date: '2026-08-27',
-  title: 'The Pillars of Creation in Infrared (JWST NIRCam)',
+  title: 'Cosmic Cliffs in the Carina Nebula (JWST NIRCam)',
   explanation:
-    'NASA James Webb Space Telescope captured crisp infrared light piercing through interstellar dust clouds inside the Eagle Nebula (M16), revealing newly forming stars 6,500 light-years away.',
-  url: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
-  hdurl: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1400&auto=format&fit=crop',
+    'NASA James Webb Space Telescope captured crisp infrared light piercing through interstellar dust clouds inside NGC 3324 in the Carina Nebula, revealing stellar nurseries 7,600 light-years away.',
+  url: '/images/evolution/era02-carina-cliffs.jpg',
+  hdurl: '/images/evolution/era02-carina-cliffs.jpg',
   media_type: 'image',
   copyright: 'NASA, ESA, CSA, STScI (Cached Baseline)',
   service_version: 'v1',

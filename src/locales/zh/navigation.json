@@ -1,0 +1,173 @@
+{
+  "ariaLabel": "主导航",
+  "directorySuffix": "{{label}}目录",
+  "openOverview": "打开概览",
+  "mobileSearchPrompt": "搜索页面、行星、物种、恒星、任务…",
+  "groups": {
+    "explore": "探索",
+    "earth": "地球",
+    "solar-system": "太阳系",
+    "species": "物种",
+    "deep-space": "深空",
+    "missions": "任务"
+  },
+  "items": {
+    "home": {
+      "label": "首页 / 探索全部",
+      "desc": "宇宙图谱主枢纽与实时数据流"
+    },
+    "facts": {
+      "label": "天文知识",
+      "desc": "浏览同行评议的天文与航天科学事实"
+    },
+    "timeline": {
+      "label": "时间线",
+      "desc": "从大爆炸到太空时代的 138 亿年历程"
+    },
+    "evolutionOfEverything": {
+      "label": "万物演化",
+      "desc": "跨越 138 亿年的分章节交互式科学纪录片",
+      "badge": "系列"
+    },
+    "compare": {
+      "label": "天体对比",
+      "desc": "行星尺寸、质量与表面重力并排实验室"
+    },
+    "sources": {
+      "label": "科学数据源",
+      "desc": "航天机构引文与参考数据溯源"
+    },
+    "earth3d": {
+      "label": "地球 3D 数字孪生",
+      "desc": "交互式地球仪、大气层与轨道遥测"
+    },
+    "satellites": {
+      "label": "卫星控制室",
+      "desc": "NASA 与 NOAA 现役对地观测卫星"
+    },
+    "oceans": {
+      "label": "深海与地质",
+      "desc": "海底地形、洋中脊与板块构造"
+    },
+    "earthSpecies": {
+      "label": "地球生物圈（物种）",
+      "desc": "地球栖息地与生物群系中的生物多样性"
+    },
+    "evolutionOfLife": {
+      "label": "生命演化",
+      "desc": "从前生命海洋到智人的 40 多亿年历程"
+    },
+    "solarSystem": {
+      "label": "太阳系",
+      "desc": "交互式 3D 轨道、太阳物理与小行星带"
+    },
+    "planets": {
+      "label": "行星",
+      "desc": "水星至海王星及矮行星"
+    },
+    "moons": {
+      "label": "卫星",
+      "desc": "海洋世界、土卫六、木卫二、木卫一与月球"
+    },
+    "planetCompare": {
+      "label": "行星对比",
+      "desc": "定量行星参数工程对比"
+    },
+    "speciesExplorer": {
+      "label": "物种探索器",
+      "desc": "分类学、感官机制、适应性与 IUCN 等级"
+    },
+    "evolutionBiodiversity": {
+      "label": "演化与生物多样性",
+      "desc": "尺度图谱与深时演化里程碑"
+    },
+    "evolutionNew": {
+      "label": "万物演化",
+      "desc": "10 大纪元、互动章节、测验与时间线",
+      "badge": "新"
+    },
+    "planetEarth": {
+      "label": "行星地球",
+      "desc": "支撑陆地与海洋生命的行星环境"
+    },
+    "stars": {
+      "label": "恒星",
+      "desc": "主序矮星、超巨星与脉冲星"
+    },
+    "galaxies": {
+      "label": "星系",
+      "desc": "银河系、仙女座、星系团与旋转曲线实验"
+    },
+    "nebulae": {
+      "label": "星云",
+      "desc": "恒星摇篮柱状云、行星状星云与超新星遗迹"
+    },
+    "blackHoles": {
+      "label": "黑洞",
+      "desc": "事件视界、EHT 阴影与人马座 A*"
+    },
+    "exoplanets": {
+      "label": "系外行星",
+      "desc": "来自 Caltech TAP 的 5,600+ 颗已确认系外行星"
+    },
+    "universe": {
+      "label": "可观测宇宙",
+      "desc": "930 亿光年视界、CMB 与暗能量"
+    },
+    "multiverse": {
+      "label": "多重宇宙",
+      "desc": "永恒暴胀与理论物理模型"
+    },
+    "missionsArchive": {
+      "label": "航天任务档案",
+      "desc": "NASA、ESA、ISRO 与 JAXA 航天器完整档案"
+    },
+    "jwst": {
+      "label": "詹姆斯·韦布空间望远镜",
+      "desc": "日地 L2 点红外深空天文台",
+      "badge": "NASA/ESA"
+    },
+    "chandrayaan3": {
+      "label": "月船三号",
+      "desc": "历史性月球南极软着陆任务",
+      "badge": "ISRO"
+    },
+    "perseverance": {
+      "label": "火星毅力号",
+      "desc": "耶泽罗陨击坑天体生物学与采样漫游车",
+      "badge": "NASA"
+    },
+    "adityaL1": {
+      "label": "Aditya-L1",
+      "desc": "持续日冕与空间天气太阳观测站",
+      "badge": "ISRO"
+    },
+    "voyager1": {
+      "label": "旅行者 1 号",
+      "desc": "进入星际空间的最远人造探测器",
+      "badge": "NASA"
+    }
+  },
+  "footerLinks": {
+    "earth3d": "3D 地球数字孪生",
+    "solarSystem": "太阳系图谱",
+    "planets": "行星目录",
+    "moons": "卫星探索器",
+    "compare": "行星对比实验室",
+    "stars": "恒星与恒星演化",
+    "galaxies": "星系与星系团",
+    "nebulae": "星云与恒星摇篮",
+    "blackHoles": "黑洞档案",
+    "exoplanets": "已确认系外行星",
+    "universe": "可观测宇宙",
+    "multiverse": "多重宇宙假说",
+    "missions": "航天任务档案",
+    "species": "物种探索器",
+    "evolution": "演化与生物多样性",
+    "facts": "经核实的天文事实",
+    "timeline": "138 亿年宇宙时间线",
+    "sources": "科学数据源",
+    "about": "关于 UniverseFacts",
+    "contact": "联系与咨询"
+  }
+}

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { planetsData } from '../data/planetsData';
 import { PLANET_IMAGES } from '../data/sources';
 import { getPublicPlanet } from '../lib/api/publicApi';
@@ -71,6 +72,7 @@ function mergeWithBaseline(remote: Planet, baseline: Planet | null): Planet {
 }
 
 export const PlanetDetailPage: React.FC = () => {
+  const { t } = useTranslation(['planets', 'common']);
   const { planetId } = useParams<{ planetId: string }>();
   const navigate = useNavigate();
 
@@ -100,7 +102,7 @@ export const PlanetDetailPage: React.FC = () => {
   if (loading && !planet) {
     return (
       <div className="min-h-[50vh] flex items-center justify-center text-xs font-mono text-slate-500">
-        Loading planetary telemetry…
+        {t('common:status.loading')}
       </div>
     );
   }
@@ -108,14 +110,13 @@ export const PlanetDetailPage: React.FC = () => {
   if (!planet) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center space-y-4">
-        <h1 className="text-3xl font-display font-bold text-slate-900 dark:text-white">World Not Found</h1>
-        <p className="text-slate-600 dark:text-slate-400 text-sm font-sans">We couldn't retrieve this cosmic world right now.</p>
+        <h1 className="text-3xl font-display font-bold text-slate-900 dark:text-white">{t('planets:detail.notFound')}</h1>
         <button
           type="button"
           onClick={() => navigate('/planets')}
           className="px-6 py-2.5 rounded-full bg-cyan-500 text-slate-950 font-bold text-xs"
         >
-          Return to Planets
+          {t('planets:detail.backToPlanets')}
         </button>
       </div>
     );
@@ -127,6 +128,10 @@ export const PlanetDetailPage: React.FC = () => {
   const isInferredInterior =
     planet.interiorConfidence === 'Inferred Interior Model' ||
     planet.interiorConfidence === 'Gravity & Magnetic Models';
+  const worldKey = planet.id.toLowerCase();
+  const displayName = t(`planets:worlds.${worldKey}.name`, { defaultValue: planet.name });
+  const displaySubtitle = t(`planets:worlds.${worldKey}.subtitle`, { defaultValue: planet.subtitle });
+  const displaySummary = t(`planets:worlds.${worldKey}.description`, { defaultValue: planet.summary });
 
   return (
     <div className="space-y-8 sm:space-y-10 pb-12">
@@ -136,8 +141,8 @@ export const PlanetDetailPage: React.FC = () => {
         onClick={() => navigate('/planets')}
         className="inline-flex items-center gap-2 text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline transition-colors"
       >
-        <ArrowLeft className="w-4 h-4" />
-        <span>Back to Planets &amp; Dwarf Worlds</span>
+        <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
+        <span>{t('planets:detail.backToPlanets')}</span>
       </button>
 
       {/* Hero Banner */}
@@ -145,29 +150,31 @@ export const PlanetDetailPage: React.FC = () => {
         <SafeImage
           src={planet.heroImage || planet.image}
           fallbackSrc={DEFAULT_COSMIC_FALLBACK}
-          alt={`${planet.name} — ${mediaBadge.label}`}
-          className="absolute inset-0 w-full h-full object-contain sm:object-right p-4 opacity-55 pointer-events-none"
+          alt={`${displayName} — ${mediaBadge.label}`}
+          className="absolute inset-0 w-full h-full object-contain sm:object-right rtl:sm:object-left p-4 opacity-55 pointer-events-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#020408] via-[#020408]/75 to-transparent sm:bg-gradient-to-r sm:from-[#020408] sm:via-[#020408]/75 sm:to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#020408] via-[#020408]/75 to-transparent sm:bg-gradient-to-r rtl:sm:bg-gradient-to-l sm:from-[#020408] sm:via-[#020408]/75 sm:to-transparent pointer-events-none" />
 
         <div className="relative z-10 space-y-3 max-w-3xl">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/20 border border-cyan-500/40 text-cyan-300">
-              {planet.type}
-              {planet.type !== 'Dwarf Planet' && planet.solarOrder ? ` · Planet #${planet.solarOrder}` : ' · IAU Dwarf Planet'}
+              {t(`planets:filters.${planet.type}`, { defaultValue: planet.type })}
+              {planet.type !== 'Dwarf Planet' && planet.solarOrder
+                ? ` · ${t('planets:card.solarOrder', { order: planet.solarOrder })}`
+                : ''}
             </span>
             <ScienceMediaBadge kind={mediaBadge.kind} source={mediaBadge.label} compact />
             <span className="text-[10px] font-mono text-slate-400">
-              Verified: {planet.lastUpdated || '2026-12-17'}
+              {planet.lastUpdated || '2026-12-17'}
             </span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-display font-extrabold text-white tracking-tight">
-            {planet.name}
+            {displayName}
           </h1>
 
           <p className="text-sm sm:text-lg text-slate-200 font-sans leading-relaxed">
-            {planet.subtitle}
+            {displaySubtitle}
           </p>
 
           <div className="flex flex-wrap gap-2 pt-1">
@@ -179,30 +186,30 @@ export const PlanetDetailPage: React.FC = () => {
       </div>
 
       {/* Interactive 3D WebGL Model */}
-      <NASA3DViewer planetId={planet.id} title={planet.name} />
+      <NASA3DViewer planetId={planet.id} title={displayName} />
 
       {/* 1. OVERVIEW & DISCOVERY */}
       <section className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Globe className="w-5 h-5 text-cyan-500" />
-            <span>Overview &amp; Discovery Context</span>
+            <span>{t('planets:detail.overview')}</span>
           </h2>
           {planet.solarOrder && planet.type !== 'Dwarf Planet' && (
             <span className="text-xs font-mono text-sky-700 dark:text-sky-300 bg-sky-500/10 px-2.5 py-1 rounded-lg border border-sky-500/20">
-              Position {planet.solarOrder} from the Sun
+              {t('planets:card.solarOrder', { order: planet.solarOrder })}
             </span>
           )}
         </div>
         <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-sans leading-relaxed">
-          {planet.summary}
+          {displaySummary}
         </p>
         {planet.discoveryInfo && (
           <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
             <Compass className="w-4 h-4 text-cyan-500 shrink-0 mt-0.5" />
             <div>
               <span className="font-mono font-bold text-slate-900 dark:text-white block mb-0.5">
-                Observation &amp; Discovery Record
+                {t('planets:detail.labels.discovery')}
               </span>
               <span>{planet.discoveryInfo}</span>
             </div>
@@ -215,70 +222,70 @@ export const PlanetDetailPage: React.FC = () => {
         {/* Physical Characteristics */}
         <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 pb-2">
-            <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white">Physical Characteristics</h2>
+            <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white">{t('planets:detail.physical')}</h2>
             <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">NASA Fact Sheets / JPL</span>
           </div>
 
           <div className="space-y-3 text-xs font-mono">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <span className="text-slate-500 dark:text-slate-400">Mean Diameter</span>
+                <span className="text-slate-500 dark:text-slate-400">{t('planets:detail.labels.diameter')}</span>
                 <ConfidenceBadge status={planet.id === 'haumea' || planet.id === 'makemake' ? 'Estimated' : 'Measured'} />
               </div>
-              <strong className="text-slate-900 dark:text-white text-sm text-right">{planet.physical.diameter}</strong>
+              <strong className="text-slate-900 dark:text-white text-sm text-end">{planet.physical.diameter}</strong>
             </div>
 
             {planet.physical.axialDimensions && (
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-slate-500 dark:text-slate-400">Triaxial Axes</span>
+                  <span className="text-slate-500 dark:text-slate-400">{t('planets:detail.labels.diameter')} (3D)</span>
                   <ConfidenceBadge status="Estimated" />
                 </div>
-                <strong className="text-indigo-700 dark:text-indigo-300 text-xs text-right">{planet.physical.axialDimensions}</strong>
+                <strong className="text-indigo-700 dark:text-indigo-300 text-xs text-end">{planet.physical.axialDimensions}</strong>
               </div>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <span className="text-slate-500 dark:text-slate-400">Mass</span>
+                <span className="text-slate-500 dark:text-slate-400">{t('planets:detail.labels.mass')}</span>
                 <ConfidenceBadge status={planet.id === 'makemake' ? 'Estimated' : 'Measured'} />
               </div>
-              <strong className="text-cyan-700 dark:text-cyan-300 text-sm text-right">{planet.physical.mass}</strong>
+              <strong className="text-cyan-700 dark:text-cyan-300 text-sm text-end">{planet.physical.mass}</strong>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <span className="text-slate-500 dark:text-slate-400">Surface Gravity</span>
+                <span className="text-slate-500 dark:text-slate-400">{t('planets:detail.labels.gravity')}</span>
                 <ConfidenceBadge status={planet.type === 'Dwarf Planet' && planet.id !== 'pluto' && planet.id !== 'ceres' ? 'Estimated' : 'Measured'} />
               </div>
-              <strong className="text-emerald-700 dark:text-emerald-300 text-sm text-right">{planet.physical.gravity}</strong>
+              <strong className="text-emerald-700 dark:text-emerald-300 text-sm text-end">{planet.physical.gravity}</strong>
             </div>
 
             {planet.physical.density && (
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-slate-500 dark:text-slate-400">Mean Density</span>
+                  <span className="text-slate-500 dark:text-slate-400">{t('planets:detail.labels.density')}</span>
                   <ConfidenceBadge status={planet.id === 'makemake' || planet.id === 'haumea' ? 'Estimated' : 'Measured'} />
                 </div>
-                <strong className="text-slate-900 dark:text-white text-sm text-right">{planet.physical.density}</strong>
+                <strong className="text-slate-900 dark:text-white text-sm text-end">{planet.physical.density}</strong>
               </div>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <span className="text-slate-500 dark:text-slate-400">Temperature</span>
+                <span className="text-slate-500 dark:text-slate-400">{t('planets:detail.labels.temperature')}</span>
                 <ConfidenceBadge status="Observed" />
               </div>
-              <strong className="text-amber-700 dark:text-amber-300 text-xs sm:text-sm text-right">{planet.physical.averageTemp}</strong>
+              <strong className="text-amber-700 dark:text-amber-300 text-xs sm:text-sm text-end">{planet.physical.averageTemp}</strong>
             </div>
 
             {planet.physical.escapeVelocity && (
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-slate-500 dark:text-slate-400">Escape Velocity</span>
+                  <span className="text-slate-500 dark:text-slate-400">{t('planets:detail.labels.escapeVelocity')}</span>
                   <ConfidenceBadge status="Measured" />
                 </div>
-                <strong className="text-purple-700 dark:text-purple-300 text-sm text-right">{planet.physical.escapeVelocity}</strong>
+                <strong className="text-purple-700 dark:text-purple-300 text-sm text-end">{planet.physical.escapeVelocity}</strong>
               </div>
             )}
           </div>
@@ -287,63 +294,63 @@ export const PlanetDetailPage: React.FC = () => {
         {/* Orbital & Rotational Characteristics */}
         <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/10 pb-2">
-            <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white">Orbital &amp; Rotational Dynamics</h2>
+            <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white">{t('planets:detail.orbital')}</h2>
             <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">Mean Solar Ephemeris</span>
           </div>
 
           <div className="space-y-3 text-xs font-mono">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <span className="text-slate-500 dark:text-slate-400">Mean Solar Distance</span>
+                <span className="text-slate-500 dark:text-slate-400">{t('planets:detail.labels.distanceFromSun')}</span>
                 <ConfidenceBadge status="Measured" />
               </div>
-              <strong className="text-slate-900 dark:text-white text-sm text-right">{planet.orbit.distanceFromSun}</strong>
+              <strong className="text-slate-900 dark:text-white text-sm text-end">{planet.orbit.distanceFromSun}</strong>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <span className="text-slate-500 dark:text-slate-400">Orbital Period (Year)</span>
+                <span className="text-slate-500 dark:text-slate-400">{t('planets:detail.labels.orbitalPeriod')}</span>
                 <ConfidenceBadge status="Measured" />
               </div>
-              <strong className="text-cyan-700 dark:text-cyan-300 text-sm text-right">{planet.orbit.orbitalPeriod}</strong>
+              <strong className="text-cyan-700 dark:text-cyan-300 text-sm text-end">{planet.orbit.orbitalPeriod}</strong>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
               <div className="flex items-center gap-2">
-                <span className="text-slate-500 dark:text-slate-400">Sidereal Rotation</span>
+                <span className="text-slate-500 dark:text-slate-400">{t('planets:detail.labels.rotationPeriod')}</span>
                 <ConfidenceBadge status="Measured" />
               </div>
-              <strong className="text-emerald-700 dark:text-emerald-300 text-sm text-right">{planet.orbit.dayLength}</strong>
+              <strong className="text-emerald-700 dark:text-emerald-300 text-sm text-end">{planet.orbit.dayLength}</strong>
             </div>
 
             {planet.orbit.solarDayLength && (
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-slate-500 dark:text-slate-400">Mean Solar Day</span>
+                  <span className="text-slate-500 dark:text-slate-400">{t('planets:detail.labels.solarDay')}</span>
                   <ConfidenceBadge status="Measured" />
                 </div>
-                <strong className="text-emerald-600 dark:text-emerald-200 text-xs text-right">{planet.orbit.solarDayLength}</strong>
+                <strong className="text-emerald-600 dark:text-emerald-200 text-xs text-end">{planet.orbit.solarDayLength}</strong>
               </div>
             )}
 
             {planet.orbit.orbitalSpeed && (
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
                 <span className="text-slate-500 dark:text-slate-400">Mean Orbital Speed</span>
-                <strong className="text-slate-900 dark:text-white text-sm text-right">{planet.orbit.orbitalSpeed}</strong>
+                <strong className="text-slate-900 dark:text-white text-sm text-end">{planet.orbit.orbitalSpeed}</strong>
               </div>
             )}
 
             {planet.orbit.eccentricity && (
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
-                <span className="text-slate-500 dark:text-slate-400">Orbital Eccentricity</span>
-                <strong className="text-slate-900 dark:text-white text-sm text-right">{planet.orbit.eccentricity}</strong>
+                <span className="text-slate-500 dark:text-slate-400">{t('planets:detail.labels.eccentricity')}</span>
+                <strong className="text-slate-900 dark:text-white text-sm text-end">{planet.orbit.eccentricity}</strong>
               </div>
             )}
 
             {planet.orbit.axialTilt && (
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-white/5 pb-2">
-                <span className="text-slate-500 dark:text-slate-400">Axial Tilt</span>
-                <strong className="text-amber-700 dark:text-amber-300 text-sm text-right">{planet.orbit.axialTilt}</strong>
+                <span className="text-slate-500 dark:text-slate-400">{t('planets:detail.labels.axialTilt')}</span>
+                <strong className="text-amber-700 dark:text-amber-300 text-sm text-end">{planet.orbit.axialTilt}</strong>
               </div>
             )}
           </div>
@@ -353,10 +360,10 @@ export const PlanetDetailPage: React.FC = () => {
       {/* 4 & 5. ATMOSPHERE & SURFACE GEOLOGY */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-3">
-          <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white">Atmosphere &amp; Pressure</h2>
+          <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white">{t('planets:detail.atmosphere')}</h2>
           {planet.atmosphere.pressure && (
             <p className="text-[11px] font-mono text-sky-700 dark:text-sky-300">
-              Pressure Context: {planet.atmosphere.pressure}
+              {t('planets:detail.labels.pressure')}: {planet.atmosphere.pressure}
             </p>
           )}
           <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-sans leading-relaxed">
@@ -372,7 +379,7 @@ export const PlanetDetailPage: React.FC = () => {
         </div>
 
         <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-3">
-          <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white">Surface &amp; Geological Features</h2>
+          <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white">{t('planets:detail.surface')}</h2>
           <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-sans leading-relaxed">
             {planet.surface.geology}
           </p>
@@ -393,7 +400,7 @@ export const PlanetDetailPage: React.FC = () => {
             <div>
               <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Layers className="w-5 h-5 text-cyan-500" />
-                <span>Interior Structure &amp; Cross-Section</span>
+                <span>{t('planets:detail.interior')}</span>
               </h2>
               <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
                 {isInferredInterior
@@ -464,7 +471,7 @@ export const PlanetDetailPage: React.FC = () => {
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-base font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Moon className="w-4 h-4 text-emerald-500" />
-              <span>Natural Satellites ({planet.moonCount})</span>
+              <span>{t('planets:detail.moons')} ({planet.moonCount})</span>
             </h2>
             {planet.moonsUpdatedAt && (
               <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">{planet.moonsUpdatedAt}</span>
@@ -486,7 +493,7 @@ export const PlanetDetailPage: React.FC = () => {
         <div className="glass-panel p-5 rounded-2xl border border-slate-200 dark:border-white/10 space-y-3">
           <h2 className="text-base font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Disc className="w-4 h-4 text-amber-500" />
-            <span>Planetary Ring System</span>
+            <span>{t('planets:detail.rings')}</span>
           </h2>
           <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             {planet.ringsInfo || 'No planetary ring system detected.'}
@@ -496,7 +503,7 @@ export const PlanetDetailPage: React.FC = () => {
         <div className="glass-panel p-5 rounded-2xl border border-slate-200 dark:border-white/10 space-y-3">
           <h2 className="text-base font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Rocket className="w-4 h-4 text-cyan-500" />
-            <span>Exploration &amp; Spacecraft</span>
+            <span>{t('planets:detail.missions')}</span>
           </h2>
           {planet.notableMissions.length > 0 ? (
             <div className="flex flex-wrap gap-1.5">
@@ -573,7 +580,7 @@ export const PlanetDetailPage: React.FC = () => {
       <section className="glass-panel p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-4">
         <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-cyan-500" />
-          <span>Verified Scientific Discoveries &amp; Facts ({planet.verifiedFacts.length})</span>
+          <span>{t('planets:detail.verifiedFacts')} ({planet.verifiedFacts.length})</span>
         </h2>
 
         <div className="space-y-3">

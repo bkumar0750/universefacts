@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { nebulaeData } from '../data/nebulaeData';
 import { getPublicNebulae } from '../lib/api/publicApi';
 import type { Nebula } from '../types';
@@ -9,6 +10,7 @@ import { ScienceMediaBadge } from '../components/ScienceMediaBadge';
 import { SafeImage } from '../components/SafeImage';
 
 export const NebulaePage: React.FC = () => {
+  const { t } = useTranslation('deep-space');
   const [nebulae, setNebulae] = useState<Nebula[]>(nebulaeData);
   const [filterType, setFilterType] = useState<string>('All');
 
@@ -28,13 +30,13 @@ export const NebulaePage: React.FC = () => {
       <div className="space-y-2">
         <div className="eyebrow">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>INTERSTELLAR STELLAR NURSERIES</span>
+          <span>{t('nebulae.eyebrow')}</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Nebulae Gallery
+          {t('nebulae.title')}
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans max-w-3xl leading-relaxed">
-          Vast clouds of ionized hydrogen, molecular gas, and cosmic dust serving as both protostellar cradles for young clusters and glowing expanding shells around dying stars.
+          {t('nebulae.subtitle')}
         </p>
       </div>
 
@@ -52,7 +54,7 @@ export const NebulaePage: React.FC = () => {
               : 'bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-sky-500/40'
               }`}
           >
-            {type} {type === 'All' ? `(${nebulae.length})` : ''}
+            {t(`nebulae.filters.${type}`, { defaultValue: type })} {type === 'All' ? `(${nebulae.length})` : ''}
           </button>
         ))}
       </div>
@@ -61,14 +63,14 @@ export const NebulaePage: React.FC = () => {
       {filteredNebulae.length === 0 ? (
         <div className="glass-panel rounded-2xl p-8 text-center space-y-3 border border-slate-200 dark:border-white/10">
           <p className="text-sm font-semibold text-slate-900 dark:text-white">
-            No nebulae matched "{filterType}".
+            {t('nebulae.emptyFilter', { filter: t(`nebulae.filters.${filterType}`, { defaultValue: filterType }) })}
           </p>
           <button
             type="button"
             onClick={() => setFilterType('All')}
             className="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-600 text-white hover:bg-sky-500"
           >
-            Show All Nebulae
+            {t('nebulae.showAllNebulae')}
           </button>
         </div>
       ) : (
@@ -88,9 +90,9 @@ export const NebulaePage: React.FC = () => {
                   className="w-full h-full object-cover opacity-90"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
-                <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
+                <div className="absolute top-3 start-3 end-3 flex items-center justify-between gap-2 z-10">
                   <ScienceMediaBadge kind="Scientific Observation" source="Hubble / JWST" compact />
-                  <span className="text-[10px] font-mono text-white/95 bg-slate-950/85 px-2.5 py-0.5 rounded-md border border-white/15">
+                  <span dir="ltr" className="text-[10px] font-mono text-white/95 bg-slate-950/85 px-2.5 py-0.5 rounded-md border border-white/15">
                     {nebula.distance}
                   </span>
                 </div>
@@ -102,11 +104,11 @@ export const NebulaePage: React.FC = () => {
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white">{nebula.name}</h3>
                   <span className="text-[10px] font-mono font-semibold text-sky-700 dark:text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/25">
-                    {nebula.type}
+                    {t(`nebulae.filters.${nebula.type}`, { defaultValue: nebula.type })}
                   </span>
                 </div>
                 <span className="text-xs font-mono text-sky-600 dark:text-sky-400 font-semibold block mt-0.5">
-                  Constellation: {nebula.constellation}
+                  {t('nebulae.constellation')}: {nebula.constellation}
                 </span>
                 <p className="text-xs text-slate-600 dark:text-slate-300 font-sans mt-2 leading-relaxed">
                   {nebula.description}
@@ -114,7 +116,7 @@ export const NebulaePage: React.FC = () => {
               </div>
 
               <div className="text-xs font-mono pt-3 border-t border-slate-200 dark:border-white/10 text-slate-500 dark:text-slate-400">
-                Physical Span: <strong className="text-slate-900 dark:text-white">{nebula.size}</strong>
+                {t('nebulae.physicalSpan')}: <strong dir="ltr" className="text-slate-900 dark:text-white">{nebula.size}</strong>
               </div>
 
               <SourceBadge sources={nebula.sources} />

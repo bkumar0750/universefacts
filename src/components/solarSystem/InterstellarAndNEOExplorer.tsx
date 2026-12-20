@@ -35,7 +35,7 @@ export const InterstellarAndNEOExplorer: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {INTERSTELLAR_VISITORS.map((obj) => (
-            <div key={obj.id} className="glass-panel p-6 rounded-2xl border border-purple-500/30 bg-slate-950 text-white space-y-4 shadow-xl">
+            <div key={obj.id} className="p-5 sm:p-6 rounded-2xl border border-purple-500/30 bg-slate-950 text-white space-y-4 shadow-xl">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div>
                   <span className="text-[10px] font-mono font-bold text-purple-400 uppercase tracking-widest bg-purple-950 px-2.5 py-0.5 rounded-full border border-purple-500/40">
@@ -93,7 +93,7 @@ export const InterstellarAndNEOExplorer: React.FC = () => {
       </div>
 
       {/* 🛡️ 3. PLANETARY DEFENSE — NASA DART IMPACT SIMULATION */}
-      <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-cyan-500/40 bg-slate-950 text-white space-y-6 shadow-2xl">
+      <div className="p-5 sm:p-8 rounded-2xl border border-cyan-500/40 bg-slate-950 text-white space-y-6 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
@@ -183,7 +183,7 @@ export const InterstellarAndNEOExplorer: React.FC = () => {
             </p>
 
             <div className="bg-slate-100 dark:bg-slate-900 p-3 rounded-xl font-mono text-[10px] space-y-1">
-              <span className="text-cyan-600 dark:text-cyan-400 font-bold block uppercase">NASA PSYCHE MISSION TIMELINE:</span>
+              <span className="text-cyan-700 dark:text-cyan-400 font-bold block uppercase">NASA PSYCHE MISSION TIMELINE:</span>
               <div>Launch: Oct 2023 · Deep Space Cruise · Target Arrival: August 2029</div>
             </div>
           </div>

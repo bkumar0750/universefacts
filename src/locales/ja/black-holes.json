@@ -1,0 +1,24 @@
+{
+  "eyebrow": "極限重力天体物理学",
+  "title": "ブラックホール",
+  "subtitle": "事象の地平線を超えると光さえ脱出できない時空領域—EHTのVLBI撮像およびLIGO/Virgoの重力波により観測的に確認。",
+  "catalogTitle": "記録・撮像されたブラックホール",
+  "ehtSource": "EHT VLBI",
+  "simSource": "NASAシミュレーション",
+  "metrics": {
+    "mass": "質量",
+    "horizon": "地平線半径",
+    "distance": "距離",
+    "location": "位置",
+    "type": "分類"
+  },
+  "visualizer": {
+    "title": "事象の地平線 & 相対論構造シミュレーター",
+    "massLabel": "ブラックホール質量",
+    "spinLabel": "カー・スピンパラメータ",
+    "schwarzschildRadius": "シュワルツシルト半径",
+    "photonSphere": "光子球",
+    "iskoRadius": "ISCO 最内安定円軌道",
+    "hawkingTemp": "ホーキング温度"
+  }
+}

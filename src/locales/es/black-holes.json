@@ -1,0 +1,24 @@
+{
+  "eyebrow": "ASTROFÍSICA GRAVITACIONAL EXTREMA",
+  "title": "Agujeros Negros",
+  "subtitle": "Regiones del espaciotiempo donde la curvatura gravitatoria impide escapar incluso a los fotones más allá del horizonte de sucesos—confirmados por EHT VLBI y LIGO/Virgo.",
+  "catalogTitle": "Agujeros negros catalogados e imaginados",
+  "ehtSource": "EHT VLBI",
+  "simSource": "Simulación NASA",
+  "metrics": {
+    "mass": "Masa",
+    "horizon": "Horizonte",
+    "distance": "Distancia",
+    "location": "Ubicación",
+    "type": "Clasificación"
+  },
+  "visualizer": {
+    "title": "Simulador interactivo de horizonte de sucesos y relatividad",
+    "massLabel": "Masa del agujero negro",
+    "spinLabel": "Parámetro de espín de Kerr",
+    "schwarzschildRadius": "Radio de Schwarzschild",
+    "photonSphere": "Esfera de fotones",
+    "iskoRadius": "Órbita ISCO",
+    "hawkingTemp": "Temperatura de Hawking"
+  }
+}

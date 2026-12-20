@@ -82,6 +82,16 @@ const TECTONIC_PLATES: TectonicPlate[] = [
     features: 'Antarctic Continent, Transantarctic Mountains, Kerguelen Plateau',
     description: 'Surrounded almost entirely by spreading ocean ridges. It carries the continent of Antarctica and is almost completely covered in 2-mile thick polar ice sheets.',
     sourceUrl: 'https://pubs.usgs.gov/gip/dynamic/dynamic.html'
+  },
+  {
+    id: 'nazca',
+    name: 'Nazca Plate',
+    type: 'Oceanic',
+    movement: 'E at ~7 to 8 cm/year',
+    boundary: 'Subducting Convergent (Peru–Chile Trench) & East Pacific Rise',
+    features: 'Peru–Chile Trench, Andes Subduction Arc, Atacama Trench',
+    description: 'An eastern Pacific oceanic plate subducting beneath South America, driving rapid uplift of the Andes mountain range and intense Andean volcanism.',
+    sourceUrl: 'https://pubs.usgs.gov/gip/dynamic/dynamic.html'
   }
 ];
 
@@ -118,17 +128,17 @@ export const EarthTectonicPlates: React.FC = () => {
   const currentPlate = TECTONIC_PLATES.find(p => p.id === selectedPlateId)!;
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6 sm:space-y-8">
       
       {/* 🌋 SECTION 1: EARTH IS ALIVE DYNAMIC SYSTEMS */}
-      <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="glass-panel p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-white/10 space-y-4 sm:space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300">
               <Activity className="w-3.5 h-3.5 text-amber-500" />
               <span>EARTH IS NOT STATIC</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
+            <h2 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
               Earth Is Alive — Four Dynamic Planetary Systems
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans mt-0.5">
@@ -137,17 +147,17 @@ export const EarthTectonicPlates: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-1 px-1 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-4">
           {dynamicSystems.map((sys, idx) => (
             <div
               key={idx}
-              className="glass-panel p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/60 space-y-3 shadow-sm hover:border-amber-500/40 transition-all"
+              className="w-[78vw] max-w-[290px] sm:w-auto sm:max-w-none shrink-0 snap-start glass-panel p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/60 space-y-2.5 shadow-sm hover:border-amber-500/40 transition-all"
             >
               <div className="flex items-center justify-between">
                 <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-white/10">
                   {sys.icon}
                 </div>
-                <span className="text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/30">
+                <span className="text-[11px] font-mono font-bold text-amber-700 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/30">
                   {sys.metric}
                 </span>
               </div>
@@ -163,45 +173,49 @@ export const EarthTectonicPlates: React.FC = () => {
       </section>
 
       {/* 🧩 SECTION 2: INTERACTIVE TECTONIC PLATES GLOBE & SELECTOR */}
-      <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="glass-panel p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-white/10 space-y-4 sm:space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300">
               <Mountain className="w-3.5 h-3.5 text-emerald-500" />
               <span>USGS TECTONIC DYNAMICS</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
+            <h2 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
               Interactive Major Tectonic Plates
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans mt-0.5">
               Click a major tectonic plate to inspect drift velocity, boundary type, and geological features.
             </p>
           </div>
-          <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/30">
+          <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/30 self-start md:self-auto">
             Drift Velocity: 2 to 10 cm / year
           </span>
         </div>
 
-        {/* Plate Selector Buttons */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2 font-mono text-xs">
+        {/* Plate Selector Buttons (8 plates = 2x4 mobile, 4x2 tablet, 8x1 desktop — 0 gaps) */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 font-mono text-xs">
           {TECTONIC_PLATES.map((plate) => (
             <button
               key={plate.id}
               onClick={() => setSelectedPlateId(plate.id)}
-              className={`p-3 rounded-xl text-left transition-all border flex flex-col justify-between space-y-1 ${
+              className={`p-2.5 sm:p-3 rounded-xl text-left transition-all border flex flex-col justify-between space-y-1 ${
                 selectedPlateId === plate.id
                   ? 'bg-emerald-600 dark:bg-emerald-500/20 text-white dark:text-emerald-300 border-emerald-600 dark:border-emerald-500/50 shadow-md font-bold'
                   : 'bg-white dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-emerald-500/40'
               }`}
             >
-              <span className="text-[10px] text-emerald-400 uppercase font-semibold">{plate.type}</span>
+              <span className={`text-[10px] uppercase font-semibold ${
+                selectedPlateId === plate.id
+                  ? 'text-white dark:text-emerald-300'
+                  : 'text-emerald-700 dark:text-emerald-400'
+              }`}>{plate.type}</span>
               <span className="font-display text-xs font-extrabold truncate">{plate.name.split(' ')[0]}</span>
             </button>
           ))}
         </div>
 
         {/* Plate Detail Inspector */}
-        <div className="glass-panel p-6 rounded-2xl border border-slate-200 dark:border-white/15 bg-white/90 dark:bg-slate-900/90 space-y-5 shadow-xl">
+        <div className="glass-panel p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/15 bg-white/90 dark:bg-slate-900/90 space-y-4 shadow-xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-white/10 pb-4">
             <div>
               <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold uppercase">
@@ -225,7 +239,7 @@ export const EarthTectonicPlates: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
             <div className="bg-slate-100 dark:bg-slate-950/60 p-3.5 rounded-xl border border-slate-200 dark:border-white/10 space-y-1">
               <span className="text-slate-500 dark:text-slate-400 text-[10px] uppercase font-semibold">Drift Movement Speed</span>
-              <div className="font-bold text-emerald-600 dark:text-emerald-400 font-sans">{currentPlate.movement}</div>
+              <div className="font-bold text-emerald-700 dark:text-emerald-400 font-sans">{currentPlate.movement}</div>
             </div>
             <div className="bg-slate-100 dark:bg-slate-950/60 p-3.5 rounded-xl border border-slate-200 dark:border-white/10 space-y-1">
               <span className="text-slate-500 dark:text-slate-400 text-[10px] uppercase font-semibold">Boundary Classification</span>

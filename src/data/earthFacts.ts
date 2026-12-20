@@ -62,8 +62,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://www.esa.int/Applications/Observing_the_Earth/10_remarkable_facts_about_Earth',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Satellite altimetry reveals Earth equatorial bulge and geoid variations',
+    imageUrl: '/images/planets/earth.webp',
+    imageCaption: 'NASA Blue Marble view illustrating Earth oblate spheroid figure',
     isFeaturedWow: true
   },
   {
@@ -77,8 +77,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Earth orbital velocity vector in solar space',
+    imageUrl: '/images/evolution/ch93-satellites-observing-understanding-planet.jpg',
+    imageCaption: 'Earth orbital motion tracked from satellite constellation',
     isFeaturedWow: true
   },
   {
@@ -92,8 +92,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Atmospheric rotation viewed from low Earth orbit',
+    imageUrl: '/images/evolution/ch100-earth-horizon.jpg',
+    imageCaption: 'Atmospheric limb moving seamlessly with Earth rotation',
     isFeaturedWow: true
   },
   {
@@ -107,8 +107,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://www.esa.int/Applications/Observing_the_Earth/10_remarkable_facts_about_Earth',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Milky Way galactic motion vector',
+    imageUrl: '/images/evolution/ch18-milky-way-barred-spiral.jpg',
+    imageCaption: 'Milky Way galactic spiral structure carrying the Solar System',
     isFeaturedWow: false
   },
   {
@@ -122,8 +122,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/',
     scientificStatus: 'Observed',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Pacific ocean expanse seen from space',
+    imageUrl: '/images/evolution/ch28-hadean-oceans.jpg',
+    imageCaption: 'Global oceanic water basins spanning 71% of Earth crust',
     isFeaturedWow: true
   },
   {
@@ -137,8 +137,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/earth-observatory/the-water-planet-46209/',
     scientificStatus: 'Estimated',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Global hydrological water distribution',
+    imageUrl: '/images/evolution/ch30-first-habitable-environments-earth.jpg',
+    imageCaption: 'Global hydrological reservoir distributing marine and continental water',
     isFeaturedWow: false
   },
   {
@@ -152,8 +152,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/earth-observatory/the-water-planet-46209/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Glacial freshwater ice reserves in Antarctica',
+    imageUrl: '/images/evolution/ch70-ice-age-ends-changing-human-world.jpg',
+    imageCaption: 'Glacial freshwater ice sheets storing over two-thirds of freshwater',
     isFeaturedWow: false
   },
   {
@@ -167,8 +167,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Observed',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1541845157-a6d2d100c931?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Hydrothermal submarine volcanic vent',
+    imageUrl: '/images/evolution/ch31-hydrothermal-origin.jpg',
+    imageCaption: 'Submarine volcanic hydrothermal vents along deep seafloor ridges',
     isFeaturedWow: true
   },
   {
@@ -182,8 +182,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1541845157-a6d2d100c931?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Bathymetric map of global Mid-Ocean Ridge system',
+    imageUrl: '/images/evolution/ch28-hadean-oceans.jpg',
+    imageCaption: 'Submarine Mid-Ocean Ridge mountain system beneath deep seas',
     isFeaturedWow: true
   },
   {
@@ -212,8 +212,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Estimated',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1541845157-a6d2d100c931?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Mauna Loa shield volcano structure',
+    imageUrl: '/images/evolution/ch27-earths-first-crust-geological-capsule.jpg',
+    imageCaption: 'Shield volcano crust structure rising from mantle lithosphere',
     isFeaturedWow: false
   },
   {
@@ -227,38 +227,38 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Deep ocean abyss trench sonar visualization',
+    imageUrl: '/images/evolution/ch31-hydrothermal-origin.jpg',
+    imageCaption: 'Abyssal ocean trench seafloor at crushing hydrostatic depth',
     isFeaturedWow: true
   },
   {
     id: 'ef-13',
     title: "🗺️ Only ~26% of Seafloor Mapped in High Resolution",
-    shortFact: "As of June 2024, NOAA reports only ~26.1% of Earth ocean floor is mapped with high-res sonar.",
-    explanation: "Humanity has mapped Mars and Venus at higher resolutions than 74% of Earth deep ocean seafloor, leaving huge bathymetric regions unmapped.",
+    shortFact: "NOAA reports just over a quarter (~26.1%) of Earth ocean floor is mapped with modern high-res sonar.",
+    explanation: "Humanity has mapped Mars and Venus at higher resolutions than ~74% of Earth deep ocean seafloor, leaving huge bathymetric regions uncharted.",
     category: 'Oceans',
     wowLevel: 5,
     sourceName: 'NOAA',
     sourceUrl: 'https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Multibeam sonar mapping survey vessel',
+    imageUrl: '/images/evolution/ch28-hadean-oceans.jpg',
+    imageCaption: 'Uncharted deep ocean bathymetry compared with continental terrain',
     isFeaturedWow: true
   },
   {
     id: 'ef-14',
-    title: "🌙 The Moon is Slowly Escaping Earth (~4 cm/year)",
-    shortFact: "Lunar laser ranging proves the Moon spirals outward by roughly 3.8 to 4 centimeters per year.",
-    explanation: "Tidal friction on rotating Earth transfers orbital angular momentum to the Moon, causing its orbit to expand outward by ~4 cm/year while slowing Earth rotation speed.",
+    title: "🌙 The Moon is Slowly Escaping Earth (~3.8 cm/year)",
+    shortFact: "Lunar laser ranging proves the Moon spirals outward by roughly 3.8 centimeters per year.",
+    explanation: "Tidal friction on rotating Earth transfers orbital angular momentum to the Moon, causing its orbit to expand outward by ~3.8 cm/year while slowing Earth rotation speed.",
     category: 'Earth & Moon',
     wowLevel: 5,
     sourceName: 'ESA',
     sourceUrl: 'https://www.esa.int/Applications/Observing_the_Earth/10_remarkable_facts_about_Earth',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Laser ranging beam reflected off Apollo lunar reflector',
+    imageUrl: '/images/evolution/ch24-earthrise-apollo8.jpg',
+    imageCaption: 'Apollo 8 Earthrise view illustrating the coupled Earth–Moon system',
     isFeaturedWow: true
   },
   {
@@ -272,53 +272,53 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Earth and Moon true distance scale visualization',
+    imageUrl: '/images/evolution/ch91-apollo-earthrise.jpg',
+    imageCaption: 'Earth viewed across cislunar space from lunar orbit',
     isFeaturedWow: true
   },
   {
     id: 'ef-16',
     title: "🌙 Leading Giant-Impact Hypothesis for Moon Origin",
-    shortFact: "The leading giant-impact hypothesis proposes early Earth collided with a Mars-sized body (Theia).",
-    explanation: "Apollo rock samples confirm Moon mantle composition matches Earth almost identically, supporting models where ejected collision debris coalesced to form the Moon ~4.5B years ago.",
+    shortFact: "The giant-impact hypothesis proposes early Earth collided with a Mars-sized protoplanet (Theia) ~4.50B years ago.",
+    explanation: "Apollo rock samples confirm Moon mantle composition matches Earth closely, supporting models where ejected collision debris coalesced into the Moon 40–90 Myr after Solar System origin.",
     category: 'Earth & Moon',
     wowLevel: 4,
     sourceName: 'NASA',
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Hypothesis',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Artist rendition of protoplanet giant impact collision',
+    imageUrl: '/images/evolution/ch24-theia-giant-impact-nasa.jpg',
+    imageCaption: 'NASA visualization of protoplanet Theia giant impact',
     isFeaturedWow: false
   },
   {
     id: 'ef-17',
     title: "🌙 The Moon Keeps Earth's Axial Tilt Stable",
     shortFact: "The Moon gravitational torque stabilizes Earth 23.4° tilt, protecting planetary climate.",
-    explanation: "NASA highlights that without the Moon, Earth axial wobble could fluctuate wildly between 0° and 85°, causing extreme polar ice migrations and erratic seasonal collapse.",
+    explanation: "NASA highlights that without the Moon, Earth axial wobble could fluctuate wildly over geological time, causing extreme polar ice migrations and severe climate instability.",
     category: 'Earth & Moon',
     wowLevel: 4,
     sourceName: 'NASA',
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Modelled',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Earth axial orientation stabilized by lunar orbit',
+    imageUrl: '/images/evolution/ch24-moon-giant-impact.jpg',
+    imageCaption: 'Lunar gravitational stabilization of Earth rotational axis',
     isFeaturedWow: false
   },
   {
     id: 'ef-18',
     title: "☀️ Sunlight Takes ~8 Minutes 20 Seconds to Reach Earth",
-    shortFact: "Photons emitted by the Sun travel 150 million km across vacuum space to Earth in ~8.35 minutes.",
-    explanation: "When you look at sunlight, you see the Sun as it was 8 minutes and 20 seconds ago. Light travels at 299,792 km/s, taking ~501 seconds across 1 AU distance.",
+    shortFact: "Photons emitted by the Sun travel 149.6 million km across space to Earth in ~8 minutes 20 seconds.",
+    explanation: "When you look at sunlight, you see the Sun as it was ~8 minutes and 20 seconds ago. Light travels at 299,792 km/s, crossing 1 AU in ~499 seconds.",
     category: 'Earth & Sun',
     wowLevel: 4,
     sourceName: 'NASA',
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Solar flares emitting photons toward Earth',
+    imageUrl: '/images/evolution/era03-sun-sdo.jpg',
+    imageCaption: 'NASA Solar Dynamics Observatory ultraviolet image of the Sun',
     isFeaturedWow: false
   },
   {
@@ -332,8 +332,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Elliptical solar orbit diagram',
+    imageUrl: '/images/evolution/ch21-solar-siblings-m67.jpg',
+    imageCaption: 'Solar System orbital geometry around our host star',
     isFeaturedWow: false
   },
   {
@@ -347,38 +347,38 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/',
     scientificStatus: 'Observed',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Seasonal tilt radiation angle illustration',
+    imageUrl: '/images/evolution/ch100-earth-horizon.jpg',
+    imageCaption: 'Curved planetary horizon showing solar illumination angle across latitude',
     isFeaturedWow: false
   },
   {
     id: 'ef-21',
     title: "🧭 Earth's Axial Tilt Shifts Over ~41,000 Years",
     shortFact: "Earth obliquity fluctuates between 22.1° and 24.5° over 41,000-year Milankovitch cycles.",
-    explanation: "Gravitational pulls from giant planets cause Earth axial tilt to wobble between 22.1° and 24.5°, directly altering seasonal extremes and triggering glaciation ice ages.",
+    explanation: "Gravitational pulls from giant planets cause Earth axial tilt to wobble between 22.1° and 24.5°, directly altering seasonal extremes and pacing glaciation cycles.",
     category: 'Earth Motion',
     wowLevel: 4,
     sourceName: 'NASA',
     sourceUrl: 'https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Milankovitch obliquity precession cycle',
+    imageUrl: '/images/evolution/ch70-ice-age-ends-changing-human-world.jpg',
+    imageCaption: 'Milankovitch obliquity shifts driving Pleistocene glacial cycles',
     isFeaturedWow: false
   },
   {
     id: 'ef-22',
     title: "🧭 Orbital Eccentricity Cycles Every ~100,000 Years",
-    shortFact: "Earth orbit stretches from circular to oval shape over 100,000-year Milankovitch cycles.",
-    explanation: "Interplanetary gravitational pulls slowly alter Earth orbital shape (eccentricity), acting as a major pacemaker of Quaternary ice age climate shifts.",
+    shortFact: "Earth orbit stretches from near-circular to slightly oval over ~100,000-year Milankovitch cycles.",
+    explanation: "Interplanetary gravitational pulls slowly alter Earth orbital eccentricity, modulating seasonal length and pacing Quaternary ice age shifts.",
     category: 'Earth Motion',
     wowLevel: 4,
     sourceName: 'NASA',
     sourceUrl: 'https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/',
     scientificStatus: 'Modelled',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Eccentricity orbit perturbation graph',
+    imageUrl: '/images/evolution/ch93-satellites-observing-understanding-planet.jpg',
+    imageCaption: 'Satellite gravimetry and orbital climate telemetry around Earth',
     isFeaturedWow: false
   },
   {
@@ -392,8 +392,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/science-research/earth-science/earths-magnetosphere-protecting-our-planet-from-harmful-space-energy/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Paleomagnetic basalt striping on ocean floor',
+    imageUrl: '/images/evolution/ch25-geodynamo-diagram.png',
+    imageCaption: 'Geodynamo convection currents driving Earth reversing magnetic dipole',
     isFeaturedWow: true
   },
   {
@@ -407,8 +407,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/science-research/earth-science/earths-magnetosphere-protecting-our-planet-from-harmful-space-energy/',
     scientificStatus: 'Observed',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Computer simulation of Earth magnetic field lines during reversal',
+    imageUrl: '/images/evolution/ch25-earths-interior-core-mantle-magnetic-field.png',
+    imageCaption: 'Earth magnetosphere dipole emerging from outer core dynamo',
     isFeaturedWow: false
   },
   {
@@ -423,7 +423,7 @@ export const EARTH_51_FACTS: EarthFact[] = [
     scientificStatus: 'Observed',
     lastVerified: '29 Aug 2026',
     imageUrl: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Aurora Borealis in Norwegian sky created by magnetic particles',
+    imageCaption: 'Aurora Borealis created by charged particles guided by Earth magnetic field',
     isFeaturedWow: false
   },
   {
@@ -437,8 +437,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/earth-atmosphere/',
     scientificStatus: 'Observed',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Thin atmospheric limb of Earth viewed from ISS space station',
+    imageUrl: '/images/evolution/ch100-earth-horizon.jpg',
+    imageCaption: 'Thin atmospheric limb of Earth viewed from orbital altitude',
     isFeaturedWow: false
   },
   {
@@ -452,8 +452,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://www.esa.int/Applications/Observing_the_Earth/10_remarkable_facts_about_Earth',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'SOHO UV imagery of Earth hydrogen geocorona enveloping Moon orbit',
+    imageUrl: '/images/evolution/ch29-evolution-of-earths-early-atmosphere.jpg',
+    imageCaption: 'Extended atmospheric hydrogen halo reaching into cislunar space',
     isFeaturedWow: true
   },
   {
@@ -468,7 +468,7 @@ export const EARTH_51_FACTS: EarthFact[] = [
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
     imageUrl: 'https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Tropospheric storm clouds forming over ocean',
+    imageCaption: 'Dense tropospheric cloud systems above Earth oceans',
     isFeaturedWow: false
   },
   {
@@ -482,14 +482,14 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/earth-atmosphere/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Stratospheric edge of space near Armstrong Limit',
+    imageUrl: '/images/evolution/ch100-earth-horizon.jpg',
+    imageCaption: 'High-altitude stratosphere near the Armstrong pressure threshold',
     isFeaturedWow: false
   },
   {
     id: 'ef-30',
     title: "🔥 Earth's Inner Core Reaches ~5,400°C",
-    shortFact: "The solid iron-nickel inner core has a radius of 1,221 km and temperatures reaching 5,400°C.",
+    shortFact: "The solid iron-nickel inner core has a radius of 1,221 km and temperatures reaching ~5,400°C.",
     explanation: "Seismic wave measurements and high-pressure physics prove Earth inner core temperature reaches ~5,400°C, maintained by accretion heat and decay of radioactive isotopes.",
     category: 'Deep Earth',
     wowLevel: 5,
@@ -497,14 +497,14 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://pubs.usgs.gov/gip/geotime/age.html',
     scientificStatus: 'Estimated',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Seismic wave tomography model of Earth core',
+    imageUrl: '/images/evolution/ch25-earths-interior-core-mantle-magnetic-field.png',
+    imageCaption: 'Cross-section of Earth solid iron-nickel inner core and mantle',
     isFeaturedWow: false
   },
   {
     id: 'ef-31',
     title: "🔥 Earth Core Temperature Matches the Sun's Surface",
-    shortFact: "Earth center at ~5,400°C is nearly as hot as the Sun visible surface (~5,500°C).",
+    shortFact: "Earth center at ~5,400°C is nearly as hot as the Sun visible photosphere (~5,500°C).",
     explanation: "Extreme pressure (~3.5 million atmospheres) at Earth center prevents the iron-nickel inner core from melting despite matching the Sun glowing photosphere temperature.",
     category: 'Deep Earth',
     wowLevel: 5,
@@ -512,8 +512,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Estimated',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1532635241-17e820acc59f?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Incandescent iron core thermal simulation',
+    imageUrl: '/images/evolution/era03-sun-sdo.jpg',
+    imageCaption: 'Solar photosphere (~5,500°C) compared in temperature to Earth deep core',
     isFeaturedWow: true
   },
   {
@@ -527,14 +527,14 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Geodynamo liquid outer core convection',
+    imageUrl: '/images/evolution/ch25-geodynamo-diagram.png',
+    imageCaption: 'Liquid outer core convection powering Earth geodynamo',
     isFeaturedWow: false
   },
   {
     id: 'ef-33',
     title: "🧬 Earth is ~4.54 Billion Years Old",
-    shortFact: "Radiometric dating of meteorites and ancient zircons dates Earth age at 4.54 billion years.",
+    shortFact: "Radiometric dating of meteorites and ancient zircons dates Earth age at ~4.54 billion years.",
     explanation: "Lead isotope ratios in meteorites like Canyon Diablo and ancient Australian zircons establish Earth formed alongside the Solar System ~4.54 ± 0.05B years ago.",
     category: 'Earth History',
     wowLevel: 5,
@@ -542,23 +542,23 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://pubs.usgs.gov/gip/geotime/age.html',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Geologic epoch strata layers dating back billions of years',
+    imageUrl: '/images/evolution/ch26-late-heavy-bombardment-impact-history.jpg',
+    imageCaption: 'Early Hadean Earth formation and meteorite impact bombardment',
     isFeaturedWow: false
   },
   {
     id: 'ef-34',
     title: "💎 Ancient Australian Zircons Date to 4.4 Billion Years",
-    shortFact: "Zircon mineral crystals from Jack Hills, Western Australia, date to 4.4 billion years old.",
-    explanation: "Uranium-lead dating of micro-zircons proves solid continental crust and liquid water existed on Earth just 140M years after planet formation.",
+    shortFact: "Zircon mineral crystals from Jack Hills, Western Australia, date to ~4.4 billion years old.",
+    explanation: "Uranium-lead dating of micro-zircons proves solid continental crust and liquid water existed on Earth just ~140M years after planet formation.",
     category: 'Earth History',
     wowLevel: 5,
     sourceName: 'USGS',
     sourceUrl: 'https://pubs.usgs.gov/gip/geotime/age.html',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Jack Hills Australian zircon crystal specimen under microscope',
+    imageUrl: '/images/evolution/ch27-earths-first-crust-geological-capsule.jpg',
+    imageCaption: 'Earliest continental crust minerals preserving 4.4-billion-year-old zircons',
     isFeaturedWow: true
   },
   {
@@ -587,8 +587,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Tectonic rift valley rift in Iceland',
+    imageUrl: '/images/evolution/ch38-banded-iron.jpg',
+    imageCaption: 'Stratified planetary rock formations shaped by plate tectonics',
     isFeaturedWow: false
   },
   {
@@ -602,8 +602,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://pubs.usgs.gov/gip/geotime/age.html',
     scientificStatus: 'Observed',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1541845157-a6d2d100c931?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Subduction zone volcanic trench cross-section',
+    imageUrl: '/images/evolution/ch50-permian-world-great-dying.jpg',
+    imageCaption: 'Global continental crust and tectonic plate boundary activity',
     isFeaturedWow: false
   },
   {
@@ -632,8 +632,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/earth-observatory/the-water-cycle/',
     scientificStatus: 'Estimated',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Atmospheric moisture cloud system from space',
+    imageUrl: '/images/evolution/ch100-earth-horizon.jpg',
+    imageCaption: 'Atmospheric water vapor thin cloud layer over Earth horizon',
     isFeaturedWow: false
   },
   {
@@ -647,8 +647,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://pubs.usgs.gov/gip/geotime/age.html',
     scientificStatus: 'Observed',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Antarctic polar desert ice sheet',
+    imageUrl: '/images/evolution/ch70-ice-age-ends-changing-human-world.jpg',
+    imageCaption: 'Antarctic polar ice sheet—Earth largest desert by low precipitation',
     isFeaturedWow: false
   },
   {
@@ -662,8 +662,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Observed',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Earth biosphere view showing oceans and vegetation',
+    imageUrl: '/images/planets/earth.webp',
+    imageCaption: 'Earth global biosphere illuminated in NASA Blue Marble imagery',
     isFeaturedWow: false
   },
   {
@@ -677,8 +677,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/earth-observatory/the-water-planet-46209/',
     scientificStatus: 'Observed',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Triple phase water coexisting in polar bay',
+    imageUrl: '/images/evolution/ch30-first-habitable-environments-earth.jpg',
+    imageCaption: 'Surface liquid ocean, atmospheric clouds, and coastal ice',
     isFeaturedWow: false
   },
   {
@@ -692,8 +692,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Observed',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Earth ringless orbit against stellar background',
+    imageUrl: '/images/evolution/ch24-lunar-magma-ocean.jpg',
+    imageCaption: 'Earth-Moon system without permanent planetary rings',
     isFeaturedWow: false
   },
   {
@@ -707,8 +707,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Observed',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Full Moon photographed from Earth orbit',
+    imageUrl: '/images/evolution/ch24-earthrise-apollo8.jpg',
+    imageCaption: 'Earth single large Moon photographed during Apollo 8 mission',
     isFeaturedWow: false
   },
   {
@@ -722,8 +722,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Inner terrestrial planets scale comparison',
+    imageUrl: '/images/planets/earth.webp',
+    imageCaption: 'Earth—densest planet and largest terrestrial world in the Solar System',
     isFeaturedWow: false
   },
   {
@@ -737,8 +737,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Solar System planet size ranking',
+    imageUrl: '/images/evolution/ch91-apollo-earthrise.jpg',
+    imageCaption: 'Earth ranked fifth in planetary diameter across our Solar System',
     isFeaturedWow: false
   },
   {
@@ -752,8 +752,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://www.esa.int/Applications/Observing_the_Earth/10_remarkable_facts_about_Earth',
     scientificStatus: 'Observed',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Laniakea supercluster cosmic web mapping',
+    imageUrl: '/images/evolution/ch19-local-group-galactic-neighbours.jpg',
+    imageCaption: 'Local Group galactic neighborhood containing the Milky Way',
     isFeaturedWow: false
   },
   {
@@ -767,38 +767,38 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Star trails clock rotation photograph',
+    imageUrl: '/images/evolution/ch100-earth-horizon.jpg',
+    imageCaption: 'Orbital horizon showing sidereal planetary rotation relative to starfield',
     isFeaturedWow: true
   },
   {
     id: 'ef-49',
     title: "🌍 Earth's Rotation is Gradually Slowing Down",
     shortFact: "Lunar tidal friction slows Earth rotation by ~1.7 milliseconds per century.",
-    explanation: "400 million years ago in the Devonian era, an Earth year had ~410 days of 21.9 hours each. Tidal drag slowly lengthens our day.",
+    explanation: "Around 400 million years ago in the Devonian era, an Earth year had ~400–410 days of ~21.9 hours each. Tidal drag slowly lengthens our day.",
     category: 'Earth Motion',
     wowLevel: 4,
     sourceName: 'NASA',
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Measured',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Ocean tides dragging Earth rotation',
+    imageUrl: '/images/evolution/ch24-earthrise-apollo8.jpg',
+    imageCaption: 'Lunar tidal torque gradually lengthening Earth solar day',
     isFeaturedWow: false
   },
   {
     id: 'ef-50',
     title: "☄️ Early Earth Had a Violent Magma Surface",
-    shortFact: "Hadean Earth had magma oceans, asteroid bombardments, and no oxygen atmosphere.",
-    explanation: "NASA describes early Earth 4.5B years ago as a molten planet battered by meteorites with a toxic volcanic methane atmosphere.",
+    shortFact: "Hadean Earth had magma oceans, asteroid bombardments, and no free-oxygen atmosphere.",
+    explanation: "NASA describes early Earth ~4.5B years ago as a molten planet battered by planetesimals under a dense volcanic steam and CO₂ atmosphere.",
     category: 'Earth History',
     wowLevel: 5,
     sourceName: 'NASA',
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Modelled',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1541845157-a6d2d100c931?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Artist depiction of early molten Earth during bombardment',
+    imageUrl: '/images/evolution/ch26-late-heavy-bombardment-impact-history.jpg',
+    imageCaption: 'Early Hadean Earth enduring intense planetesimal bombardment',
     isFeaturedWow: false
   },
   {
@@ -812,8 +812,8 @@ export const EARTH_51_FACTS: EarthFact[] = [
     sourceUrl: 'https://science.nasa.gov/earth/facts/',
     scientificStatus: 'Modelled',
     lastVerified: '29 Aug 2026',
-    imageUrl: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=800&q=80',
-    imageCaption: 'Long-term solar evolution thermal model',
+    imageUrl: '/images/evolution/era03-sun-sdo.jpg',
+    imageCaption: 'Main-sequence Sun whose gradual brightening shapes Earth far-future habitability',
     isFeaturedWow: false
   }
 ];
@@ -862,5 +862,11 @@ export const OFFICIAL_SOURCE_LIBRARY = [
     title: "ESA — 10 Remarkable Facts About Earth",
     url: "https://www.esa.int/Applications/Observing_the_Earth/10_remarkable_facts_about_Earth",
     desc: "Geoid gravitational variations, oblate spheroid measurements, and SOHO geocorona imagery."
+  },
+  {
+    agency: "Smithsonian",
+    title: "Smithsonian — Global Volcanism Program",
+    url: "https://volcano.si.edu/",
+    desc: "Global catalog of Holocene volcanic eruptions, submarine ridge volcanism, and tectonic arc activity."
   }
 ];

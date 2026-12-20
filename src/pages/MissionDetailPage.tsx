@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { EXTENDED_MISSIONS_DATA } from '../data/missionsData';
 import { getPublicMission } from '../lib/api/publicApi';
 import type { ExtendedMission } from '../types';
@@ -8,6 +9,7 @@ import { SourceBadge } from '../components/SourceBadge';
 import { RelatedContentSection } from '../components/RelatedContentSection';
 
 export const MissionDetailPage: React.FC = () => {
+  const { t } = useTranslation(['missions', 'common']);
   const { missionId } = useParams<{ missionId: string }>();
   const navigate = useNavigate();
 
@@ -33,7 +35,7 @@ export const MissionDetailPage: React.FC = () => {
   if (loading && !mission) {
     return (
       <div className="min-h-[50vh] flex items-center justify-center text-xs font-mono text-slate-500">
-        Loading mission telemetry…
+        {t('missions:detail.loading')}
       </div>
     );
   }
@@ -41,12 +43,12 @@ export const MissionDetailPage: React.FC = () => {
   if (!mission) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center space-y-4">
-        <h1 className="text-3xl font-display font-bold text-slate-900 dark:text-white">Mission Record Not Found</h1>
+        <h1 className="text-3xl font-display font-bold text-slate-900 dark:text-white">{t('missions:detail.notFound')}</h1>
         <button
           onClick={() => navigate('/missions')}
           className="px-6 py-2.5 rounded-full bg-cyan-500 text-slate-950 font-bold text-xs shadow-lg hover:scale-105 transition-all"
         >
-          Return to Space Missions
+          {t('missions:detail.backToMissions')}
         </button>
       </div>
     );
@@ -59,8 +61,8 @@ export const MissionDetailPage: React.FC = () => {
         onClick={() => navigate('/missions')}
         className="inline-flex items-center gap-2 text-xs font-mono font-bold text-cyan-700 dark:text-cyan-400 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors"
       >
-        <ArrowLeft className="w-4 h-4" />
-        <span>Back to Space Missions Archive</span>
+        <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
+        <span>{t('missions:detail.backToMissions')}</span>
       </button>
 
       {/* Hero Banner */}
@@ -68,7 +70,7 @@ export const MissionDetailPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/20 border border-cyan-500/40 text-cyan-700 dark:text-cyan-300">
-              {mission.agency} SPACE MISSION
+              {mission.agency}
             </span>
             <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/20 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300">
               {mission.status}
@@ -81,7 +83,7 @@ export const MissionDetailPage: React.FC = () => {
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition-all shadow-md"
           >
-            <span>Official Portal</span>
+            <span>{t('missions:detail.sources')}</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -91,9 +93,9 @@ export const MissionDetailPage: React.FC = () => {
         </h1>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs font-mono pt-2 border-t border-slate-200 dark:border-white/10">
-          <div>Launch Date: <strong className="text-slate-900 dark:text-white block font-bold">{mission.launchDate}</strong></div>
-          <div>Destination: <strong className="text-cyan-700 dark:text-cyan-300 block font-bold">{mission.destination}</strong></div>
-          <div>Lead Agency: <strong className="text-amber-700 dark:text-amber-300 block font-bold">{mission.agency}</strong></div>
+          <div>{t('missions:card.launched')}: <strong className="text-slate-900 dark:text-white block font-bold">{mission.launchDate}</strong></div>
+          <div>{t('missions:card.destination')}: <strong className="text-cyan-700 dark:text-cyan-300 block font-bold">{mission.destination}</strong></div>
+          <div>{t('missions:card.agency')}: <strong className="text-amber-700 dark:text-amber-300 block font-bold">{mission.agency}</strong></div>
         </div>
       </div>
 
@@ -101,7 +103,7 @@ export const MissionDetailPage: React.FC = () => {
       <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 space-y-3 animate-fade-in-up delay-100 shadow-md">
         <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <Rocket className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
-          <span>Mission Briefing</span>
+          <span>{t('missions:detail.objectives')}</span>
         </h2>
         <p className="text-sm text-slate-700 dark:text-slate-300 font-sans leading-relaxed">
           {mission.description}
@@ -110,7 +112,7 @@ export const MissionDetailPage: React.FC = () => {
 
       {/* MAJOR DISCOVERIES */}
       <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 space-y-4 animate-fade-in-up delay-200 shadow-md">
-        <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white">Major Discoveries & Milestones</h2>
+        <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white">{t('missions:detail.discoveries')}</h2>
         <div className="space-y-3">
           {mission.majorDiscoveries.map((disc, idx) => (
             <div key={idx} className="glass-panel p-4 rounded-2xl border border-slate-200 dark:border-white/10 flex items-start gap-3 bg-white/60 dark:bg-slate-900/60">

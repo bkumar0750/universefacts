@@ -1,0 +1,65 @@
+{
+  "eyebrow": "TERHUBUNG DENGAN KAMI",
+  "titleLine1": "Punya Pertanyaan?",
+  "titleLine2": "Hubungi Universe Facts",
+  "subtitle": "Baik pertanyaan seputar telemetri kosmik, saran data ilmiah, maupun kerja sama, kami menyambut pesan Anda. Kirim ke",
+  "subtitleEnd": "atau isi formulir di bawah.",
+  "directEmail": {
+    "title": "Email Langsung",
+    "subtitle": "Saluran Pertanyaan 24/7",
+    "primaryLabel": "Alamat Kontak Utama",
+    "copiedMsg": "Email disalin ke papan klip!",
+    "openApp": "Buka di Aplikasi Email",
+    "responseTime": "Waktu Respons: Dalam 24 - 48 Jam",
+    "globalSupport": "Dukungan Global: Pertanyaan Edukasi & Riset",
+    "corrections": "Koreksi Sains Tertinjau Diterima"
+  },
+  "form": {
+    "eyebrow": "KIRIM PESAN ATAU PERTANYAAN",
+    "title": "Kirim Pertanyaan Anda",
+    "subtitle": "Lengkapi detail di bawah untuk mengirim pesan langsung ke tim editorial kami.",
+    "nameLabel": "Nama Anda",
+    "namePlaceholder": "Budi Santoso",
+    "emailLabel": "Alamat Email",
+    "emailPlaceholder": "anda@contoh.com",
+    "subjectLabel": "Subjek",
+    "messageLabel": "Pesan",
+    "messagePlaceholder": "Jelaskan pertanyaan, koreksi data, atau masukan Anda…",
+    "subjects": {
+      "general": "Pertanyaan Umum",
+      "correction": "Koreksi Data Ilmiah",
+      "mission": "Saran Misi Antariksa",
+      "education": "Penggunaan Akademik / Edukasi",
+      "partnership": "Pertanyaan Teknis / Media"
+    },
+    "submit": "Kirim Pertanyaan",
+    "submitting": "Mengirim…",
+    "validationError": "Mohon isi nama, email yang valid, dan pesan minimal 10 karakter.",
+    "submitError": "Tidak dapat mengirim pertanyaan saat ini.",
+    "successTitle": "Pertanyaan Diterima!",
+    "successBody": "Terima kasih, {{name}}. Pesan Anda berhasil dikirim. Kami akan membalas ke {{email}} segera.",
+    "sendAnother": "Kirim Pesan Lain"
+  },
+  "faq": {
+    "eyebrow": "PERTANYAAN UMUM",
+    "title": "Pertanyaan yang Sering Diajukan",
+    "items": {
+      "dataSource": {
+        "q": "Dari mana UniverseFacts memperoleh data antariksa?",
+        "a": "Dari basis data astrofisika terpercaya seperti NASA Exoplanet Archive, ISRO, ESA Gaia, Event Horizon Telescope (EHT), dan USGS."
+      },
+      "correction": {
+        "q": "Bagaimana cara mengirim koreksi ilmiah?",
+        "a": "Kirim langsung ke imbhuvi91@gmail.com atau gunakan formulir di halaman ini."
+      },
+      "academic": {
+        "q": "Bolehkah materi digunakan untuk tugas sekolah atau riset?",
+        "a": "Tentu! UniverseFacts dibuat untuk edukasi sains terbuka dan dapat dikutip untuk karya non-komersial."
+      },
+      "speed": {
+        "q": "Seberapa cepat Anda membalas pesan?",
+        "a": "Kami berupaya menanggapi seluruh email ke imbhuvi91@gmail.com dalam 24 hingga 48 jam."
+      }
+    }
+  }
+}

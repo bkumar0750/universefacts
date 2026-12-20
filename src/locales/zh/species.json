@@ -1,0 +1,84 @@
+{
+  "eyebrow": "生物多样性与分类学图谱",
+  "title": "地球物种探索器",
+  "subtitle": "探索哺乳动物、鸟类、爬行动物、两栖动物、鱼类、昆虫、蛛形纲、海洋生物、植物、真菌与微生物，提供 IUCN 保护等级和 GBIF/iNaturalist 实况记录。",
+  "searchPlaceholder": "按俗名或学名搜索物种…",
+  "liveSearch": {
+    "eyebrow": "全球生物多样性实时查询",
+    "title": "搜索 GBIF 与 iNaturalist 全球分类单元",
+    "subtitle": "直接在全球生物多样性档案馆中检索实时分类记录与野外观察。",
+    "placeholder": "输入任意物种（如 Panthera tigris, Octopus vulgaris）…",
+    "button": "实时搜索",
+    "searching": "正在查询档案馆…",
+    "degradedNotice": "外部实时接口受限，正在展示缓存结果。"
+  },
+  "randomSpotlight": {
+    "button": "随机物种",
+    "badge": "精选物种聚焦",
+    "close": "关闭聚焦"
+  },
+  "filters": {
+    "category": "类群",
+    "habitat": "栖息地",
+    "continent": "大洲",
+    "conservation": "保护等级",
+    "collection": "专辑",
+    "sort": "排序",
+    "reset": "重置筛选",
+    "allCategories": "全部类群",
+    "allHabitats": "全部栖息地",
+    "allContinents": "全部大洲",
+    "allStatuses": "全部 IUCN 等级",
+    "allCollections": "全部专辑"
+  },
+  "categories": {
+    "All": "全部",
+    "Mammals": "哺乳动物",
+    "Birds": "鸟类",
+    "Reptiles": "爬行动物",
+    "Amphibians": "两栖动物",
+    "Fish": "鱼类",
+    "Insects": "昆虫",
+    "Arachnids": "蛛形纲",
+    "Marine Animals": "海洋动物",
+    "Plants": "植物",
+    "Fungi": "真菌",
+    "Microorganisms": "微生物",
+    "Spices & Botanicals": "香料与植物学"
+  },
+  "sortOptions": {
+    "featured": "推荐优先",
+    "name-asc": "名称 (A–Z)",
+    "name-desc": "名称 (Z–A)",
+    "endangered": "保护优先级"
+  },
+  "pagination": {
+    "showing": "第 {{from}}–{{to}} 条，共 {{total}} 个物种",
+    "page": "第 {{current}} / {{pages}} 页",
+    "prev": "上一页",
+    "next": "下一页",
+    "perPage": "每页"
+  },
+  "card": {
+    "habitat": "栖息地",
+    "diet": "食性",
+    "lifespan": "寿命",
+    "viewDetails": "探索物种"
+  },
+  "referenceAtlasesTitle": "专项生物分类参考图集",
+  "detail": {
+    "backToSpecies": "返回物种探索器",
+    "observations": "{{count}} 条 iNaturalist 观察",
+    "alsoKnownAs": "别名",
+    "taxonomy": "生物分类学",
+    "discoveryHistory": "发现与分类史",
+    "sensoryBiology": "感官生物学与适应特征",
+    "distribution": "全球分布与栖息地",
+    "gallery": "经核实的野外摄影",
+    "sources": "生物多样性来源与文献",
+    "notFound": "未找到该物种档案。",
+    "loading": "正在加载物种档案…"
+  },
+  "emptyState": "没有物种符合当前筛选条件。",
+  "loadError": "暂时无法加载物种目录。"
+}

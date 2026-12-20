@@ -1,0 +1,160 @@
+{
+  "eyebrow": "太阳系目录与行星档案",
+  "title": "行星与矮行星",
+  "subtitle": "按日心顺序探索全部 8 颗行星及 5 颗国际天文学联合会 (IAU) 认证的矮行星——配有 NASA/ESA/ESO 真实影像、内部剖面与 3D WebGL 模型。",
+  "compareCta": "天体对比实验室",
+  "filters": {
+    "All": "全部",
+    "Terrestrial": "类地行星",
+    "Gas Giant": "气态巨行星",
+    "Ice Giant": "冰巨星",
+    "Dwarf Planet": "矮行星"
+  },
+  "emptyFilter": "没有符合“{{filter}}”的天体。",
+  "showAllWorlds": "显示全部天体",
+  "card": {
+    "diameter": "直径",
+    "distance": "日距",
+    "dayLength": "自转日长",
+    "moons": "卫星",
+    "inspectProfile": "查看 3D 模型与档案",
+    "open3D": "3D",
+    "solarOrder": "第 {{order}} 位"
+  },
+  "badgeLabels": {
+    "artistHaumea": "艺术构想 · NASA",
+    "artistEso": "艺术构想 · ESO",
+    "realNasaJpl": "真实照片 · NASA/JPL",
+    "hubble": "哈勃照片 · NASA/ESA",
+    "processedNasa": "处理图像 · NASA"
+  },
+  "modal3d": {
+    "title": "交互式 3D 模型 — {{name}}",
+    "dragHint": "拖动旋转 · 滚轮缩放",
+    "close": "关闭 3D 视图"
+  },
+  "detail": {
+    "backToPlanets": "返回行星目录",
+    "notFound": "未找到行星档案。",
+    "overview": "概览",
+    "physical": "物理参数",
+    "orbital": "轨道参数",
+    "atmosphere": "大气层与成分",
+    "interior": "内部结构剖面",
+    "surface": "表面与地质特征",
+    "moons": "卫星系统",
+    "rings": "行星环系统",
+    "missions": "探测任务",
+    "discoveries": "重要科学发现",
+    "verifiedFacts": "核实事实",
+    "references": "参考文献与图像致谢",
+    "labels": {
+      "mass": "质量",
+      "diameter": "平均直径",
+      "gravity": "表面重力",
+      "temperature": "平均温度",
+      "escapeVelocity": "逃逸速度",
+      "density": "平均密度",
+      "orbitalPeriod": "公转周期 (年)",
+      "rotationPeriod": "恒星自转周期",
+      "solarDay": "太阳日长度",
+      "axialTilt": "自转轴倾角",
+      "distanceFromSun": "距太阳平均距离",
+      "eccentricity": "轨道偏心率",
+      "knownMoons": "已知卫星",
+      "moonsUpdated": "数据核实于 {{date}}",
+      "pressure": "表面气压",
+      "discovery": "发现记录",
+      "classification": "分类",
+      "view3DModel": "查看交互式 3D 模型",
+      "compareWorld": "在实验室中对比"
+    }
+  },
+  "compare": {
+    "eyebrow": "天体动力学分析器",
+    "title": "对比太阳系天体",
+    "subtitle": "并排对比行星和矮行星的质量、表面重力、表面温度以及公转与自转周期。",
+    "labTitle": "天体对比实验室（全部 13 颗主要天体）",
+    "labSubtitle": "选择 2 至 4 颗行星或矮行星，对比相对尺寸、质量、重力、日距、自转、公转、轴倾角和卫星数量。",
+    "selectedCount": "已选 {{count}} / 4 颗",
+    "metrics": {
+      "diameter": "直径",
+      "gravity": "表面重力",
+      "distance": "日距 (AU)",
+      "mass": "质量",
+      "orbitalPeriod": "公转周期",
+      "rotationPeriod": "自转周期",
+      "temperature": "温度",
+      "moons": "已知卫星",
+      "axialTilt": "轴倾角"
+    },
+    "sizeChartTitle": "视觉直径对比"
+  },
+  "worlds": {
+    "mercury": {
+      "name": "水星",
+      "subtitle": "紧邻太阳的炽热行星",
+      "description": "太阳系最小且最内侧的行星，布满古老撞击盆地，昼夜温差极为剧烈。"
+    },
+    "venus": {
+      "name": "金星",
+      "subtitle": "失控温室效应的高温世界",
+      "description": "被浓密二氧化碳与硫酸云层覆盖，表面气压极高且呈逆向自转。"
+    },
+    "earth": {
+      "name": "地球",
+      "subtitle": "蓝色弹珠与已知唯一生命家园",
+      "description": "距太阳第三颗行星，目前唯一确认拥有液态地表海洋与生命生态系统的天体。"
+    },
+    "mars": {
+      "name": "火星",
+      "subtitle": "氧化铁红星与远古湖盆世界",
+      "description": "拥有奥林匹斯山、水手号峡谷、极地冰盖以及多辆 NASA 探测车勘察的古代三角洲。"
+    },
+    "jupiter": {
+      "name": "木星",
+      "subtitle": "行星之王与湍流气态巨行星",
+      "description": "质量超过其他所有行星之和，拥有著名的大红斑与 95 颗已确认卫星。"
+    },
+    "saturn": {
+      "name": "土星",
+      "subtitle": "环绕光环的低密度巨行星",
+      "description": "拥有跨越 282,000 公里的壮丽水冰光环，以及土卫六和蕴含海洋的土卫二。"
+    },
+    "uranus": {
+      "name": "天王星",
+      "subtitle": "侧躺自转的青蓝色冰巨星",
+      "description": "自转轴倾斜达 97.77 度，每 84 个地球年绕太阳公转一周，大气富含甲烷。"
+    },
+    "neptune": {
+      "name": "海王星",
+      "subtitle": "拥有超音速风暴的深蓝冰巨星",
+      "description": "最外侧的主行星，拥有太阳系最强烈的风暴及伴星海卫一。"
+    },
+    "ceres": {
+      "name": "谷神星",
+      "subtitle": "小行星带最大天体与矮行星",
+      "description": "位于主小行星带的岩石冰质矮行星，奥卡托陨石坑内含有明亮的碳酸钠沉积物。"
+    },
+    "pluto": {
+      "name": "冥王星",
+      "subtitle": "拥有心形氮冰川的矮行星",
+      "description": "新视野号揭示的复杂柯伊伯带天体，拥有汤博区广阔的氮冰平原与水冰山脉。"
+    },
+    "haumea": {
+      "name": "妊神星",
+      "subtitle": "高速自转的椭球形有环矮行星",
+      "description": "仅 3.9 小时的快速自转使其呈三轴椭球体，拥有两颗卫星和一道暗淡光环。"
+    },
+    "makemake": {
+      "name": "鸟神星",
+      "subtitle": "覆盖甲烷冰的红褐色柯伊伯带矮行星",
+      "description": "寒冷明亮的柯伊伯带矮行星，表面覆盖着托林着色的固态甲烷与乙烷。"
+    },
+    "eris": {
+      "name": "阋神星",
+      "subtitle": "离散盘中的大质量冰质矮行星",
+      "description": "已知质量最大的矮行星之一，2005 年的发现直接推动了现代行星定义的修订。"
+    }
+  }
+}

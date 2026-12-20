@@ -48,7 +48,7 @@ export const MeteorsAndCometsLab: React.FC = () => {
               activeMeteorStage === 'meteor' ? 'border-amber-500 bg-amber-500/10' : 'border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-950/80'
             }`}
           >
-            <span className="text-[10px] text-amber-600 dark:text-amber-400 font-bold uppercase block">STAGE 2 · ATMOSPHERIC ENTRY</span>
+            <span className="text-[10px] text-amber-700 dark:text-amber-400 font-bold uppercase block">STAGE 2 · ATMOSPHERIC ENTRY</span>
             <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white mt-1">2. Meteor ("Shooting Star")</h3>
             <p className="font-sans text-xs text-slate-600 dark:text-slate-300 mt-2">
               The streak of light produced when a meteoroid enters Earth atmosphere at 11 to 72 km/s, heating to glowing ram-pressure plasma.
@@ -80,7 +80,7 @@ export const MeteorsAndCometsLab: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-xs">
           {meteorShowers.map((ms) => (
             <div key={ms.name} className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-white/10 space-y-1">
-              <span className="text-amber-600 dark:text-amber-400 font-bold uppercase text-[10px] block">{ms.name}</span>
+              <span className="text-amber-700 dark:text-amber-400 font-bold uppercase text-[10px] block">{ms.name}</span>
               <div className="text-slate-900 dark:text-white font-bold">{ms.peak}</div>
               <p className="text-[11px] font-sans text-slate-600 dark:text-slate-400">Parent: {ms.parent}</p>
               <span className="text-[10px] text-emerald-600 dark:text-emerald-400 block font-bold">{ms.rate}</span>
@@ -101,7 +101,7 @@ export const MeteorsAndCometsLab: React.FC = () => {
               <tr className="border-b border-slate-200 dark:border-white/10 text-slate-500 text-[10px] uppercase">
                 <th className="p-3">Property</th>
                 <th className="p-3 text-cyan-600 dark:text-cyan-400 font-bold">Comet</th>
-                <th className="p-3 text-amber-600 dark:text-amber-400 font-bold">Asteroid</th>
+                <th className="p-3 text-amber-700 dark:text-amber-400 font-bold">Asteroid</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-white/5 text-slate-700 dark:text-slate-300">
@@ -118,7 +118,7 @@ export const MeteorsAndCometsLab: React.FC = () => {
               <tr>
                 <td className="p-3 font-bold text-slate-900 dark:text-white">Coma & Tail Formation</td>
                 <td className="p-3 font-bold text-cyan-600 dark:text-cyan-300">Yes (Sublimates near Sun)</td>
-                <td className="p-3 text-slate-400">Generally inactive (No tail)</td>
+                <td className="p-3 text-slate-600 dark:text-slate-400">Generally inactive (No tail)</td>
               </tr>
               <tr>
                 <td className="p-3 font-bold text-slate-900 dark:text-white">Orbital Eccentricity</td>
@@ -131,7 +131,7 @@ export const MeteorsAndCometsLab: React.FC = () => {
       </div>
 
       {/* 🪐 4. PLANETARY RING OBSERVATORY */}
-      <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-cyan-500/40 bg-slate-950 text-white space-y-6 shadow-2xl">
+      <div className="p-5 sm:p-8 rounded-2xl border border-cyan-500/40 bg-slate-950 text-white space-y-6 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <span className="text-xs font-mono text-cyan-400 font-bold uppercase block">

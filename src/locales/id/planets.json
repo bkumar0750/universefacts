@@ -1,0 +1,160 @@
+{
+  "eyebrow": "KATALOG TATA SURYA & PROFIL PLANET",
+  "title": "Planet & Dunia Kerdil",
+  "subtitle": "Jelajahi 8 planet dalam urutan heliosentris ditambah 5 planet kerdil pengakuan IAU—dengan citra NASA/ESA/ESO, penampang interior, dan model WebGL 3D.",
+  "compareCta": "Lab Perbandingan",
+  "filters": {
+    "All": "Semua",
+    "Terrestrial": "Terestrial",
+    "Gas Giant": "Raksasa Gas",
+    "Ice Giant": "Raksasa Es",
+    "Dwarf Planet": "Planet Kerdil"
+  },
+  "emptyFilter": "Tidak ada dunia yang cocok dengan \"{{filter}}\".",
+  "showAllWorlds": "Tampilkan Semua Dunia",
+  "card": {
+    "diameter": "DIAMETER",
+    "distance": "JARAK",
+    "dayLength": "PANJANG HARI",
+    "moons": "BULAN",
+    "inspectProfile": "Model 3D & Profil",
+    "open3D": "3D",
+    "solarOrder": "Urutan #{{order}}"
+  },
+  "badgeLabels": {
+    "artistHaumea": "Konsep Seniman · NASA",
+    "artistEso": "Konsep Seniman · ESO",
+    "realNasaJpl": "Foto Asli · NASA/JPL",
+    "hubble": "Foto Hubble · NASA/ESA",
+    "processedNasa": "Citra Terproses · NASA"
+  },
+  "modal3d": {
+    "title": "Model 3D Interaktif — {{name}}",
+    "dragHint": "Seret untuk memutar · Gulir untuk zoom",
+    "close": "Tutup Penampil 3D"
+  },
+  "detail": {
+    "backToPlanets": "Kembali ke Katalog Planet",
+    "notFound": "Profil planet tidak ditemukan.",
+    "overview": "Ringkasan",
+    "physical": "Karakteristik Fisik",
+    "orbital": "Karakteristik Orbital",
+    "atmosphere": "Atmosfer & Komposisi",
+    "interior": "Penampang Struktur Interior",
+    "surface": "Permukaan & Fitur Geologi",
+    "moons": "Bulan & Sistem Satelit",
+    "rings": "Sistem Cincin",
+    "missions": "Misi Eksplorasi",
+    "discoveries": "Penemuan Ilmiah Utama",
+    "verifiedFacts": "Fakta Terverifikasi",
+    "references": "Referensi & Kredit Gambar",
+    "labels": {
+      "mass": "Massa",
+      "diameter": "Diameter Rata-rata",
+      "gravity": "Gravitasi Permukaan",
+      "temperature": "Suhu Rata-rata",
+      "escapeVelocity": "Kecepatan Lepas",
+      "density": "Massa Jenis Rata-rata",
+      "orbitalPeriod": "Periode Orbit (Tahun)",
+      "rotationPeriod": "Rotasi Sideris",
+      "solarDay": "Panjang Hari Matahari",
+      "axialTilt": "Kemiringan Sumbu",
+      "distanceFromSun": "Jarak Rata-rata dari Matahari",
+      "eccentricity": "Eksentrisitas Orbit",
+      "knownMoons": "Bulan Diketahui",
+      "moonsUpdated": "Dataset diverifikasi {{date}}",
+      "pressure": "Tekanan Permukaan",
+      "discovery": "Penemuan",
+      "classification": "Klasifikasi",
+      "view3DModel": "Lihat Model 3D Interaktif",
+      "compareWorld": "Bandingkan di Lab"
+    }
+  },
+  "compare": {
+    "eyebrow": "PENGANILISIS ASTRODINAMIKA",
+    "title": "Bandingkan Benda Langit",
+    "subtitle": "Perbandingan berdampingan planet dan planet kerdil berdasarkan massa, gravitasi permukaan, suhu, dan panjang hari/tahun.",
+    "labTitle": "Lab Perbandingan Dunia (Semua 13 Benda Langit)",
+    "labSubtitle": "Pilih 2 hingga 4 planet atau planet kerdil untuk membandingkan ukuran relatif, massa, gravitasi, jarak surya, rotasi, dan bulan.",
+    "selectedCount": "{{count}} dari 4 Dipilih",
+    "metrics": {
+      "diameter": "Diameter",
+      "gravity": "Gravitasi Permukaan",
+      "distance": "Jarak Surya (AU)",
+      "mass": "Massa",
+      "orbitalPeriod": "Periode Orbit",
+      "rotationPeriod": "Periode Rotasi",
+      "temperature": "Suhu",
+      "moons": "Bulan Diketahui",
+      "axialTilt": "Kemiringan Sumbu"
+    },
+    "sizeChartTitle": "Perbandingan Visual Diameter"
+  },
+  "worlds": {
+    "mercury": {
+      "name": "Merkurius",
+      "subtitle": "Planet Cepat yang Terpanggang Matahari",
+      "description": "Planet utama terkecil dan terdalam, dipenuhi kawah purba dan perubahan suhu ekstrem."
+    },
+    "venus": {
+      "name": "Venus",
+      "subtitle": "Kembaran Beracun dengan Efek Rumah Kaca Ekstrem",
+      "description": "Diselimuti awan tebal CO₂ dan asam sulfat, dengan tekanan penghancur serta rotasi mundur."
+    },
+    "earth": {
+      "name": "Bumi",
+      "subtitle": "Kelereng Biru & Satu-satunya Rumah Kehidupan",
+      "description": "Planet ketiga dari Matahari dan satu-satunya dunia yang terkonfirmasi menopang samudra cair dan ekosistem hidup."
+    },
+    "mars": {
+      "name": "Mars",
+      "subtitle": "Planet Merah Oksida Besi & Danau Purba",
+      "description": "Rumah bagi Olympus Mons, Valles Marineris, tudung es kutub, dan delta sungai purba yang dijelajahi rover NASA."
+    },
+    "jupiter": {
+      "name": "Jupiter",
+      "subtitle": "Raja Planet & Raksasa Gas Bergejolak",
+      "description": "Lebih masif daripada semua planet lain digabung, bermahkota Bintik Merah Besar dan 95 bulan."
+    },
+    "saturn": {
+      "name": "Saturnus",
+      "subtitle": "Permata Bercincin & Raksasa Gas Berdensitas Rendah",
+      "description": "Dihiasi cincin es air membentang 282.000 km dan dikelilingi Titan serta Enceladus."
+    },
+    "uranus": {
+      "name": "Uranus",
+      "subtitle": "Raksasa Es Sian yang Berputar Miring",
+      "description": "Miring 97,77 derajat pada sisinya, mengelilingi Matahari tiap 84 tahun dengan atmosfer metana dingin."
+    },
+    "neptune": {
+      "name": "Neptunus",
+      "subtitle": "Raksasa Es Biru Kobalt Berangin Supersonik",
+      "description": "Planet utama terluar, disapu angin tercepat di Tata Surya dan dikitari Triton."
+    },
+    "ceres": {
+      "name": "Ceres",
+      "subtitle": "Objek Terbesar & Planet Kerdil Sabuk Asteroid",
+      "description": "Dunia kerdil berbatu-es dengan endapan natrium karbonat terang di dalam Kawah Occator."
+    },
+    "pluto": {
+      "name": "Pluto",
+      "subtitle": "Dunia Kerdil Gletser Nitrogen Berbentuk Hati",
+      "description": "Dunia kompleks Sabuk Kuiper yang diungkap New Horizons dengan dataran nitrogen Tombaugh Regio."
+    },
+    "haumea": {
+      "name": "Haumea",
+      "subtitle": "Planet Kerdil Elipsoid Bercincin Berotasi Cepat",
+      "description": "Rotasi cepat 3,9 jam memanjangkan Haumea menjadi elipsoid triaksial dengan dua bulan dan cincin tipis."
+    },
+    "makemake": {
+      "name": "Makemake",
+      "subtitle": "Dunia Sabuk Kuiper Kemerahan Kaya Metana",
+      "description": "Planet kerdil dingin yang permukaannya dilapisi metana dan etana beku berwarna tolin."
+    },
+    "eris": {
+      "name": "Eris",
+      "subtitle": "Planet Kerdil Es Masif di Piringan Tersebar",
+      "description": "Salah satu planet kerdil paling masif; penemuannya pada 2005 membentuk ulang definisi planet modern."
+    }
+  }
+}

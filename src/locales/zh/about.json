@@ -1,0 +1,110 @@
+{
+  "eyebrow": "使命与科学方法论",
+  "title": "关于 Universe Facts",
+  "introPrefix": "Universe Facts（又名 UniverseFacts，网址",
+  "introSuffix": "）是一个独立的太空与自然科学教育平台，汇聚航天机构与同行评议期刊的可验证物理数据、3D 模型及生物多样性记录。",
+  "cards": {
+    "zeroFabrication": {
+      "title": "零虚构数据",
+      "desc": "每条数据均追溯至权威出版物，对尚无定论的参数如实标注为未知。"
+    },
+    "visualScience": {
+      "title": "可视化科学解析",
+      "desc": "天体剖面图、赫罗图、WebGL 地球仪与分布地图将枯燥数字转化为直观物理认知。"
+    },
+    "liveFeeds": {
+      "title": "航天机构实时接入",
+      "desc": "整合 NASA APOD、JPL 近地天体、Caltech 系外行星、GBIF 物种及内容管理更新。"
+    }
+  },
+  "rigor": {
+    "title": "数据溯源与证据等级标识",
+    "desc": "平台严格区分直接观测实证、统计估算数值与尚待检验的理论模型。",
+    "badges": {
+      "observed": {
+        "label": "观测",
+        "desc": "望远镜直接成像或航天器原位探测数据。"
+      },
+      "measured": {
+        "label": "实测",
+        "desc": "定量辐射、光谱或引力测量遥测数据。"
+      },
+      "estimated": {
+        "label": "估算",
+        "desc": "在已发表统计学置信区间内的推算结果。"
+      },
+      "hypothesis": {
+        "label": "假说",
+        "desc": "有待实证检验的理论数学模型。"
+      }
+    }
+  },
+  "hierarchy": {
+    "title": "权威机构数据源优先级",
+    "sources": {
+      "nasa": {
+        "agency": "NASA（美国国家航空航天局）",
+        "role": "核心历表、系外行星数据库、深空任务数据及天文影像。"
+      },
+      "isro": {
+        "agency": "ISRO（印度空间研究组织）",
+        "role": "月船三号月球南极数据、Aditya-L1 太阳观测与火星探测遥测。"
+      },
+      "esa": {
+        "agency": "ESA（欧洲空间局）",
+        "role": "普朗克卫星 CMB 数据、盖亚天体测量普查、JUICE 与欧几里得任务。"
+      },
+      "jaxa": {
+        "agency": "JAXA（日本宇宙航空研究开发机构）",
+        "role": "隼鸟二号采样返回天体物理研究与太阳帆深空实验。"
+      },
+      "noaa": {
+        "agency": "NOAA、USGS、GBIF、iNaturalist 与 IUCN",
+        "role": "地球地磁、海洋测绘、生物多样性观测与物种濒危评估。"
+      },
+      "literature": {
+        "agency": "同行评议学术文献",
+        "role": "Nature Astronomy、Astrophysical Journal、Physical Review Letters 等核心期刊。"
+      }
+    }
+  },
+  "editorial": {
+    "title": "编辑撰写、审核与勘误政策",
+    "authorship": {
+      "title": "编撰与策展",
+      "desc": "由 Universe Facts 科学编辑团队交叉核对 NASA、JPL、ESA 与 IUCN 官方资料整理。"
+    },
+    "telemetry": {
+      "title": "实时遥测与更新",
+      "desc": "联网时展示最新机构观测流，离线时自动显示基线核实日期。"
+    },
+    "corrections": {
+      "title": "透明勘误机制",
+      "desc": "读者提交的数据纠错将在 24–48 小时内对照官方数据库核实，详见",
+      "linkLabel": "数据源目录"
+    }
+  },
+  "contactCallout": {
+    "eyebrow": "科学反馈",
+    "title": "有疑问或数据纠错建议？",
+    "desc": "欢迎通过以下邮箱提交经同行评议的更新或建议：",
+    "descSuffix": "或访问我们的联系页面。",
+    "cta": "联系我们"
+  },
+  "sourcesPage": {
+    "eyebrow": "科学透明度",
+    "title": "数据与权威来源目录",
+    "subtitle": "Universe Facts 上的每一条数据、坐标与航天器规格均来自权威科研机构。",
+    "attributionNotice": "影像与遥测遵循各机构版权政策。NASA 素材通常属公有领域；ESA/哈勃与 EHT 素材附有署名规范。",
+    "searchPlaceholder": "搜索科研机构数据源…",
+    "usedFor": "主要用途",
+    "categories": {
+      "All": "全部",
+      "Space Agency": "航天机构",
+      "Astronomy Database": "天文数据库",
+      "Earth Data": "地球科学数据",
+      "Observatory": "天文台",
+      "Scientific Authority": "科学权威机构"
+    }
+  }
+}

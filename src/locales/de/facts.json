@@ -1,0 +1,13 @@
+{
+  "eyebrow": "GEPRÜFTE ASTRONOMIE-WISSENSBASIS",
+  "title": "Kosmische Fakten & Entdeckungen",
+  "subtitle": "Wissenschaftlich geprüfte Astronomie-Fakten von NASA, ESA, ISRO und Fachliteratur.",
+  "spotlightBtn": "Zufallsfakt hervorheben",
+  "spotlightPrefix": "FOKUS",
+  "searchPlaceholder": "Fakten nach Stichwort oder Agentur filtern…",
+  "allCategory": "Alle",
+  "sourceLabel": "Quelle",
+  "noMatchesTitle": "Keine passenden Fakten",
+  "noMatchesDesc": "Filter löschen oder andere Kategorie wählen.",
+  "factsCount": "{{count}} Fakten"
+}

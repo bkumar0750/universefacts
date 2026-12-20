@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { track } from '@vercel/analytics/react';
 import { ChevronDown, Menu, Moon, Search, Shuffle, Sun, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { UniverseBrandMark } from './AstronomyIcons';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { HEADER_NAV_GROUPS, type HeaderDropdownGroup } from '../lib/navigationConfig';
 
 interface HeaderProps {
@@ -28,6 +30,7 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const location = useLocation();
   const { theme, toggle: toggleTheme } = useTheme();
+  const { t } = useTranslation(['navigation', 'common']);
   const [scrolled, setScrolled] = useState(false);
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [expandedMobileGroup, setExpandedMobileGroup] = useState<string | null>('explore');
@@ -42,7 +45,6 @@ export const Header: React.FC<HeaderProps> = ({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close menus on route change
   const prevLocationRef = useRef(location.pathname + location.hash);
   useEffect(() => {
     const currentLoc = location.pathname + location.hash;
@@ -53,7 +55,6 @@ export const Header: React.FC<HeaderProps> = ({
     }
   }, [location.pathname, location.hash, setMobileMenuOpen]);
 
-  // Body scroll lock for mobile drawer
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
     return () => {
@@ -61,7 +62,6 @@ export const Header: React.FC<HeaderProps> = ({
     };
   }, [mobileMenuOpen]);
 
-  // Outside click & Escape handling
   useEffect(() => {
     const handlePointerDown = (e: PointerEvent) => {
       if (navContainerRef.current && !navContainerRef.current.contains(e.target as Node)) {
@@ -125,7 +125,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 px-2.5 sm:px-6 lg:px-8 pt-[max(0.5rem,env(safe-area-inset-top))] transition-all duration-200 pointer-events-none">
+      <header className="fixed top-0 inset-x-0 z-50 px-2.5 sm:px-6 lg:px-8 pt-[max(0.5rem,env(safe-area-inset-top))] transition-all duration-200 pointer-events-none">
         <div
           ref={navContainerRef}
           className={`max-w-7xl mx-auto rounded-2xl pointer-events-auto transition-[padding,box-shadow] duration-200 border ${mobileMenuOpen
@@ -135,7 +135,7 @@ export const Header: React.FC<HeaderProps> = ({
               : 'bg-white/95 dark:bg-[#070c1a]/95 backdrop-blur-md border-slate-200 dark:border-slate-800 py-2 px-3 sm:px-4'
             }`}
         >
-          <div className="flex items-center justify-between gap-2 lg:gap-3 w-full">
+          <div className="flex items-center justify-between gap-1.5 lg:gap-2.5 w-full min-w-0">
             {/* Brand Logo */}
             <Link
               to="/"
@@ -145,24 +145,25 @@ export const Header: React.FC<HeaderProps> = ({
                 <UniverseBrandMark className="w-full h-full" />
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="font-display font-bold text-sm sm:text-base lg:text-lg text-slate-900 dark:text-white tracking-tight leading-none">
-                  Universe<span className="text-sky-600 dark:text-sky-400">Facts</span>
+                <span className="font-display font-bold text-sm sm:text-base lg:text-lg text-slate-900 dark:text-white tracking-tight leading-none whitespace-nowrap">
+                  {t('common:brand.prefix')}<span className="text-sky-600 dark:text-sky-400">{t('common:brand.suffix')}</span>
                 </span>
-                <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider hidden xl:inline-block mt-0.5">
-                  Interactive Cosmic Atlas
+                <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider hidden xl:inline-block mt-0.5 truncate max-w-[160px]">
+                  {t('common:brand.subtitle')}
                 </span>
               </div>
             </Link>
 
-            {/* Primary Navigation with Accessible Dropdown Mega-Menus (Tablet md+ & Desktop) */}
+            {/* Primary Navigation with Accessible Dropdown Mega-Menus (Laptop lg+ & Desktop) */}
             <nav
-              aria-label="Primary Navigation"
-              className="hidden md:flex items-center gap-0.5 bg-slate-100/90 dark:bg-slate-900/75 p-1 rounded-xl border border-slate-200 dark:border-slate-800 relative"
+              aria-label={t('navigation:ariaLabel')}
+              className="hidden lg:flex items-center gap-0.5 bg-slate-100/90 dark:bg-slate-900/75 p-1 rounded-xl border border-slate-200 dark:border-slate-800 relative shrink-0"
             >
               {HEADER_NAV_GROUPS.map((group) => {
                 const active = isGroupActive(group, location.pathname);
                 const isOpen = openDropdownId === group.id;
                 const IconComponent = group.icon;
+                const groupLabel = t(`navigation:groups.${group.id}`, { defaultValue: group.label });
 
                 return (
                   <div
@@ -202,18 +203,18 @@ export const Header: React.FC<HeaderProps> = ({
                           }, 20);
                         }
                       }}
-                      className={`flex items-center gap-1 px-2 lg:px-2.5 py-1.5 rounded-lg text-[11px] lg:text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${active || isOpen
+                      className={`flex items-center gap-1 px-1.5 lg:px-2.5 py-1.5 rounded-lg text-[11px] lg:text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${active || isOpen
                         ? 'text-sky-700 dark:text-sky-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xs font-semibold'
                         : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/60 border border-transparent'
                         }`}
                     >
                       <IconComponent
-                        className={`w-3.5 h-3.5 hidden lg:inline-block ${active || isOpen ? 'text-sky-600 dark:text-sky-400' : 'opacity-75'}`}
+                        className={`w-3.5 h-3.5 hidden lg:inline-block shrink-0 ${active || isOpen ? 'text-sky-600 dark:text-sky-400' : 'opacity-75'}`}
                         strokeWidth={1.75}
                       />
-                      <span>{group.label}</span>
+                      <span>{groupLabel}</span>
                       <ChevronDown
-                        className={`w-3 h-3 transition-transform duration-150 ${isOpen ? 'rotate-180 text-sky-600 dark:text-sky-400' : 'opacity-65'}`}
+                        className={`w-3 h-3 shrink-0 transition-transform duration-150 ${isOpen ? 'rotate-180 text-sky-600 dark:text-sky-400' : 'opacity-65'}`}
                         strokeWidth={2}
                       />
                     </button>
@@ -223,14 +224,14 @@ export const Header: React.FC<HeaderProps> = ({
                       <div
                         id={`nav-menu-${group.id}`}
                         role="menu"
-                        aria-label={`${group.label} submenu`}
+                        aria-label={groupLabel}
                         onKeyDown={(e) => handleMenuKeyDown(e, group.id)}
-                        className={`absolute top-full mt-2 w-72 sm:w-80 max-w-[calc(100vw-2rem)] rounded-2xl bg-white dark:bg-[#081020] border border-slate-200 dark:border-slate-700/90 shadow-2xl p-2 z-50 animate-fade-in-down ${group.alignRight ? 'right-0' : 'left-0'
+                        className={`absolute top-full mt-2 w-72 sm:w-80 max-w-[calc(100vw-2rem)] rounded-2xl bg-white dark:bg-[#081020] border border-slate-200 dark:border-slate-700/90 shadow-2xl p-2 z-50 animate-fade-in-down ${group.alignRight ? 'end-0' : 'start-0'
                           }`}
                       >
-                        <div className="px-2.5 py-1.5 mb-1 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                          <span className="text-[10px] font-mono uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
-                            {group.label} Directory
+                        <div className="px-2.5 py-1.5 mb-1 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-mono uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400 truncate">
+                            {t('navigation:directorySuffix', { label: groupLabel })}
                           </span>
                           <Link
                             to={group.path}
@@ -239,9 +240,9 @@ export const Header: React.FC<HeaderProps> = ({
                               setOpenDropdownId(null);
                               track('Category Navigation', { category: group.label });
                             }}
-                            className="text-[10px] font-mono text-sky-600 dark:text-sky-400 hover:underline font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded px-1"
+                            className="text-[10px] font-mono text-sky-600 dark:text-sky-400 hover:underline font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded px-1 shrink-0"
                           >
-                            Open Overview →
+                            {t('navigation:openOverview')} →
                           </Link>
                         </div>
 
@@ -253,6 +254,18 @@ export const Header: React.FC<HeaderProps> = ({
                                 ? location.pathname === '/'
                                 : location.pathname + location.hash === item.path ||
                                 (location.pathname === itemPathOnly && !item.path.includes('#'));
+
+                            const itemLabel = item.navKey
+                              ? t(`navigation:items.${item.navKey}.label`, { defaultValue: item.label })
+                              : item.label;
+                            const itemDesc = item.navKey
+                              ? t(`navigation:items.${item.navKey}.desc`, { defaultValue: item.description })
+                              : item.description;
+                            const itemBadge = item.badge
+                              ? item.navKey
+                                ? t(`navigation:items.${item.navKey}.badge`, { defaultValue: item.badge })
+                                : item.badge
+                              : undefined;
 
                             return (
                               <Link
@@ -269,15 +282,15 @@ export const Header: React.FC<HeaderProps> = ({
                                   }`}
                               >
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="text-xs font-semibold">{item.label}</span>
-                                  {item.badge && (
-                                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 font-semibold">
-                                      {item.badge}
+                                  <span className="text-xs font-semibold text-start">{itemLabel}</span>
+                                  {itemBadge && (
+                                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 font-semibold shrink-0">
+                                      {itemBadge}
                                     </span>
                                   )}
                                 </div>
-                                <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
-                                  {item.description}
+                                <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5 text-start">
+                                  {itemDesc}
                                 </p>
                               </Link>
                             );
@@ -291,39 +304,32 @@ export const Header: React.FC<HeaderProps> = ({
             </nav>
 
             {/* Right Utility Controls */}
-            <div className="flex items-center gap-1.5 flex-shrink-0">
-              {/* Desktop Search Pill */}
+            <div className="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
+              {/* Compact Search Button with ⌘K badge on xl+ */}
               <button
                 type="button"
                 onClick={() => onOpenSearch()}
-                className="hidden xl:flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-sky-500/40 transition-colors w-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-                aria-label="Open Universal Search (Ctrl+K)"
+                className="flex items-center justify-center gap-1.5 px-2 sm:px-2.5 min-w-[36px] min-h-[36px] rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-sky-500/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                title={t('common:actions.openSearchAria')}
+                aria-label={t('common:actions.openSearchAria')}
               >
-                <Search className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" strokeWidth={1.75} />
-                <span className="flex-1 text-left truncate">Search…</span>
-                <kbd className="text-[10px] font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 rounded text-slate-500 dark:text-slate-400">
-                  ⌘K
+                <Search className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" strokeWidth={1.75} />
+                <kbd className="hidden xl:inline-block text-[10px] font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-1 py-0.5 rounded text-slate-500 dark:text-slate-400 leading-none">
+                  {t('common:actions.searchShortcut')}
                 </kbd>
               </button>
 
-              {/* Compact Search Button (< xl) */}
-              <button
-                type="button"
-                onClick={() => onOpenSearch()}
-                className="xl:hidden p-2.5 sm:p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-                title="Search Atlas (Ctrl+K)"
-                aria-label="Search Atlas"
-              >
-                <Search className="w-4 h-4" strokeWidth={1.75} />
-              </button>
+              {/* Language Switcher (Desktop/Tablet + Mobile Compact) */}
+              <LanguageSwitcher variant="header" className="hidden md:block" />
+              <LanguageSwitcher variant="compact" className="md:hidden" />
 
               {/* Theme Toggle */}
               <button
                 type="button"
                 onClick={toggleTheme}
-                title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-                className="p-2.5 sm:p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-sky-500/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-                aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                title={theme === 'dark' ? t('common:actions.switchToLight') : t('common:actions.switchToDark')}
+                className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-sky-500/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                aria-label={theme === 'dark' ? t('common:actions.switchToLight') : t('common:actions.switchToDark')}
               >
                 {theme === 'dark' ? (
                   <Sun className="w-4 h-4 text-amber-400" strokeWidth={1.75} />
@@ -332,27 +338,26 @@ export const Header: React.FC<HeaderProps> = ({
                 )}
               </button>
 
-              {/* Random Fact */}
+              {/* Compact Random Fact Button */}
               <button
                 type="button"
                 onClick={() => {
                   track('Space Content Interaction', { interaction: 'random_fact_open' });
                   onOpenRandomFact();
                 }}
-                title="Random Astronomy Fact"
-                aria-label="Open Random Astronomy Fact"
-                className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-amber-800 dark:text-amber-300 border border-amber-500/35 bg-amber-500/10 hover:bg-amber-500/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                title={t('common:actions.randomAstronomyFact')}
+                aria-label={t('common:actions.randomAstronomyFact')}
+                className="hidden sm:flex items-center justify-center p-2 min-w-[36px] min-h-[36px] rounded-xl text-amber-800 dark:text-amber-300 border border-amber-500/35 bg-amber-500/10 hover:bg-amber-500/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
               >
-                <Shuffle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" strokeWidth={1.75} />
-                <span className="hidden xl:inline">Random Fact</span>
+                <Shuffle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" strokeWidth={1.75} />
               </button>
 
-              {/* Mobile Hamburger */}
+              {/* Mobile & Tablet Hamburger */}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((o) => !o)}
-                className="md:hidden p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                className="lg:hidden p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                aria-label={mobileMenuOpen ? t('common:actions.closeMenu') : t('common:actions.openMenu')}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-atlas-drawer"
               >
@@ -361,11 +366,11 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </div>
 
-          {/* Mobile Drawer (< 768px) */}
+          {/* Mobile & Tablet Drawer (< 1024px) */}
           {mobileMenuOpen && (
             <div
               id="mobile-atlas-drawer"
-              className="md:hidden mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3 max-h-[calc(100dvh-5.5rem)] overflow-y-auto pb-safe"
+              className="lg:hidden mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3 max-h-[calc(100dvh-5.5rem)] overflow-y-auto pb-safe"
             >
               {/* Full-width Search Bar inside mobile drawer */}
               <button
@@ -374,10 +379,10 @@ export const Header: React.FC<HeaderProps> = ({
                   setMobileMenuOpen(false);
                   onOpenSearch();
                 }}
-                className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-slate-100 text-left shadow-sm"
+                className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-slate-100 text-start shadow-sm"
               >
                 <Search className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
-                <span>Search pages, planets, species, stars, missions…</span>
+                <span>{t('navigation:mobileSearchPrompt')}</span>
               </button>
 
               {/* Accordion Groups */}
@@ -386,6 +391,7 @@ export const Header: React.FC<HeaderProps> = ({
                   const IconComponent = group.icon;
                   const expanded = expandedMobileGroup === group.id;
                   const groupActive = isGroupActive(group, location.pathname);
+                  const groupLabel = t(`navigation:groups.${group.id}`, { defaultValue: group.label });
 
                   return (
                     <div
@@ -396,11 +402,11 @@ export const Header: React.FC<HeaderProps> = ({
                         type="button"
                         onClick={() => setExpandedMobileGroup((prev) => (prev === group.id ? null : group.id))}
                         aria-expanded={expanded}
-                        className="w-full flex items-center justify-between px-3.5 py-3 text-left"
+                        className="w-full flex items-center justify-between px-3.5 py-3 text-start"
                       >
                         <span className={`flex items-center gap-2.5 text-sm font-bold ${groupActive ? 'text-sky-700 dark:text-sky-300' : 'text-slate-900 dark:text-white'}`}>
-                          <IconComponent className="w-4 h-4 text-sky-600 dark:text-sky-400" strokeWidth={2} />
-                          <span>{group.label}</span>
+                          <IconComponent className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" strokeWidth={2} />
+                          <span>{groupLabel}</span>
                         </span>
                         <ChevronDown className={`w-4 h-4 text-slate-600 dark:text-slate-300 transition-transform ${expanded ? 'rotate-180' : ''}`} />
                       </button>
@@ -409,20 +415,28 @@ export const Header: React.FC<HeaderProps> = ({
                         <div className="px-2 pb-2 space-y-1 border-t border-slate-200 dark:border-slate-800 pt-1.5 bg-white dark:bg-slate-950/70">
                           {group.items.map((item) => {
                             const active = location.pathname === item.path.split('#')[0];
+                            const itemLabel = item.navKey
+                              ? t(`navigation:items.${item.navKey}.label`, { defaultValue: item.label })
+                              : item.label;
+                            const itemBadge = item.badge
+                              ? item.navKey
+                                ? t(`navigation:items.${item.navKey}.badge`, { defaultValue: item.badge })
+                                : item.badge
+                              : undefined;
                             return (
                               <Link
                                 key={item.path + item.label}
                                 to={item.path}
                                 onClick={() => setMobileMenuOpen(false)}
-                                className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-[13px] transition-colors ${active
+                                className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-[13px] transition-colors ${active
                                   ? 'bg-sky-50 dark:bg-sky-950/80 text-sky-900 dark:text-sky-100 border border-sky-200 dark:border-sky-800 font-bold'
                                   : 'text-slate-800 dark:text-slate-200 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent'
                                   }`}
                               >
-                                <span>{item.label}</span>
-                                {item.badge && (
-                                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-900 text-sky-800 dark:text-sky-200 font-semibold">
-                                    {item.badge}
+                                <span className="text-start">{itemLabel}</span>
+                                {itemBadge && (
+                                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-900 text-sky-800 dark:text-sky-200 font-semibold shrink-0">
+                                    {itemBadge}
                                   </span>
                                 )}
                               </Link>
@@ -446,7 +460,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-xs sm:text-sm font-bold text-amber-950 dark:text-amber-100 border border-amber-300 dark:border-amber-700 bg-amber-100 dark:bg-amber-950/70 hover:bg-amber-200/80 dark:hover:bg-amber-900/70 transition-colors"
                 >
                   <Shuffle className="w-4 h-4 text-amber-700 dark:text-amber-300" strokeWidth={2} />
-                  <span>Random Astronomy Fact</span>
+                  <span>{t('common:actions.randomAstronomyFact')}</span>
                 </button>
               </div>
             </div>
@@ -456,7 +470,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-slate-900/45 dark:bg-slate-950/75 backdrop-blur-sm md:hidden"
+          className="fixed inset-0 z-40 bg-slate-900/45 dark:bg-slate-950/75 backdrop-blur-sm lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />

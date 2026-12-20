@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import { galaxiesData } from '../data/galaxiesData';
 import { getPublicGalaxies } from '../lib/api/publicApi';
@@ -28,6 +29,7 @@ import { GalaxySearchAndDatabase } from '../components/galaxies/GalaxySearchAndD
 import { CosmicZoomOutFooter } from '../components/galaxies/CosmicZoomOutFooter';
 
 export const GalaxiesPage: React.FC = () => {
+  const { t } = useTranslation('deep-space');
   const [publishedGalaxies, setPublishedGalaxies] = useState<Galaxy[]>(galaxiesData);
 
   useEffect(() => {
@@ -61,13 +63,13 @@ export const GalaxiesPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-widest">
-                GALAXY PROFILES
+                {t('galaxies.profilesEyebrow')}
               </p>
               <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white">
-                Explore Galaxy Detail Pages
+                {t('galaxies.profilesTitle')}
               </h2>
             </div>
-            <span className="text-xs font-mono text-slate-500">{publishedGalaxies.length} Galaxies</span>
+            <span className="text-xs font-mono text-slate-500">{t('galaxies.countSuffix', { count: publishedGalaxies.length })}</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

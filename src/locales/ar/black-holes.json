@@ -1,0 +1,24 @@
+{
+  "eyebrow": "الفيزياء الفلكية الجاذبية القصوى",
+  "title": "الثقوب السوداء",
+  "subtitle": "مناطق في الزمكان يمنع انحناء الجاذبية فيها حتى الفوتونات من الإفلات خارج أفق الحدث—مؤكدة بتصوير EHT VLBI وموجات الجاذبية LIGO/Virgo.",
+  "catalogTitle": "الثقوب السوداء المفهرسة والمصورة",
+  "ehtSource": "EHT VLBI",
+  "simSource": "محاكاة NASA",
+  "metrics": {
+    "mass": "الكتلة",
+    "horizon": "نصف قطر الأفق",
+    "distance": "المسافة",
+    "location": "الموقع",
+    "type": "التصنيف"
+  },
+  "visualizer": {
+    "title": "محاكي أفق الحدث والبنية النسبية التفاعلي",
+    "massLabel": "كتلة الثقب الأسود",
+    "spinLabel": "معامل دوران كير",
+    "schwarzschildRadius": "نصف قطر شفارتزشيلد",
+    "photonSphere": "كرة الفوتونات",
+    "iskoRadius": "مدار ISCO",
+    "hawkingTemp": "حرارة هوكينغ"
+  }
+}

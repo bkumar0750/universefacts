@@ -1,0 +1,24 @@
+{
+  "eyebrow": "EXTREME GRAVITATIONS-ASTROPHYSIK",
+  "title": "Schwarze Löcher",
+  "subtitle": "Regionen der Raumzeit, aus denen jenseits des Ereignishorizonts selbst Licht nicht entkommen kann—bestätigt durch EHT VLBI und LIGO/Virgo.",
+  "catalogTitle": "Katalogisierte & abgebildete Schwarze Löcher",
+  "ehtSource": "EHT VLBI",
+  "simSource": "NASA-Simulation",
+  "metrics": {
+    "mass": "Masse",
+    "horizon": "Ereignishorizont",
+    "distance": "Entfernung",
+    "location": "Position",
+    "type": "Klassifikation"
+  },
+  "visualizer": {
+    "title": "Interaktiver Ereignishorizont- & Relativitäts-Simulator",
+    "massLabel": "Masse",
+    "spinLabel": "Kerr-Spin-Parameter",
+    "schwarzschildRadius": "Schwarzschild-Radius",
+    "photonSphere": "Photonensphäre",
+    "iskoRadius": "ISCO-Umlaufbahn",
+    "hawkingTemp": "Hawking-Temperatur"
+  }
+}

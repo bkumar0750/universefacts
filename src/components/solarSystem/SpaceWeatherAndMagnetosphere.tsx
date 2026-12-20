@@ -46,7 +46,7 @@ export const SpaceWeatherAndMagnetosphere: React.FC = () => {
       </div>
 
       {/* 🧲 2. MAGNETOSPHERE SIZE COMPARISON */}
-      <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-cyan-500/40 bg-slate-950 text-white space-y-6 shadow-2xl">
+      <div className="p-5 sm:p-8 rounded-2xl border border-cyan-500/40 bg-slate-950 text-white space-y-6 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <span className="text-xs font-mono text-cyan-400 font-bold uppercase block">

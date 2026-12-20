@@ -104,6 +104,32 @@
     letter-spacing: -0.025em;
   }
 
+  /* Connected scripts (Arabic, Urdu, Devanagari, Bengali) must preserve natural glyph shaping */
+  html[dir='rtl'] h1,
+  html[dir='rtl'] h2,
+  html[dir='rtl'] h3,
+  html[dir='rtl'] h4,
+  html[dir='rtl'] h5,
+  html[dir='rtl'] .font-display,
+  html[dir='rtl'] .eyebrow,
+  html[lang='hi'] h1,
+  html[lang='hi'] h2,
+  html[lang='hi'] .font-display,
+  html[lang='bn'] h1,
+  html[lang='bn'] h2,
+  html[lang='bn'] .font-display {
+    letter-spacing: 0 !important;
+  }
+
+  html[dir='rtl'] body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+
+  html[dir='rtl'] .data-table th,
+  html[dir='rtl'] .data-table td {
+    text-align: start;
+  }
+
   .font-mono,
   code,
   kbd,
@@ -657,7 +683,7 @@ html.light .badge-unknown {
 .scientific-disclaimer {
   background: rgba(245, 158, 11, 0.06);
   border: 1px solid rgba(245, 158, 11, 0.25);
-  border-left: 3px solid rgba(245, 158, 11, 0.65);
+  border-inline-start: 3px solid rgba(245, 158, 11, 0.65);
   border-radius: 10px;
   padding: 14px 16px;
 }
@@ -692,6 +718,6 @@ html.light .badge-unknown {
 }
 
 .px-safe {
-  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
-  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+  padding-inline-start: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-inline-end: max(0.75rem, env(safe-area-inset-right, 0px));
 }

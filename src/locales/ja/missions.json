@@ -1,0 +1,44 @@
+{
+  "eyebrow": "宇宙飛行 & ロボット探査",
+  "title": "宇宙ミッションアーカイブ",
+  "subtitle": "NASA・ISRO・ESA・JAXAの探査機データベース。歴史的探査、宇宙望遠鏡、惑星着陸機、現在運用中のミッションを収録。",
+  "searchPlaceholder": "ミッション・機関・目的地・ロケットを検索…",
+  "agencies": {
+    "ALL": "全機関",
+    "NASA": "NASA",
+    "ISRO": "ISRO",
+    "ESA": "ESA",
+    "JAXA": "JAXA",
+    "INTERNATIONAL": "国際共同"
+  },
+  "categories": {
+    "ALL": "全ミッション",
+    "MOON": "月探査",
+    "SUN": "太陽探査",
+    "PLANETS": "惑星探査",
+    "TELESCOPE": "宇宙望遠鏡",
+    "OUTER_SOLAR": "外太陽系",
+    "HUMAN": "有人宇宙飛行"
+  },
+  "resultsCount": "{{count}} 件のミッション",
+  "emptyState": "条件に一致するミッションはありません。",
+  "resetFilters": "すべて表示",
+  "card": {
+    "agency": "機関",
+    "launched": "打ち上げ",
+    "destination": "目的地",
+    "rocket": "ロケット",
+    "status": "状況",
+    "viewDossier": "詳細を見る"
+  },
+  "detail": {
+    "backToMissions": "ミッションアーカイブへ戻る",
+    "notFound": "ミッション詳細が見つかりません。",
+    "loading": "探査機テレメトリを読み込み中…",
+    "objectives": "主な科学目的",
+    "discoveries": "主要な発見",
+    "instruments": "搭載観測機器",
+    "gallery": "公式ミッション画像",
+    "sources": "公式機関アーカイブ"
+  }
+}

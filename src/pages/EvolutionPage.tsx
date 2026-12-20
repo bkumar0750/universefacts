@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   ArrowRight,
   Atom,
@@ -19,7 +20,19 @@ import {
 } from 'lucide-react';
 import { EVOLUTION_EPOCHS_DATA, type EvolutionaryEpoch } from '../data/evolutionData';
 import { SafeImage } from '../components/SafeImage';
+import { EvolutionHighlightsStudio } from '../components/evolution/EvolutionHighlightsStudio';
 import { getPublicEvolution } from '../lib/api/publicApi';
+
+const EPOCH_IMAGES: Record<string, string> = {
+  nucleosynthesis: '/images/evolution/ch13-lives-and-deaths-of-first-stars.jpg',
+  abiogenesis: '/images/evolution/ch31-hydrothermal-origin.jpg',
+  luca: '/images/evolution/ch35-stromatolites.jpg',
+  goe: '/images/evolution/ch38-banded-iron.jpg',
+  eukaryotes: '/images/evolution/ch40-rise-of-complex-cells-early-eukaryotes.jpg',
+  cambrian: '/images/evolution/ch42-burgess-shale.jpg',
+  terrestrial: '/images/evolution/ch47-devonian-tetrapods.jpg',
+  anthropocene: '/images/evolution/ch67-homo-sapiens-emergence.jpg',
+};
 
 interface ScaleBandItem {
   name: string;
@@ -53,6 +66,7 @@ const SCALE_BANDS: ScaleBand[] = [
     accent: 'text-sky-600 dark:text-sky-400',
     summary: 'Stellar architecture sets the radiation, chemistry, and gravitational stability required for habitable planets.',
     items: [
+      { name: 'Galactic Filaments & Superclusters', size: '10⁸–10⁹ ly', note: 'Large-scale cosmic web where galaxies & gas assemble' },
       { name: 'Galaxies & Stars', size: '10⁵ ly / ~10⁹ m', note: 'Nucleosynthesis factories for C, N, O, P, S' },
       { name: 'Solar System & Earth', size: '12,742 km diameter', note: 'Orbital habitable zone with liquid surface water' },
       { name: 'Blue Whale (Balaenoptera musculus)', size: '~30 m (~150 tonnes)', note: 'Largest animal ever known to evolve on Earth' },
@@ -75,7 +89,7 @@ const SCALE_BANDS: ScaleBand[] = [
     id: 'large',
     label: 'Large Vertebrates & Insects',
     range: 'Centimeters → Meters',
-    accent: 'text-amber-600 dark:text-amber-400',
+    accent: 'text-amber-700 dark:text-amber-400',
     summary: 'Adaptive locomotion—wings, fins, claws, and scales—diversified across savannas, forests, and oceans.',
     items: [
       { name: 'Lion, Wolf, Deer', size: '1–3 m', note: 'Coevolved terrestrial predator–prey mammals' },
@@ -93,6 +107,7 @@ const SCALE_BANDS: ScaleBand[] = [
     items: [
       { name: 'Mouse & Rat', size: '5 – 20 cm', note: 'Rapidly reproducing placental mammals' },
       { name: 'Dragonfly, Grasshopper, Ant, Spider', size: '1 mm – 10 cm', note: 'Exoskeleton arthropods dominating terrestrial niches' },
+      { name: 'Krill & Pelagic Crustaceans', size: '1 – 6 cm', note: 'Keystone swarms linking marine plankton to whales' },
       { name: 'Earthworm, Snail, Starfish, Coral', size: '1 cm – 1 m', note: 'Soil aerators and calcifying marine ecosystem builders' },
     ],
   },
@@ -104,6 +119,7 @@ const SCALE_BANDS: ScaleBand[] = [
     summary: 'Unicellular life sustains global biogeochemical cycles, atmospheric oxygen, and soil fertility.',
     items: [
       { name: 'Bacteria & Cyanobacteria', size: '0.1 – 5 μm', note: 'Earliest metabolic innovators; nitrogen & carbon fixers' },
+      { name: 'Extremophile Archaea', size: '0.5 – 4 μm', note: 'Thermophilic and halophilic domains thriving at extreme limits' },
       { name: 'Red & White Blood Cells', size: '7 – 20 μm', note: 'Oxygen transport and adaptive vertebrate immunity' },
       { name: 'Diatoms, Algae, Protozoa, Plankton', size: '5 – 500 μm', note: 'Marine primary producers generating ~50% of Earth’s O₂' },
     ],
@@ -229,6 +245,7 @@ export const EvolutionPage: React.FC = () => {
     [epochs, selectedEpochId],
   );
 
+  const { t } = useTranslation(['evolution', 'navigation']);
   const visibleBands = useMemo(
     () => (selectedBandId === 'all' ? SCALE_BANDS : SCALE_BANDS.filter((b) => b.id === selectedBandId)),
     [selectedBandId],
@@ -244,75 +261,74 @@ export const EvolutionPage: React.FC = () => {
   }, [lightboxOpen]);
 
   return (
-    <div className="space-y-12 pb-16">
+    <div className="space-y-6 sm:space-y-10 pb-10">
       {/* ── HERO & FEATURED INFOGRAPHIC ─────────────────────────────────── */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-2">
-        <div className="lg:col-span-5 min-w-0 space-y-5">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start pt-1 sm:pt-2">
+        <div className="lg:col-span-5 min-w-0 space-y-4">
           <div className="eyebrow">
             <Dna className="w-3.5 h-3.5" strokeWidth={1.75} />
-            <span>Cosmic & Biological Evolution</span>
+            <span>{t('evolution:eyebrow')}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-display font-bold text-slate-900 dark:text-white tracking-tight leading-[1.08]">
-            From Starlight to Living Diversity
+          <h1 className="text-2xl sm:text-5xl font-display font-bold text-slate-900 dark:text-white tracking-tight leading-[1.08]">
+            {t('evolution:title')}
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Every carbon atom in DNA and iron atom in hemoglobin was forged inside ancient stars before assembling on young Earth roughly 4 billion years ago. Evolution describes how continuous physical and genetic processes transformed simple molecules into an estimated{' '}
-            <strong className="font-semibold text-slate-900 dark:text-white">8.7 million living eukaryotic species</strong>—plus trillions of microbial lineages.
+          <p className="text-xs sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            {t('evolution:subtitle')}
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-            <div className="p-3 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
-              <span className="font-mono font-bold text-sm text-sky-700 dark:text-sky-300 block">~3.8–4.0 BYA</span>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400">Earliest Life</span>
+          <div className="grid grid-cols-3 gap-2 pt-0.5 text-center sm:text-left">
+            <div className="p-2.5 sm:p-3 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+              <span className="font-mono font-bold text-xs sm:text-sm text-sky-700 dark:text-sky-300 block">~3.8–4.0 BYA</span>
+              <span className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400">Earliest Life</span>
             </div>
-            <div className="p-3 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
-              <span className="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-300 block">~8.7M</span>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400">Est. Species</span>
+            <div className="p-2.5 sm:p-3 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+              <span className="font-mono font-bold text-xs sm:text-sm text-emerald-700 dark:text-emerald-300 block">~8.7M</span>
+              <span className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400">Est. Species</span>
             </div>
-            <div className="p-3 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
-              <span className="font-mono font-bold text-sm text-amber-700 dark:text-amber-300 block">5 Major</span>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400">Mass Extinctions</span>
+            <div className="p-2.5 sm:p-3 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+              <span className="font-mono font-bold text-xs sm:text-sm text-amber-700 dark:text-amber-300 block">5 Major</span>
+              <span className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400">Extinctions</span>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2.5 pt-1">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 pt-0.5">
             <Link
               to="/evolution-of-everything"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-sky-600 hover:bg-sky-500 shadow-md transition-colors"
+              className="col-span-2 sm:col-span-1 justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-sky-600 hover:bg-sky-500 shadow-md transition-colors"
             >
               <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
-              <span>Launch Evolution of Everything</span>
-              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <span>{t('evolution:exploreStoryCta')}</span>
+              <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" strokeWidth={1.75} />
             </Link>
             <a
               href="#epochs"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-100 glass-button"
+              className="justify-center inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-100 glass-button"
             >
-              <span>Explore Timeline</span>
+              <span>Timeline</span>
             </a>
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold glass-button text-slate-800 dark:text-slate-100"
+              className="justify-center inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold glass-button text-slate-800 dark:text-slate-100"
             >
               <Maximize2 className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" strokeWidth={1.75} />
-              <span>Inspect Full Chart</span>
+              <span>Full Chart</span>
             </button>
             <Link
               to="/species"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors"
+              className="justify-center inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors"
             >
               <Dna className="w-3.5 h-3.5" strokeWidth={1.75} />
-              <span>Species Explorer</span>
+              <span>Species</span>
             </Link>
             <Link
               to="/earth"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold glass-button text-slate-800 dark:text-slate-100"
+              className="justify-center inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold glass-button text-slate-800 dark:text-slate-100"
             >
               <Globe className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" strokeWidth={1.75} />
-              <span>Planet Earth 3D</span>
+              <span>Earth 3D</span>
             </Link>
           </div>
         </div>
@@ -348,35 +364,38 @@ export const EvolutionPage: React.FC = () => {
       </section>
 
       {/* ── EVOLUTION OF EVERYTHING DOCUMENTARY GATEWAY ───────────────────── */}
-      <section className="rounded-2xl bg-slate-950 border border-sky-500/30 p-6 sm:p-7 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        <div className="space-y-2 max-w-3xl">
+      <section className="rounded-2xl bg-slate-950 border border-sky-500/30 p-4 sm:p-6 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1.5 max-w-3xl">
           <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider font-bold text-sky-400">
             <BookOpen className="w-3.5 h-3.5" strokeWidth={1.75} />
             <span>Interactive Chapter Series · 10 Eras</span>
           </div>
-          <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
-            Explore Evolution of Everything — Chapter by Chapter
+          <h2 className="font-display text-lg sm:text-2xl font-bold text-white">
+            {t('evolution:story.title')}
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Ready to step inside an interactive science documentary spanning 13.8 billion years? Read from Cosmic Inflation and Big Bang Nucleosynthesis to <strong className="text-white">The Emergence of Homo sapiens (Ch. 67)</strong>, Civilizations, and Modern Science—complete with diagrams, quizzes, and swipe navigation.
+            {t('evolution:story.subtitle')}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <Link
             to="/evolution-of-everything"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-md transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-md transition-colors"
           >
-            <span>Open All Chapters</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <span>{t('evolution:story.allChaptersBtn')}</span>
+            <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
           </Link>
           <Link
             to="/evolution-of-everything/emergence-of-homo-sapiens"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-sky-200 text-xs font-mono font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-sky-200 text-xs font-mono font-semibold transition-colors"
           >
-            <span>Read Ch. 67: Homo sapiens</span>
+            <span>Ch. 67: Homo sapiens</span>
           </Link>
         </div>
       </section>
+
+      {/* ── 2026 EVOLUTION HIGHLIGHTS & ANIMATED BREAKTHROUGHS STUDIO ────── */}
+      <EvolutionHighlightsStudio />
 
       <hr className="section-divider" />
 
@@ -400,9 +419,9 @@ export const EvolutionPage: React.FC = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Epoch Selector List */}
-          <div className="lg:col-span-5 min-w-0 space-y-2">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          {/* Epoch Selector List (horizontal snap pills on mobile, stacked list on desktop) */}
+          <div className="lg:col-span-5 min-w-0 flex overflow-x-auto snap-x snap-mandatory gap-2 pb-1.5 -mx-1 px-1 lg:mx-0 lg:px-0 lg:overflow-visible lg:block lg:space-y-2">
             {epochs.map((epoch, idx) => {
               const active = epoch.id === selectedEpoch.id;
               return (
@@ -410,7 +429,7 @@ export const EvolutionPage: React.FC = () => {
                   key={epoch.id}
                   type="button"
                   onClick={() => setSelectedEpochId(epoch.id)}
-                  className={`w-full text-left p-3.5 rounded-xl border transition-colors ${active
+                  className={`w-[72vw] max-w-[260px] lg:w-full lg:max-w-none shrink-0 snap-start text-left p-3 sm:p-3.5 rounded-xl border transition-colors ${active
                     ? 'bg-sky-500/10 border-sky-500/50 text-slate-900 dark:text-white'
                     : 'bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-sky-500/35 text-slate-700 dark:text-slate-300'
                     }`}
@@ -423,29 +442,36 @@ export const EvolutionPage: React.FC = () => {
                       {epoch.domain}
                     </span>
                   </div>
-                  <p className="font-display font-bold text-sm mt-1">{epoch.title}</p>
+                  <p className="font-display font-bold text-sm mt-1 truncate lg:whitespace-normal">{epoch.title}</p>
                 </button>
               );
             })}
           </div>
 
           {/* Selected Epoch Brief */}
-          <div className="lg:col-span-7 min-w-0 rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-5 lg:sticky lg:top-24">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-sky-700 dark:text-sky-300">
-                <Clock className="w-4 h-4" strokeWidth={1.75} />
+          <div className="lg:col-span-7 min-w-0 rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4 lg:sticky lg:top-24">
+            <div className="relative h-36 sm:h-48 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+              <SafeImage
+                src={EPOCH_IMAGES[selectedEpoch.id] || '/images/diversity-of-life-evolution.jpg'}
+                fallbackSrc="/images/diversity-of-life-evolution.jpg"
+                alt={`${selectedEpoch.title} — ${selectedEpoch.era}`}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
+              <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-sky-200 bg-slate-950/85 px-2.5 py-0.5 rounded-full border border-sky-500/30">
+                <Clock className="w-3 h-3" strokeWidth={1.75} />
                 <span>{selectedEpoch.era}</span>
-              </div>
-              <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/25">
+              </span>
+              <span className="absolute top-2.5 right-2.5 text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950">
                 {selectedEpoch.timeAgo}
               </span>
             </div>
 
-            <h3 className="text-2xl font-display font-bold text-slate-900 dark:text-white">
+            <h3 className="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white">
               {selectedEpoch.title}
             </h3>
 
-            <p className="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+            <p className="text-xs sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
               {selectedEpoch.summary}
             </p>
 
@@ -489,11 +515,11 @@ export const EvolutionPage: React.FC = () => {
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 pb-1 max-w-full">
             <button
               type="button"
               onClick={() => setSelectedBandId('all')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${selectedBandId === 'all'
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${selectedBandId === 'all'
                 ? 'bg-sky-600 text-white border-sky-600'
                 : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-sky-500/40'
                 }`}
@@ -505,7 +531,7 @@ export const EvolutionPage: React.FC = () => {
                 key={band.id}
                 type="button"
                 onClick={() => setSelectedBandId(band.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${selectedBandId === band.id
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${selectedBandId === band.id
                   ? 'bg-sky-600 text-white border-sky-600'
                   : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-sky-500/40'
                   }`}
@@ -516,36 +542,36 @@ export const EvolutionPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           {visibleBands.map((band) => (
             <div
               key={band.id}
-              className="rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4"
+              className="rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-3"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2.5">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
                     <Layers className={`w-4 h-4 ${band.accent}`} strokeWidth={1.75} />
-                    <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">{band.label}</h3>
+                    <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">{band.label}</h3>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-slate-400">{band.summary}</p>
                 </div>
-                <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                <span className="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                   {band.range}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
                 {band.items.map((item) => (
                   <div
                     key={item.name}
-                    className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-1.5"
+                    className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-1"
                   >
-                    <p className="font-display font-semibold text-sm text-slate-900 dark:text-white leading-snug">
+                    <p className="font-display font-semibold text-xs sm:text-sm text-slate-900 dark:text-white leading-snug">
                       {item.name}
                     </p>
-                    <p className={`font-mono text-xs font-semibold ${band.accent}`}>{item.size}</p>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{item.note}</p>
+                    <p className={`font-mono text-[11px] sm:text-xs font-semibold ${band.accent}`}>{item.size}</p>
+                    <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{item.note}</p>
                   </div>
                 ))}
               </div>
@@ -559,7 +585,7 @@ export const EvolutionPage: React.FC = () => {
       {/* ── SECTION 3: FIVE MECHANISMS OF EVOLUTIONARY CHANGE ────────────── */}
       <section className="space-y-6">
         <div>
-          <p className="text-xs font-mono text-amber-600 dark:text-amber-400 uppercase tracking-wider font-semibold">
+          <p className="text-xs font-mono text-amber-700 dark:text-amber-400 uppercase tracking-wider font-semibold">
             Modern Evolutionary Synthesis
           </p>
           <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white mt-1">
@@ -710,6 +736,35 @@ export const EvolutionPage: React.FC = () => {
             </div>
           </div>
         </aside>
+      </section>
+
+      {/* ── CLOSING COMMON ANCESTRY ANCHOR ───────────────────────────────── */}
+      <section className="rounded-2xl bg-slate-950 border border-emerald-500/30 p-5 sm:p-8 text-white text-center space-y-3 shadow-xl">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">
+          <Dna className="w-3.5 h-3.5" />
+          <span>ONE ANCESTOR · EVERY LIVING THING</span>
+        </span>
+        <h2 className="text-xl sm:text-3xl font-display font-extrabold text-white">
+          From Ancient Silurian Seas to the Human Mind
+        </h2>
+        <p className="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          From microscopic ancestral cells to 436-million-year-old bony fishes, symbiotic microbiomes, and complex genomes—every species on Earth is a branch of one shared evolutionary story.
+        </p>
+        <div className="pt-1 flex flex-wrap justify-center gap-2.5">
+          <Link
+            to="/evolution-of-everything"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-md transition-colors"
+          >
+            <span>Explore Evolution of Everything</span>
+            <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+          </Link>
+          <Link
+            to="/timeline"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-sky-200 text-xs font-semibold transition-colors"
+          >
+            <span>Open Cosmic Timeline</span>
+          </Link>
+        </div>
       </section>
 
       {/* ── FULLSCREEN PLATE LIGHTBOX ────────────────────────────────────── */}

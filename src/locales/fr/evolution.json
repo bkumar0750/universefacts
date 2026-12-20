@@ -1,0 +1,53 @@
+{
+  "eyebrow": "ORIGINES COSMIQUES & BIOLOGIQUES",
+  "title": "Évolution & Biodiversité",
+  "subtitle": "Retracez 13,8 milliards d’années de la nucléosynthèse stellaire à LUCA, aux eucaryotes et à Homo sapiens.",
+  "scaleTitle": "Échelles du vivant et évolution cosmique",
+  "mechanismsTitle": "Moteurs de l’évolution biologique",
+  "epochsTitle": "Ères évolutives et archives fossiles",
+  "exploreStoryCta": "Lancer Évolution de Tout (100 chapitres)",
+  "eraFilterAll": "Toutes les ères",
+  "story": {
+    "eyebrow": "DOCUMENTAIRE INTERACTIF EN 100 CHAPITRES",
+    "title": "Évolution de Tout",
+    "subtitle": "Chronique en 10 ères et 100 chapitres du Big Bang à l’IA et à l’exploration interplanétaire.",
+    "searchPlaceholder": "Rechercher parmi 100 chapitres, ères ou savants…",
+    "viewGrid": "Grille",
+    "viewList": "Liste",
+    "viewRoadmap": "Parcours",
+    "allChaptersBtn": "Voir les 100 chapitres",
+    "randomChapterBtn": "Chapitre aléatoire",
+    "resetProgressBtn": "Réinitialiser",
+    "bookmarkAdd": "Marquer",
+    "bookmarkRemove": "Marqué",
+    "readBadge": "Lu",
+    "chapterShort": "Ch. {{number}}",
+    "progressSummary": "{{completed}} / {{total}} chapitres lus",
+    "eras": {
+      "1": "01. Commencement de tout",
+      "2": "02. Étoiles & Galaxies",
+      "3": "03. Système Solaire & Terre",
+      "4": "04. Origine de la vie",
+      "5": "05. Évolution du vivant",
+      "6": "06. Ère des dinosaures",
+      "7": "07. Évolution humaine",
+      "8": "08. Civilisations",
+      "9": "09. Science & Industrie",
+      "10": "10. Monde moderne et futur",
+      "all": "Toutes les 10 ères"
+    },
+    "empty": "Aucun chapitre ne correspond à votre recherche.",
+    "detail": {
+      "backToStory": "Retour à Évolution de Tout",
+      "previousChapter": "Chapitre précédent",
+      "nextChapter": "Chapitre suivant",
+      "markRead": "Marquer comme lu",
+      "completed": "Terminé",
+      "keyTakeaways": "Points clés",
+      "quizTitle": "Quiz rapide",
+      "scientificSources": "Références scientifiques",
+      "notFound": "Chapitre introuvable.",
+      "loading": "Chargement du chapitre…"
+    }
+  }
+}

@@ -215,7 +215,11 @@ export type TimelineEvent = {
   yearsAgoValue: number; // for sorting/timeline slider
   title: string;
   category: 'Cosmic' | 'Stellar' | 'Planetary' | 'Biological' | 'Human Spaceflight';
+  era?: string;
+  redshiftOrConstraint?: string;
   description: string;
+  milestones?: string[];
+  keyEvidence?: string;
   significance: string;
   image?: string;
   status: FactStatus;

@@ -1,0 +1,50 @@
+{
+  "eyebrow": "行星科学与 3D 探索器",
+  "title": "行星地球 — 我们的暗淡蓝点",
+  "subtitle": "交互式 3D 地球可视化与来自 NASA、NOAA 和 USGS 的核实数据，涵盖大气层、地磁护盾、板块构造、深海及轨道力学。",
+  "ctaControlRoom": "卫星控制室",
+  "ctaTimeline": "地球历史时间线",
+  "spotlight": {
+    "eyebrow": "地球探索焦点",
+    "pause": "暂停轮播",
+    "resume": "自动轮播",
+    "prev": "上一条地球知识",
+    "next": "下一条地球知识"
+  },
+  "motion": {
+    "eyebrow": "运动的相对性",
+    "title": "您现在移动得有多快？",
+    "subtitle": "对比地球自转、绕日公转、银河系公转以及相对宇宙微波背景的速度。"
+  },
+  "cosmicAddress": {
+    "title": "您的完整宇宙地址"
+  },
+  "sunTravel": {
+    "title": "太阳光到达地球的传播时间",
+    "average": "平均距离 (1 AU)",
+    "perihelion": "近日点 (1月)",
+    "aphelion": "远日点 (7月)",
+    "distance": "距离",
+    "travelTime": "光传播时间"
+  },
+  "facts": {
+    "title": "51 条经核实的地球科学事实",
+    "searchPlaceholder": "按关键词搜索地球知识…",
+    "allCategories": "全部",
+    "noMatches": "没有匹配筛选条件的地球知识。"
+  },
+  "sections": {
+    "globe3d": "交互式 3D 地球数字孪生",
+    "geoMap": "行星地理与构造特征",
+    "orbit": "周年公转、季节与地轴倾角 (23.44°)",
+    "moonPhases": "月相与潮汐力学",
+    "satellites": "NASA 与 NOAA 卫星控制室",
+    "interior": "地核、地幔与磁层结构",
+    "deepOcean": "NOAA 深海探索图集",
+    "tectonics": "大陆漂移与板块边界",
+    "timeline": "45 亿年地球演化滑块",
+    "beforeAfter": "卫星影像对比",
+    "discoveryGame": "地球系统探索测验",
+    "sourcesWall": "权威地球数据档案馆"
+  }
+}

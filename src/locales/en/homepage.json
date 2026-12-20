@@ -1,0 +1,142 @@
+{
+  "eyebrow": "Universe Facts · Independent Astronomy & Cosmic Atlas",
+  "hero": {
+    "titleStart": "The Universe",
+    "titleHighlight": "Is Infinite",
+    "description": "Universe Facts is an independent science education platform exploring space facts, planets, stars, galaxies, spacecraft missions, and biodiversity on Earth using verified NASA, ESA, ISRO, and GBIF data.",
+    "searchPlaceholder": "Search Mars, JWST, Andromeda, Tigers, Black Holes…",
+    "searchButton": "Search Atlas",
+    "ctaExplorePlanets": "Explore Planets",
+    "ctaEarth3D": "Earth 3D Digital Twin",
+    "ctaRandomFact": "Random Fact"
+  },
+  "discovery": {
+    "eyebrow": "CORE MODULES",
+    "title": "Explore Every Scale of Reality",
+    "subtitle": "From Earth's living biosphere to the cosmic web spanning 93 billion light-years.",
+    "openSection": "Explore",
+    "cards": {
+      "earth": {
+        "eyebrow": "Planetary Home",
+        "title": "Earth",
+        "sub": "Interactive 3D Earth digital twin, oceans, atmosphere, satellites, and plate tectonics."
+      },
+      "solarSystem": {
+        "eyebrow": "Orbital Atlas",
+        "title": "Solar System",
+        "sub": "Eight major planets, dwarf worlds, moons explorer, and real-time planetary comparisons."
+      },
+      "species": {
+        "eyebrow": "Life on Earth",
+        "title": "Species Explorer",
+        "sub": "Animals, plants, fungi, microorganisms, sensory biology, and live GBIF/iNaturalist taxa."
+      },
+      "galaxies": {
+        "eyebrow": "Extragalactic",
+        "title": "Galaxies",
+        "sub": "Milky Way 3D structure, Andromeda, dark matter rotation curves, and galaxy merger labs."
+      },
+      "deepSpace": {
+        "eyebrow": "Cosmology",
+        "title": "Deep Space",
+        "sub": "Observable 93B ly universe, stars, nebulae, black holes, and 5,600+ confirmed exoplanets."
+      },
+      "missions": {
+        "eyebrow": "Spaceflight",
+        "title": "Space Missions",
+        "sub": "NASA, ESA, ISRO & JAXA active spacecraft, launch timelines, and primary science goals."
+      }
+    }
+  },
+  "scales": {
+    "eyebrow": "COSMIC ARCHITECTURE",
+    "title": "From Earth to the Observable Horizon",
+    "subtitle": "Trace your exact cosmic address across four orders of astrophysical scale.",
+    "items": {
+      "earth": {
+        "name": "Earth",
+        "span": "12,756 km",
+        "summary": "Habitable rocky world shielded by a dipolar magnetosphere, liquid oceans, and nitrogen-oxygen air.",
+        "cta": "Explore Earth 3D"
+      },
+      "solarSystem": {
+        "name": "Solar System",
+        "span": "~100+ AU",
+        "summary": "One G-type main-sequence star binding 8 planets, over 290 moons, asteroid belts, and icy Kuiper worlds.",
+        "cta": "Open Orbital Atlas"
+      },
+      "milkyWay": {
+        "name": "Milky Way",
+        "span": "105,700 ly",
+        "summary": "Barred spiral galaxy housing 100–400 billion stars anchored around Sagittarius A*.",
+        "cta": "Inspect Milky Way"
+      },
+      "universe": {
+        "name": "Observable Universe",
+        "span": "93 Billion ly",
+        "summary": "Vast cosmic web of galactic filaments, superclusters, and voids expanding after the Big Bang.",
+        "cta": "Explore Universe"
+      }
+    }
+  },
+  "spotlight": {
+    "eyebrow": "VERIFIED FACT SPOTLIGHT",
+    "title": "Did You Know?",
+    "nextFact": "Next Fact",
+    "openLibrary": "Open Facts Library"
+  },
+  "shortcuts": {
+    "eyebrow": "QUICK ACCESS",
+    "title": "Popular Research Destinations",
+    "items": {
+      "planets": { "label": "Planets Catalog", "sub": "8 Worlds + Dwarf Planets" },
+      "moons": { "label": "Moons Explorer", "sub": "Titan, Europa, Enceladus, Io" },
+      "compare": { "label": "Planet Compare", "sub": "Size, Gravity & Orbit Lab" },
+      "blackHoles": { "label": "Black Holes", "sub": "M87*, Sgr A* & Event Horizons" },
+      "nebulae": { "label": "Nebulae Gallery", "sub": "Star-Forming Clouds & Pillars" },
+      "exoplanets": { "label": "Confirmed Exoplanets", "sub": "Caltech NASA TAP Archive" },
+      "evolution": { "label": "Evolution of Life", "sub": "From Nucleosynthesis to Humans" },
+      "facts": { "label": "Verified Facts", "sub": "Peer-Reviewed Fact Library" }
+    }
+  },
+  "liveFeeds": {
+    "eyebrow": "LIVE AGENCY TELEMETRY",
+    "title": "NASA Astronomy Picture of the Day & Near-Earth Asteroids"
+  },
+  "timeline": {
+    "eyebrow": "13.8 BILLION YEARS",
+    "title": "Cosmic & Biological Timeline",
+    "cta": "Open Full Timeline",
+    "nodes": {
+      "bigBang": "Big Bang",
+      "firstStars": "First Stars",
+      "milkyWay": "Milky Way",
+      "solarSystem": "Solar System",
+      "earthForms": "Earth Forms",
+      "firstLife": "First Life",
+      "complexEukarya": "Complex Eukarya",
+      "homoSapiens": "Homo Sapiens",
+      "spaceAge": "Space Age"
+    }
+  },
+  "missions": {
+    "eyebrow": "ACTIVE & HISTORIC SPACECRAFT",
+    "title": "Featured Space Missions",
+    "viewAll": "All Space Missions"
+  },
+  "directory": {
+    "eyebrow": "COMPLETE ATLAS DIRECTORY",
+    "title": "Browse All Universe Facts Modules",
+    "searchPlaceholder": "Filter modules by keyword…",
+    "categories": {
+      "All": "All",
+      "Earth & Life": "Earth & Life",
+      "Solar System": "Solar System",
+      "Deep Space": "Deep Space",
+      "Missions": "Missions",
+      "Knowledge Base": "Knowledge Base"
+    },
+    "empty": "No atlas modules matched your filter.",
+    "reset": "Show All Modules"
+  }
+}

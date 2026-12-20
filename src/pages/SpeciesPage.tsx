@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   AlertCircle,
   ArrowRight,
@@ -45,6 +46,7 @@ const CATEGORY_TO_ATLAS_TAB: Record<string, AtlasTabId> = {
 };
 
 export const SpeciesPage: React.FC = () => {
+  const { t } = useTranslation(['species', 'common']);
   const navigate = useNavigate();
 
   // Filter & pagination state (default 20 = 4 columns x 5 rows on desktop)
@@ -237,15 +239,15 @@ export const SpeciesPage: React.FC = () => {
           <div className="space-y-2">
             <div className="eyebrow">
               <Dna className="w-3.5 h-3.5" strokeWidth={1.75} />
-              <span>Interactive Natural History Atlas</span>
+              <span>{t('species:eyebrow')}</span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-slate-900 dark:text-white tracking-tight leading-[1.1]">
-              Species Explorer — Discover Life on Earth
+              {t('species:title')}
             </h1>
 
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
-              Explore {totalCatalogCount || '144'} curated organism & spice dossiers managed in UniverseFacts across 11 taxonomic groups, paired with 13 taxonomic reference atlases and live GBIF &amp; iNaturalist queries.
+              {t('species:subtitle')}
             </p>
           </div>
 
@@ -294,7 +296,7 @@ export const SpeciesPage: React.FC = () => {
                 : 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25 hover:bg-sky-500/15'
                 }`}
             >
-              Show All ({totalCatalogCount || total})
+              {t('common:actions.showAll')} ({totalCatalogCount || total})
             </button>
 
             <Link
@@ -302,7 +304,7 @@ export const SpeciesPage: React.FC = () => {
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold text-sky-700 dark:text-sky-300 bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 transition-colors"
             >
               <span>Evolution</span>
-              <ArrowRight className="w-3 h-3" strokeWidth={1.75} />
+              <ArrowRight className="w-3 h-3 rtl:rotate-180" strokeWidth={1.75} />
             </Link>
           </div>
         </div>
@@ -343,7 +345,7 @@ export const SpeciesPage: React.FC = () => {
           <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-center gap-2 text-xs font-mono font-semibold text-amber-700 dark:text-amber-300 uppercase">
               <Shuffle className="w-4 h-4" strokeWidth={1.75} />
-              <span>Random Species Discovery</span>
+              <span>{t('species:randomSpotlight.badge')}</span>
             </div>
             <div className="flex items-center gap-2">
               <button
@@ -351,13 +353,13 @@ export const SpeciesPage: React.FC = () => {
                 onClick={handleRandomSpecies}
                 className="text-xs font-mono font-semibold text-sky-600 dark:text-sky-400 hover:underline"
               >
-                Next Random →
+                {t('species:randomSpotlight.button')}
               </button>
               <button
                 type="button"
                 onClick={() => setSpotlight(null)}
                 className="p-1 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                aria-label="Dismiss random species spotlight"
+                aria-label={t('species:randomSpotlight.close')}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -473,30 +475,30 @@ export const SpeciesPage: React.FC = () => {
       ) : loadError ? (
         <div className="rounded-2xl bg-white dark:bg-slate-900/75 border border-rose-500/30 p-6 text-center space-y-2.5">
           <AlertCircle className="w-7 h-7 text-rose-500 mx-auto" />
-          <p className="text-sm font-semibold text-slate-900 dark:text-white">{loadError}</p>
+          <p className="text-sm font-semibold text-slate-900 dark:text-white">{loadError || t('species:loadError')}</p>
           <button
             type="button"
             onClick={handleReset}
             className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-sky-600"
           >
-            Retry Catalog Load
+            {t('common:actions.retry')}
           </button>
         </div>
       ) : items.length === 0 ? (
         <div className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-8 text-center space-y-2.5">
           <Globe className="w-7 h-7 text-sky-500 mx-auto" />
           <h2 className="font-display font-bold text-base text-slate-900 dark:text-white">
-            No curated species matched those filters
+            {t('species:emptyState')}
           </h2>
           <p className="text-xs text-slate-600 dark:text-slate-400 max-w-md mx-auto">
-            Try clearing a filter or query the live GBIF &amp; iNaturalist registry below for any species on Earth.
+            {t('species:liveSearch.subtitle')}
           </p>
           <button
             type="button"
             onClick={handleReset}
             className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-sky-600 hover:bg-sky-500"
           >
-            Reset Curated Filters
+            {t('species:filters.reset')}
           </button>
         </div>
       ) : (
@@ -510,7 +512,12 @@ export const SpeciesPage: React.FC = () => {
           {/* Pagination & View Summary */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-slate-200 dark:border-slate-800">
             <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-              Showing {items.length} of {total} matching species (Page {page} of {totalPages})
+              {t('species:pagination.showing', {
+                from: items.length ? (page - 1) * pageSize + 1 : 0,
+                to: (page - 1) * pageSize + items.length,
+                total,
+              })}{' '}
+              · {t('species:pagination.page', { current: page, pages: totalPages })}
             </span>
 
             {totalPages > 1 && (
@@ -521,8 +528,8 @@ export const SpeciesPage: React.FC = () => {
                   disabled={page <= 1}
                   className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 disabled:opacity-40 hover:border-sky-500/40"
                 >
-                  <ChevronLeft className="w-3.5 h-3.5" />
-                  <span>Prev</span>
+                  <ChevronLeft className="w-3.5 h-3.5 rtl:rotate-180" />
+                  <span>{t('species:pagination.prev')}</span>
                 </button>
 
                 {Array.from({ length: totalPages }).map((_, idx) => {
@@ -548,8 +555,8 @@ export const SpeciesPage: React.FC = () => {
                   disabled={page >= totalPages}
                   className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 disabled:opacity-40 hover:border-sky-500/40"
                 >
-                  <span>Next</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
+                  <span>{t('species:pagination.next')}</span>
+                  <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                 </button>
               </div>
             )}
@@ -590,26 +597,26 @@ export const SpeciesPage: React.FC = () => {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400 uppercase">
             <Database className="w-4 h-4" strokeWidth={1.75} />
-            <span>Live External Biodiversity Lookup</span>
+            <span>{t('species:liveSearch.eyebrow')}</span>
           </div>
           <h2 className="text-lg sm:text-xl font-display font-bold text-slate-900 dark:text-white">
-            Search Any Species Globally (iNaturalist &amp; GBIF)
+            {t('species:liveSearch.title')}
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
-            Looking for an organism outside the curated catalog? Query live iNaturalist taxa and the Global Biodiversity Information Facility backbone via our cached server proxy.
+            {t('species:liveSearch.subtitle')}
           </p>
         </div>
 
         <form onSubmit={handleLiveSearchSubmit} className="flex flex-col sm:flex-row gap-2.5 max-w-2xl">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-emerald-600 dark:text-emerald-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-emerald-600 dark:text-emerald-400 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={liveQuery}
               onChange={(e) => setLiveQuery(e.target.value)}
-              placeholder="Enter any species (e.g. Snow Leopard, Platypus, Venus' Flower Basket, Ginkgo)…"
-              aria-label="Search live GBIF and iNaturalist taxa"
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white outline-none focus:border-emerald-500"
+              placeholder={t('species:liveSearch.placeholder')}
+              aria-label={t('species:liveSearch.placeholder')}
+              className="w-full ps-10 pe-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white outline-none focus:border-emerald-500"
             />
           </div>
           <button
@@ -618,13 +625,13 @@ export const SpeciesPage: React.FC = () => {
             className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 transition-colors disabled:opacity-50"
           >
             {liveLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Globe className="w-3.5 h-3.5" />}
-            <span>Query Global Registries</span>
+            <span>{liveLoading ? t('species:liveSearch.searching') : t('species:liveSearch.button')}</span>
           </button>
         </form>
 
         {liveDegraded && (
           <p className="text-xs font-mono text-amber-700 dark:text-amber-300">
-            One upstream registry timed out or rate-limited; showing available verified records cleanly.
+            {t('species:liveSearch.degradedNotice')}
           </p>
         )}
 

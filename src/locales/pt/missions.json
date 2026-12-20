@@ -1,0 +1,44 @@
+{
+  "eyebrow": "VOOS ESPACIAIS E EXPLORAÇÃO ROBÓTICA",
+  "title": "Arquivo de Missões Espaciais",
+  "subtitle": "Dossiês verificados de NASA, ISRO, ESA e JAXA: jornadas históricas, observatórios profundos, sondas planetárias e telemetria ativa.",
+  "searchPlaceholder": "Pesquisar missões, agências, destinos ou foguetes…",
+  "agencies": {
+    "ALL": "Todas as agências",
+    "NASA": "NASA",
+    "ISRO": "ISRO",
+    "ESA": "ESA",
+    "JAXA": "JAXA",
+    "INTERNATIONAL": "Internacional"
+  },
+  "categories": {
+    "ALL": "Todas as missões",
+    "MOON": "Lunar",
+    "SUN": "Solar",
+    "PLANETS": "Planetárias",
+    "TELESCOPE": "Observatórios",
+    "OUTER_SOLAR": "Sistema externo",
+    "HUMAN": "Voo tripulado"
+  },
+  "resultsCount": "{{count}} Missões",
+  "emptyState": "Nenhuma missão corresponde aos filtros.",
+  "resetFilters": "Mostrar todas as missões",
+  "card": {
+    "agency": "Agência",
+    "launched": "Lançamento",
+    "destination": "Destino",
+    "rocket": "Foguete",
+    "status": "Status",
+    "viewDossier": "Ver dossiê"
+  },
+  "detail": {
+    "backToMissions": "Voltar ao arquivo de missões",
+    "notFound": "Dossiê da missão não encontrado.",
+    "loading": "Carregando telemetria…",
+    "objectives": "Objetivos científicos",
+    "discoveries": "Descobertas marcantes",
+    "instruments": "Instrumentos científicos",
+    "gallery": "Mídia oficial da missão",
+    "sources": "Arquivos das agências"
+  }
+}

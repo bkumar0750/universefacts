@@ -148,36 +148,36 @@ export const EarthDiscoveryGame: React.FC = () => {
   const currentMission = GAME_MISSIONS[currentMissionIdx];
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-6 sm:space-y-8">
       
       {/* 🎮 SECTION 1: EARTH DISCOVERY GAME EXPEDITIONS */}
-      <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="glass-panel p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-white/10 space-y-4 sm:space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300">
               <Gamepad2 className="w-3.5 h-3.5 text-emerald-500" />
               <span>GAMIFIED SCIENTIFIC EXPEDITION</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
-              Earth Discovery Mode — Earn XP & Explorer Badges
+            <h2 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
+              Earth Discovery Mode — Earn XP &amp; Explorer Badges
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans mt-0.5">
               Complete scientific research missions to earn research XP and unlock planetary badges!
             </p>
           </div>
 
-          <div className="flex items-center gap-3 font-mono text-xs">
-            <div className="bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 rounded-xl font-bold text-emerald-600 dark:text-emerald-300">
-              Total XP Earned: {scoreXP} XP
+          <div className="flex items-center gap-2 font-mono text-xs">
+            <div className="bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1.5 rounded-xl font-bold text-emerald-700 dark:text-emerald-300">
+              XP: {scoreXP}
             </div>
-            <div className="bg-cyan-500/10 border border-cyan-500/30 px-3 py-1.5 rounded-xl font-bold text-cyan-600 dark:text-cyan-300">
+            <div className="bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-1.5 rounded-xl font-bold text-cyan-700 dark:text-cyan-300">
               Missions: {completedMissions.length} / {GAME_MISSIONS.length}
             </div>
           </div>
         </div>
 
         {/* Mission Box */}
-        <div className="glass-panel p-6 rounded-2xl border border-slate-200 dark:border-white/15 bg-white/90 dark:bg-slate-900/90 space-y-5 shadow-xl">
+        <div className="glass-panel p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-white/15 bg-white/90 dark:bg-slate-900/90 space-y-4 shadow-xl">
           <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3">
             <h3 className="text-xl font-display font-extrabold text-slate-900 dark:text-white">
               {currentMission.title}
@@ -247,30 +247,30 @@ export const EarthDiscoveryGame: React.FC = () => {
       </section>
 
       {/* 🧠 SECTION 2: EARTH MYTH VS REALITY FLIP CARDS */}
-      <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="glass-panel p-4 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-white/10 space-y-4 sm:space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300">
               <Award className="w-3.5 h-3.5 text-cyan-500" />
               <span>POPULAR MISCONCEPTIONS BUSTED</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
+            <h2 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
               Earth Myth vs Reality — Scientific Truths
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans mt-0.5">
-              Click any card below to flip between viral internet myths and peer-reviewed scientific reality!
+              Tap any card below to flip between viral myths and peer-reviewed reality.
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-1 px-1 md:mx-0 md:px-0 md:overflow-visible md:grid md:grid-cols-2 md:gap-4">
           {MYTH_REALITY_CARDS.map((card) => {
             const isFlipped = flippedCards[card.id] || false;
             return (
               <div
                 key={card.id}
                 onClick={() => toggleFlip(card.id)}
-                className="glass-panel p-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/60 shadow-md cursor-pointer hover:border-cyan-500/50 transition-all min-h-[220px] flex flex-col justify-between space-y-4"
+                className="w-[82vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 snap-start glass-panel p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/60 shadow-md cursor-pointer hover:border-cyan-500/50 transition-all min-h-[160px] flex flex-col justify-between space-y-3"
               >
                 {!isFlipped ? (
                   <div className="space-y-3">

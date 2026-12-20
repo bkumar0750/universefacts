@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { BookOpen, Check, ChevronLeft, ChevronRight, Copy, ExternalLink, Shuffle, X } from 'lucide-react';
 import { randomFacts } from '../data/randomFacts';
 import { getPublicFacts, getRandomPublicFact, type PublicFact } from '../lib/api/publicApi';
@@ -10,6 +11,7 @@ interface RandomFactDrawerProps {
 }
 
 export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onClose }) => {
+  const { t } = useTranslation('common');
   const [facts, setFacts] = useState<PublicFact[]>(randomFacts);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -104,7 +106,7 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in" role="dialog" aria-modal="true" aria-label="Random Astronomy Fact Explorer">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in" role="dialog" aria-modal="true" aria-label={t('randomDrawer.title')}>
       <div className="w-full max-w-xl max-h-[90dvh] overflow-y-auto bg-white dark:bg-[#080e1d] rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-2xl relative space-y-5">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
@@ -114,10 +116,10 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
             </div>
             <div>
               <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
-                Cosmic Knowledge Explorer
+                {t('randomDrawer.title')}
               </h3>
               <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                {filteredFacts.length} Verified Universe Facts
+                {t('randomDrawer.subtitle', { count: filteredFacts.length })}
               </p>
             </div>
           </div>
@@ -125,7 +127,7 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
           <button
             onClick={onClose}
             className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
-            aria-label="Close random fact drawer"
+            aria-label={t('actions.close')}
           >
             <X className="w-5 h-5" />
           </button>
@@ -142,7 +144,7 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
                 : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-white/10'
                 }`}
             >
-              {cat}
+              {cat === 'All' ? t('randomDrawer.allCategory') : cat}
             </button>
           ))}
         </div>
@@ -155,7 +157,7 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
                 {currentFact.category}
               </span>
               <span className="text-slate-500 dark:text-slate-400">
-                Fact {safeIndex + 1} of {filteredFacts.length}
+                {t('randomDrawer.factCounter', { current: safeIndex + 1, total: filteredFacts.length })}
               </span>
             </div>
 
@@ -165,7 +167,7 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-white/10 text-xs font-mono">
               <div className="flex flex-wrap items-center gap-2 min-w-0">
-                <span className="text-slate-500 dark:text-slate-400">Source:</span>
+                <span className="text-slate-500 dark:text-slate-400">{t('media.sourceLabel')}:</span>
                 <a
                   href={currentFact.source.url}
                   target="_blank"
@@ -180,15 +182,15 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
               <button
                 onClick={handleCopy}
                 className="flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors py-1 px-2 rounded-lg"
-                title="Copy fact to clipboard"
+                title={t('actions.copy')}
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? 'Copied!' : 'Copy'}</span>
+                <span>{copied ? t('actions.copied') : t('actions.copy')}</span>
               </button>
             </div>
           </div>
         ) : (
-          <p className="text-center text-xs text-slate-500 py-8">No published facts found in this category.</p>
+          <p className="text-center text-xs text-slate-500 py-8">{t('randomDrawer.noFactsCategory')}</p>
         )}
 
         {/* Controls */}
@@ -197,25 +199,25 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
             <button
               onClick={handlePrev}
               className="p-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/20 transition-all"
-              title="Previous Fact"
-              aria-label="Previous fact"
+              title={t('randomDrawer.previousFact')}
+              aria-label={t('randomDrawer.previousFact')}
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-5 h-5 rtl:rotate-180" />
             </button>
             <button
               onClick={handleNext}
               className="p-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/20 transition-all"
-              title="Next Fact"
-              aria-label="Next fact"
+              title={t('randomDrawer.nextFact')}
+              aria-label={t('randomDrawer.nextFact')}
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-5 h-5 rtl:rotate-180" />
             </button>
             <Link
               to="/facts"
               onClick={onClose}
-              className="text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline ml-2"
+              className="text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline ms-2"
             >
-              All Facts →
+              {t('actions.viewAll')} →
             </Link>
           </div>
 
@@ -224,7 +226,7 @@ export const RandomFactDrawer: React.FC<RandomFactDrawerProps> = ({ isOpen, onCl
             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold hover:bg-amber-400 transition-all shadow-md active:scale-95 text-xs font-mono"
           >
             <Shuffle className="w-4 h-4" />
-            <span>Random Fact</span>
+            <span>{t('randomDrawer.shuffleFact')}</span>
           </button>
         </div>
       </div>

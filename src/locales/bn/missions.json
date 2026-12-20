@@ -1,0 +1,44 @@
+{
+  "eyebrow": "মহাকাশযাত্রা ও রোবোটিক অন্বেষণ",
+  "title": "মহাকাশ মিশন আর্কাইভ",
+  "subtitle": "NASA, ISRO, ESA এবং JAXA-র যাচাইকৃত মহাকাশযান নথি—ঐতিহাসিক অভিযান, মানমন্দির, ল্যান্ডার ও সক্রিয় টেলিমেট্রিসহ।",
+  "searchPlaceholder": "মিশন, সংস্থা, গন্তব্য বা রকেট খুঁজুন…",
+  "agencies": {
+    "ALL": "সকল সংস্থা",
+    "NASA": "NASA",
+    "ISRO": "ISRO",
+    "ESA": "ESA",
+    "JAXA": "JAXA",
+    "INTERNATIONAL": "আন্তর্জাতিক"
+  },
+  "categories": {
+    "ALL": "সকল মিশন",
+    "MOON": "চন্দ্র",
+    "SUN": "সৌর",
+    "PLANETS": "গ্রহীয়",
+    "TELESCOPE": "মানমন্দির",
+    "OUTER_SOLAR": "বহিঃসৌরজগৎ",
+    "HUMAN": "মানব অভিযান"
+  },
+  "resultsCount": "{{count}}টি মিশন",
+  "emptyState": "ফিল্টারের সাথে কোনো মিশন মেলেনি।",
+  "resetFilters": "সব মিশন দেখান",
+  "card": {
+    "agency": "সংস্থা",
+    "launched": "উৎক্ষেপণ",
+    "destination": "গন্তব্য",
+    "rocket": "রকেট",
+    "status": "অবস্থা",
+    "viewDossier": "বিস্তারিত দেখুন"
+  },
+  "detail": {
+    "backToMissions": "মিশন আর্কাইভে ফিরুন",
+    "notFound": "মিশন নথি পাওয়া যায়নি।",
+    "loading": "মহাকাশযান টেলিমেট্রি লোড হচ্ছে…",
+    "objectives": "মূল বৈজ্ঞানিক লক্ষ্য",
+    "discoveries": "প্রধান আবিষ্কার",
+    "instruments": "বৈজ্ঞানিক যন্ত্রপাতি",
+    "gallery": "যাচাইকৃত মিশন মিডিয়া",
+    "sources": "অফিশিয়াল সংস্থা আর্কাইভ"
+  }
+}

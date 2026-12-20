@@ -12,6 +12,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { NetworkStatusBanner } from './components/NetworkStatusBanner';
 import { SeoHead } from './components/SeoHead';
 import { trackPublicEvent } from './lib/api/publicApi';
+import { preloadNamespacesForRoute } from './i18n';
 
 // Code-split pages for fast initial load
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
@@ -195,6 +196,9 @@ function PublicAppShell() {
 
 function RootRouter() {
   const location = useLocation();
+  useEffect(() => {
+    preloadNamespacesForRoute(location.pathname);
+  }, [location.pathname]);
   const isAdminRoute =
     location.pathname === '/universefactcontrol' ||
     location.pathname === '/admin' ||

@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { ShieldAlert, RefreshCw, Home } from 'lucide-react';
+import { i18n } from '../i18n';
 
 interface Props {
   children: ReactNode;
@@ -32,6 +33,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
   public render() {
     if (this.state.hasError) {
+      const t = i18n.getFixedT(i18n.resolvedLanguage || 'en', 'common');
       return (
         <div className="min-h-[400px] w-full p-6 sm:p-12 rounded-3xl bg-slate-900 border border-rose-500/40 text-white space-y-6 flex flex-col items-center justify-center text-center font-mono my-8 shadow-2xl">
           <div className="w-16 h-16 rounded-full bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-400">
@@ -40,13 +42,13 @@ export class ErrorBoundary extends Component<Props, State> {
 
           <div className="space-y-2 max-w-lg">
             <span className="px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
-              SYSTEM ISOLATION BOUNDARY COMPONENT SAFEGUARD
+              {t('states.errorOccurred')}
             </span>
             <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
-              COSMIC VISUALIZATION ENCOUNTERED AN EXCEPTION
+              {t('states.errorOccurred')}
             </h2>
             <p className="text-xs text-slate-300 font-sans leading-relaxed">
-              {this.props.fallbackMessage || 'A component runtime exception occurred. The rest of the platform remains safe and functional.'}
+              {this.props.fallbackMessage || t('states.errorOccurred')}
             </p>
           </div>
 
@@ -56,14 +58,14 @@ export class ErrorBoundary extends Component<Props, State> {
               className="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs flex items-center gap-2 cursor-pointer transition-all shadow-md"
             >
               <RefreshCw className="w-4 h-4" />
-              <span>RELOAD VISUALIZATION</span>
+              <span>{t('states.reloadPage')}</span>
             </button>
             <a
               href="/"
               className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/10 font-bold text-xs flex items-center gap-2 transition-all"
             >
               <Home className="w-4 h-4" />
-              <span>RETURN HOME</span>
+              <span>{t('states.returnHome')}</span>
             </a>
           </div>
         </div>

@@ -1,0 +1,53 @@
+{
+  "eyebrow": "宇宙と生命の起源",
+  "title": "進化と生物多様性",
+  "subtitle": "恒星内部での元素合成からLUCA、真核生物、生態系、現代のホモ・サピエンスまで138億年の進化を辿ります。",
+  "scaleTitle": "生命のスケールと宇宙の進化",
+  "mechanismsTitle": "進化的変化の主な原動力",
+  "epochsTitle": "進化のエポックと化石記録",
+  "exploreStoryCta": "万物の進化を開く（全100章）",
+  "eraFilterAll": "すべての時代",
+  "story": {
+    "eyebrow": "全100章インタラクティブ・ドキュメンタリー",
+    "title": "万物の進化",
+    "subtitle": "ビッグバンからAI、惑星間文明まで10の時代・100章で巡る壮大な年代記。",
+    "searchPlaceholder": "100の章、時代、科学者、テーマを検索…",
+    "viewGrid": "グリッド",
+    "viewList": "リスト",
+    "viewRoadmap": "ロードマップ",
+    "allChaptersBtn": "全100章を見る",
+    "randomChapterBtn": "ランダムな章",
+    "resetProgressBtn": "進捗をリセット",
+    "bookmarkAdd": "ブックマーク",
+    "bookmarkRemove": "登録済み",
+    "readBadge": "読了",
+    "chapterShort": "第{{number}}章",
+    "progressSummary": "{{completed}} / {{total}} 章完了",
+    "eras": {
+      "1": "01. 万物の始まり",
+      "2": "02. 星と銀河",
+      "3": "03. 太陽系と地球",
+      "4": "04. 生命の起源",
+      "5": "05. 生命の進化",
+      "6": "06. 恐竜の時代",
+      "7": "07. 人類の進化",
+      "8": "08. 文明の興隆",
+      "9": "09. 科学と産業",
+      "10": "10. 現代世界と未来",
+      "all": "全10時代"
+    },
+    "empty": "一致する章が見つかりませんでした。",
+    "detail": {
+      "backToStory": "万物の進化に戻る",
+      "previousChapter": "前の章",
+      "nextChapter": "次の章",
+      "markRead": "完了にする",
+      "completed": "完了",
+      "keyTakeaways": "重要ポイント",
+      "quizTitle": "確認クイズ",
+      "scientificSources": "一次科学参考文献",
+      "notFound": "章が見つかりません。",
+      "loading": "章を読み込み中…"
+    }
+  }
+}

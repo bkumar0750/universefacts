@@ -1,0 +1,65 @@
+{
+  "eyebrow": "NOUS CONTACTER",
+  "titleLine1": "Une question ?",
+  "titleLine2": "Contacter Universe Facts",
+  "subtitle": "Pour toute question sur la télémétrie spatiale, une suggestion scientifique ou un partenariat, écrivez à",
+  "subtitleEnd": "ou utilisez le formulaire ci-dessous.",
+  "directEmail": {
+    "title": "E-mail direct",
+    "subtitle": "Canal ouvert 24/7",
+    "primaryLabel": "Adresse principale",
+    "copiedMsg": "E-mail copié dans le presse-papier !",
+    "openApp": "Ouvrir dans la messagerie",
+    "responseTime": "Réponse sous 24 à 48 heures",
+    "globalSupport": "Support mondial : demandes éducatives et scientifiques",
+    "corrections": "Corrections scientifiques bienvenues"
+  },
+  "form": {
+    "eyebrow": "ENVOYER UN MESSAGE",
+    "title": "Envoyer votre demande",
+    "subtitle": "Complétez ces champs pour écrire directement à notre équipe éditoriale.",
+    "nameLabel": "Votre nom",
+    "namePlaceholder": "Camille Laurent",
+    "emailLabel": "Adresse e-mail",
+    "emailPlaceholder": "vous@exemple.com",
+    "subjectLabel": "Objet",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Décrivez votre question ou suggestion scientifique…",
+    "subjects": {
+      "general": "Demande générale",
+      "correction": "Correction de donnée scientifique",
+      "mission": "Suggestion de mission spatiale",
+      "education": "Usage scolaire / recherche",
+      "partnership": "Demande technique / presse"
+    },
+    "submit": "Envoyer le message",
+    "submitting": "Envoi…",
+    "validationError": "Veuillez saisir votre nom, un e-mail valide et un message d’au moins 10 caractères.",
+    "submitError": "Impossible d’envoyer la demande actuellement.",
+    "successTitle": "Message reçu !",
+    "successBody": "Merci {{name}}. Votre demande a bien été enregistrée. Nous répondrons à {{email}} prochainement.",
+    "sendAnother": "Envoyer un autre message"
+  },
+  "faq": {
+    "eyebrow": "QUESTIONS FRÉQUENTES",
+    "title": "Questions courantes",
+    "items": {
+      "dataSource": {
+        "q": "D’où proviennent les données spatiales d’UniverseFacts ?",
+        "a": "Des bases officielles NASA Exoplanet Archive, ISRO, ESA Gaia, Event Horizon Telescope (EHT) et USGS."
+      },
+      "correction": {
+        "q": "Comment signaler une erreur ou proposer une correction ?",
+        "a": "Écrivez à imbhuvi91@gmail.com ou remplissez le formulaire de cette page."
+      },
+      "academic": {
+        "q": "Puis-je utiliser ces contenus pour un exposé ou une recherche ?",
+        "a": "Oui ! UniverseFacts est conçu pour l’éducation et la science ouverte."
+      },
+      "speed": {
+        "q": "Quel est votre délai de réponse ?",
+        "a": "Nous répondons habituellement aux demandes à imbhuvi91@gmail.com sous 24 à 48 heures."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "eyebrow": "PLANETOLOGIE & 3D-EXPLORER",
+  "title": "Planet Erde — Unser Blasser Blauer Punkt",
+  "subtitle": "Interaktive 3D-Visualisierung und geprüfte Planetendaten von NASA, NOAA und USGS zu Atmosphäre, Magnetfeld, Plattentektonik, Tiefsee und Orbitaldynamik.",
+  "ctaControlRoom": "Satelliten-Kontrollraum",
+  "ctaTimeline": "Erdgeschichte",
+  "spotlight": {
+    "eyebrow": "ERDFORSCHUNG IM FOKUS",
+    "pause": "Rotation pausieren",
+    "resume": "Auto-Rotation",
+    "prev": "Vorheriger Erdfakt",
+    "next": "Nächster Erdfakt"
+  },
+  "motion": {
+    "eyebrow": "RELATIVITÄT DER BEWEGUNG",
+    "title": "Wie schnell bewegen Sie sich gerade?",
+    "subtitle": "Vergleichen Sie Ihre Geschwindigkeit durch Erdrotation, Sonnenumlaufbahn, Milchstraße und kosmischen Hintergrund."
+  },
+  "cosmicAddress": {
+    "title": "Ihre vollständige kosmische Adresse"
+  },
+  "sunTravel": {
+    "title": "Lichtlaufzeit von der Sonne zur Erde",
+    "average": "Mittel (1 AE)",
+    "perihelion": "Perihel (Jan)",
+    "aphelion": "Aphel (Jul)",
+    "distance": "Entfernung",
+    "travelTime": "Lichtlaufzeit"
+  },
+  "facts": {
+    "title": "51 geprüfte Erdwissenschafts-Fakten",
+    "searchPlaceholder": "Erdfakten durchsuchen…",
+    "allCategories": "Alle",
+    "noMatches": "Keine Erdfakten entsprechen diesem Filter."
+  },
+  "sections": {
+    "globe3d": "Interaktiver 3D-Erdglobus",
+    "geoMap": "Planetare Geografie & Tektonik",
+    "orbit": "Jahresbahn, Jahreszeiten & Achsneigung (23,44°)",
+    "moonPhases": "Mondphasen & Gezeitenmechanik",
+    "satellites": "NASA- & NOAA-Satellitenkontrollraum",
+    "interior": "Innerer Kern, Erdmantel & Magnetosphäre",
+    "deepOcean": "NOAA-Tiefsee-Forschung",
+    "tectonics": "Kontinentaldrift & Plattengrenzen",
+    "timeline": "4,5 Milliarden Jahre Erdgeschichte",
+    "beforeAfter": "Satelliten-Vorher/Nachher-Vergleich",
+    "discoveryGame": "Erdsystem-Explorer-Quiz",
+    "sourcesWall": "Institutionelle Erddaten-Archive"
+  }
+}

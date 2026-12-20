@@ -142,20 +142,20 @@ function createFallbackEarthTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d')!;
 
   const oceanGrad = ctx.createLinearGradient(0, 0, 0, 1024);
-  oceanGrad.addColorStop(0, '#0a1d37');
-  oceanGrad.addColorStop(0.5, '#0f2b48');
-  oceanGrad.addColorStop(1, '#09182b');
+  oceanGrad.addColorStop(0, '#0a3366');
+  oceanGrad.addColorStop(0.5, '#0e4c8c');
+  oceanGrad.addColorStop(1, '#08274d');
   ctx.fillStyle = oceanGrad;
   ctx.fillRect(0, 0, 2048, 1024);
 
   // Continents
-  ctx.fillStyle = '#1e482d';
+  ctx.fillStyle = '#256b47';
   ctx.beginPath(); ctx.ellipse(450, 320, 260, 180, -0.2, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.ellipse(1350, 280, 420, 220, 0.1, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.ellipse(1120, 400, 180, 70, 0, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.ellipse(1660, 680, 100, 50, 0, 0, Math.PI * 2); ctx.fill();
 
-  ctx.fillStyle = '#f1f5f9';
+  ctx.fillStyle = '#e2e8f0';
   ctx.fillRect(0, 0, 2048, 45);
   ctx.fillRect(0, 960, 2048, 64);
 
@@ -173,14 +173,14 @@ function createProceduralCloudTexture(): THREE.CanvasTexture {
 
   ctx.clearRect(0, 0, 1024, 512);
 
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-  for (let i = 0; i < 110; i++) {
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+  for (let i = 0; i < 65; i++) {
     const x = Math.random() * 1024;
-    const y = 50 + Math.random() * 412;
-    const rx = Math.random() * 140 + 30;
-    const ry = Math.random() * 35 + 10;
+    const y = 70 + Math.random() * 372;
+    const rx = Math.random() * 90 + 25;
+    const ry = Math.random() * 18 + 6;
     ctx.beginPath();
-    ctx.ellipse(x, y, rx, ry, (Math.random() - 0.5) * 0.4, 0, Math.PI * 2);
+    ctx.ellipse(x, y, rx, ry, (Math.random() - 0.5) * 0.35, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -245,38 +245,56 @@ export const Earth3DCanvas: React.FC<Earth3DCanvasProps> = ({
 
     // Earth Sphere Mesh
     const earthGeo = new THREE.SphereGeometry(1.5, 64, 64);
-    
-    // Load NASA Texture with procedural fallback
-    const earthTexture = textureLoader.load(
-      earthMapUrl,
-      undefined,
-      undefined,
-      () => createFallbackEarthTexture()
-    );
-    const normalMap = textureLoader.load(earthNormalUrl, undefined, undefined, () => undefined);
-    const specularMap = textureLoader.load(earthSpecularUrl, undefined, undefined, () => undefined);
+    const fallbackTex = createFallbackEarthTexture();
 
     const earthMat = new THREE.MeshPhongMaterial({
-      map: earthTexture,
-      normalMap: normalMap,
-      normalScale: new THREE.Vector2(0.85, 0.85),
-      specularMap: specularMap,
+      map: fallbackTex,
       specular: new THREE.Color(0x224466),
       shininess: 35,
     });
+
+    // Upgrade to NASA 2K Equirectangular Texture when loaded
+    textureLoader.load(
+      earthMapUrl,
+      (loadedTex) => {
+        earthMat.map = loadedTex;
+        earthMat.needsUpdate = true;
+      },
+      undefined,
+      () => undefined
+    );
+    textureLoader.load(
+      earthNormalUrl,
+      (loadedNormal) => {
+        earthMat.normalMap = loadedNormal;
+        earthMat.normalScale = new THREE.Vector2(0.85, 0.85);
+        earthMat.needsUpdate = true;
+      },
+      undefined,
+      () => undefined
+    );
+    textureLoader.load(
+      earthSpecularUrl,
+      (loadedSpec) => {
+        earthMat.specularMap = loadedSpec;
+        earthMat.needsUpdate = true;
+      },
+      undefined,
+      () => undefined
+    );
 
     const earth = new THREE.Mesh(earthGeo, earthMat);
     earth.rotation.z = (23.44 * Math.PI) / 180; // 23.44° Axial Tilt
     scene.add(earth);
     earthRef.current = earth;
 
-    // 5. Cloud Layer — 100% Procedural Canvas Map (Zero 404 Network Errors)
+    // 5. Cloud Layer — Subtle Procedural Canvas Map (Zero 404 Network Errors)
     const cloudsGeo = new THREE.SphereGeometry(1.53, 64, 64);
     const cloudTexture = createProceduralCloudTexture();
     const cloudMat = new THREE.MeshStandardMaterial({
       map: cloudTexture,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.36,
       blending: THREE.NormalBlending,
     });
     const clouds = new THREE.Mesh(cloudsGeo, cloudMat);
@@ -569,78 +587,80 @@ export const Earth3DCanvas: React.FC<Earth3DCanvasProps> = ({
   const currentLayerData = EARTH_INTERNAL_LAYERS.find((l) => l.id === activeLayer);
 
   return (
-    <div className={`glass-panel rounded-3xl overflow-hidden border border-slate-200 dark:border-cyan-500/20 shadow-2xl relative ${className}`}>
+    <div className={`bg-slate-950 text-white rounded-3xl overflow-hidden border border-slate-800 dark:border-cyan-500/20 shadow-2xl relative ${className}`}>
       
       {/* 3D WebGL Canvas */}
       <div ref={mountRef} className="w-full h-full bg-slate-950 cursor-grab active:cursor-grabbing relative overflow-hidden touch-none" />
 
       {/* Top Bar Header & Earth Layer Selector */}
-      <div className="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none z-10">
+      <div className="absolute top-2.5 left-2.5 right-2.5 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2 pointer-events-none z-10">
         
-        {/* Title Badge */}
-        <div className="flex items-center gap-2 max-w-full">
+        {/* Title Badge (desktop & tablet only to preserve mobile globe viewport) */}
+        <div className="hidden sm:flex items-center gap-2 max-w-full">
           <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping shrink-0" />
-          <span className="text-[10px] sm:text-xs font-mono font-bold tracking-wider text-cyan-300 uppercase px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-cyan-500/40 bg-slate-950/90 backdrop-blur-md shadow-lg truncate">
+          <span className="text-xs font-mono font-bold tracking-wider text-cyan-300 uppercase px-3.5 py-1.5 rounded-full border border-cyan-500/40 bg-slate-950/90 backdrop-blur-md shadow-lg truncate">
             NASA Blue Marble 3D &amp; Layers
           </span>
         </div>
 
-        {/* 🌍 Interactive Layer Selector Pills */}
-        <div className="flex flex-wrap items-center gap-1.5 pointer-events-auto bg-slate-950/90 p-1.5 rounded-2xl border border-white/15 backdrop-blur-md">
+        {/* 🌍 Interactive Layer Selector Pills (all 5 fit cleanly on mobile) */}
+        <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap items-center justify-between sm:justify-start gap-1 sm:gap-1.5 pointer-events-auto bg-slate-950/90 p-1 sm:p-1.5 rounded-2xl border border-white/15 backdrop-blur-md max-w-full w-full sm:w-auto">
           <button
             onClick={() => setActiveLayer('surface')}
-            className={`px-3 py-1 rounded-xl text-xs font-mono font-bold flex items-center gap-1 transition-all ${
+            className={`px-2 sm:px-3 py-1 rounded-xl text-[10px] sm:text-xs font-mono font-bold flex items-center gap-1 transition-all whitespace-nowrap shrink-0 ${
               activeLayer === 'surface' ? 'bg-cyan-500 text-slate-950 shadow-md font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             <span>Surface</span>
           </button>
 
           <button
             onClick={() => setActiveLayer('crust')}
-            className={`px-3 py-1 rounded-xl text-xs font-mono font-bold flex items-center gap-1 transition-all ${
+            className={`px-2 sm:px-3 py-1 rounded-xl text-[10px] sm:text-xs font-mono font-bold flex items-center gap-1 transition-all whitespace-nowrap shrink-0 ${
               activeLayer === 'crust' ? 'bg-emerald-500 text-slate-950 shadow-md font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10'
             }`}
           >
-            <Layers className="w-3.5 h-3.5" />
+            <Layers className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             <span>Crust</span>
           </button>
 
           <button
             onClick={() => setActiveLayer('mantle')}
-            className={`px-3 py-1 rounded-xl text-xs font-mono font-bold flex items-center gap-1 transition-all ${
+            className={`px-2 sm:px-3 py-1 rounded-xl text-[10px] sm:text-xs font-mono font-bold flex items-center gap-1 transition-all whitespace-nowrap shrink-0 ${
               activeLayer === 'mantle' ? 'bg-amber-500 text-slate-950 shadow-md font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10'
             }`}
           >
-            <Flame className="w-3.5 h-3.5" />
+            <Flame className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             <span>Mantle</span>
           </button>
 
           <button
             onClick={() => setActiveLayer('outer-core')}
-            className={`px-3 py-1 rounded-xl text-xs font-mono font-bold flex items-center gap-1 transition-all ${
+            className={`px-2 sm:px-3 py-1 rounded-xl text-[10px] sm:text-xs font-mono font-bold flex items-center gap-1 transition-all whitespace-nowrap shrink-0 ${
               activeLayer === 'outer-core' ? 'bg-red-500 text-white shadow-md font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10'
             }`}
           >
-            <ShieldAlert className="w-3.5 h-3.5" />
-            <span>Outer Core</span>
+            <ShieldAlert className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            <span className="sm:hidden">Outer</span>
+            <span className="hidden sm:inline">Outer Core</span>
           </button>
 
           <button
             onClick={() => setActiveLayer('inner-core')}
-            className={`px-3 py-1 rounded-xl text-xs font-mono font-bold flex items-center gap-1 transition-all ${
+            className={`px-2 sm:px-3 py-1 rounded-xl text-[10px] sm:text-xs font-mono font-bold flex items-center gap-1 transition-all whitespace-nowrap shrink-0 ${
               activeLayer === 'inner-core' ? 'bg-white text-slate-950 shadow-md font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10'
             }`}
           >
-            <span>Inner Core</span>
+            <span className="sm:hidden">Inner</span>
+            <span className="hidden sm:inline">Inner Core</span>
           </button>
         </div>
       </div>
 
       {/* Earth Active Layer Telemetry Overlay Card */}
       {currentLayerData && activeLayer !== 'surface' && (
-        <div className="absolute top-24 sm:top-20 left-3 right-3 sm:right-auto sm:left-6 sm:w-80 max-h-[52%] overflow-y-auto glass-panel p-4 sm:p-5 rounded-2xl border border-cyan-500/40 bg-slate-950/95 shadow-2xl space-y-3 z-20 animate-fade-in-up">
+        <div className="absolute top-24 sm:top-20 left-3 right-3 sm:right-auto sm:left-6 sm:w-80 max-h-[52%] overflow-y-auto p-4 sm:p-5 rounded-2xl border border-cyan-500/40 bg-slate-950/95 backdrop-blur-md text-white shadow-2xl space-y-3 z-20 animate-fade-in-up">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-cyan-400" />
@@ -679,7 +699,7 @@ export const Earth3DCanvas: React.FC<Earth3DCanvasProps> = ({
 
       {/* Selected Surface Hotspot Telemetry Overlay */}
       {selectedHotspot && activeLayer === 'surface' && (
-        <div className="absolute top-24 sm:top-20 left-3 right-3 sm:left-auto sm:right-6 sm:w-80 max-h-[52%] overflow-y-auto glass-panel p-4 rounded-2xl border border-cyan-500/40 bg-slate-950/95 shadow-2xl space-y-2.5 z-20 animate-fade-in-up">
+        <div className="absolute top-24 sm:top-20 left-3 right-3 sm:left-auto sm:right-6 sm:w-80 max-h-[52%] overflow-y-auto p-4 rounded-2xl border border-cyan-500/40 bg-slate-950/95 backdrop-blur-md text-white shadow-2xl space-y-2.5 z-20 animate-fade-in-up">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-cyan-400" />
@@ -710,37 +730,38 @@ export const Earth3DCanvas: React.FC<Earth3DCanvasProps> = ({
 
       {/* Interactive Controls Overlay */}
       {interactiveControls && (
-        <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-auto z-10">
+        <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 flex items-center justify-between gap-1.5 pointer-events-auto z-10">
           
           {/* Left Controls: Play/Pause & Reset */}
-          <div className="flex items-center gap-1.5 p-1 rounded-2xl glass-panel bg-slate-950/80 border border-white/15 backdrop-blur-md">
+          <div className="flex items-center gap-1 p-1 rounded-xl sm:rounded-2xl bg-slate-950/85 border border-white/15 backdrop-blur-md text-white">
             <button
               onClick={() => setAutoRotate(!autoRotate)}
-              className={`p-2 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
+              className={`p-1.5 sm:p-2 rounded-lg sm:rounded-xl text-xs font-mono font-bold flex items-center gap-1 transition-all ${
                 autoRotate ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40' : 'text-slate-400 hover:text-white'
               }`}
               title="Toggle Auto Rotation"
             >
-              {autoRotate ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+              {autoRotate ? <Pause className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
               <span className="hidden sm:inline">{autoRotate ? 'Rotating' : 'Paused'}</span>
             </button>
 
             <button
               onClick={handleReset}
-              className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
               title="Reset Globe View"
             >
-              <RotateCcw className="w-4 h-4" />
+              <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </button>
           </div>
 
           {/* Center Lighting Mode: Day / Terminator / Night */}
-          <div className="flex items-center gap-1 p-1 rounded-2xl glass-panel bg-slate-950/80 border border-white/15 backdrop-blur-md">
+          <div className="flex items-center gap-1 p-1 rounded-xl sm:rounded-2xl bg-slate-950/85 border border-white/15 backdrop-blur-md text-white">
             <button
               onClick={() => setDayNightMode('day')}
-              className={`p-2 rounded-xl text-xs font-mono font-bold flex items-center gap-1 ${
+              className={`p-1.5 sm:p-2 rounded-lg sm:rounded-xl text-xs font-mono font-bold flex items-center gap-1 ${
                 dayNightMode === 'day' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'text-slate-400 hover:text-white'
               }`}
+              title="Day Lighting"
             >
               <Sun className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Day</span>
@@ -748,18 +769,21 @@ export const Earth3DCanvas: React.FC<Earth3DCanvasProps> = ({
 
             <button
               onClick={() => setDayNightMode('split')}
-              className={`p-2 rounded-xl text-xs font-mono font-bold flex items-center gap-1 ${
+              className={`px-2 py-1 sm:p-2 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-mono font-bold flex items-center gap-1 ${
                 dayNightMode === 'split' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40' : 'text-slate-400 hover:text-white'
               }`}
+              title="Day/Night Terminator"
             >
+              <span className="sm:hidden">Split</span>
               <span className="hidden sm:inline">Terminator</span>
             </button>
 
             <button
               onClick={() => setDayNightMode('night')}
-              className={`p-2 rounded-xl text-xs font-mono font-bold flex items-center gap-1 ${
+              className={`p-1.5 sm:p-2 rounded-lg sm:rounded-xl text-xs font-mono font-bold flex items-center gap-1 ${
                 dayNightMode === 'night' ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40' : 'text-slate-400 hover:text-white'
               }`}
+              title="Night Lighting"
             >
               <MoonIcon className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Night</span>
@@ -767,29 +791,30 @@ export const Earth3DCanvas: React.FC<Earth3DCanvasProps> = ({
           </div>
 
           {/* Right Controls: Zoom & Clouds Toggle */}
-          <div className="flex items-center gap-1.5 p-1 rounded-2xl glass-panel bg-slate-950/80 border border-white/15 backdrop-blur-md">
+          <div className="flex items-center gap-1 p-1 rounded-xl sm:rounded-2xl bg-slate-950/85 border border-white/15 backdrop-blur-md text-white">
             <button
               onClick={() => setShowClouds(!showClouds)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all ${
+              className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-mono font-bold transition-all ${
                 showClouds ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40' : 'text-slate-400 hover:text-white'
               }`}
             >
-              Clouds: {showClouds ? 'ON' : 'OFF'}
+              <span className="sm:hidden">Clouds</span>
+              <span className="hidden sm:inline">Clouds: {showClouds ? 'ON' : 'OFF'}</span>
             </button>
 
             <button
               onClick={() => handleZoom('in')}
-              className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
               title="Zoom In"
             >
-              <ZoomIn className="w-4 h-4" />
+              <ZoomIn className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </button>
             <button
               onClick={() => handleZoom('out')}
-              className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
               title="Zoom Out"
             >
-              <ZoomOut className="w-4 h-4" />
+              <ZoomOut className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </button>
           </div>
 

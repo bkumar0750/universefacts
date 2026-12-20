@@ -1,0 +1,50 @@
+{
+  "eyebrow": "CIÊNCIA PLANETÁRIA E EXPLORADOR 3D",
+  "title": "Planeta Terra — Nosso Pálido Ponto Azul",
+  "subtitle": "Visualização 3D interativa e dados verificados da NASA, NOAA e USGS cobrindo atmosfera, campo geomagnético, placas tectônicas, oceanos e dinâmica orbital.",
+  "ctaControlRoom": "Controle de Satélites",
+  "ctaTimeline": "Linha do Tempo da Terra",
+  "spotlight": {
+    "eyebrow": "DESTAQUE SOBRE A TERRA",
+    "pause": "Pausar rotação",
+    "resume": "Rotação automática",
+    "prev": "Fato anterior",
+    "next": "Próximo fato"
+  },
+  "motion": {
+    "eyebrow": "RELATIVIDADE DO MOVIMENTO",
+    "title": "Qual é a sua velocidade agora mesmo?",
+    "subtitle": "Compare sua velocidade na rotação terrestre, órbita solar, Via Láctea e fundo cósmico de micro-ondas."
+  },
+  "cosmicAddress": {
+    "title": "Seu endereço cósmico completo"
+  },
+  "sunTravel": {
+    "title": "Tempo de viagem da luz solar até a Terra",
+    "average": "Média (1 UA)",
+    "perihelion": "Periélio (Jan)",
+    "aphelion": "Afélio (Jul)",
+    "distance": "Distância",
+    "travelTime": "Tempo de viagem da luz"
+  },
+  "facts": {
+    "title": "51 fatos científicos verificados sobre a Terra",
+    "searchPlaceholder": "Buscar fatos sobre a Terra…",
+    "allCategories": "Todos",
+    "noMatches": "Nenhum fato terrestre corresponde ao filtro."
+  },
+  "sections": {
+    "globe3d": "Gêmeo Digital 3D Interativo da Terra",
+    "geoMap": "Geografia planetária e tectônica",
+    "orbit": "Órbita anual, estações e inclinação axial (23,44°)",
+    "moonPhases": "Fases lunares e mecânica das marés",
+    "satellites": "Sala de controle de satélites NASA e NOAA",
+    "interior": "Núcleo interno, manto e magnetosfera",
+    "deepOcean": "Exploração oceânica profunda NOAA",
+    "tectonics": "Deriva continental e limites de placas",
+    "timeline": "4,5 bilhões de anos da história da Terra",
+    "beforeAfter": "Comparação por satélite antes/depois",
+    "discoveryGame": "Quiz explorador dos sistemas terrestres",
+    "sourcesWall": "Arquivos institucionais da Terra"
+  }
+}

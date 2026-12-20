@@ -262,56 +262,66 @@ export const SOLAR_SYSTEM_RECORDS: SolarSystemRecord[] = [
   }
 ];
 
-// 📸 OFFICIAL NASA IMAGE GALLERY DATA
+// 📸 OFFICIAL NASA / ESA SOLAR SYSTEM IMAGE GALLERY DATA
 export const OFFICIAL_NASA_IMAGES: NASAImageItem[] = [
   {
     id: 'img-1',
-    title: 'Earth & Moon viewed by Voyager 1',
-    target: 'Earth & Moon',
+    title: 'Earth — Blue Marble Composite',
+    target: 'Earth',
     imageType: 'Real Spacecraft',
-    url: 'https://images-assets.nasa.gov/image/PIA00013/PIA00013~orig.jpg',
-    caption: 'First photo of Earth and Moon in a single frame taken by Voyager 1 from 11.66 million km away in 1977.',
-    credit: 'NASA / JPL-Caltech',
-    sourceUrl: 'https://photojournal.jpl.nasa.gov/catalog/PIA00013'
+    url: '/images/planets/earth.webp',
+    caption: 'NASA satellite and Apollo-era view showcasing liquid oceans, atmospheric cloud systems, and living continents.',
+    credit: 'NASA Earth Observatory',
+    sourceUrl: 'https://science.nasa.gov/earth/'
   },
   {
     id: 'img-2',
-    title: 'Jupiter Great Red Spot in False Color',
+    title: 'Jupiter Turbulent Cloud Bands & Great Red Spot',
     target: 'Jupiter',
-    imageType: 'False Color',
-    url: 'https://images-assets.nasa.gov/image/PIA21974/PIA21974~orig.jpg',
-    caption: 'JunoCam enhanced false-color rendering emphasizing turbulent clouds surrounding Jupiter 350-year storm.',
-    credit: 'NASA / JPL-Caltech / SwRI / MSSS',
-    sourceUrl: 'https://www.jpl.nasa.gov/images/pia21974-jupiters-great-red-spot'
+    imageType: 'Real Spacecraft',
+    url: '/images/planets/jupiter.webp',
+    caption: 'High-resolution spacecraft view of Jupiter banded ammonia clouds and anticyclonic storms.',
+    credit: 'NASA / JPL-Caltech',
+    sourceUrl: 'https://science.nasa.gov/jupiter/'
   },
   {
     id: 'img-3',
-    title: 'Magellan Radar Topography Map of Venus',
+    title: 'Magellan Radar & Cloud Portrait of Venus',
     target: 'Venus',
     imageType: 'Radar Image',
-    url: 'https://images-assets.nasa.gov/image/PIA00104/PIA00104~orig.jpg',
-    caption: 'Global radar map of Venus surface revealing lava plains and volcanoes through dense clouds.',
+    url: '/images/planets/venus.webp',
+    caption: 'Global synthetic view revealing volcanic plains beneath dense sulfuric acid clouds.',
     credit: 'NASA / JPL-Caltech',
-    sourceUrl: 'https://photojournal.jpl.nasa.gov/catalog/PIA00104'
+    sourceUrl: 'https://science.nasa.gov/venus/'
   },
   {
     id: 'img-4',
-    title: 'JWST Infrared View of Neptune Rings',
-    target: 'Neptune',
-    imageType: 'Infrared',
-    url: 'https://images-assets.nasa.gov/image/STScI-01GF45V43W7PBRS8XCPV89G0A2/STScI-01GF45V43W7PBRS8XCPV89G0A2~orig.jpg',
-    caption: 'James Webb Space Telescope NIRCam image capturing Neptune faint dusty rings and high-altitude methane ice clouds.',
-    credit: 'NASA / ESA / CSA / STScI',
-    sourceUrl: 'https://webbtelescope.org/contents/media/images/2022/047/01GF45V43W7PBRS8XCPV89G0A2'
+    title: 'Saturn & Its Ring System',
+    target: 'Saturn',
+    imageType: 'Real Spacecraft',
+    url: '/images/planets/saturn.webp',
+    caption: 'Cassini-era perspective of Saturn ice-rich main rings spanning ~282,000 km across.',
+    credit: 'NASA / JPL-Caltech / SSI',
+    sourceUrl: 'https://science.nasa.gov/saturn/'
   },
   {
     id: 'img-5',
-    title: 'Artist Concept of NASA Psyche Spacecraft',
-    target: '16 Psyche',
-    imageType: 'Artist Concept',
-    url: 'https://images-assets.nasa.gov/image/PIA24888/PIA24888~orig.jpg',
-    caption: 'Illustration of NASA Psyche spacecraft approaching the 220-km metal-rich asteroid in deep space.',
-    credit: 'NASA / JPL-Caltech / ASU',
-    sourceUrl: 'https://www.jpl.nasa.gov/images/pia24888-artist-concept-of-psyche-spacecraft'
+    title: 'Neptune Methane Bands & Ice Giant Atmosphere',
+    target: 'Neptune',
+    imageType: 'Satellite/Telescopic',
+    url: '/images/planets/neptune.webp',
+    caption: 'Deep-blue ice giant driven by internal heat flux and supersonic equatorial winds.',
+    credit: 'NASA / JPL-Caltech',
+    sourceUrl: 'https://science.nasa.gov/neptune/'
+  },
+  {
+    id: 'img-6',
+    title: 'Protoplanet Asteroid Vesta (NASA Dawn)',
+    target: '4 Vesta',
+    imageType: 'Real Spacecraft',
+    url: '/images/evolution/ch23-vesta-dawn.jpg',
+    caption: 'NASA Dawn spacecraft map of differentiated giant asteroid Vesta in the Main Asteroid Belt.',
+    credit: 'NASA / JPL-Caltech / UCLA',
+    sourceUrl: 'https://science.nasa.gov/mission/dawn/'
   }
 ];

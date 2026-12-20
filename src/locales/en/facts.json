@@ -1,0 +1,13 @@
+{
+  "eyebrow": "VERIFIED ASTRONOMY KNOWLEDGE BASE",
+  "title": "Cosmic Facts & Discoveries",
+  "subtitle": "Peer-reviewed astronomy facts sourced from NASA, ESA, ISRO, and astrophysics literature.",
+  "spotlightBtn": "Spotlight Random Fact",
+  "spotlightPrefix": "SPOTLIGHT",
+  "searchPlaceholder": "Filter facts by keyword or agency…",
+  "allCategory": "All",
+  "sourceLabel": "Source",
+  "noMatchesTitle": "No Matching Facts Found",
+  "noMatchesDesc": "Try clearing your filter or selecting another category.",
+  "factsCount": "{{count}} Facts"
+}

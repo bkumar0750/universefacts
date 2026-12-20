@@ -1,0 +1,13 @@
+{
+  "eyebrow": "BASE DE CONOCIMIENTO ASTRONÓMICO VERIFICADO",
+  "title": "Datos Cósmicos y Descubrimientos",
+  "subtitle": "Datos de astronomía revisados por pares de NASA, ESA, ISRO y literatura astrofísica.",
+  "spotlightBtn": "Dato aleatorio destacado",
+  "spotlightPrefix": "DESTACADO",
+  "searchPlaceholder": "Filtrar datos por palabra clave o agencia…",
+  "allCategory": "Todo",
+  "sourceLabel": "Fuente",
+  "noMatchesTitle": "No se encontraron datos coincidentes",
+  "noMatchesDesc": "Prueba limpiando el filtro o eligiendo otra categoría.",
+  "factsCount": "{{count}} datos"
+}

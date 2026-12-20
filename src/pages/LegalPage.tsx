@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Camera, FileText, Lock, Mail, Scale, ShieldAlert, ShieldCheck } from 'lucide-react';
 
 export type LegalSectionType = 'privacy' | 'terms' | 'disclaimer' | 'credits';
@@ -16,43 +17,41 @@ const TABS: { id: LegalSectionType; label: string; path: string; icon: React.Com
 ];
 
 export const LegalPage: React.FC<LegalPageProps> = ({ section }) => {
+  const { t } = useTranslation('common');
   return (
     <div className="w-full space-y-6 pb-8">
       <div className="space-y-3">
         <div className="eyebrow">
           <FileText className="w-3.5 h-3.5" strokeWidth={1.75} />
-          <span>Governance, Provenance & Transparency</span>
+          <span>{t('legal.eyebrow')}</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white tracking-tight">
-          {section === 'privacy' && 'Privacy Policy'}
-          {section === 'terms' && 'Terms of Use'}
-          {section === 'disclaimer' && 'Scientific Disclaimer'}
-          {section === 'credits' && 'Image & Telemetry Credits'}
+          {t(`legal.titles.${section}`)}
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          Last updated: December 2026 · Applies to{' '}
-          <a href="https://www.universefacts.space" className="text-sky-600 dark:text-sky-400 hover:underline font-mono">
+          {t('legal.lastUpdated')}{' '}
+          <a dir="ltr" href="https://www.universefacts.space" className="text-sky-600 dark:text-sky-400 hover:underline font-mono">
             www.universefacts.space
           </a>
         </p>
       </div>
 
       {/* Section Switcher Tabs */}
-      <nav aria-label="Legal and governance documents" className="flex flex-wrap gap-2">
-        {TABS.map((t) => {
-          const Icon = t.icon;
-          const active = t.id === section;
+      <nav aria-label={t('legal.eyebrow')} className="flex flex-wrap gap-2">
+        {TABS.map((tab) => {
+          const Icon = tab.icon;
+          const active = tab.id === section;
           return (
             <Link
-              key={t.id}
-              to={t.path}
+              key={tab.id}
+              to={tab.path}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border transition-colors ${active
                 ? 'bg-sky-600 text-white border-sky-600'
                 : 'bg-white dark:bg-slate-900/75 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-sky-500/40'
                 }`}
             >
               <Icon className="w-3.5 h-3.5" />
-              <span>{t.label}</span>
+              <span>{t(`legal.tabs.${tab.id}`)}</span>
             </Link>
           );
         })}

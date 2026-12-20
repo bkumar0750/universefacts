@@ -1,0 +1,173 @@
+{
+  "ariaLabel": "メインナビゲーション",
+  "directorySuffix": "{{label}}ディレクトリ",
+  "openOverview": "概要を開く",
+  "mobileSearchPrompt": "ページ、惑星、生物種、恒星、ミッションを検索…",
+  "groups": {
+    "explore": "探索",
+    "earth": "地球",
+    "solar-system": "太陽系",
+    "species": "生物種",
+    "deep-space": "深宇宙",
+    "missions": "ミッション"
+  },
+  "items": {
+    "home": {
+      "label": "ホーム / すべて探索",
+      "desc": "宇宙アトラスの総合ハブとライブフィード"
+    },
+    "facts": {
+      "label": "宇宙豆知識",
+      "desc": "査読・機関検証済みの天文学ファクト"
+    },
+    "timeline": {
+      "label": "宇宙年表",
+      "desc": "ビッグバンから宇宙時代までの138億年"
+    },
+    "evolutionOfEverything": {
+      "label": "万物の進化",
+      "desc": "138億年を章ごとに辿るインタラクティブ科学ドキュメンタリー",
+      "badge": "連載"
+    },
+    "compare": {
+      "label": "惑星比較",
+      "desc": "惑星のサイズ・質量・重力比較ラボ"
+    },
+    "sources": {
+      "label": "科学情報源",
+      "desc": "公式機関の引用とデータ来歴"
+    },
+    "earth3d": {
+      "label": "地球 3D デジタルツイン",
+      "desc": "対話型地球儀・大気・衛星軌道テレメトリ"
+    },
+    "satellites": {
+      "label": "衛星管制室",
+      "desc": "NASA・NOAAの運用中地球観測衛星"
+    },
+    "oceans": {
+      "label": "深海と地質学",
+      "desc": "海底地形・中央海嶺・プレートテクトニクス"
+    },
+    "earthSpecies": {
+      "label": "地球生物圏（生物種）",
+      "desc": "地球上の生息地とバイオームの生物多様性"
+    },
+    "evolutionOfLife": {
+      "label": "生命の進化",
+      "desc": "原始海洋からホモ・サピエンスまでの40億年以上"
+    },
+    "solarSystem": {
+      "label": "太陽系",
+      "desc": "インタラクティブ3D軌道・太陽物理学・小惑星帯"
+    },
+    "planets": {
+      "label": "惑星",
+      "desc": "水星から海王星および準惑星"
+    },
+    "moons": {
+      "label": "衛星",
+      "desc": "海洋天体・タイタン・エウロパ・イオ・月"
+    },
+    "planetCompare": {
+      "label": "惑星比較ツール",
+      "desc": "惑星諸元の定量的比較"
+    },
+    "speciesExplorer": {
+      "label": "生物種エクスプローラー",
+      "desc": "分類・感覚機能・適応・IUCNレッドリスト"
+    },
+    "evolutionBiodiversity": {
+      "label": "進化と生物多様性",
+      "desc": "スケール比較チャートと深時進化の節目"
+    },
+    "evolutionNew": {
+      "label": "万物の進化",
+      "desc": "10の時代・対話型チャプター・クイズ＆年表",
+      "badge": "新着"
+    },
+    "planetEarth": {
+      "label": "惑星地球",
+      "desc": "陸上・海洋生命を支える惑星環境"
+    },
+    "stars": {
+      "label": "恒星",
+      "desc": "主系列星・超巨星・中性子星（パルサー）"
+    },
+    "galaxies": {
+      "label": "銀河",
+      "desc": "天の川銀河・アンドロメダ・暗黒物質回転曲線"
+    },
+    "nebulae": {
+      "label": "星雲",
+      "desc": "星形成領域・惑星状星雲・超新星残骸"
+    },
+    "blackHoles": {
+      "label": "ブラックホール",
+      "desc": "事象の地平線・EHTの影・いて座A*"
+    },
+    "exoplanets": {
+      "label": "太陽系外惑星",
+      "desc": "Caltech TAPによる5,600個以上の確認済み系外惑星"
+    },
+    "universe": {
+      "label": "観測可能な宇宙",
+      "desc": "930億光年の地平線・CMB・ダークエネルギー"
+    },
+    "multiverse": {
+      "label": "マルチバース",
+      "desc": "永久インフレーションと理論物理学モデル"
+    },
+    "missionsArchive": {
+      "label": "宇宙ミッションアーカイブ",
+      "desc": "NASA・ESA・ISRO・JAXAの探査機データベース"
+    },
+    "jwst": {
+      "label": "ジェイムズ・ウェッブ宇宙望遠鏡",
+      "desc": "太陽-地球L2点の赤外線深宇宙天文台",
+      "badge": "NASA/ESA"
+    },
+    "chandrayaan3": {
+      "label": "チャンドラヤーン3号",
+      "desc": "月の南極域への歴史的な軟着陸ミッション",
+      "badge": "ISRO"
+    },
+    "perseverance": {
+      "label": "マーズ・パーサヴィアランス",
+      "desc": "ジェゼロ・クレーターのアストロバイオロジー探査車",
+      "badge": "NASA"
+    },
+    "adityaL1": {
+      "label": "アディティア-L1",
+      "desc": "太陽コロナと宇宙天気の連続観測衛星",
+      "badge": "ISRO"
+    },
+    "voyager1": {
+      "label": "ボイジャー1号",
+      "desc": "星間空間を飛行中の人類最遠の探査機",
+      "badge": "NASA"
+    }
+  },
+  "footerLinks": {
+    "earth3d": "3D 惑星地球",
+    "solarSystem": "太陽系アトラス",
+    "planets": "惑星カタログ",
+    "moons": "衛星エクスプローラー",
+    "compare": "惑星比較ラボ",
+    "stars": "恒星と恒星進化",
+    "galaxies": "銀河と銀河団",
+    "nebulae": "星雲ギャラリー",
+    "blackHoles": "ブラックホール資料室",
+    "exoplanets": "確認済み系外惑星",
+    "universe": "観測可能な宇宙",
+    "multiverse": "マルチバース仮説",
+    "missions": "宇宙ミッションアーカイブ",
+    "species": "生物種エクスプローラー",
+    "evolution": "進化と生物多様性",
+    "facts": "検証済み天文豆知識",
+    "timeline": "138億年宇宙年表",
+    "sources": "科学データソース",
+    "about": "UniverseFactsについて",
+    "contact": "お問い合わせ"
+  }
+}

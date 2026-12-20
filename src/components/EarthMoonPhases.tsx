@@ -32,7 +32,7 @@ export const EarthMoonPhases: React.FC = () => {
       <div className="space-y-3 bg-slate-100 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-white/10">
         <div className="flex items-center justify-between text-xs font-mono text-slate-700 dark:text-slate-300">
           <span>Orbital Progress (0% to 100%)</span>
-          <span className="text-cyan-600 dark:text-cyan-400 font-bold">{getPhaseName(phaseValue)}</span>
+          <span className="text-cyan-700 dark:text-cyan-400 font-bold">{getPhaseName(phaseValue)}</span>
         </div>
         <input
           type="range"
@@ -62,7 +62,7 @@ export const EarthMoonPhases: React.FC = () => {
 
         {/* Center Earth */}
         <div className="relative flex flex-col items-center">
-          <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-blue-600 via-cyan-400 to-emerald-500 glow-cyan border border-white/30 flex items-center justify-center font-mono text-[10px] font-bold text-slate-950">
+          <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-blue-700 via-sky-600 to-emerald-600 glow-cyan border border-white/30 flex items-center justify-center font-mono text-[10px] font-bold text-white shadow-inner">
             EARTH
           </div>
           <span className="text-[10px] font-mono text-slate-400 mt-1">384,400 km</span>

@@ -1,0 +1,65 @@
+{
+  "eyebrow": "CONNECT WITH US",
+  "titleLine1": "Have a Query?",
+  "titleLine2": "Contact Universe Facts",
+  "subtitle": "Whether you have questions about cosmic telemetry, scientific data suggestions, or partnership opportunities, we welcome your inquiries. Send any query to",
+  "subtitleEnd": "or send a message below.",
+  "directEmail": {
+    "title": "Direct Email",
+    "subtitle": "24/7 Inquiry Channel",
+    "primaryLabel": "Primary Contact Address",
+    "copiedMsg": "Email copied to clipboard!",
+    "openApp": "Open in Email App",
+    "responseTime": "Response Time: Within 24 - 48 Hours",
+    "globalSupport": "Global Support: Educational & Research Inquiries",
+    "corrections": "Peer-Reviewed Science Corrections Welcome"
+  },
+  "form": {
+    "eyebrow": "SEND A MESSAGE OR QUERY",
+    "title": "Submit Your Inquiry",
+    "subtitle": "Fill in the details below to send a message directly to our editorial team.",
+    "nameLabel": "Your Name",
+    "namePlaceholder": "Jane Doe",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "you@example.com",
+    "subjectLabel": "Subject",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Describe your question, data correction, or feedback…",
+    "subjects": {
+      "general": "General Inquiry",
+      "correction": "Scientific Data Correction",
+      "mission": "Space Mission Suggestion",
+      "education": "Academic / Educational Use",
+      "partnership": "Technical / Media Inquiry"
+    },
+    "submit": "Send Inquiry",
+    "submitting": "Sending…",
+    "validationError": "Please fill in your name, a valid email, and a message of at least 10 characters.",
+    "submitError": "Unable to submit inquiry right now.",
+    "successTitle": "Query Received!",
+    "successBody": "Thank you, {{name}}. Your query has been successfully submitted. We will get back to you at {{email}} shortly.",
+    "sendAnother": "Send Another Message"
+  },
+  "faq": {
+    "eyebrow": "FREQUENTLY ASKED QUESTIONS",
+    "title": "Common Questions",
+    "items": {
+      "dataSource": {
+        "q": "Where does UniverseFacts get its space data?",
+        "a": "All data on UniverseFacts is collected from peer-reviewed astrophysics databases, including the NASA Exoplanet Archive, ISRO Mission Feeds, ESA Gaia Observatory, Event Horizon Telescope (EHT) releases, and USGS planetary geology records."
+      },
+      "correction": {
+        "q": "How can I submit a scientific query or data correction?",
+        "a": "You can send any query or data correction directly to imbhuvi91@gmail.com or fill out the query form on this page. Our team reviews all incoming inquiries against official agency catalogs."
+      },
+      "academic": {
+        "q": "Can I use UniverseFacts content for school or research projects?",
+        "a": "Yes! UniverseFacts is built for educational and open science purposes. You are welcome to cite our metrics and interactive modules for academic or non-commercial work."
+      },
+      "speed": {
+        "q": "How fast do you respond to queries?",
+        "a": "We endeavor to review and reply to all email inquiries at imbhuvi91@gmail.com within 24 to 48 hours."
+      }
+    }
+  }
+}

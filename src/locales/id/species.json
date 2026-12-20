@@ -1,0 +1,84 @@
+{
+  "eyebrow": "ATLAS BIODIVERSITAS & TAKSONOMI",
+  "title": "Penjelajah Spesies Bumi",
+  "subtitle": "Temukan mamalia, burung, reptil, amfibi, ikan, serangga, araknida, fauna laut, tumbuhan, jamur, dan mikroorganisme dengan status IUCN serta data GBIF/iNaturalist.",
+  "searchPlaceholder": "Cari spesies menurut nama umum atau ilmiah…",
+  "liveSearch": {
+    "eyebrow": "KUERI BIODIVERSITAS GLOBAL LANGSUNG",
+    "title": "Cari Taksa Dunia di GBIF & iNaturalist",
+    "subtitle": "Kueri catatan taksonomi dan pengamatan lapangan langsung dari arsip keanekaragaman hayati dunia.",
+    "placeholder": "Masukkan nama spesies (mis. Panthera tigris, Octopus vulgaris)…",
+    "button": "Cari Taksa Langsung",
+    "searching": "Memeriksa arsip…",
+    "degradedNotice": "Arsip eksternal dibatasi sementara; menampilkan hasil cache."
+  },
+  "randomSpotlight": {
+    "button": "Spesies Acak",
+    "badge": "SOROTAN SPESIES UNGGULAN",
+    "close": "Tutup sorotan"
+  },
+  "filters": {
+    "category": "Kategori",
+    "habitat": "Habitat",
+    "continent": "Benua",
+    "conservation": "Status Konservasi",
+    "collection": "Koleksi",
+    "sort": "Urutkan",
+    "reset": "Reset Filter",
+    "allCategories": "Semua Kelompok",
+    "allHabitats": "Semua Habitat",
+    "allContinents": "Semua Benua",
+    "allStatuses": "Semua Status IUCN",
+    "allCollections": "Semua Koleksi"
+  },
+  "categories": {
+    "All": "Semua",
+    "Mammals": "Mamalia",
+    "Birds": "Burung",
+    "Reptiles": "Reptil",
+    "Amphibians": "Amfibi",
+    "Fish": "Ikan",
+    "Insects": "Serangga",
+    "Arachnids": "Araknida",
+    "Marine Animals": "Hewan Laut",
+    "Plants": "Tumbuhan",
+    "Fungi": "Jamur",
+    "Microorganisms": "Mikroorganisme",
+    "Spices & Botanicals": "Rempah & Botani"
+  },
+  "sortOptions": {
+    "featured": "Unggulan",
+    "name-asc": "Nama (A–Z)",
+    "name-desc": "Nama (Z–A)",
+    "endangered": "Prioritas Konservasi"
+  },
+  "pagination": {
+    "showing": "Menampilkan {{from}}–{{to}} dari {{total}} spesies",
+    "page": "Halaman {{current}} dari {{pages}}",
+    "prev": "Sebelumnya",
+    "next": "Berikutnya",
+    "perPage": "Per halaman"
+  },
+  "card": {
+    "habitat": "Habitat",
+    "diet": "Pola Makan",
+    "lifespan": "Masa Hidup",
+    "viewDetails": "Jelajahi Spesies"
+  },
+  "referenceAtlasesTitle": "Atlas Referensi Taksonomi Khusus",
+  "detail": {
+    "backToSpecies": "Kembali ke Penjelajah Spesies",
+    "observations": "{{count}} Pengamatan iNaturalist",
+    "alsoKnownAs": "Dikenal juga sebagai",
+    "taxonomy": "Klasifikasi Taksonomi",
+    "discoveryHistory": "Sejarah Penemuan & Taksonomi",
+    "sensoryBiology": "Biologi Indra & Adaptasi",
+    "distribution": "Persebaran Global & Habitat",
+    "gallery": "Fotografi Lapangan Terverifikasi",
+    "sources": "Sumber & Referensi Biodiversitas",
+    "notFound": "Catatan spesies tidak ditemukan.",
+    "loading": "Memuat profil taksonomi…"
+  },
+  "emptyState": "Tidak ada spesies yang cocok dengan filter aktif.",
+  "loadError": "Tidak dapat memuat katalog spesies saat ini."
+}

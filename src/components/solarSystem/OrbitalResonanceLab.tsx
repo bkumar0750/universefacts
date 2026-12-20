@@ -79,7 +79,7 @@ export const OrbitalResonanceLab: React.FC = () => {
       </div>
 
       {/* Resonance Card Details */}
-      <div className="glass-panel p-6 rounded-2xl border border-purple-500/30 bg-slate-950 text-white space-y-4 shadow-xl font-mono text-xs">
+      <div className="p-5 sm:p-6 rounded-2xl border border-purple-500/30 bg-slate-950 text-white space-y-4 shadow-xl font-mono text-xs">
         {activeResonance === 'pluto-neptune' && (
           <div className="space-y-2">
             <span className="text-purple-400 font-bold uppercase text-[10px] block">PLUTO & NEPTUNE 3:2 ORBITAL LOCK</span>

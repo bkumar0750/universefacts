@@ -1,0 +1,84 @@
+{
+  "eyebrow": "BIODIVERSITÄTS- & TAXONOMIE-ATLAS",
+  "title": "Arten-Explorer der Erde",
+  "subtitle": "Entdecken Sie Säugetiere, Vögel, Reptilien, Amphibien, Fische, Insekten, Spinnentiere, Meerestiere, Pflanzen, Pilze und Mikroorganismen mit IUCN-Status und GBIF/iNaturalist-Daten.",
+  "searchPlaceholder": "Arten nach Trivial- oder wissenschaftlichem Namen suchen…",
+  "liveSearch": {
+    "eyebrow": "GLOBALE LIVE-BIODIVERSITÄTSSUCHE",
+    "title": "Weltweite Taxa in GBIF & iNaturalist suchen",
+    "subtitle": "Fragen Sie taxonomische Datensätze und Feldbeobachtungen direkt aus globalen Archiven ab.",
+    "placeholder": "Art eingeben (z. B. Panthera tigris, Octopus vulgaris)…",
+    "button": "Live-Taxa suchen",
+    "searching": "Archive werden abgefragt…",
+    "degradedNotice": "Externes Archiv teilweise limitiert; zwischengespeicherte Ergebnisse angezeigt."
+  },
+  "randomSpotlight": {
+    "button": "Zufallsart",
+    "badge": "ART IM FOKUS",
+    "close": "Fokus schließen"
+  },
+  "filters": {
+    "category": "Kategorie",
+    "habitat": "Lebensraum",
+    "continent": "Kontinent",
+    "conservation": "Schutzstatus",
+    "collection": "Sammlung",
+    "sort": "Sortierung",
+    "reset": "Filter zurücksetzen",
+    "allCategories": "Alle Gruppen",
+    "allHabitats": "Alle Lebensräume",
+    "allContinents": "Alle Kontinente",
+    "allStatuses": "Alle IUCN-Status",
+    "allCollections": "Alle Sammlungen"
+  },
+  "categories": {
+    "All": "Alle",
+    "Mammals": "Säugetiere",
+    "Birds": "Vögel",
+    "Reptiles": "Reptilien",
+    "Amphibians": "Amphibien",
+    "Fish": "Fische",
+    "Insects": "Insekten",
+    "Arachnids": "Spinnentiere",
+    "Marine Animals": "Meerestiere",
+    "Plants": "Pflanzen",
+    "Fungi": "Pilze",
+    "Microorganisms": "Mikroorganismen",
+    "Spices & Botanicals": "Gewürze & Botanik"
+  },
+  "sortOptions": {
+    "featured": "Empfohlen",
+    "name-asc": "Name (A–Z)",
+    "name-desc": "Name (Z–A)",
+    "endangered": "Schutzpriorität"
+  },
+  "pagination": {
+    "showing": "{{from}}–{{to}} von {{total}} Arten",
+    "page": "Seite {{current}} von {{pages}}",
+    "prev": "Zurück",
+    "next": "Weiter",
+    "perPage": "Pro Seite"
+  },
+  "card": {
+    "habitat": "Lebensraum",
+    "diet": "Ernährung",
+    "lifespan": "Lebenserwartung",
+    "viewDetails": "Art ansehen"
+  },
+  "referenceAtlasesTitle": "Spezialisierte taxonomische Referenzatlanten",
+  "detail": {
+    "backToSpecies": "Zurück zum Arten-Explorer",
+    "observations": "{{count}} iNaturalist-Beobachtungen",
+    "alsoKnownAs": "Auch bekannt als",
+    "taxonomy": "Taxonomische Klassifikation",
+    "discoveryHistory": "Entdeckungs- & Taxonomiegeschichte",
+    "sensoryBiology": "Sinnesbiologie & Anpassungen",
+    "distribution": "Globale Verbreitung & Lebensraum",
+    "gallery": "Geprüfte Feldfotografie",
+    "sources": "Biodiversitätsquellen",
+    "notFound": "Artendatensatz nicht gefunden.",
+    "loading": "Taxonomieprofil wird geladen…"
+  },
+  "emptyState": "Keine Arten entsprechen den aktiven Filtern.",
+  "loadError": "Artenkatalog konnte derzeit nicht geladen werden."
+}

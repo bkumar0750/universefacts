@@ -1,0 +1,84 @@
+{
+  "eyebrow": "BIODIVERSITY & TAXONOMIC ATLAS",
+  "title": "Earth Species Explorer",
+  "subtitle": "Discover mammals, birds, reptiles, amphibians, fishes, insects, arachnids, marine organisms, plants, fungi, and microorganisms with conservation status and live GBIF/iNaturalist records.",
+  "searchPlaceholder": "Search species by common or scientific name…",
+  "liveSearch": {
+    "eyebrow": "LIVE GLOBAL BIODIVERSITY QUERY",
+    "title": "Search GBIF & iNaturalist Worldwide Taxa",
+    "subtitle": "Query live taxonomic records and field observations directly across global biodiversity archives.",
+    "placeholder": "Enter any species (e.g., Panthera tigris, Octopus vulgaris)…",
+    "button": "Search Live Taxa",
+    "searching": "Querying archives…",
+    "degradedNotice": "Live external archive partially rate-limited; showing cached results."
+  },
+  "randomSpotlight": {
+    "button": "Random Species",
+    "badge": "FEATURED SPECIES SPOTLIGHT",
+    "close": "Dismiss spotlight"
+  },
+  "filters": {
+    "category": "Category",
+    "habitat": "Habitat",
+    "continent": "Continent",
+    "conservation": "Conservation Status",
+    "collection": "Collection",
+    "sort": "Sort Order",
+    "reset": "Reset Filters",
+    "allCategories": "All Groups",
+    "allHabitats": "All Habitats",
+    "allContinents": "All Continents",
+    "allStatuses": "All IUCN Statuses",
+    "allCollections": "All Collections"
+  },
+  "categories": {
+    "All": "All",
+    "Mammals": "Mammals",
+    "Birds": "Birds",
+    "Reptiles": "Reptiles",
+    "Amphibians": "Amphibians",
+    "Fish": "Fish",
+    "Insects": "Insects",
+    "Arachnids": "Arachnids",
+    "Marine Animals": "Marine Animals",
+    "Plants": "Plants",
+    "Fungi": "Fungi",
+    "Microorganisms": "Microorganisms",
+    "Spices & Botanicals": "Spices & Botanicals"
+  },
+  "sortOptions": {
+    "featured": "Featured First",
+    "name-asc": "Name (A–Z)",
+    "name-desc": "Name (Z–A)",
+    "endangered": "Conservation Priority"
+  },
+  "pagination": {
+    "showing": "Showing {{from}}–{{to}} of {{total}} species",
+    "page": "Page {{current}} of {{pages}}",
+    "prev": "Previous",
+    "next": "Next",
+    "perPage": "Per page"
+  },
+  "card": {
+    "habitat": "Habitat",
+    "diet": "Diet",
+    "lifespan": "Lifespan",
+    "viewDetails": "Explore Species"
+  },
+  "referenceAtlasesTitle": "Specialized Taxonomic Reference Atlases",
+  "detail": {
+    "backToSpecies": "Back to Species Explorer",
+    "observations": "{{count}} iNaturalist Observations",
+    "alsoKnownAs": "Also known as",
+    "taxonomy": "Taxonomic Classification",
+    "discoveryHistory": "Discovery & Taxonomic History",
+    "sensoryBiology": "Sensory Biology & Adaptations",
+    "distribution": "Global Distribution & Habitat",
+    "gallery": "Verified Field Photography",
+    "sources": "Biodiversity Sources & References",
+    "notFound": "Species record not found.",
+    "loading": "Loading taxonomic profile…"
+  },
+  "emptyState": "No species matched your active filters.",
+  "loadError": "Unable to load the Species catalog right now."
+}

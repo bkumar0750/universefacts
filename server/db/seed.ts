@@ -747,7 +747,7 @@ export async function seedDatabase(): Promise<void> {
           `INSERT OR IGNORE INTO atlas_items (
             id, slug, item_type, title, subtitle, category, description,
             image, metadata_json, sources_json, sort_order, status, created_at, updated_at
-          ) VALUES (?, ?, 'timeline', ?, ?, ?, ?, '', ?, ?, ?, 'published', ?, ?)`,
+          ) VALUES (?, ?, 'timeline', ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)`,
           [
             `tl-${evt.id}`,
             `tl-${evt.id}`,
@@ -755,9 +755,14 @@ export async function seedDatabase(): Promise<void> {
             evt.timeAgo,
             evt.category,
             evt.description,
+            evt.image || '',
             JSON.stringify({
               timeAgo: evt.timeAgo,
               yearsAgoValue: evt.yearsAgoValue,
+              era: evt.era || '',
+              redshiftOrConstraint: evt.redshiftOrConstraint || '',
+              milestones: evt.milestones || [],
+              keyEvidence: evt.keyEvidence || '',
               significance: evt.significance,
               statusLabel: evt.status,
             }),
@@ -1157,6 +1162,62 @@ export async function seedDatabase(): Promise<void> {
       execute(
         `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
          VALUES ('seed_evolution_unique_chapter_images_v2', 'true', ?, 'system')`,
+        [now],
+      );
+    }
+
+    // One-time upgrade v2: synchronize /timeline & /admin/atlas cosmic timeline with scientific revision (13 entries)
+    const timelineRevFlag = queryOne<{ key: string }>(
+      "SELECT key FROM site_settings WHERE key = 'seed_timeline_scientific_revision_v2'",
+    );
+    if (!timelineRevFlag) {
+      execute("DELETE FROM atlas_items WHERE item_type = 'timeline' AND id = 'tl-space-age'");
+      timelineData.forEach((evt, idx) => {
+        execute(
+          `INSERT INTO atlas_items (
+            id, slug, item_type, title, subtitle, category, description,
+            image, metadata_json, sources_json, sort_order, status, created_at, updated_at
+          ) VALUES (?, ?, 'timeline', ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)
+          ON CONFLICT(id) DO UPDATE SET
+            slug = excluded.slug,
+            title = excluded.title,
+            subtitle = excluded.subtitle,
+            category = excluded.category,
+            description = excluded.description,
+            image = excluded.image,
+            metadata_json = excluded.metadata_json,
+            sources_json = excluded.sources_json,
+            sort_order = excluded.sort_order,
+            status = 'published',
+            updated_at = excluded.updated_at`,
+          [
+            `tl-${evt.id}`,
+            `tl-${evt.id}`,
+            evt.title,
+            evt.timeAgo,
+            evt.category,
+            evt.description,
+            evt.image || '',
+            JSON.stringify({
+              timeAgo: evt.timeAgo,
+              yearsAgoValue: evt.yearsAgoValue,
+              era: evt.era || '',
+              redshiftOrConstraint: evt.redshiftOrConstraint || '',
+              milestones: evt.milestones || [],
+              keyEvidence: evt.keyEvidence || '',
+              significance: evt.significance,
+              statusLabel: evt.status,
+            }),
+            JSON.stringify(evt.sources || []),
+            idx + 1,
+            now,
+            now,
+          ],
+        );
+      });
+      execute(
+        `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
+         VALUES ('seed_timeline_scientific_revision_v2', 'true', ?, 'system')`,
         [now],
       );
     }

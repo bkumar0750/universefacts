@@ -1,0 +1,84 @@
+{
+  "eyebrow": "जैव विविधता और वर्गीकरण एटलस",
+  "title": "पृथ्वी प्रजाति एक्सप्लोरर",
+  "subtitle": "संरक्षण स्थिति और लाइव GBIF/iNaturalist रिकॉर्ड के साथ स्तनधारी, पक्षी, सरीसृप, उभयचर, मछली, कीट, मकड़ी, समुद्री जीव, पौधे, कवक और सूक्ष्मजीवों की खोज करें।",
+  "searchPlaceholder": "सामान्य या वैज्ञानिक नाम से प्रजातियां खोजें…",
+  "liveSearch": {
+    "eyebrow": "लाइव वैश्विक जैव विविधता खोज",
+    "title": "GBIF और iNaturalist विश्वव्यापी टैक्सा खोजें",
+    "subtitle": "वैश्विक जैव विविधता अभिलेखागार से सीधे लाइव वर्गीकरण रिकॉर्ड और क्षेत्र अवलोकन प्राप्त करें।",
+    "placeholder": "कोई भी प्रजाति दर्ज करें (जैसे Panthera tigris, Octopus vulgaris)…",
+    "button": "लाइव टैक्सा खोजें",
+    "searching": "आर्काइव खोजा जा रहा है…",
+    "degradedNotice": "लाइव बाहरी आर्काइव आंशिक रूप से सीमित है; कैश किए गए परिणाम दिखाए जा रहे हैं।"
+  },
+  "randomSpotlight": {
+    "button": "रैंडम प्रजाति",
+    "badge": "प्रमुख प्रजाति स्पॉटलाइट",
+    "close": "स्पॉटलाइट बंद करें"
+  },
+  "filters": {
+    "category": "श्रेणी",
+    "habitat": "आवास",
+    "continent": "महाद्वीप",
+    "conservation": "संरक्षण स्थिति",
+    "collection": "संग्रह",
+    "sort": "क्रमबद्ध करें",
+    "reset": "फ़िल्टर रीसेट करें",
+    "allCategories": "सभी समूह",
+    "allHabitats": "सभी आवास",
+    "allContinents": "सभी महाद्वीप",
+    "allStatuses": "सभी IUCN स्थितियां",
+    "allCollections": "सभी संग्रह"
+  },
+  "categories": {
+    "All": "सभी",
+    "Mammals": "स्तनधारी",
+    "Birds": "पक्षी",
+    "Reptiles": "सरीसृप",
+    "Amphibians": "उभयचर",
+    "Fish": "मछली",
+    "Insects": "कीट",
+    "Arachnids": "अरकनिड्स",
+    "Marine Animals": "समुद्री जीव",
+    "Plants": "पौधे",
+    "Fungi": "कवक",
+    "Microorganisms": "सूक्ष्मजीव",
+    "Spices & Botanicals": "मसाले और वनस्पति"
+  },
+  "sortOptions": {
+    "featured": "प्रमुख पहले",
+    "name-asc": "नाम (A–Z)",
+    "name-desc": "नाम (Z–A)",
+    "endangered": "संरक्षण प्राथमिकता"
+  },
+  "pagination": {
+    "showing": "{{total}} में से {{from}}–{{to}} प्रजातियां दिखाई जा रही हैं",
+    "page": "पृष्ठ {{current}} / {{pages}}",
+    "prev": "पिछला",
+    "next": "अगला",
+    "perPage": "प्रति पृष्ठ"
+  },
+  "card": {
+    "habitat": "आवास",
+    "diet": "आहार",
+    "lifespan": "जीवनकाल",
+    "viewDetails": "प्रजाति देखें"
+  },
+  "referenceAtlasesTitle": "विशेष वर्गीकरण संदर्भ एटलस",
+  "detail": {
+    "backToSpecies": "प्रजाति एक्सप्लोरर पर वापस जाएं",
+    "observations": "{{count}} iNaturalist अवलोकन",
+    "alsoKnownAs": "अन्य नाम",
+    "taxonomy": "वर्गीकरण",
+    "discoveryHistory": "खोज और वर्गीकरण इतिहास",
+    "sensoryBiology": "संवेदी जीवविज्ञान और अनुकूलन",
+    "distribution": "वैश्विक वितरण और आवास",
+    "gallery": "सत्यापित क्षेत्र फ़ोटोग्राफ़ी",
+    "sources": "जैव विविधता स्रोत और संदर्भ",
+    "notFound": "प्रजाति रिकॉर्ड नहीं मिला।",
+    "loading": "वर्गीकरण प्रोफ़ाइल लोड हो रही है…"
+  },
+  "emptyState": "आपके सक्रिय फ़िल्टर से कोई प्रजाति मेल नहीं खाई।",
+  "loadError": "अभी प्रजाति सूची लोड करने में असमर्थ।"
+}

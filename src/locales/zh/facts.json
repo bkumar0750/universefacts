@@ -1,0 +1,13 @@
+{
+  "eyebrow": "经核实的天文知识库",
+  "title": "宇宙事实与科学发现",
+  "subtitle": "精选源自 NASA、ESA、ISRO 与天体物理学文献的同行评议天文知识。",
+  "spotlightBtn": "随机推荐一条知识",
+  "spotlightPrefix": "焦点精选",
+  "searchPlaceholder": "按关键词或航天机构筛选…",
+  "allCategory": "全部",
+  "sourceLabel": "来源",
+  "noMatchesTitle": "未找到匹配的科学事实",
+  "noMatchesDesc": "尝试清除筛选词或选择其他分类。",
+  "factsCount": "{{count}} 条事实"
+}

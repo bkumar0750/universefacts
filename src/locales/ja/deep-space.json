@@ -1,0 +1,171 @@
+{
+  "universe": {
+    "eyebrow": "宇宙論 & 観測可能な宇宙",
+    "title": "観測可能な宇宙",
+    "subtitle": "宇宙膨張、宇宙マイクロ波背景放射、超銀河団、暗黒物質、暗黒エネルギーの最前線を探ります。",
+    "filterBanner": "科学的確度で絞り込み中:",
+    "confidence": {
+      "ALL": "すべての確度",
+      "MEASURED": "実測",
+      "OBSERVED": "観測",
+      "ESTIMATED": "推定",
+      "HYPOTHESIS": "仮説"
+    }
+  },
+  "galaxies": {
+    "eyebrow": "銀河系外天体物理学",
+    "title": "銀河と宇宙の網",
+    "subtitle": "3Dの天の川銀河、アンドロメダ銀河、暗黒物質回転曲線、銀河衝突シミュレーションを探索。",
+    "profilesEyebrow": "銀河プロフィール",
+    "profilesTitle": "銀河の詳細ページを見る",
+    "countSuffix": "{{count}} 銀河",
+    "backToGalaxies": "銀河カタログへ戻る",
+    "notFound": "銀河が見つかりません",
+    "loading": "銀河データを読み込み中…",
+    "metrics": {
+      "distance": "距離",
+      "diameter": "直径",
+      "stars": "推定恒星数",
+      "constellation": "星座",
+      "centralBlackHole": "中心ブラックホール"
+    }
+  },
+  "stars": {
+    "eyebrow": "恒星天体物理学 & 進化",
+    "title": "恒星と恒星進化",
+    "subtitle": "数兆年輝き続ける赤色矮星から、重元素を合成し超新星爆発を起こす青色超巨星まで。",
+    "lifecycleTitle": "恒星の一生：5つの段階",
+    "stages": {
+      "1": {
+        "title": "1. 星形成領域 / 原始星雲",
+        "desc": "星間分子雲が自己重力で収縮し、高温高密度の原始星コアが形成されます。"
+      },
+      "2": {
+        "title": "2. 主系列星での核融合",
+        "desc": "1,000万K以上の中心核で水素がヘリウムへ核融合し安定して輝きます。"
+      },
+      "3": {
+        "title": "3. 赤色巨星 / 超巨星段階",
+        "desc": "中心の水素が尽きると外層が大きく膨張し、中心でヘリウムが炭素や酸素へ融合します。"
+      },
+      "4": {
+        "title": "4. 超新星または惑星状星雲",
+        "desc": "大質量星は重力崩壊型超新星として爆発し、太陽程度の星は電離ガスを放出します。"
+      },
+      "5": {
+        "title": "5. 恒星残骸",
+        "desc": "縮退した核は白色矮星、中性子星（パルサー）、またはブラックホールとなります。"
+      }
+    },
+    "filters": {
+      "All": "すべて",
+      "Yellow Star": "黄色矮星",
+      "Red Dwarf": "赤色矮星",
+      "Supergiant": "超巨星",
+      "Blue Giant": "青色巨星",
+      "White Dwarf": "白色矮星",
+      "Neutron Star": "中性子星"
+    },
+    "emptyFilter": "「{{filter}}」に一致する恒星はありません。",
+    "showAllStars": "すべての恒星を表示",
+    "metrics": {
+      "spectralClass": "スペクトル型",
+      "mass": "質量",
+      "temperature": "表面温度",
+      "luminosity": "光度"
+    }
+  },
+  "nebulae": {
+    "eyebrow": "星間星形成領域",
+    "title": "星雲ギャラリー",
+    "subtitle": "電離水素ガスと宇宙塵が広がる星たちのゆりかごや、死を迎えた星の輝く残骸。",
+    "filters": {
+      "All": "すべて",
+      "Emission": "散光星雲",
+      "Planetary": "惑星状星雲",
+      "Supernova Remnant": "超新星残骸"
+    },
+    "emptyFilter": "「{{filter}}」に一致する星雲はありません。",
+    "showAllNebulae": "すべての星雲を表示",
+    "constellation": "星座",
+    "physicalSpan": "広がり"
+  },
+  "exoplanets": {
+    "eyebrow": "NASA EXOPLANET ARCHIVE API",
+    "title": "確認済み太陽系外惑星カタログ",
+    "subtitle": "ケプラー、TESS、スピッツァー、ジェイムズ・ウェッブ宇宙望遠鏡が発見した遠方の惑星たち。",
+    "archiveLink": "NASA系外惑星アーカイブ",
+    "confirmedLabel": "確認済み系外惑星",
+    "lastUpdated": "最終更新: {{date}}",
+    "esiTitle": "地球類似性指標 (ESI) シミュレーター",
+    "esiRange": "ESI 範囲: 0.00 〜 1.00",
+    "esiRadius": "惑星半径",
+    "esiTemp": "平衡温度",
+    "esiScore": "算出 ESI スコア",
+    "methods": {
+      "All": "すべて",
+      "Transit": "トランジット法",
+      "Radial Velocity": "視線速度法",
+      "Direct Imaging": "直接撮像法",
+      "Microlensing": "重力マイクロレンズ法"
+    },
+    "habitableOnly": "ハビタブルゾーンのみ",
+    "searchPlaceholder": "系外惑星や主星を検索…",
+    "loading": "系外惑星データを読み込み中…",
+    "noMatches": "条件に一致する系外惑星はありません。"
+  },
+  "moons": {
+    "eyebrow": "天然衛星カタログ",
+    "title": "太陽系の衛星",
+    "subtitle": "290個以上の衛星が惑星や準惑星を周回—火山活動が活発なイオから、氷下に海を持つエウロパやエンケラドゥスまで。",
+    "parents": {
+      "All": "すべて",
+      "Earth": "地球",
+      "Jupiter": "木星",
+      "Saturn": "土星",
+      "Neptune": "海王星",
+      "Mars": "火星",
+      "Pluto": "冥王星"
+    },
+    "emptyFilter": "{{filter}} の衛星データはありません。",
+    "showAllMoons": "すべての衛星を表示",
+    "orbitPeriod": "公転周期",
+    "orbitRadius": "軌道半径",
+    "measuredFallback": "実測"
+  },
+  "multiverse": {
+    "eyebrow": "理論高エネルギー宇宙論",
+    "title": "マルチバース仮説",
+    "subtitle": "永久インフレーション、弦理論のランドスケープ、量子デコヒーレンスに基づく理論的考察。",
+    "disclaimerTitle": "科学厳密性注記：理論的仮説モデル",
+    "disclaimerBody": "これらは数理物理学の議論対象であり、観測可能な地平線外の宇宙を直接観測した証拠ではありません。",
+    "diagramTitle": "観測可能なハッブル体積 vs 永久インフレーション理論モデル",
+    "proponents": "提唱者",
+    "keyArguments": "主な理論的論拠",
+    "scientificCritiques": "科学的批判"
+  },
+  "timeline": {
+    "eyebrow": "宇宙の年代記",
+    "title": "コスミック・タイムライン",
+    "subtitle": "ビッグバン直後の元素合成から地球の生命、現代の宇宙望遠鏡に至る138億年の歩み。",
+    "categories": {
+      "All": "すべて",
+      "Cosmic": "宇宙",
+      "Stellar": "恒星",
+      "Planetary": "惑星",
+      "Biological": "生命",
+      "Human Spaceflight": "有人宇宙飛行"
+    },
+    "statusLabel": "確度",
+    "significance": "宇宙史的意義",
+    "playTour": "自動ツアー再生",
+    "pauseTour": "一時停止",
+    "prevMilestone": "前へ",
+    "nextMilestone": "次へ",
+    "milestonesTitle": "時系列ステージと主な節目",
+    "evidenceTitle": "観測および放射年代測定の証拠",
+    "constraintLabel": "制約条件",
+    "eraLabel": "時代",
+    "stepCounter": "{{current}} / {{total}}"
+  }
+}

@@ -25,7 +25,8 @@ export const DiscoveryMapAndImageLibrary: React.FC = () => {
     { target: 'Mars Surface', status: 'Landed & Roving Active', probe: 'Viking, Pathfinder, Spirit, Opportunity, Curiosity, Perseverance' },
     { target: 'Titan Surface', status: 'Landed', probe: 'ESA Huygens Probe (Jan 14, 2005)' },
     { target: 'Asteroid Bennu', status: 'Sample Returned to Earth', probe: 'NASA OSIRIS-REx (Sept 24, 2023)' },
-    { target: 'Asteroid Ryugu', status: 'Sample Returned to Earth', probe: 'JAXA Hayabusa2' },
+    { target: 'Asteroid Ryugu', status: 'Sample Returned to Earth', probe: 'JAXA Hayabusa2 (Dec 2020)' },
+    { target: 'Asteroid Itokawa', status: 'Sample Returned to Earth', probe: 'JAXA Hayabusa (First Asteroid Return, 2010)' },
     { target: 'Comet 67P', status: 'Landed', probe: 'ESA Rosetta / Philae Lander' }
   ];
 
@@ -43,7 +44,7 @@ export const DiscoveryMapAndImageLibrary: React.FC = () => {
   );
 
   return (
-    <section id="discovery-map-and-library" className="glass-panel p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-cyan-500/20 bg-white/90 dark:bg-slate-900/80 space-y-12 shadow-xl">
+    <section id="discovery-map-and-library" className="glass-panel p-4 sm:p-8 rounded-3xl border border-slate-200 dark:border-cyan-500/20 bg-white/90 dark:bg-slate-900/80 space-y-8 shadow-xl">
       
       {/* 🔭 1. "HOW MUCH OF THE SOLAR SYSTEM HAVE WE ACTUALLY SEEN?" */}
       <div className="space-y-6">
@@ -149,13 +150,13 @@ export const DiscoveryMapAndImageLibrary: React.FC = () => {
           {filteredRecords.map((rec) => (
             <div key={rec.id} className="glass-panel p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-950/80 space-y-2 flex flex-col justify-between">
               <div className="space-y-1">
-                <span className="text-[10px] text-amber-600 dark:text-amber-400 font-bold uppercase block">{rec.category} · RECORD</span>
+                <span className="text-[10px] text-amber-700 dark:text-amber-400 font-bold uppercase block">{rec.category} · RECORD</span>
                 <h4 className="text-lg font-display font-bold text-slate-900 dark:text-white">{rec.recordTitle}</h4>
                 <div className="text-cyan-700 dark:text-cyan-300 font-bold">{rec.holder}: {rec.value}</div>
                 <p className="font-sans text-xs text-slate-600 dark:text-slate-400 mt-1">{rec.details}</p>
               </div>
 
-              <div className="pt-2 border-t border-slate-200 dark:border-white/10 text-[10px] text-slate-400">
+              <div className="pt-2 border-t border-slate-200 dark:border-white/10 text-[10px] text-slate-600 dark:text-slate-400">
                 Source: {rec.dateOrSource}
               </div>
             </div>

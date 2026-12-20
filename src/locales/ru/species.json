@@ -1,0 +1,84 @@
+{
+  "eyebrow": "АТЛАС БИОРАЗНООБРАЗИЯ И ТАКСОНОМИИ",
+  "title": "Исследователь видов Земли",
+  "subtitle": "Млекопитающие, птицы, рептилии, амфибии, рыбы, насекомые, паукообразные, морские животные, растения, грибы и микроорганизмы с данными МСОП и GBIF/iNaturalist.",
+  "searchPlaceholder": "Поиск по русскому, английскому или научному названию…",
+  "liveSearch": {
+    "eyebrow": "ГЛОБАЛЬНЫЙ ЖИВОЙ ПОИСК",
+    "title": "Поиск таксонов в GBIF и iNaturalist",
+    "subtitle": "Прямые запросы к международным архивам таксономии и полевых наблюдений.",
+    "placeholder": "Введите вид (напр., Panthera tigris, Octopus vulgaris)…",
+    "button": "Искать в архивах",
+    "searching": "Запрос архивов…",
+    "degradedNotice": "Внешний архив временно ограничен; показаны кэшированные результаты."
+  },
+  "randomSpotlight": {
+    "button": "Случайный вид",
+    "badge": "ИЗБРАННЫЙ ВИД",
+    "close": "Скрыть карточку"
+  },
+  "filters": {
+    "category": "Категория",
+    "habitat": "Среда обитания",
+    "continent": "Континент",
+    "conservation": "Статус МСОП",
+    "collection": "Подборка",
+    "sort": "Сортировка",
+    "reset": "Сбросить",
+    "allCategories": "Все группы",
+    "allHabitats": "Все среды",
+    "allContinents": "Все континенты",
+    "allStatuses": "Все статусы",
+    "allCollections": "Все подборки"
+  },
+  "categories": {
+    "All": "Все",
+    "Mammals": "Млекопитающие",
+    "Birds": "Птицы",
+    "Reptiles": "Рептилии",
+    "Amphibians": "Земноводные",
+    "Fish": "Рыбы",
+    "Insects": "Насекомые",
+    "Arachnids": "Паукообразные",
+    "Marine Animals": "Морская фауна",
+    "Plants": "Растения",
+    "Fungi": "Грибы",
+    "Microorganisms": "Микроорганизмы",
+    "Spices & Botanicals": "Пряности и ботаника"
+  },
+  "sortOptions": {
+    "featured": "Рекомендуемые",
+    "name-asc": "По алфавиту (A–Z)",
+    "name-desc": "Обратный порядок (Z–A)",
+    "endangered": "Приоритет охраны"
+  },
+  "pagination": {
+    "showing": "Показано {{from}}–{{to}} из {{total}} видов",
+    "page": "Страница {{current}} из {{pages}}",
+    "prev": "Назад",
+    "next": "Вперёд",
+    "perPage": "На странице"
+  },
+  "card": {
+    "habitat": "Среда",
+    "diet": "Питание",
+    "lifespan": "Продолжительность жизни",
+    "viewDetails": "Изучить вид"
+  },
+  "referenceAtlasesTitle": "Специализированные таксономические атласы",
+  "detail": {
+    "backToSpecies": "К списку видов",
+    "observations": "{{count}} наблюдений iNaturalist",
+    "alsoKnownAs": "Другие названия",
+    "taxonomy": "Таксономическая классификация",
+    "discoveryHistory": "История открытия",
+    "sensoryBiology": "Сенсорная биология и адаптации",
+    "distribution": "Распространение и ареал",
+    "gallery": "Проверенные полевые фото",
+    "sources": "Источники данных",
+    "notFound": "Запись вида не найдена.",
+    "loading": "Загрузка профиля вида…"
+  },
+  "emptyState": "Нет видов, соответствующих фильтрам.",
+  "loadError": "Не удалось загрузить каталог видов."
+}

@@ -1,0 +1,50 @@
+{
+  "eyebrow": "PLANETARY SCIENCE & 3D EXPLORER",
+  "title": "Planet Earth — Our Pale Blue Dot",
+  "subtitle": "Interactive 3D Earth visualization and verified planetary data from NASA, NOAA, and USGS—covering atmospheric layers, geomagnetic shielding, plate tectonics, deep oceans, and orbital dynamics.",
+  "ctaControlRoom": "Satellite Control Room",
+  "ctaTimeline": "Earth History Timeline",
+  "spotlight": {
+    "eyebrow": "EARTH DISCOVERY SPOTLIGHT",
+    "pause": "Pause rotation",
+    "resume": "Auto-rotate",
+    "prev": "Previous Earth fact",
+    "next": "Next Earth fact"
+  },
+  "motion": {
+    "eyebrow": "RELATIVITY OF MOTION",
+    "title": "How Fast Are You Moving Right Now?",
+    "subtitle": "Compare your motion across Earth's spin, Solar orbit, Milky Way trajectory, and cosmic microwave background frame."
+  },
+  "cosmicAddress": {
+    "title": "Your Complete Cosmic Address"
+  },
+  "sunTravel": {
+    "title": "Sunlight Travel Time to Earth",
+    "average": "Average (1 AU)",
+    "perihelion": "Perihelion (Jan)",
+    "aphelion": "Aphelion (Jul)",
+    "distance": "Distance",
+    "travelTime": "Light Travel Time"
+  },
+  "facts": {
+    "title": "51 Verified Earth Science Facts",
+    "searchPlaceholder": "Search Earth facts by keyword…",
+    "allCategories": "All",
+    "noMatches": "No Earth facts matched your filter."
+  },
+  "sections": {
+    "globe3d": "Interactive 3D Earth Digital Twin",
+    "geoMap": "Planetary Geography & Tectonic Features",
+    "orbit": "Annual Orbit, Seasons & Axial Tilt (23.44°)",
+    "moonPhases": "Lunar Phases & Tidal Mechanics",
+    "satellites": "NASA & NOAA Satellite Control Room",
+    "interior": "Interior Core, Mantle & Magnetosphere",
+    "deepOcean": "NOAA Deep Ocean Exploration",
+    "tectonics": "Continental Drift & Plate Boundaries",
+    "timeline": "4.5 Billion Year Earth History Slider",
+    "beforeAfter": "Satellite Change Comparison",
+    "discoveryGame": "Earth Systems Explorer Quiz",
+    "sourcesWall": "Institutional Earth Data Archives"
+  }
+}

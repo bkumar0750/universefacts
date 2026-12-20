@@ -1,0 +1,173 @@
+{
+  "ariaLabel": "Navegación principal",
+  "directorySuffix": "Directorio de {{label}}",
+  "openOverview": "Abrir resumen",
+  "mobileSearchPrompt": "Buscar páginas, planetas, especies, estrellas, misiones…",
+  "groups": {
+    "explore": "Explorar",
+    "earth": "Tierra",
+    "solar-system": "Sistema Solar",
+    "species": "Especies",
+    "deep-space": "Espacio Profundo",
+    "missions": "Misiones"
+  },
+  "items": {
+    "home": {
+      "label": "Inicio / Explorar todo",
+      "desc": "Centro principal del Atlas Cósmico y fuentes en vivo"
+    },
+    "facts": {
+      "label": "Datos",
+      "desc": "Explora datos científicos de astronomía revisados por pares"
+    },
+    "timeline": {
+      "label": "Cronología",
+      "desc": "13.800 millones de años del Big Bang a la era espacial"
+    },
+    "evolutionOfEverything": {
+      "label": "Evolución de Todo",
+      "desc": "Documental interactivo por capítulos de 13.800 millones de años",
+      "badge": "Serie"
+    },
+    "compare": {
+      "label": "Comparar",
+      "desc": "Laboratorio comparativo de tamaño, masa y gravedad planetaria"
+    },
+    "sources": {
+      "label": "Fuentes científicas",
+      "desc": "Citas de agencias y procedencia de los datos"
+    },
+    "earth3d": {
+      "label": "Tierra 3D Digital",
+      "desc": "Globo interactivo, atmósfera y telemetría orbital"
+    },
+    "satellites": {
+      "label": "Sala de control satelital",
+      "desc": "Satélites activos de observación terrestre de NASA y NOAA"
+    },
+    "oceans": {
+      "label": "Océanos profundos y geología",
+      "desc": "Batimetría, dorsales oceánicas y tectónica de placas"
+    },
+    "earthSpecies": {
+      "label": "Biosfera terrestre (Especies)",
+      "desc": "Biodiversidad en hábitats y biomas de la Tierra"
+    },
+    "evolutionOfLife": {
+      "label": "Evolución de la vida",
+      "desc": "Más de 4.000 millones de años desde océanos prebióticos al Homo sapiens"
+    },
+    "solarSystem": {
+      "label": "Sistema Solar",
+      "desc": "Órbitas 3D interactivas, física solar y cinturones"
+    },
+    "planets": {
+      "label": "Planetas",
+      "desc": "De Mercurio a Neptuno más planetas enanos"
+    },
+    "moons": {
+      "label": "Lunas",
+      "desc": "Mundos oceánicos, Titán, Europa, Ío y la Luna"
+    },
+    "planetCompare": {
+      "label": "Comparador planetario",
+      "desc": "Comparación cuantitativa de ingeniería planetaria"
+    },
+    "speciesExplorer": {
+      "label": "Explorador de Especies",
+      "desc": "Taxonomía, sentidos, adaptaciones y estado UICN"
+    },
+    "evolutionBiodiversity": {
+      "label": "Evolución y Biodiversidad",
+      "desc": "Gráfico de escalas e hitos evolutivos profundos"
+    },
+    "evolutionNew": {
+      "label": "Evolución de Todo",
+      "desc": "10 eras, capítulos interactivos, cuestionarios y líneas temporales",
+      "badge": "Nuevo"
+    },
+    "planetEarth": {
+      "label": "Planeta Tierra",
+      "desc": "Entorno planetario que sustenta la vida terrestre"
+    },
+    "stars": {
+      "label": "Estrellas",
+      "desc": "Enanas de secuencia principal, supergigantes y púlsares"
+    },
+    "galaxies": {
+      "label": "Galaxias",
+      "desc": "Vía Láctea, Andrómeda, cúmulos y rotación de materia oscura"
+    },
+    "nebulae": {
+      "label": "Nebulosas",
+      "desc": "Pilares de formación estelar, nebulosas planetarias y remanentes"
+    },
+    "blackHoles": {
+      "label": "Agujeros Negros",
+      "desc": "Horizontes de sucesos, sombras EHT y Sagitario A*"
+    },
+    "exoplanets": {
+      "label": "Exoplanetas",
+      "desc": "Más de 5.600 mundos confirmados del archivo Caltech TAP"
+    },
+    "universe": {
+      "label": "Universo",
+      "desc": "Horizonte observable de 93 mil millones de años luz, CMB y energía oscura"
+    },
+    "multiverse": {
+      "label": "Multiverso",
+      "desc": "Inflación eterna y modelos teóricos de física"
+    },
+    "missionsArchive": {
+      "label": "Archivo de Misiones",
+      "desc": "Todos los expedientes de NASA, ESA, ISRO y JAXA"
+    },
+    "jwst": {
+      "label": "Telescopio Espacial James Webb",
+      "desc": "Observatorio infrarrojo de campo profundo en L2",
+      "badge": "NASA/ESA"
+    },
+    "chandrayaan3": {
+      "label": "Chandrayaan-3",
+      "desc": "Histórico alunizaje suave en el polo sur lunar",
+      "badge": "ISRO"
+    },
+    "perseverance": {
+      "label": "Mars Perseverance",
+      "desc": "Rover de astrobiología y muestreo en el cráter Jezero",
+      "badge": "NASA"
+    },
+    "adityaL1": {
+      "label": "Aditya-L1",
+      "desc": "Observatorio solar continuo de corona y clima espacial",
+      "badge": "ISRO"
+    },
+    "voyager1": {
+      "label": "Voyager 1",
+      "desc": "La nave humana más lejana en el espacio interestelar",
+      "badge": "NASA"
+    }
+  },
+  "footerLinks": {
+    "earth3d": "Planeta Tierra 3D",
+    "solarSystem": "Atlas del Sistema Solar",
+    "planets": "Catálogo de Planetas",
+    "moons": "Explorador de Lunas",
+    "compare": "Laboratorio de Comparación",
+    "stars": "Estrellas y Evolución Estelar",
+    "galaxies": "Galaxias y Cúmulos",
+    "nebulae": "Nebulosas y Viveros",
+    "blackHoles": "Archivo de Agujeros Negros",
+    "exoplanets": "Exoplanetas Confirmados",
+    "universe": "Universo Observable",
+    "multiverse": "Hipótesis del Multiverso",
+    "missions": "Archivo de Misiones Espaciales",
+    "species": "Explorador de Especies",
+    "evolution": "Evolución y Biodiversidad",
+    "facts": "Datos Astronómicos Verificados",
+    "timeline": "Cronología Cósmica 13.8B",
+    "sources": "Fuentes de Datos Científicos",
+    "about": "Acerca de UniverseFacts",
+    "contact": "Contacto y Consultas"
+  }
+}

@@ -1,9 +1,9 @@
-// ─── UNIVERSE FACTS SERVICE WORKER v2.4 (TWA-READY) ────────────────────────────
+// ─── UNIVERSE FACTS SERVICE WORKER v2.5 (TWA-READY + I18N CACHING) ──────────────
 // Network-first for HTML documents so deploys update immediately;
-// static hashed assets use Stale-While-Revalidate; offline navigation falls
-// back honestly to cached app shell or /offline.html without mocking live APIs.
+// static hashed assets (including lazy i18n locale bundles) use Stale-While-Revalidate;
+// offline navigation falls back cleanly to cached app shell or /offline.html.
 
-const CACHE_NAME = 'universefact-v2.4';
+const CACHE_NAME = 'universefact-v2.6';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -50,8 +50,15 @@ self.addEventListener('fetch', (event) => {
   // (NASA, Wikimedia Commons, iNaturalist, Unsplash) load natively without SW CORS/opaque issues.
   if (url.origin !== self.location.origin) return;
 
-  // Never cache dynamic backend API responses, auth endpoints, or Digital Asset Links
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/.well-known/')) return;
+  // Never cache dynamic backend API responses, Digital Asset Links, or favicons (so browser tab icons always reflect updates)
+  if (
+    url.pathname.startsWith('/api/') ||
+    url.pathname.startsWith('/.well-known/') ||
+    url.pathname.startsWith('/favicon') ||
+    url.pathname === '/apple-touch-icon.png'
+  ) {
+    return;
+  }
 
   // Network-first for HTML page navigations so updated index.html loads immediately after deploy
   if (

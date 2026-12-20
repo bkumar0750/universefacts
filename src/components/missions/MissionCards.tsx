@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Activity, Scale, Camera, ArrowRight } from 'lucide-react';
 import { SourceBadge } from '../SourceBadge';
 import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../SafeImage';
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export const MissionCards: React.FC<Props> = ({ missions }) => {
+  const { t } = useTranslation(['missions', 'common']);
   const [selectedForCompare, setSelectedForCompare] = useState<string[]>([]);
 
   const toggleCompare = (id: string) => {
@@ -33,10 +35,10 @@ export const MissionCards: React.FC<Props> = ({ missions }) => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-4">
         <div>
           <span className="text-xs font-mono font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wider block">
-            Verified Mission Catalog ({missions.length} records)
+            {t('missions:resultsCount', { count: missions.length })}
           </span>
           <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white mt-0.5">
-            Spacecraft Fleet & Mission Telemetry
+            {t('missions:title')}
           </h2>
         </div>
 
@@ -148,11 +150,11 @@ export const MissionCards: React.FC<Props> = ({ missions }) => {
                   
                   <div className="grid grid-cols-2 gap-2 font-mono text-[11px] bg-slate-100 dark:bg-slate-950 p-2.5 rounded-xl border border-slate-200 dark:border-white/5">
                     <div>
-                      <span className="text-slate-500 dark:text-slate-400 block text-[9px] uppercase">LAUNCH DATE</span>
+                      <span className="text-slate-500 dark:text-slate-400 block text-[9px] uppercase">{t('missions:card.launched')}</span>
                       <span className="font-bold text-slate-800 dark:text-slate-300">{mission.launchDate}</span>
                     </div>
                     <div>
-                      <span className="text-slate-500 dark:text-slate-400 block text-[9px] uppercase">DESTINATION</span>
+                      <span className="text-slate-500 dark:text-slate-400 block text-[9px] uppercase">{t('missions:card.destination')}</span>
                       <span className="font-bold text-cyan-700 dark:text-cyan-300 truncate block">{mission.destination}</span>
                     </div>
                   </div>
@@ -210,8 +212,8 @@ export const MissionCards: React.FC<Props> = ({ missions }) => {
                       to={`/missions/${mission.id}`}
                       className="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-700 dark:text-cyan-400 hover:underline"
                     >
-                      <span>Briefing</span>
-                      <ArrowRight className="w-3 h-3" />
+                      <span>{t('missions:card.viewDossier')}</span>
+                      <ArrowRight className="w-3 h-3 rtl:rotate-180" />
                     </Link>
                     <SourceBadge sources={[{ name: (['NASA', 'ISRO', 'ESA', 'JAXA'].includes(mission.agency) ? mission.agency : 'Scientific Institution') as any, url: mission.sourceUrl }]} />
                   </div>

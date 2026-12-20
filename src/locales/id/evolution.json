@@ -1,0 +1,53 @@
+{
+  "eyebrow": "ASAL-USUL KOSMIK & BIOLOGIS",
+  "title": "Evolusi & Biodiversitas",
+  "subtitle": "Telusuri 13,8 miliar tahun dari nukleosintesis bintang melalui LUCA, kompleksitas eukariota, ekosistem, hingga Homo sapiens modern.",
+  "scaleTitle": "Skala Kehidupan & Evolusi Kosmik",
+  "mechanismsTitle": "Penggerak Utama Perubahan Evolusioner",
+  "epochsTitle": "Epok Evolusioner & Catatan Fosil",
+  "exploreStoryCta": "Buka Evolusi Segala Hal (100 Bab)",
+  "eraFilterAll": "Semua Era",
+  "story": {
+    "eyebrow": "DOKUMENTER INTERAKTIF 100 BAB",
+    "title": "Evolusi Segala Hal",
+    "subtitle": "Kronik 10 era dan 100 bab dari Big Bang hingga kecerdasan buatan dan peradaban antarplanet.",
+    "searchPlaceholder": "Cari 100 bab, era, ilmuwan, atau topik…",
+    "viewGrid": "Kisi",
+    "viewList": "Daftar",
+    "viewRoadmap": "Peta Jalan",
+    "allChaptersBtn": "Lihat Semua 100 Bab",
+    "randomChapterBtn": "Bab Acak",
+    "resetProgressBtn": "Reset Progres",
+    "bookmarkAdd": "Tandai",
+    "bookmarkRemove": "Ditandai",
+    "readBadge": "Dibaca",
+    "chapterShort": "Bab {{number}}",
+    "progressSummary": "{{completed}} / {{total}} Bab Selesai",
+    "eras": {
+      "1": "01. Awal Segala Hal",
+      "2": "02. Bintang & Galaksi",
+      "3": "03. Tata Surya & Bumi",
+      "4": "04. Asal Kehidupan",
+      "5": "05. Evolusi Kehidupan",
+      "6": "06. Zaman Dinosaurus",
+      "7": "07. Evolusi Manusia",
+      "8": "08. Bangkitnya Peradaban",
+      "9": "09. Sains & Industri",
+      "10": "10. Dunia Modern & Masa Depan",
+      "all": "Semua 10 Era"
+    },
+    "empty": "Tidak ada bab yang cocok dengan pencarian atau era Anda.",
+    "detail": {
+      "backToStory": "Kembali ke Evolusi Segala Hal",
+      "previousChapter": "Bab Sebelumnya",
+      "nextChapter": "Bab Berikutnya",
+      "markRead": "Tandai Selesai",
+      "completed": "Selesai",
+      "keyTakeaways": "Poin Utama",
+      "quizTitle": "Uji Pengetahuan Cepat",
+      "scientificSources": "Referensi Ilmiah Primer",
+      "notFound": "Bab tidak ditemukan.",
+      "loading": "Memuat bab dokumenter…"
+    }
+  }
+}

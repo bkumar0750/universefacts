@@ -1,0 +1,13 @@
+{
+  "eyebrow": "قاعدة المعرفة الفلكية الموثقة",
+  "title": "حقائق واكتشافات كونية",
+  "subtitle": "حقائق فلكية محكمة مستمدة من NASA وESA وISRO والأدبيات الفيزيائية الفلكية.",
+  "spotlightBtn": "إبراز حقيقة عشوائية",
+  "spotlightPrefix": "في الصدارة",
+  "searchPlaceholder": "صفِّ الحقائق بالكلمة أو الوكالة…",
+  "allCategory": "الكل",
+  "sourceLabel": "المصدر",
+  "noMatchesTitle": "لم يتم العثور على حقائق مطابقة",
+  "noMatchesDesc": "جرّب مسح عامل التصفية أو اختيار فئة أخرى.",
+  "factsCount": "{{count}} حقيقة"
+}

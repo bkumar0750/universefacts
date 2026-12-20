@@ -1,0 +1,110 @@
+{
+  "eyebrow": "MISI & METODOLOGI ILMIAH",
+  "title": "Tentang Universe Facts",
+  "introPrefix": "Universe Facts (juga dikenal sebagai UniverseFacts di",
+  "introSuffix": ") adalah platform edukasi astronomi dan ilmu alam independen yang menggabungkan pengukuran fisik terverifikasi, visualisasi 3D interaktif, dan data biodiversitas.",
+  "cards": {
+    "zeroFabrication": {
+      "title": "Tanpa Fabrikasi",
+      "desc": "Setiap data terhubung ke publikasi resmi atau secara jujur menandai parameter yang belum diteliti sebagai Tidak Diketahui."
+    },
+    "visualScience": {
+      "title": "Penjelasan Sains Visual",
+      "desc": "Penampang lintang, peta bintang H–R, globe WebGL, dan peta distribusi mengubah angka menjadi pemahaman fisik."
+    },
+    "liveFeeds": {
+      "title": "Umpan Lembaga Langsung",
+      "desc": "Mengintegrasikan NASA APOD, asteroid JPL NeoWs, Eksoplanet Caltech, taksonomi GBIF, dan pembaruan CMS."
+    }
+  },
+  "rigor": {
+    "title": "Asal Data & Pelabelan Bukti",
+    "desc": "Konstanta fisik, parameter orbit, dan jangkauan indra membedakan antara pengamatan langsung, perkiraan statistik, dan model teoretis.",
+    "badges": {
+      "observed": {
+        "label": "Teramati",
+        "desc": "Citra teleskop langsung atau deteksi in-situ oleh wahana antariksa."
+      },
+      "measured": {
+        "label": "Terukur",
+        "desc": "Telemetri radiometrik, spektroskopik, atau gravitasi kuantitatif."
+      },
+      "estimated": {
+        "label": "Perkiraan",
+        "desc": "Dihitung dalam batas kepercayaan statistik yang dipublikasikan."
+      },
+      "hypothesis": {
+        "label": "Hipotesis",
+        "desc": "Model matematika teoretis yang menanti konfirmasi empiris."
+      }
+    }
+  },
+  "hierarchy": {
+    "title": "Hierarki Prioritas Sumber Lembaga",
+    "sources": {
+      "nasa": {
+        "agency": "NASA (National Aeronautics and Space Administration)",
+        "role": "Efemeris utama, katalog eksoplanet, data misi, dan citra astronomi."
+      },
+      "isro": {
+        "agency": "ISRO (Indian Space Research Organisation)",
+        "role": "Data kutub selatan Bulan Chandrayaan-3, pengamatan surya Aditya-L1, telemetri Mars."
+      },
+      "esa": {
+        "agency": "ESA (European Space Agency)",
+        "role": "Data radiasi CMB Planck, sensus astrometri Gaia, misi JUICE & Euclid."
+      },
+      "jaxa": {
+        "agency": "JAXA (Japan Aerospace Exploration Agency)",
+        "role": "Astrofisika sampel Hayabusa2 dan eksperimen layar surya antariksa."
+      },
+      "noaa": {
+        "agency": "NOAA, USGS, GBIF, iNaturalist & IUCN",
+        "role": "Geomagnetisme Bumi, batimetri, pengamatan biodiversitas, dan status konservasi."
+      },
+      "literature": {
+        "agency": "Literatur Ilmiah Tertinjau Sejawat",
+        "role": "Nature Astronomy, Astrophysical Journal, Physical Review Letters, dan jurnal taksonomi."
+      }
+    }
+  },
+  "editorial": {
+    "title": "Kepengarangan Editorial, Tinjauan & Kebijakan Koreksi",
+    "authorship": {
+      "title": "Penulisan & Kurasi",
+      "desc": "Disusun oleh Tim Editorial Sains Universe Facts dengan memeriksa silang NASA, JPL, ESA, dan IUCN."
+    },
+    "telemetry": {
+      "title": "Telemetri Langsung & Pembaruan",
+      "desc": "Umpan dinamis menampilkan data terbaru bersama tanggal referensi terverifikasi saat offline."
+    },
+    "corrections": {
+      "title": "Koreksi Transparan",
+      "desc": "Laporan kesalahan diverifikasi terhadap katalog resmi dalam 24–48 jam melalui",
+      "linkLabel": "Direktori Sumber"
+    }
+  },
+  "contactCallout": {
+    "eyebrow": "UMPAN BALIK ILMIAH",
+    "title": "Pertanyaan atau Koreksi Data?",
+    "desc": "Kirimkan pembaruan ilmiah atau masukan melalui",
+    "descSuffix": "atau halaman Kontak kami.",
+    "cta": "Hubungi Kami"
+  },
+  "sourcesPage": {
+    "eyebrow": "Transparansi Ilmiah",
+    "title": "Direktori Data & Sumber",
+    "subtitle": "Setiap fakta, koordinat, dan spesifikasi wahana di Universe Facts bersumber dari lembaga ilmiah tepercaya.",
+    "attributionNotice": "Media dan telemetri mengikuti kebijakan penggunaan tiap organisasi. Materi NASA umumnya domain publik; aset ESA/Hubble dan EHT menyertakan atribusi.",
+    "searchPlaceholder": "Cari sumber lembaga…",
+    "usedFor": "Digunakan Untuk",
+    "categories": {
+      "All": "Semua",
+      "Space Agency": "Lembaga Antariksa",
+      "Astronomy Database": "Basis Data Astronomi",
+      "Earth Data": "Data Bumi",
+      "Observatory": "Observatorium",
+      "Scientific Authority": "Otoritas Ilmiah"
+    }
+  }
+}

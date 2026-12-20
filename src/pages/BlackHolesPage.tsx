@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { blackHolesData } from '../data/blackHolesData';
 import { getPublicBlackHoles } from '../lib/api/publicApi';
 import type { BlackHole } from '../types';
@@ -10,6 +11,7 @@ import { ScienceMediaBadge } from '../components/ScienceMediaBadge';
 import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../components/SafeImage';
 
 export const BlackHolesPage: React.FC = () => {
+  const { t } = useTranslation('black-holes');
   const [blackHoles, setBlackHoles] = useState<BlackHole[]>(blackHolesData);
 
   useEffect(() => {
@@ -22,13 +24,13 @@ export const BlackHolesPage: React.FC = () => {
       <div className="space-y-2">
         <div className="eyebrow">
           <Flame className="w-3.5 h-3.5" />
-          <span>EXTREME GRAVITATIONAL ASTROPHYSICS</span>
+          <span>{t('eyebrow')}</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white leading-tight">
-          Black Holes
+          {t('title')}
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-sans max-w-3xl leading-relaxed">
-          Regions of spacetime where gravitational curvature prevents even photons from escaping beyond the event horizon—confirmed via Event Horizon Telescope VLBI imaging and LIGO/Virgo gravitational waves.
+          {t('subtitle')}
         </p>
       </div>
 
@@ -41,7 +43,7 @@ export const BlackHolesPage: React.FC = () => {
       {/* Famous Cataloged & Imaged Black Holes */}
       <section className="space-y-4">
         <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white">
-          Cataloged &amp; Imaged Black Holes
+          {t('catalogTitle')}
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -57,18 +59,18 @@ export const BlackHolesPage: React.FC = () => {
                     <SafeImage
                       src={bh.image}
                       fallbackSrc={DEFAULT_COSMIC_FALLBACK}
-                      alt={`${bh.name} — ${bh.type} black hole`}
+                      alt={`${bh.name} — ${bh.type}`}
                       loading="lazy"
                       className="w-full h-full object-cover opacity-90"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
-                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
+                    <div className="absolute top-3 start-3 end-3 flex items-center justify-between gap-2 z-10">
                       <ScienceMediaBadge
                         kind={isEhtReal ? 'Scientific Observation' : "Artist's Concept"}
-                        source={isEhtReal ? 'EHT VLBI' : 'NASA Simulation'}
+                        source={isEhtReal ? t('ehtSource') : t('simSource')}
                         compact
                       />
-                      <span className="text-[10px] font-mono text-white/95 bg-slate-950/85 px-2.5 py-0.5 rounded-md border border-white/15">
+                      <span dir="ltr" className="text-[10px] font-mono text-white/95 bg-slate-950/85 px-2.5 py-0.5 rounded-md border border-white/15">
                         {bh.distanceFromEarth}
                       </span>
                     </div>
@@ -90,8 +92,8 @@ export const BlackHolesPage: React.FC = () => {
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-xs font-mono pt-3 border-t border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400">
-                    <div>Mass: <strong className="text-slate-900 dark:text-white">{bh.mass}</strong></div>
-                    <div>Horizon: <strong className="text-sky-700 dark:text-sky-300">{bh.eventHorizonRadius}</strong></div>
+                    <div>{t('metrics.mass')}: <strong dir="ltr" className="text-slate-900 dark:text-white">{bh.mass}</strong></div>
+                    <div>{t('metrics.horizon')}: <strong dir="ltr" className="text-sky-700 dark:text-sky-300">{bh.eventHorizonRadius}</strong></div>
                   </div>
 
                   <SourceBadge sources={bh.sources} />

@@ -45,7 +45,7 @@ export const ThermalAndGravityWell: React.FC = () => {
             <div key={ts.world} className="bg-slate-100 dark:bg-slate-950 p-3 rounded-xl border border-slate-200 dark:border-white/10 text-center space-y-1">
               <span className="text-slate-500 text-[10px] uppercase font-bold block truncate">{ts.world}</span>
               <div className="text-rose-600 dark:text-rose-400 font-bold text-xs">{ts.temp}</div>
-              <span className="text-[9px] text-slate-400 block line-clamp-2">{ts.reason}</span>
+              <span className="text-[9px] text-slate-600 dark:text-slate-400 block line-clamp-2">{ts.reason}</span>
             </div>
           ))}
         </div>
@@ -65,7 +65,7 @@ export const ThermalAndGravityWell: React.FC = () => {
           </div>
 
           <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-white/10 space-y-1">
-            <span className="text-amber-600 dark:text-amber-400 font-bold text-[10px] uppercase block">GAS GIANTS</span>
+            <span className="text-amber-700 dark:text-amber-400 font-bold text-[10px] uppercase block">GAS GIANTS</span>
             <div className="text-slate-900 dark:text-white font-bold text-sm">Hydrogen + Helium</div>
             <p className="font-sans text-xs text-slate-600 dark:text-slate-400">Vast gaseous envelopes transitioning into liquid metallic hydrogen (Jupiter, Saturn).</p>
           </div>
@@ -85,7 +85,7 @@ export const ThermalAndGravityWell: React.FC = () => {
       </div>
 
       {/* 🚀 3. GRAVITY WELL & ESCAPE VELOCITY SIMULATOR */}
-      <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-cyan-500/40 bg-slate-950 text-white space-y-6 shadow-2xl">
+      <div className="p-5 sm:p-8 rounded-2xl border border-cyan-500/40 bg-slate-950 text-white space-y-6 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <span className="text-xs font-mono text-cyan-400 font-bold uppercase block">

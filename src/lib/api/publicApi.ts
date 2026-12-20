@@ -265,17 +265,30 @@ export async function getPublicTimeline(): Promise<TimelineEvent[]> {
   try {
     const data = await fetchJson<{ items: PublicAtlasItem[] }>('/api/public/atlas?type=timeline');
     if (data.items.length === 0) return timelineData;
-    return data.items.map((item) => ({
-      id: item.slug,
-      timeAgo: String(item.metadata.timeAgo || item.subtitle || ''),
-      yearsAgoValue: Number(item.metadata.yearsAgoValue || 0),
-      title: item.title,
-      category: (item.category || 'Cosmic') as TimelineEvent['category'],
-      description: item.description,
-      significance: String(item.metadata.significance || ''),
-      status: (item.metadata.statusLabel || 'Observed') as TimelineEvent['status'],
-      sources: item.sources,
-    }));
+    return data.items.map((item) => {
+      const normalizedId = item.slug.replace(/^tl-/, '');
+      const baseline = timelineData.find((t) => t.id === normalizedId || `tl-${t.id}` === item.slug);
+      return {
+        id: item.slug,
+        timeAgo: String(item.metadata.timeAgo || item.subtitle || baseline?.timeAgo || ''),
+        yearsAgoValue: Number(item.metadata.yearsAgoValue ?? baseline?.yearsAgoValue ?? 0),
+        title: item.title,
+        category: (item.category || baseline?.category || 'Cosmic') as TimelineEvent['category'],
+        era: String(item.metadata.era || baseline?.era || '') || undefined,
+        redshiftOrConstraint:
+          String(item.metadata.redshiftOrConstraint || baseline?.redshiftOrConstraint || '') || undefined,
+        description: item.description,
+        milestones:
+          Array.isArray(item.metadata.milestones) && item.metadata.milestones.length > 0
+            ? (item.metadata.milestones as string[])
+            : baseline?.milestones,
+        keyEvidence: String(item.metadata.keyEvidence || baseline?.keyEvidence || '') || undefined,
+        significance: String(item.metadata.significance || baseline?.significance || ''),
+        image: item.image || baseline?.image,
+        status: (item.metadata.statusLabel || baseline?.status || 'Observed') as TimelineEvent['status'],
+        sources: item.sources?.length ? item.sources : baseline?.sources || [],
+      };
+    });
   } catch {
     return timelineData;
   }

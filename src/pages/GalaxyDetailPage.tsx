@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { galaxiesData } from '../data/galaxiesData';
 import { getPublicGalaxy } from '../lib/api/publicApi';
 import type { Galaxy } from '../types';
@@ -9,6 +10,7 @@ import { RelatedContentSection } from '../components/RelatedContentSection';
 import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../components/SafeImage';
 
 export const GalaxyDetailPage: React.FC = () => {
+  const { t } = useTranslation('deep-space');
   const { galaxyId } = useParams<{ galaxyId: string }>();
   const navigate = useNavigate();
 
@@ -35,7 +37,7 @@ export const GalaxyDetailPage: React.FC = () => {
   if (loading && !galaxy) {
     return (
       <div className="min-h-[50vh] flex items-center justify-center text-xs font-mono text-slate-500">
-        Loading extragalactic profile…
+        {t('galaxies.loading')}
       </div>
     );
   }
@@ -43,12 +45,12 @@ export const GalaxyDetailPage: React.FC = () => {
   if (!galaxy) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center space-y-4">
-        <h1 className="text-3xl font-display font-bold text-slate-900 dark:text-white">Galaxy Not Found</h1>
+        <h1 className="text-3xl font-display font-bold text-slate-900 dark:text-white">{t('galaxies.notFound')}</h1>
         <button
           onClick={() => navigate('/galaxies')}
           className="px-6 py-2.5 rounded-full bg-cyan-500 text-slate-950 font-bold text-xs shadow-lg"
         >
-          Back to Galaxies Atlas
+          {t('galaxies.backToGalaxies')}
         </button>
       </div>
     );
@@ -67,8 +69,8 @@ export const GalaxyDetailPage: React.FC = () => {
         onClick={() => navigate('/galaxies')}
         className="inline-flex items-center gap-2 text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400 hover:underline transition-colors"
       >
-        <ArrowLeft className="w-4 h-4" />
-        <span>Back to Galaxies Catalog</span>
+        <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
+        <span>{t('galaxies.backToGalaxies')}</span>
       </button>
 
       {/* Header Banner */}
@@ -97,19 +99,19 @@ export const GalaxyDetailPage: React.FC = () => {
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono pt-4 border-t border-slate-200 dark:border-white/10">
           <div>
-            <span className="text-slate-500 block text-[10px]">DISTANCE</span>
-            <strong className="text-slate-900 dark:text-white">{galaxy.distance}</strong>
+            <span className="text-slate-500 block text-[10px]">{t('galaxies.metrics.distance')}</span>
+            <strong dir="ltr" className="text-slate-900 dark:text-white">{galaxy.distance}</strong>
           </div>
           <div>
-            <span className="text-slate-500 block text-[10px]">DIAMETER</span>
-            <strong className="text-cyan-700 dark:text-cyan-300">{galaxy.diameter}</strong>
+            <span className="text-slate-500 block text-[10px]">{t('galaxies.metrics.diameter')}</span>
+            <strong dir="ltr" className="text-cyan-700 dark:text-cyan-300">{galaxy.diameter}</strong>
           </div>
           <div>
-            <span className="text-slate-500 block text-[10px]">STARS</span>
-            <strong className="text-amber-700 dark:text-amber-300">{galaxy.starCountEstimate}</strong>
+            <span className="text-slate-500 block text-[10px]">{t('galaxies.metrics.stars')}</span>
+            <strong dir="ltr" className="text-amber-700 dark:text-amber-300">{galaxy.starCountEstimate}</strong>
           </div>
           <div>
-            <span className="text-slate-500 block text-[10px]">CENTRAL CORE</span>
+            <span className="text-slate-500 block text-[10px]">{t('galaxies.metrics.centralBlackHole')}</span>
             <strong className="text-purple-700 dark:text-purple-300">
               {galaxy.centralBlackHole || galaxy.constellation || 'Galactic Nucleus'}
             </strong>

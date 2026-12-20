@@ -1,0 +1,24 @@
+{
+  "eyebrow": "ASTROFISIKA GRAVITASI EKSTREM",
+  "title": "Lubang Hitam",
+  "subtitle": "Wilayah ruang-waktu dengan kelengkungan gravitasi ekstrem hingga foton pun tak dapat lolos melewati horison peristiwa—dikonfirmasi EHT VLBI & LIGO/Virgo.",
+  "catalogTitle": "Lubang Hitam Terkatalog & Tercitra",
+  "ehtSource": "EHT VLBI",
+  "simSource": "Simulasi NASA",
+  "metrics": {
+    "mass": "Massa",
+    "horizon": "Horison",
+    "distance": "Jarak",
+    "location": "Lokasi",
+    "type": "Klasifikasi"
+  },
+  "visualizer": {
+    "title": "Simulator Horison Peristiwa & Struktur Relativistik",
+    "massLabel": "Massa Lubang Hitam",
+    "spinLabel": "Parameter Spin Kerr",
+    "schwarzschildRadius": "Radius Schwarzschild",
+    "photonSphere": "Bola Foton",
+    "iskoRadius": "Orbit ISCO",
+    "hawkingTemp": "Suhu Hawking"
+  }
+}

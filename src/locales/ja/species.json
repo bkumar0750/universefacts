@@ -1,0 +1,84 @@
+{
+  "eyebrow": "生物多様性 & 分類学アトラス",
+  "title": "地球の生物種エクスプローラー",
+  "subtitle": "哺乳類、鳥類、爬虫類、両生類、魚類、昆虫、クモ類、海洋生物、植物、菌類、微生物をIUCN保全状況およびGBIF/iNaturalistデータと共に探索。",
+  "searchPlaceholder": "和名・英名・学名で種を検索…",
+  "liveSearch": {
+    "eyebrow": "リアルタイム世界生物多様性検索",
+    "title": "GBIF & iNaturalist の世界分類群を検索",
+    "subtitle": "世界の生物多様性アーカイブからリアルタイムで分類記録と野外観察データを取得します。",
+    "placeholder": "種名を入力（例: Panthera tigris, Octopus vulgaris）…",
+    "button": "ライブ検索",
+    "searching": "アーカイブ照会中…",
+    "degradedNotice": "外部アーカイブが一時制限中のためキャッシュ結果を表示しています。"
+  },
+  "randomSpotlight": {
+    "button": "ランダム種",
+    "badge": "注目生物スポットライト",
+    "close": "スポットライトを閉じる"
+  },
+  "filters": {
+    "category": "分類",
+    "habitat": "生息地",
+    "continent": "大陸",
+    "conservation": "保全状況",
+    "collection": "特集",
+    "sort": "並び替え",
+    "reset": "フィルター初期化",
+    "allCategories": "全グループ",
+    "allHabitats": "全生息地",
+    "allContinents": "全大陸",
+    "allStatuses": "全IUCNステータス",
+    "allCollections": "全特集"
+  },
+  "categories": {
+    "All": "すべて",
+    "Mammals": "哺乳類",
+    "Birds": "鳥類",
+    "Reptiles": "爬虫類",
+    "Amphibians": "両生類",
+    "Fish": "魚類",
+    "Insects": "昆虫",
+    "Arachnids": "クモ類",
+    "Marine Animals": "海洋動物",
+    "Plants": "植物",
+    "Fungi": "菌類",
+    "Microorganisms": "微生物",
+    "Spices & Botanicals": "香辛料・植物"
+  },
+  "sortOptions": {
+    "featured": "おすすめ順",
+    "name-asc": "名前 (A–Z)",
+    "name-desc": "名前 (Z–A)",
+    "endangered": "保全優先度順"
+  },
+  "pagination": {
+    "showing": "{{total}} 種中 {{from}}–{{to}} 件表示",
+    "page": "{{current}} / {{pages}} ページ",
+    "prev": "前へ",
+    "next": "次へ",
+    "perPage": "表示件数"
+  },
+  "card": {
+    "habitat": "生息地",
+    "diet": "食性",
+    "lifespan": "寿命",
+    "viewDetails": "詳細を見る"
+  },
+  "referenceAtlasesTitle": "専門分類リファレンスアトラス",
+  "detail": {
+    "backToSpecies": "生物種エクスプローラーに戻る",
+    "observations": "iNaturalist 観察 {{count}} 件",
+    "alsoKnownAs": "別名",
+    "taxonomy": "生物学的分類",
+    "discoveryHistory": "発見と分類の歴史",
+    "sensoryBiology": "感覚生物学と適応",
+    "distribution": "世界分布と生息地",
+    "gallery": "検証済みフィールド写真",
+    "sources": "生物多様性出典・参考文献",
+    "notFound": "種の記録が見つかりませんでした。",
+    "loading": "分類プロフィールを読み込み中…"
+  },
+  "emptyState": "選択した条件に一致する種はありません。",
+  "loadError": "現在、生物種カタログを読み込めません。"
+}

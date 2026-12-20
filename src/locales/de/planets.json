@@ -1,0 +1,160 @@
+{
+  "eyebrow": "SONNENSYSTEM-KATALOG & PROFILE",
+  "title": "Planeten & Zwergplaneten",
+  "subtitle": "Entdecke alle 8 Planeten in heliozentrischer Reihenfolge sowie die 5 anerkannten Zwergplaneten der IAU mit NASA/ESA/ESO-Aufnahmen und interaktiven 3D-Modellen.",
+  "compareCta": "Welten-Vergleichslabor",
+  "filters": {
+    "All": "Alle",
+    "Terrestrial": "Terrestrisch",
+    "Gas Giant": "Gasriese",
+    "Ice Giant": "Eisriese",
+    "Dwarf Planet": "Zwergplanet"
+  },
+  "emptyFilter": "Keine Himmelskörper für „{{filter}}“ gefunden.",
+  "showAllWorlds": "Alle Welten anzeigen",
+  "card": {
+    "diameter": "DURCHMESSER",
+    "distance": "ENTFERNUNG",
+    "dayLength": "TAGESLÄNGE",
+    "moons": "MONDE",
+    "inspectProfile": "3D-Modell & Profil",
+    "open3D": "3D",
+    "solarOrder": "Pos. #{{order}}"
+  },
+  "badgeLabels": {
+    "artistHaumea": "Künstl. Darstellung · NASA",
+    "artistEso": "Künstl. Darstellung · ESO",
+    "realNasaJpl": "Echtes Foto · NASA/JPL",
+    "hubble": "Hubble-Foto · NASA/ESA",
+    "processedNasa": "Aufbereitetes Bild · NASA"
+  },
+  "modal3d": {
+    "title": "Interaktives 3D-Modell — {{name}}",
+    "dragHint": "Ziehen zum Drehen · Scrollen zum Zoomen",
+    "close": "3D-Ansicht schließen"
+  },
+  "detail": {
+    "backToPlanets": "Zurück zum Planetenkatalog",
+    "notFound": "Planetenprofil nicht gefunden.",
+    "overview": "Überblick",
+    "physical": "Physikalische Eigenschaften",
+    "orbital": "Orbitale Eigenschaften",
+    "atmosphere": "Atmosphäre & Zusammensetzung",
+    "interior": "Querschnitt des inneren Aufbaus",
+    "surface": "Oberfläche & Geologie",
+    "moons": "Monde & Satellitensystem",
+    "rings": "Ringsystem",
+    "missions": "Forschungsmissionen",
+    "discoveries": "Wichtige Entdeckungen",
+    "verifiedFacts": "Geprüfte Fakten",
+    "references": "Quellen & Bildnachweise",
+    "labels": {
+      "mass": "Masse",
+      "diameter": "Mittlerer Durchmesser",
+      "gravity": "Oberflächengravitation",
+      "temperature": "Mitteltemperatur",
+      "escapeVelocity": "Fluchtgeschwindigkeit",
+      "density": "Mittlere Dichte",
+      "orbitalPeriod": "Umlaufzeit (Jahr)",
+      "rotationPeriod": "Siderische Rotation",
+      "solarDay": "Sonnentag",
+      "axialTilt": "Achsneigung",
+      "distanceFromSun": "Mittlerer Sonnenabstand",
+      "eccentricity": "Exzentrizität",
+      "knownMoons": "Bekannte Monde",
+      "moonsUpdated": "Geprüft {{date}}",
+      "pressure": "Oberflächendruck",
+      "discovery": "Entdeckung",
+      "classification": "Klassifikation",
+      "view3DModel": "Interaktives 3D-Modell öffnen",
+      "compareWorld": "Im Labor vergleichen"
+    }
+  },
+  "compare": {
+    "eyebrow": "ASTRODYNAMIK-ANALYSATOR",
+    "title": "Himmelskörper vergleichen",
+    "subtitle": "Direkter Vergleich von Planeten und Zwergplaneten nach Masse, Schwerkraft, Oberflächentemperatur und Bahnlängen.",
+    "labTitle": "Welten-Vergleichslabor (Alle 13 Körper)",
+    "labSubtitle": "Wählen Sie 2 bis 4 Planeten oder Zwergplaneten aus, um Größe, Masse, Schwerkraft, Sonnenabstand, Rotation und Monde zu vergleichen.",
+    "selectedCount": "{{count}} von 4 gewählt",
+    "metrics": {
+      "diameter": "Durchmesser",
+      "gravity": "Schwerkraft",
+      "distance": "Sonnenabstand (AE)",
+      "mass": "Masse",
+      "orbitalPeriod": "Umlaufzeit",
+      "rotationPeriod": "Rotationsperiode",
+      "temperature": "Temperatur",
+      "moons": "Bekannte Monde",
+      "axialTilt": "Achsneigung"
+    },
+    "sizeChartTitle": "Visueller Größenvergleich"
+  },
+  "worlds": {
+    "mercury": {
+      "name": "Merkur",
+      "subtitle": "Der sonnenverbrannte schnelle Planet",
+      "description": "Der kleinste und innerste Hauptplanet, übersät mit Kratern und extremen Temperaturschwankungen."
+    },
+    "venus": {
+      "name": "Venus",
+      "subtitle": "Giftige Schwesterwelt mit Treibhauseffekt",
+      "description": "Eingehüllt in dichte CO₂- und Schwefelsäurewolken mit extremem Druck und rückläufiger Rotation."
+    },
+    "earth": {
+      "name": "Erde",
+      "subtitle": "Unser Blauer Planet und Heimat des Lebens",
+      "description": "Dritter Planet von der Sonne und die einzige bekannte Welt mit flüssigen Ozeanen und Ökosystemen."
+    },
+    "mars": {
+      "name": "Mars",
+      "subtitle": "Der rote Eisenoxid-Planet",
+      "description": "Heimat von Olympus Mons, Valles Marineris, Polkappen und urzeitlichen Flussdeltas, erforscht von NASA-Rovern."
+    },
+    "jupiter": {
+      "name": "Jupiter",
+      "subtitle": "König der Planeten & Gasriese",
+      "description": "Massereicher als alle anderen Planeten zusammen, geprägt vom Großen Roten Fleck und 95 bekannten Monden."
+    },
+    "saturn": {
+      "name": "Saturn",
+      "subtitle": "Der beringte Gasriese geringer Dichte",
+      "description": "Geschmückt von einem 282.000 km breiten Wassereis-Ringsystem sowie den Monden Titan und Enceladus."
+    },
+    "uranus": {
+      "name": "Uranus",
+      "subtitle": "Der seitlich rotierende Eisriese",
+      "description": "Um 97,77 Grad gekippt, rollt er in 84 Erdjahren unter einer kalten Methan-Atmosphäre um die Sonne."
+    },
+    "neptune": {
+      "name": "Neptun",
+      "subtitle": "Der kobaltblaue Eisriese mit Überschallwinden",
+      "description": "Äußerster Hauptplanet mit den schnellsten Winden im Sonnensystem und dem Mond Triton."
+    },
+    "ceres": {
+      "name": "Ceres",
+      "subtitle": "Größter Körper & Zwergplanet des Asteroidengürtels",
+      "description": "Felsig-eisige Welt im Hauptgürtel mit hellen Natriumcarbonat-Ablagerungen im Occator-Krater."
+    },
+    "pluto": {
+      "name": "Pluto",
+      "subtitle": "Zwergplanet mit Stickstoff-Gletscherherz",
+      "description": "Von New Horizons kartierte Kuipergürtel-Welt mit den Stickstoff-Ebenen der Tombaugh Regio."
+    },
+    "haumea": {
+      "name": "Haumea",
+      "subtitle": "Schnell rotierender ellipsoider Zwergplanet mit Ring",
+      "description": "Eine schnelle 3,9-Stunden-Rotation formt Haumea zu einem Dreiachs-Ellipsoid mit zwei Monden und Ring."
+    },
+    "makemake": {
+      "name": "Makemake",
+      "subtitle": "Rötliche methanbedeckte Kuipergürtel-Welt",
+      "description": "Kalter, heller Zwergplanet mit gefrorenem Methan und Ethan auf der Oberfläche."
+    },
+    "eris": {
+      "name": "Eris",
+      "subtitle": "Massereicher Eis-Zwergplanet der gestreuten Scheibe",
+      "description": "Einer der massereichsten Zwergplaneten; seine Entdeckung 2005 prägte die moderne Planetendefinition."
+    }
+  }
+}

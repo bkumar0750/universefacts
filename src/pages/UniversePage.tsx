@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { UniverseHero } from '../components/universe/UniverseHero';
 import { UniverseMasterNav, type KnowledgeFilter } from '../components/universe/UniverseMasterNav';
 import { UniverseLiveResearchRadar } from '../components/universe/UniverseLiveResearchRadar';
@@ -26,6 +27,7 @@ import { UniverseCosmicFutureAndFooter } from '../components/universe/UniverseCo
 import { UniverseTheUnknownAndFinalJourney } from '../components/universe/UniverseTheUnknownAndFinalJourney';
 
 export const UniversePage: React.FC = () => {
+  const { t } = useTranslation(['deep-space']);
   const [activeKnowledgeFilter, setActiveKnowledgeFilter] = useState<KnowledgeFilter>('ALL');
 
   return (
@@ -43,7 +45,8 @@ export const UniversePage: React.FC = () => {
       {/* Filter Status Active Banner */}
       {activeKnowledgeFilter !== 'ALL' && (
         <div className="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-800 dark:text-cyan-300 text-center animate-fade-in">
-          Showing topics filtered by Scientific Confidence: <strong>{activeKnowledgeFilter}</strong>
+          {t('deep-space:universe.filterBanner')}{' '}
+          <strong>{t(`deep-space:universe.confidence.${activeKnowledgeFilter}`, { defaultValue: activeKnowledgeFilter })}</strong>
         </div>
       )}
 

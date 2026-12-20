@@ -1,0 +1,32 @@
+{
+  "eyebrow": "ATLAS HELIOSENTRIS INTERAKTIF",
+  "title": "Tata Surya",
+  "subtitle": "Jelajahi bintang tipe-G kita, delapan planet utama, dunia kerdil, titik Lagrange, resonansi orbit, asteroid dekat Bumi, dan bulan samudra.",
+  "ctaExploreOrbits": "Jelajahi Dunia",
+  "ctaInspectSun": "Periksa Matahari",
+  "ctaRandomWorld": "Tujuan Acak",
+  "modelSelectorTitle": "Model Tata Surya 3D Interaktif",
+  "sections": {
+    "architecture": "Peta Arsitektur Sistem",
+    "zoomOut": "Perspektif Zoom-Out Logaritmik",
+    "scaleSim": "Simulator Skala Nyata vs Visual",
+    "sun": "Matahari (Sol) — Fisika Surya",
+    "planetaryJourney": "Perjalanan 8 Planet Utama",
+    "worldComparator": "Bandingkan Dunia Berdampingan",
+    "interstellarNeo": "Pengunjung Antarbintang & Objek Dekat Bumi",
+    "dwarfPlanets": "Planet Kerdil & Sabuk Kuiper",
+    "cometsAsteroids": "Komet, Asteroid & Resonansi",
+    "lagrangeEclipses": "Titik Lagrange & Gerhana",
+    "meteors": "Aliran Meteor & Cincin Planet",
+    "resonanceLab": "Laboratorium Resonansi Orbit",
+    "galacticJourney": "Kecepatan Tata Surya di Bima Sakti",
+    "spaceAudio": "Telemetri Antariksa & Sonifikasi Data",
+    "spaceWeather": "Cuaca Antariksa & Magnetosfer",
+    "oceanWorlds": "Dunia Samudra Bawah Permukaan",
+    "thermalGravity": "Profil Termal & Sumur Gravitasi",
+    "missions": "Misi Eksplorasi Tata Surya",
+    "calculators": "Kalkulator Interaktif Tata Surya",
+    "discoveryMap": "Linimasa Penemuan & Pustaka Gambar",
+    "mysteries": "Misteri Keplanetan Terbuka"
+  }
+}

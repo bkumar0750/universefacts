@@ -1,0 +1,50 @@
+{
+  "eyebrow": "CIENCIA PLANETARIA Y EXPLORADOR 3D",
+  "title": "Planeta Tierra — Nuestro Punto Azul Pálido",
+  "subtitle": "Visualización 3D interactiva y datos verificados de NASA, NOAA y USGS sobre capas atmosféricas, campo geomagnético, placas tectónicas, océanos y dinámica orbital.",
+  "ctaControlRoom": "Control Satelital",
+  "ctaTimeline": "Cronología Terrestre",
+  "spotlight": {
+    "eyebrow": "DATO DESTACADO DE LA TIERRA",
+    "pause": "Pausar rotación",
+    "resume": "Autorrotar",
+    "prev": "Dato anterior",
+    "next": "Dato siguiente"
+  },
+  "motion": {
+    "eyebrow": "RELATIVIDAD DEL MOVIMIENTO",
+    "title": "¿Qué tan rápido te mueves ahora mismo?",
+    "subtitle": "Compara tu velocidad en la rotación terrestre, órbita solar, Vía Láctea y fondo cósmico de microondas."
+  },
+  "cosmicAddress": {
+    "title": "Tu dirección cósmica completa"
+  },
+  "sunTravel": {
+    "title": "Tiempo de viaje de la luz solar a la Tierra",
+    "average": "Promedio (1 UA)",
+    "perihelion": "Perihelio (Ene)",
+    "aphelion": "Afelio (Jul)",
+    "distance": "Distancia",
+    "travelTime": "Tiempo de viaje de la luz"
+  },
+  "facts": {
+    "title": "51 datos científicos verificados de la Tierra",
+    "searchPlaceholder": "Buscar datos de la Tierra…",
+    "allCategories": "Todo",
+    "noMatches": "No hay datos terrestres que coincidan con tu filtro."
+  },
+  "sections": {
+    "globe3d": "Gemelo Digital 3D Interactivo de la Tierra",
+    "geoMap": "Geografía planetaria y rasgos tectónicos",
+    "orbit": "Órbita anual, estaciones e inclinación axial (23,44°)",
+    "moonPhases": "Fases lunares y mecánica de mareas",
+    "satellites": "Sala de control de satélites NASA y NOAA",
+    "interior": "Núcleo interno, manto y magnetosfera",
+    "deepOcean": "Exploración de océanos profundos NOAA",
+    "tectonics": "Deriva continental y límites de placas",
+    "timeline": "Cronología de 4.500 millones de años de la Tierra",
+    "beforeAfter": "Comparativa satelital antes y después",
+    "discoveryGame": "Cuestionario explorador de sistemas terrestres",
+    "sourcesWall": "Archivos institucionales de datos terrestres"
+  }
+}

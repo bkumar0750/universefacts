@@ -1,0 +1,13 @@
+{
+  "eyebrow": "BASIS PENGETAHUAN ASTRONOMI TERVERIFIKASI",
+  "title": "Fakta Kosmik & Penemuan",
+  "subtitle": "Fakta astronomi tertinjau sejawat dari NASA, ESA, ISRO, dan literatur astrofisika.",
+  "spotlightBtn": "Sorot Fakta Acak",
+  "spotlightPrefix": "SOROTAN",
+  "searchPlaceholder": "Saring fakta berdasarkan kata kunci atau lembaga…",
+  "allCategory": "Semua",
+  "sourceLabel": "Sumber",
+  "noMatchesTitle": "Fakta Tidak Ditemukan",
+  "noMatchesDesc": "Hapus filter atau pilih kategori lain.",
+  "factsCount": "{{count}} Fakta"
+}

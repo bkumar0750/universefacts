@@ -1,0 +1,13 @@
+{
+  "eyebrow": "BASE DE CONHECIMENTO ASTRONÔMICO VERIFICADA",
+  "title": "Fatos Cósmicos e Descobertas",
+  "subtitle": "Fatos de astronomia revisados por pares de NASA, ESA, ISRO e literatura astrofísica.",
+  "spotlightBtn": "Fato aleatório em destaque",
+  "spotlightPrefix": "DESTAQUE",
+  "searchPlaceholder": "Filtrar fatos por palavra-chave ou agência…",
+  "allCategory": "Tudo",
+  "sourceLabel": "Fonte",
+  "noMatchesTitle": "Nenhum fato encontrado",
+  "noMatchesDesc": "Limpe seu filtro ou escolha outra categoria.",
+  "factsCount": "{{count}} fatos"
+}

@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Eye, EyeOff, Lock, ShieldCheck, AlertCircle, User } from 'lucide-react';
 import { UniverseBrandMark } from '../../components/AstronomyIcons';
+import { LanguageSwitcher } from '../../components/LanguageSwitcher';
 import { apiUrl } from '../../lib/runtime';
 import { AdminApiError } from '../api/adminClient';
 import { useAdminAuth } from '../context/AdminAuthContext';
 
 export const AdminLoginPage: React.FC = () => {
+  const { t } = useTranslation(['admin']);
   const { admin, loading, login } = useAdminAuth();
   const navigate = useNavigate();
 
@@ -49,11 +52,11 @@ export const AdminLoginPage: React.FC = () => {
 
     const trimmedId = identifier.trim();
     if (!trimmedId) {
-      setError('Please enter your administrator username or email.');
+      setError(t('admin:login.identifierRequired'));
       return;
     }
     if (!password) {
-      setError('Please enter your password.');
+      setError(t('admin:login.passwordRequired'));
       return;
     }
 
@@ -75,15 +78,18 @@ export const AdminLoginPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#03060d] text-slate-900 dark:text-slate-100 flex items-center justify-center p-4">
       <div className="w-full max-w-md space-y-6">
+        <div className="flex justify-end">
+          <LanguageSwitcher variant="compact" />
+        </div>
         <div className="text-center space-y-2">
           <div className="w-14 h-14 rounded-2xl overflow-hidden border border-slate-300/70 dark:border-sky-500/30 mx-auto shadow-lg">
             <UniverseBrandMark className="w-full h-full" />
           </div>
           <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
-            UniverseFacts Control
+            {t('admin:login.title')}
           </h1>
           <p className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-            Administrator Sign In
+            {t('admin:login.subtitle')}
           </p>
         </div>
 
@@ -94,7 +100,7 @@ export const AdminLoginPage: React.FC = () => {
         >
           <div className="flex items-center gap-2 text-xs font-mono text-cyan-700 dark:text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 px-3 py-2 rounded-xl">
             <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span>Authenticated sessions are protected by CSRF & rate limiting.</span>
+            <span>{t('admin:login.csrfNotice')}</span>
           </div>
 
           {apiStatus === 'offline' && (
@@ -147,18 +153,18 @@ export const AdminLoginPage: React.FC = () => {
 
           <div className="space-y-1.5">
             <label htmlFor="admin-identifier" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-              Username or Email
+              {t('admin:login.identifierLabel')}
             </label>
             <div className="relative">
-              <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <User className="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="admin-identifier"
                 type="text"
                 autoComplete="username"
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="Enter username or email"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors"
+                placeholder={t('admin:login.identifierPlaceholder')}
+                className="w-full ps-10 pe-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors"
                 required
               />
             </div>
@@ -166,24 +172,24 @@ export const AdminLoginPage: React.FC = () => {
 
           <div className="space-y-1.5">
             <label htmlFor="admin-password" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-              Password
+              {t('admin:login.passwordLabel')}
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="admin-password"
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter administrator password"
-                className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors"
+                placeholder={t('admin:login.passwordPlaceholder')}
+                className="w-full ps-10 pe-11 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((s) => !s)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white p-1"
+                className="absolute end-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white p-1"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -196,12 +202,12 @@ export const AdminLoginPage: React.FC = () => {
             disabled={submitting}
             className="w-full py-3 rounded-xl text-sm font-semibold text-white bg-sky-600 hover:bg-sky-500 transition-colors shadow-sm disabled:opacity-60"
           >
-            {submitting ? 'Authenticating…' : 'Sign In to Dashboard'}
+            {submitting ? t('admin:login.submitting') : t('admin:login.submit')}
           </button>
         </form>
 
         <p className="text-center text-[11px] font-mono text-slate-500">
-          Authorized personnel only. All login attempts are logged.
+          {t('admin:login.footerNotice')}
         </p>
       </div>
     </div>

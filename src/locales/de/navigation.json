@@ -1,0 +1,173 @@
+{
+  "ariaLabel": "Hauptnavigation",
+  "directorySuffix": "{{label}}-Verzeichnis",
+  "openOverview": "Übersicht öffnen",
+  "mobileSearchPrompt": "Seiten, Planeten, Arten, Sterne, Missionen suchen…",
+  "groups": {
+    "explore": "Entdecken",
+    "earth": "Erde",
+    "solar-system": "Sonnensystem",
+    "species": "Arten",
+    "deep-space": "Deep Space",
+    "missions": "Missionen"
+  },
+  "items": {
+    "home": {
+      "label": "Startseite / Alles entdecken",
+      "desc": "Zentrale Übersicht des Kosmos-Atlas und Live-Feeds"
+    },
+    "facts": {
+      "label": "Fakten",
+      "desc": "Wissenschaftlich geprüfte Astronomie- und Weltraumfakten"
+    },
+    "timeline": {
+      "label": "Zeitstrahl",
+      "desc": "13,8 Milliarden Jahre vom Urknall bis zur Raumfahrt"
+    },
+    "evolutionOfEverything": {
+      "label": "Evolution von Allem",
+      "desc": "Interaktive 13,8-Mrd.-Jahre-Dokumentation Kapitel für Kapitel",
+      "badge": "Serie"
+    },
+    "compare": {
+      "label": "Vergleichen",
+      "desc": "Planetenvergleich zu Größe, Masse und Schwerkraft"
+    },
+    "sources": {
+      "label": "Wissenschaftliche Quellen",
+      "desc": "Quellenangaben der Agenturen und Datenherkunft"
+    },
+    "earth3d": {
+      "label": "Erde 3D Digital Twin",
+      "desc": "Interaktiver Globus, Atmosphäre und Orbital-Telemetrie"
+    },
+    "satellites": {
+      "label": "Satelliten-Kontrollraum",
+      "desc": "Aktive NASA- & NOAA-Erdbeobachtungssatelliten"
+    },
+    "oceans": {
+      "label": "Tiefsee & Geologie",
+      "desc": "Bathymetrie, mittelozeanische Rücken und Plattentektonik"
+    },
+    "earthSpecies": {
+      "label": "Biosphäre Erde (Arten)",
+      "desc": "Biodiversität in Lebensräumen und Biomen der Erde"
+    },
+    "evolutionOfLife": {
+      "label": "Evolution des Lebens",
+      "desc": "Über 4 Milliarden Jahre von präbiotischen Ozeanen bis Homo sapiens"
+    },
+    "solarSystem": {
+      "label": "Sonnensystem",
+      "desc": "Interaktive 3D-Bahnen, Sonnenphysik und Gürtel"
+    },
+    "planets": {
+      "label": "Planeten",
+      "desc": "Von Merkur bis Neptun sowie Zwergplaneten"
+    },
+    "moons": {
+      "label": "Monde",
+      "desc": "Ozeanwelten, Titan, Europa, Io und der Erdmond"
+    },
+    "planetCompare": {
+      "label": "Planeten-Vergleich",
+      "desc": "Quantitativer Vergleich planetarer Parameter"
+    },
+    "speciesExplorer": {
+      "label": "Arten-Explorer",
+      "desc": "Taxonomie, Sinne, Anpassungen und IUCN-Status"
+    },
+    "evolutionBiodiversity": {
+      "label": "Evolution & Biodiversität",
+      "desc": "Skalendiagramm und tiefenzeitliche Meilensteine"
+    },
+    "evolutionNew": {
+      "label": "Evolution von Allem",
+      "desc": "10 Epochen, interaktive Kapitel, Quiz & Zeitstrahlen",
+      "badge": "Neu"
+    },
+    "planetEarth": {
+      "label": "Planet Erde",
+      "desc": "Planetare Umgebung für terrestrisches Leben"
+    },
+    "stars": {
+      "label": "Sterne",
+      "desc": "Hauptreihensterne, Überriesen und Pulsare"
+    },
+    "galaxies": {
+      "label": "Galaxien",
+      "desc": "Milchstraße, Andromeda, Haufen und Dunkle Materie"
+    },
+    "nebulae": {
+      "label": "Nebel",
+      "desc": "Sternentstehungsgebiete, planetarische Nebel und Überreste"
+    },
+    "blackHoles": {
+      "label": "Schwarze Löcher",
+      "desc": "Ereignishorizonte, EHT-Schatten und Sagittarius A*"
+    },
+    "exoplanets": {
+      "label": "Exoplaneten",
+      "desc": "Über 5.600 bestätigte ferne Welten aus Caltech TAP"
+    },
+    "universe": {
+      "label": "Universum",
+      "desc": "Beobachtbarer 93-Mrd.-Lj.-Horizont, CMB und Dunkle Energie"
+    },
+    "multiverse": {
+      "label": "Multiversum",
+      "desc": "Ewige Inflation und theoretische Physikmodelle"
+    },
+    "missionsArchive": {
+      "label": "Missions-Archiv",
+      "desc": "Alle Raumsonden von NASA, ESA, ISRO und JAXA"
+    },
+    "jwst": {
+      "label": "James-Webb-Weltraumteleskop",
+      "desc": "Infrarot-Observatorium am Lagrange-Punkt L2",
+      "badge": "NASA/ESA"
+    },
+    "chandrayaan3": {
+      "label": "Chandrayaan-3",
+      "desc": "Historische weiche Landung am Südpol des Mondes",
+      "badge": "ISRO"
+    },
+    "perseverance": {
+      "label": "Mars Perseverance",
+      "desc": "Astrobiologie-Rover und Probenahme im Jezero-Krater",
+      "badge": "NASA"
+    },
+    "adityaL1": {
+      "label": "Aditya-L1",
+      "desc": "Kontinuierliches Sonnenkorona- und Weltraumwetter-Observatorium",
+      "badge": "ISRO"
+    },
+    "voyager1": {
+      "label": "Voyager 1",
+      "desc": "Entfernteste menschliche Raumsonde im interstellaren Raum",
+      "badge": "NASA"
+    }
+  },
+  "footerLinks": {
+    "earth3d": "Planet Erde 3D",
+    "solarSystem": "Sonnensystem-Atlas",
+    "planets": "Planetenkatalog",
+    "moons": "Monde-Explorer",
+    "compare": "Planeten-Vergleichslabor",
+    "stars": "Sterne & Sternentwicklung",
+    "galaxies": "Galaxien & Haufen",
+    "nebulae": "Nebel & Sternwiegen",
+    "blackHoles": "Schwarze-Löcher-Archiv",
+    "exoplanets": "Bestätigte Exoplaneten",
+    "universe": "Beobachtbares Universum",
+    "multiverse": "Multiversum-Hypothesen",
+    "missions": "Raummissionen-Archiv",
+    "species": "Arten-Explorer",
+    "evolution": "Evolution & Biodiversität",
+    "facts": "Geprüfte Astronomie-Fakten",
+    "timeline": "13,8-Mrd.-Jahre-Zeitstrahl",
+    "sources": "Wissenschaftliche Quellen",
+    "about": "Über UniverseFacts",
+    "contact": "Kontakt & Anfragen"
+  }
+}

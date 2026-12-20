@@ -1,0 +1,44 @@
+{
+  "eyebrow": "PENERBANGAN ANTARIKSA & EKSPLORASI ROBOTIK",
+  "title": "Arsip Misi Antariksa",
+  "subtitle": "Berkas wahana terverifikasi NASA, ISRO, ESA, dan JAXA—melacak misi bersejarah, observatorium dalam, pendarat planet, dan telemetri aktif.",
+  "searchPlaceholder": "Cari misi, lembaga, tujuan, atau roket…",
+  "agencies": {
+    "ALL": "Semua Lembaga",
+    "NASA": "NASA",
+    "ISRO": "ISRO",
+    "ESA": "ESA",
+    "JAXA": "JAXA",
+    "INTERNATIONAL": "Internasional"
+  },
+  "categories": {
+    "ALL": "Semua Misi",
+    "MOON": "Bulan",
+    "SUN": "Matahari",
+    "PLANETS": "Planet",
+    "TELESCOPE": "Observatorium",
+    "OUTER_SOLAR": "Tata Surya Luar",
+    "HUMAN": "Berawak"
+  },
+  "resultsCount": "{{count}} Misi",
+  "emptyState": "Tidak ada misi antariksa yang cocok.",
+  "resetFilters": "Tampilkan Semua Misi",
+  "card": {
+    "agency": "Lembaga",
+    "launched": "Diluncurkan",
+    "destination": "Tujuan",
+    "rocket": "Peluncur",
+    "status": "Status",
+    "viewDossier": "Periksa Berkas Misi"
+  },
+  "detail": {
+    "backToMissions": "Kembali ke Arsip Misi",
+    "notFound": "Berkas misi tidak ditemukan.",
+    "loading": "Memuat telemetri wahana…",
+    "objectives": "Tujuan Sains Utama",
+    "discoveries": "Penemuan Bersejarah",
+    "instruments": "Muatan & Instrumen Ilmiah",
+    "gallery": "Media Misi Terverifikasi",
+    "sources": "Arsip Lembaga Resmi"
+  }
+}

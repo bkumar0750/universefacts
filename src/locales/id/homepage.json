@@ -1,0 +1,166 @@
+{
+  "eyebrow": "Universe Facts · Astronomi Independen & Atlas Kosmik",
+  "hero": {
+    "titleStart": "Alam Semesta",
+    "titleHighlight": "Tak Terbatas",
+    "description": "Universe Facts adalah platform edukasi sains independen yang menjelajahi fakta antariksa, planet, bintang, galaksi, misi antariksa, dan keanekaragaman hayati Bumi menggunakan data terverifikasi NASA, ESA, ISRO, dan GBIF.",
+    "searchPlaceholder": "Cari Mars, JWST, Andromeda, Harimau, Lubang Hitam…",
+    "searchButton": "Cari Atlas",
+    "ctaExplorePlanets": "Jelajahi Planet",
+    "ctaEarth3D": "Kembaran Bumi 3D",
+    "ctaRandomFact": "Fakta Acak"
+  },
+  "discovery": {
+    "eyebrow": "MODUL INTI",
+    "title": "Jelajahi Setiap Skala Realitas",
+    "subtitle": "Dari biosfer hidup Bumi hingga jaring kosmik yang membentang 93 miliar tahun cahaya.",
+    "openSection": "Jelajahi",
+    "cards": {
+      "earth": {
+        "eyebrow": "Rumah Keplanetan",
+        "title": "Bumi",
+        "sub": "Kembaran digital 3D Bumi interaktif, samudra, atmosfer, satelit, dan tektonik lempeng."
+      },
+      "solarSystem": {
+        "eyebrow": "Atlas Orbital",
+        "title": "Tata Surya",
+        "sub": "Delapan planet utama, dunia kerdil, penjelajah bulan, dan perbandingan planet langsung."
+      },
+      "species": {
+        "eyebrow": "Kehidupan di Bumi",
+        "title": "Penjelajah Spesies",
+        "sub": "Hewan, tumbuhan, fungi, mikroorganisme, biologi indra, dan data GBIF/iNaturalist."
+      },
+      "galaxies": {
+        "eyebrow": "Ekstragalaktik",
+        "title": "Galaksi",
+        "sub": "Struktur 3D Bima Sakti, Andromeda, kurva rotasi materi gelap, dan penggabungan galaksi."
+      },
+      "deepSpace": {
+        "eyebrow": "Kosmologi",
+        "title": "Antariksa Dalam",
+        "sub": "Semesta teramati 93B tc, bintang, nebula, lubang hitam, dan 5.600+ eksoplanet."
+      },
+      "missions": {
+        "eyebrow": "Penerbangan Antariksa",
+        "title": "Misi Antariksa",
+        "sub": "Wahana aktif NASA, ESA, ISRO & JAXA, jadwal peluncuran, dan target sains."
+      }
+    }
+  },
+  "scales": {
+    "eyebrow": "ARSITEKTUR KOSMIK",
+    "title": "Dari Bumi ke Horison Teramati",
+    "subtitle": "Lacak alamat kosmik Anda secara presisi di empat tingkatan skala astrofisika.",
+    "items": {
+      "earth": {
+        "name": "Bumi",
+        "span": "12.756 km",
+        "summary": "Dunia berbatu layak huni yang dilindungi magnetosfer dipol, samudra cair, dan udara nitrogen-oksigen.",
+        "cta": "Jelajahi Bumi 3D"
+      },
+      "solarSystem": {
+        "name": "Tata Surya",
+        "span": "~100+ AU",
+        "summary": "Satu bintang deret utama tipe-G yang mengikat 8 planet, 290+ bulan, sabuk asteroid, dan objek Kuiper.",
+        "cta": "Buka Atlas Orbital"
+      },
+      "milkyWay": {
+        "name": "Bima Sakti",
+        "span": "105.700 tc",
+        "summary": "Galaksi spiral berbatang berisi 100–400 miliar bintang berpusat di sekitar Sagittarius A*.",
+        "cta": "Periksa Bima Sakti"
+      },
+      "universe": {
+        "name": "Alam Semesta Teramati",
+        "span": "93 Miliar tc",
+        "summary": "Jaring kosmik raksasa filamen galaksi, supergugus, dan kekosongan yang mengembang sejak Big Bang.",
+        "cta": "Jelajahi Semesta"
+      }
+    }
+  },
+  "spotlight": {
+    "eyebrow": "SOROTAN FAKTA TERVERIFIKASI",
+    "title": "Tahukah Anda?",
+    "nextFact": "Fakta Berikutnya",
+    "openLibrary": "Buka Perpustakaan"
+  },
+  "shortcuts": {
+    "eyebrow": "AKSES CEPAT",
+    "title": "Destinasi Riset Populer",
+    "items": {
+      "planets": {
+        "label": "Katalog Planet",
+        "sub": "8 Dunia + Planet Kerdil"
+      },
+      "moons": {
+        "label": "Penjelajah Bulan",
+        "sub": "Titan, Europa, Enceladus, Io"
+      },
+      "compare": {
+        "label": "Bandingkan Planet",
+        "sub": "Lab Ukuran, Gravitasi & Orbit"
+      },
+      "blackHoles": {
+        "label": "Lubang Hitam",
+        "sub": "M87*, Sgr A* & Horison"
+      },
+      "nebulae": {
+        "label": "Galeri Nebula",
+        "sub": "Awan Pembentuk Bintang"
+      },
+      "exoplanets": {
+        "label": "Eksoplanet Terkonfirmasi",
+        "sub": "Arsip NASA TAP Caltech"
+      },
+      "evolution": {
+        "label": "Evolusi Kehidupan",
+        "sub": "Dari Nukleosintesis ke Manusia"
+      },
+      "facts": {
+        "label": "Fakta Terverifikasi",
+        "sub": "Perpustakaan Tinjauan Sejawat"
+      }
+    }
+  },
+  "liveFeeds": {
+    "eyebrow": "TELEMETRI LEMBAGA LANGSUNG",
+    "title": "Foto Astronomi Hari Ini NASA & Pelacak Asteroid Dekat Bumi"
+  },
+  "timeline": {
+    "eyebrow": "13,8 MILIAR TAHUN",
+    "title": "Linimasa Kosmik & Biologis",
+    "cta": "Buka Linimasa Lengkap",
+    "nodes": {
+      "bigBang": "Big Bang",
+      "firstStars": "Bintang Pertama",
+      "milkyWay": "Bima Sakti",
+      "solarSystem": "Tata Surya",
+      "earthForms": "Bumi Terbentuk",
+      "firstLife": "Kehidupan Awal",
+      "complexEukarya": "Eukariota",
+      "homoSapiens": "Homo sapiens",
+      "spaceAge": "Era Antariksa"
+    }
+  },
+  "missions": {
+    "eyebrow": "WAHANA AKTIF & BERSEJARAH",
+    "title": "Misi Antariksa Unggulan",
+    "viewAll": "Semua Misi Antariksa"
+  },
+  "directory": {
+    "eyebrow": "DIREKTORI ATLAS LENGKAP",
+    "title": "Telusuri Semua Modul Universe Facts",
+    "searchPlaceholder": "Saring modul berdasarkan kata kunci…",
+    "categories": {
+      "All": "Semua",
+      "Earth & Life": "Bumi & Kehidupan",
+      "Solar System": "Tata Surya",
+      "Deep Space": "Antariksa Dalam",
+      "Missions": "Misi",
+      "Knowledge Base": "Basis Pengetahuan"
+    },
+    "empty": "Tidak ada modul atlas yang cocok dengan filter Anda.",
+    "reset": "Tampilkan Semua Modul"
+  }
+}

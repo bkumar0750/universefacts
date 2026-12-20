@@ -1,0 +1,24 @@
+{
+  "eyebrow": "ASTROFÍSICA GRAVITACIONAL EXTREMA",
+  "title": "Buracos Negros",
+  "subtitle": "Regiões do espaço-tempo onde a gravidade impede até a luz de escapar do horizonte de eventos—confirmadas por EHT VLBI e LIGO/Virgo.",
+  "catalogTitle": "Buracos negros catalogados e observados",
+  "ehtSource": "EHT VLBI",
+  "simSource": "Simulação NASA",
+  "metrics": {
+    "mass": "Massa",
+    "horizon": "Horizonte",
+    "distance": "Distância",
+    "location": "Localização",
+    "type": "Classificação"
+  },
+  "visualizer": {
+    "title": "Simulador interativo de horizonte de eventos e relatividade",
+    "massLabel": "Massa do buraco negro",
+    "spinLabel": "Parâmetro de spin de Kerr",
+    "schwarzschildRadius": "Raio de Schwarzschild",
+    "photonSphere": "Esfera de fótons",
+    "iskoRadius": "Órbita ISCO",
+    "hawkingTemp": "Temperatura de Hawking"
+  }
+}

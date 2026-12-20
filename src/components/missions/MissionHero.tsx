@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ArrowRight, Compass, Layers, Radio, Rocket, ShieldCheck } from 'lucide-react';
 
 export const MissionHero: React.FC = () => {
+  const { t } = useTranslation(['missions']);
   const [activeStep, setActiveStep] = useState<number>(0);
 
   const STEPS = [
@@ -22,22 +24,22 @@ export const MissionHero: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4 text-xs font-mono">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-700 dark:text-sky-300 font-semibold">
           <Rocket className="w-3.5 h-3.5" strokeWidth={1.75} />
-          <span>Spaceflight Mission Directory</span>
+          <span>{t('missions:eyebrow')}</span>
         </div>
 
         <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold">
           <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} />
-          <span>NASA / ISRO / ESA Records</span>
+          <span>NASA / ISRO / ESA / JAXA</span>
         </span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 space-y-4">
           <h1 className="text-3xl sm:text-5xl font-display font-bold text-slate-900 dark:text-white tracking-tight leading-[1.08]">
-            Robotic & Crewed Space Missions
+            {t('missions:title')}
           </h1>
           <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-            Follow spacecraft expeditions across the Solar System and deep space—from launch vehicle staging and telemetry light-time delays to primary scientific discoveries.
+            {t('missions:subtitle')}
           </p>
 
           <div className="flex flex-wrap items-center gap-2.5 pt-2">
@@ -46,8 +48,8 @@ export const MissionHero: React.FC = () => {
               onClick={() => scrollToId('mission-cards')}
               className="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors inline-flex items-center gap-2"
             >
-              <span>Browse Missions</span>
-              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <span>{t('missions:categories.ALL')}</span>
+              <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" strokeWidth={1.75} />
             </button>
             <button
               type="button"

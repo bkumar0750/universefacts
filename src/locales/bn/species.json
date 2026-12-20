@@ -1,0 +1,84 @@
+{
+  "eyebrow": "জীববৈচিত্র্য ও শ্রেণিবিন্যাস অ্যাটলাস",
+  "title": "পৃথিবী প্রজাতি এক্সপ্লোরার",
+  "subtitle": "সংরক্ষণ অবস্থা এবং লাইভ GBIF/iNaturalist তথ্যসহ স্তন্যপায়ী, পাখি, সরীসৃপ, উভচর, মাছ, পতঙ্গ, মাকড়সা, সামুদ্রিক প্রাণী, উদ্ভিদ, ছত্রাক ও অণুজীব জানুন।",
+  "searchPlaceholder": "সাধারণ বা বৈজ্ঞানিক নামে প্রজাতি খুঁজুন…",
+  "liveSearch": {
+    "eyebrow": "লাইভ বৈশ্বিক জীববৈচিত্র্য অনুসন্ধান",
+    "title": "GBIF ও iNaturalist বিশ্বব্যাপী ট্যাক্সা খুঁজুন",
+    "subtitle": "বৈশ্বিক জীববৈচিত্র্য আর্কাইভ থেকে সরাসরি শ্রেণিবিন্যাস রেকর্ড ও ক্ষেত্র পর্যবেক্ষণ দেখুন।",
+    "placeholder": "যেকোনো প্রজাতি লিখুন (যেমন Panthera tigris, Octopus vulgaris)…",
+    "button": "লাইভ খুঁজুন",
+    "searching": "আর্কাইভ অনুসন্ধান চলছে…",
+    "degradedNotice": "বাহ্যিক আর্কাইভ আংশিক সীমিত; ক্যাশ ফলাফল দেখানো হচ্ছে।"
+  },
+  "randomSpotlight": {
+    "button": "র‍্যান্ডম প্রজাতি",
+    "badge": "বিশেষ প্রজাতি স্পটলাইট",
+    "close": "স্পটলাইট বন্ধ করুন"
+  },
+  "filters": {
+    "category": "শ্রেণি",
+    "habitat": "আবাসস্থল",
+    "continent": "মহাদেশ",
+    "conservation": "সংরক্ষণ অবস্থা",
+    "collection": "সংগ্রহ",
+    "sort": "সাজান",
+    "reset": "ফিল্টার রিসেট",
+    "allCategories": "সকল গোষ্ঠী",
+    "allHabitats": "সকল আবাসস্থল",
+    "allContinents": "সকল মহাদেশ",
+    "allStatuses": "সকল IUCN অবস্থা",
+    "allCollections": "সকল সংগ্রহ"
+  },
+  "categories": {
+    "All": "সব",
+    "Mammals": "স্তন্যপায়ী",
+    "Birds": "পাখি",
+    "Reptiles": "সরীসৃপ",
+    "Amphibians": "উভচর",
+    "Fish": "মাছ",
+    "Insects": "পতঙ্গ",
+    "Arachnids": "অ্যারাকনিড",
+    "Marine Animals": "সামুদ্রিক প্রাণী",
+    "Plants": "উদ্ভিদ",
+    "Fungi": "ছত্রাক",
+    "Microorganisms": "অণুজীব",
+    "Spices & Botanicals": "মসলা ও উদ্ভিদবিদ্যা"
+  },
+  "sortOptions": {
+    "featured": "নির্বাচিত প্রথম",
+    "name-asc": "নাম (A–Z)",
+    "name-desc": "নাম (Z–A)",
+    "endangered": "সংরক্ষণ অগ্রাধিকার"
+  },
+  "pagination": {
+    "showing": "{{total}}টি প্রজাতির মধ্যে {{from}}–{{to}} দেখানো হচ্ছে",
+    "page": "পৃষ্ঠা {{current}} / {{pages}}",
+    "prev": "পূর্ববর্তী",
+    "next": "পরবর্তী",
+    "perPage": "প্রতি পৃষ্ঠা"
+  },
+  "card": {
+    "habitat": "আবাসস্থল",
+    "diet": "খাদ্যাভ্যাস",
+    "lifespan": "আয়ুষ্কাল",
+    "viewDetails": "প্রজাতি দেখুন"
+  },
+  "referenceAtlasesTitle": "বিশেষায়িত শ্রেণিবিন্যাস রেফারেন্স অ্যাটলাস",
+  "detail": {
+    "backToSpecies": "প্রজাতি এক্সপ্লোরারে ফিরুন",
+    "observations": "{{count}}টি iNaturalist পর্যবেক্ষণ",
+    "alsoKnownAs": "অন্য নাম",
+    "taxonomy": "বৈজ্ঞানিক শ্রেণিবিন্যাস",
+    "discoveryHistory": "আবিষ্কার ও শ্রেণিবিন্যাস ইতিহাস",
+    "sensoryBiology": "সংবেদী জীববিজ্ঞান ও অভিযোজন",
+    "distribution": "বৈশ্বিক বিস্তার ও আবাসস্থল",
+    "gallery": "যাচাইকৃত ক্ষেত্র আলোকচিত্র",
+    "sources": "জীববৈচিত্র্য উৎস ও তথ্যসূত্র",
+    "notFound": "প্রজাতির রেকর্ড পাওয়া যায়নি।",
+    "loading": "শ্রেণিবিন্যাস প্রোফাইল লোড হচ্ছে…"
+  },
+  "emptyState": "সক্রিয় ফিল্টারের সাথে কোনো প্রজাতি মেলেনি।",
+  "loadError": "এই মুহূর্তে প্রজাতি তালিকা লোড করা যাচ্ছে না।"
+}

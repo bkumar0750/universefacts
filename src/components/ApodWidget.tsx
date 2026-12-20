@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { fetchAPOD, truncateExplanation } from '../lib/nasaApi';
 import type { APODResponse } from '../lib/nasaApi';
 import { ExternalLink, Telescope, AlertCircle } from 'lucide-react';
+import { SafeImage } from './SafeImage';
 
 export const ApodWidget: React.FC = () => {
   const [apod, setApod] = useState<APODResponse | null>(null);
@@ -83,8 +84,9 @@ export const ApodWidget: React.FC = () => {
         {/* Media view */}
         <div className="lg:col-span-7 min-w-0 relative group rounded-2xl overflow-hidden bg-slate-950 aspect-video border border-slate-200 dark:border-white/10 shadow-2xl">
           {apod.media_type === 'image' ? (
-            <img
+            <SafeImage
               src={apod.hdurl || apod.url}
+              fallbackSrc="/images/evolution/era02-carina-cliffs.jpg"
               alt={apod.title}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />

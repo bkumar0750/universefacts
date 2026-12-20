@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { LanguageSwitcher } from '../../components/LanguageSwitcher';
 import {
   Activity,
   BarChart3,
@@ -30,22 +32,22 @@ import { useAdminAuth } from '../context/AdminAuthContext';
 import { useAdminToast } from './AdminUI';
 
 const ADMIN_NAV = [
-  { label: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
-  { label: 'Content Index', path: '/admin/content', icon: FolderKanban },
-  { label: 'Astronomy Facts', path: '/admin/facts', icon: BookOpen },
-  { label: 'Planets', path: '/admin/planets', icon: Globe },
-  { label: 'Galaxies', path: '/admin/galaxies', icon: GalaxySpiralIcon },
-  { label: 'Stars', path: '/admin/stars', icon: Sun },
-  { label: 'Missions', path: '/admin/missions', icon: Rocket },
-  { label: 'Species Explorer', path: '/admin/species', icon: Dna },
-  { label: 'Evolution Epochs', path: '/admin/evolution', icon: History },
-  { label: 'Moons & Deep Atlas', path: '/admin/atlas', icon: CircleDot },
-  { label: 'Media Library', path: '/admin/media', icon: ImageIcon },
-  { label: 'Categories', path: '/admin/categories', icon: Tags },
-  { label: 'Analytics', path: '/admin/analytics', icon: BarChart3 },
-  { label: 'Inquiries', path: '/admin/inquiries', icon: Mail },
-  { label: 'Settings', path: '/admin/settings', icon: Settings },
-  { label: 'Admin Profile', path: '/admin/profile', icon: UserCheck },
+  { key: 'dashboard', label: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
+  { key: 'content', label: 'Content Index', path: '/admin/content', icon: FolderKanban },
+  { key: 'facts', label: 'Astronomy Facts', path: '/admin/facts', icon: BookOpen },
+  { key: 'planets', label: 'Planets', path: '/admin/planets', icon: Globe },
+  { key: 'galaxies', label: 'Galaxies', path: '/admin/galaxies', icon: GalaxySpiralIcon },
+  { key: 'stars', label: 'Stars', path: '/admin/stars', icon: Sun },
+  { key: 'missions', label: 'Missions', path: '/admin/missions', icon: Rocket },
+  { key: 'species', label: 'Species Explorer', path: '/admin/species', icon: Dna },
+  { key: 'evolution', label: 'Evolution Epochs', path: '/admin/evolution', icon: History },
+  { key: 'atlas', label: 'Moons & Deep Atlas', path: '/admin/atlas', icon: CircleDot },
+  { key: 'media', label: 'Media Library', path: '/admin/media', icon: ImageIcon },
+  { key: 'categories', label: 'Categories', path: '/admin/categories', icon: Tags },
+  { key: 'analytics', label: 'Analytics', path: '/admin/analytics', icon: BarChart3 },
+  { key: 'inquiries', label: 'Inquiries', path: '/admin/inquiries', icon: Mail },
+  { key: 'settings', label: 'Settings', path: '/admin/settings', icon: Settings },
+  { key: 'profile', label: 'Admin Profile', path: '/admin/profile', icon: UserCheck },
 ];
 
 interface AdminSidebarContentProps {
@@ -54,7 +56,9 @@ interface AdminSidebarContentProps {
   onLogout: () => void;
 }
 
-const AdminSidebarContent: React.FC<AdminSidebarContentProps> = ({ admin, onClose, onLogout }) => (
+const AdminSidebarContent: React.FC<AdminSidebarContentProps> = ({ admin, onClose, onLogout }) => {
+  const { t } = useTranslation(['admin']);
+  return (
   <div className="flex flex-col h-full">
     <div className="px-5 py-4 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
       <Link to="/admin/dashboard" className="flex items-center gap-2.5" onClick={onClose}>
@@ -63,10 +67,10 @@ const AdminSidebarContent: React.FC<AdminSidebarContentProps> = ({ admin, onClos
         </div>
         <div>
           <span className="font-display font-bold text-sm text-slate-900 dark:text-white block leading-none">
-            UniverseFacts
+            {t('admin:brandTitle')}
           </span>
           <span className="text-[10px] font-mono text-sky-600 dark:text-sky-400 font-semibold uppercase tracking-wider">
-            Admin Control
+            {t('admin:controlLabel')}
           </span>
         </div>
       </Link>
@@ -95,7 +99,7 @@ const AdminSidebarContent: React.FC<AdminSidebarContentProps> = ({ admin, onClos
             }
           >
             <Icon className="w-4 h-4 shrink-0" />
-            <span className="truncate">{item.label}</span>
+            <span className="truncate">{t(`admin:nav.${item.key}`, { defaultValue: item.label })}</span>
           </NavLink>
         );
       })}
@@ -110,14 +114,16 @@ const AdminSidebarContent: React.FC<AdminSidebarContentProps> = ({ admin, onClos
         onClick={onLogout}
         className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 transition-colors"
       >
-        <LogOut className="w-4 h-4" />
-        <span>Sign Out</span>
+        <LogOut className="w-4 h-4 rtl:rotate-180" />
+        <span>{t('admin:signOut')}</span>
       </button>
     </div>
   </div>
-);
+  );
+};
 
 export const AdminLayout: React.FC = () => {
+  const { t } = useTranslation(['admin']);
   const { admin, loading, forbidden, logout } = useAdminAuth();
   const { theme, toggle: toggleTheme } = useTheme();
   const { notify } = useAdminToast();
@@ -130,7 +136,7 @@ export const AdminLayout: React.FC = () => {
       <div className="min-h-screen bg-slate-50 dark:bg-[#03060d] flex items-center justify-center p-6">
         <div className="text-center space-y-3">
           <UniverseBrandMark className="w-10 h-10 mx-auto shadow-md" />
-          <p className="text-xs font-mono text-slate-600 dark:text-slate-400">Verifying administrator session…</p>
+          <p className="text-xs font-mono text-slate-600 dark:text-slate-400">{t('admin:verifyingSession')}</p>
         </div>
       </div>
     );
@@ -143,22 +149,22 @@ export const AdminLayout: React.FC = () => {
           <div className="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center mx-auto text-rose-500">
             <ShieldAlert className="w-7 h-7" />
           </div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">403 — Access Forbidden</h1>
+          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">{t('admin:forbiddenTitle')}</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Your account does not have verified administrator privileges to access UniverseFacts Control.
+            {t('admin:forbiddenDesc')}
           </p>
           <div className="flex justify-center gap-3 pt-2">
             <Link
               to="/"
               className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200"
             >
-              Return to Public Site
+              {t('admin:returnPublic')}
             </Link>
             <Link
               to="/universefactcontrol"
               className="px-4 py-2 rounded-xl bg-cyan-600 text-xs font-semibold text-white"
             >
-              Admin Sign In
+              {t('admin:adminSignIn')}
             </Link>
           </div>
         </div>
@@ -179,7 +185,7 @@ export const AdminLayout: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-slate-100 flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-white dark:bg-[#060b18] border-r border-slate-200 dark:border-white/10 z-30">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 lg:start-0 bg-white dark:bg-[#060b18] border-e border-slate-200 dark:border-white/10 z-30">
         <AdminSidebarContent admin={admin} onClose={() => setSidebarOpen(false)} onLogout={handleLogout} />
       </aside>
 
@@ -187,14 +193,14 @@ export const AdminLayout: React.FC = () => {
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm" onClick={() => setSidebarOpen(false)} />
-          <aside className="relative w-72 max-w-[85vw] bg-white dark:bg-[#060b18] border-r border-slate-200 dark:border-white/10 h-full z-10">
+          <aside className="relative w-72 max-w-[85vw] bg-white dark:bg-[#060b18] border-e border-slate-200 dark:border-white/10 h-full z-10">
             <AdminSidebarContent admin={admin} onClose={() => setSidebarOpen(false)} onLogout={handleLogout} />
           </aside>
         </div>
       )}
 
       {/* Main Content Area */}
-      <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <div className="flex-1 lg:ps-64 flex flex-col min-w-0">
         <header className="sticky top-0 z-20 h-14 bg-white/90 dark:bg-[#060b18]/90 backdrop-blur-xl border-b border-slate-200 dark:border-white/10 px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
@@ -206,7 +212,7 @@ export const AdminLayout: React.FC = () => {
             </button>
             <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
               <Activity className="w-3.5 h-3.5 text-emerald-500" />
-              <span className="hidden sm:inline">Control Plane Active</span>
+              <span className="hidden sm:inline">{t('admin:controlLabel')}</span>
               <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">•</span>
               <span className="text-slate-800 dark:text-slate-200 font-semibold capitalize">
                 {location.pathname.replace('/admin/', '').replace('-', ' ') || 'Dashboard'}
@@ -215,13 +221,14 @@ export const AdminLayout: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
+            <LanguageSwitcher variant="compact" />
             <a
               href="/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-cyan-500/40"
             >
-              <span className="hidden sm:inline">Public Site</span>
+              <span className="hidden sm:inline">{t('admin:viewPublicSite')}</span>
               <ExternalLink className="w-3.5 h-3.5 text-cyan-500" />
             </a>
             <button
