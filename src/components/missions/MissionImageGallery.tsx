@@ -225,7 +225,7 @@ export const MissionImageGallery: React.FC = () => {
               </div>
 
               <div className="pt-1 flex justify-end">
-                <SourceBadge sources={[{ name: item.agency, url: item.sourceUrl }]} />
+                <SourceBadge tone="darkSurface" sources={[{ name: item.agency, url: item.sourceUrl }]} />
               </div>
             </div>
           </div>

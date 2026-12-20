@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Activity, Scale, Camera, ArrowRight } from 'lucide-react';
+import { Activity, Scale, Camera, ArrowRight, LayoutGrid, List } from 'lucide-react';
 import { SourceBadge } from '../SourceBadge';
 import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../SafeImage';
 import type { ExtendedMission } from '../../types';
@@ -10,11 +10,17 @@ export type { ExtendedMission };
 
 interface Props {
   missions: ExtendedMission[];
+  isFiltered?: boolean;
 }
 
-export const MissionCards: React.FC<Props> = ({ missions }) => {
+export const MissionCards: React.FC<Props> = ({ missions, isFiltered = false }) => {
   const { t } = useTranslation(['missions', 'common']);
   const [selectedForCompare, setSelectedForCompare] = useState<string[]>([]);
+  const [viewMode, setViewMode] = useState<'grid' | 'timeline'>('grid');
+  const [showAllMissions, setShowAllMissions] = useState<boolean>(false);
+
+  const visibleMissions =
+    isFiltered || showAllMissions || viewMode === 'timeline' ? missions : missions.slice(0, 6);
 
   const toggleCompare = (id: string) => {
     if (selectedForCompare.includes(id)) {
@@ -42,20 +48,49 @@ export const MissionCards: React.FC<Props> = ({ missions }) => {
           </h2>
         </div>
 
-        {/* Compare Control Status */}
-        {selectedForCompare.length > 0 && (
-          <div className="flex items-center gap-3 font-mono text-xs">
-            <span className="text-amber-600 dark:text-amber-300 font-bold">
-              Comparing {selectedForCompare.length}/3 Missions
-            </span>
+        {/* Compare + Grid/Timeline View Controls */}
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+          {selectedForCompare.length > 0 && (
+            <div className="flex items-center gap-2">
+              <span className="text-amber-700 dark:text-amber-300 font-bold">
+                Comparing {selectedForCompare.length}/3
+              </span>
+              <button
+                onClick={() => setSelectedForCompare([])}
+                className="px-2.5 py-1 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-300 cursor-pointer"
+              >
+                CLEAR
+              </button>
+            </div>
+          )}
+
+          <div className="flex items-center bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800">
             <button
-              onClick={() => setSelectedForCompare([])}
-              className="px-3 py-1 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer"
+              type="button"
+              onClick={() => setViewMode('grid')}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold transition-colors ${
+                viewMode === 'grid'
+                  ? 'bg-sky-600 text-white'
+                  : 'text-slate-700 dark:text-slate-300'
+              }`}
             >
-              CLEAR
+              <LayoutGrid className="w-3.5 h-3.5" />
+              <span>Grid</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('timeline')}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold transition-colors ${
+                viewMode === 'timeline'
+                  ? 'bg-sky-600 text-white'
+                  : 'text-slate-700 dark:text-slate-300'
+              }`}
+            >
+              <List className="w-3.5 h-3.5" />
+              <span>Timeline</span>
             </button>
           </div>
-        )}
+        </div>
       </div>
 
       {/* Side-by-Side Compare Modal Frame if active */}
@@ -92,18 +127,52 @@ export const MissionCards: React.FC<Props> = ({ missions }) => {
         </div>
       )}
 
-      {/* Mission Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {missions.map((mission) => {
-          const isComparing = selectedForCompare.includes(mission.id);
-
-          return (
+      {/* Mission Cards Grid vs Timeline View */}
+      {viewMode === 'timeline' ? (
+        <div className="space-y-3">
+          {visibleMissions.map((mission) => (
             <div
               key={mission.id}
-              className="glass-panel group rounded-3xl border border-slate-200 dark:border-white/10 dark:bg-[#04081c] bg-white/90 overflow-hidden flex flex-col justify-between space-y-4 shadow-xl hover:shadow-2xl transition-all duration-300 hover:border-cyan-500/40"
+              className="glass-panel p-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#04081c] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
-              {/* REAL MISSION IMAGE BANNER WITH MANDATORY CLASSIFICATION BADGE */}
-              <div className="relative w-full h-48 bg-slate-950 overflow-hidden">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <span className="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-300 font-mono text-[11px] font-bold shrink-0">
+                  {mission.launchDate}
+                </span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono">
+                    <span className="font-bold text-cyan-700 dark:text-cyan-300">{mission.agency}</span>
+                    <span className="text-slate-500 dark:text-slate-400">· {mission.missionType}</span>
+                  </div>
+                  <h3 className="text-sm sm:text-base font-display font-bold text-slate-900 dark:text-white truncate">
+                    {mission.name}
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-1">{mission.destination}</p>
+                </div>
+              </div>
+              <Link
+                to={`/missions/${mission.id}`}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-mono font-bold shrink-0 self-start sm:self-center"
+              >
+                <span>{t('missions:card.viewDossier')}</span>
+                <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+              </Link>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {visibleMissions.map((mission) => {
+              const isComparing = selectedForCompare.includes(mission.id);
+
+              return (
+                <div
+                  key={mission.id}
+                  className="glass-panel group rounded-3xl border border-slate-200 dark:border-white/10 dark:bg-[#04081c] bg-white/90 overflow-hidden flex flex-col justify-between space-y-3 shadow-lg hover:shadow-2xl transition-all duration-300 hover:border-cyan-500/40"
+                >
+                  {/* REAL MISSION IMAGE BANNER WITH MANDATORY CLASSIFICATION BADGE */}
+                  <div className="relative w-full h-44 bg-slate-950 overflow-hidden">
                 <SafeImage
                   src={mission.image}
                   fallbackSrc={DEFAULT_COSMIC_FALLBACK}
@@ -224,7 +293,23 @@ export const MissionCards: React.FC<Props> = ({ missions }) => {
             </div>
           );
         })}
-      </div>
+          </div>
+
+          {!isFiltered && missions.length > 6 && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setShowAllMissions((v) => !v)}
+                className="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-mono font-bold transition-colors shadow-sm"
+              >
+                {showAllMissions
+                  ? 'Collapse Archive (Show 6 Featured Dossiers)'
+                  : `Show All ${missions.length} Mission Dossiers`}
+              </button>
+            </div>
+          )}
+        </>
+      )}
 
     </section>
   );

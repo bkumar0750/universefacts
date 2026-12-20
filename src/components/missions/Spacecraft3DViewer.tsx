@@ -114,11 +114,11 @@ export const Spacecraft3DViewer: React.FC = () => {
         </div>
 
         {/* Controls */}
-        <div className="flex items-center gap-2 text-[11px]">
+        <div className="flex flex-wrap items-center gap-2 text-[11px]">
           <button
             onClick={() => setIsAutoRotate(!isAutoRotate)}
             className={`px-3 py-1.5 rounded-xl border flex items-center gap-1 cursor-pointer ${
-              isAutoRotate ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400 font-bold' : 'bg-slate-900 text-slate-400 border-white/10'
+              isAutoRotate ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border-emerald-500/50 font-bold' : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-400 border-slate-300 dark:border-white/10'
             }`}
           >
             <RotateCw className={`w-3.5 h-3.5 ${isAutoRotate ? 'animate-spin-slow' : ''}`} />
@@ -127,15 +127,15 @@ export const Spacecraft3DViewer: React.FC = () => {
 
           <button
             onClick={() => setZoomLevel(zoomLevel === 1 ? 1.3 : 1)}
-            className="px-3 py-1.5 rounded-xl bg-slate-900 text-slate-300 border border-white/10 hover:bg-slate-800 flex items-center gap-1 cursor-pointer"
+            className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-300 border border-slate-300 dark:border-white/10 hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center gap-1 cursor-pointer"
           >
-            <ZoomIn className="w-3.5 h-3.5 text-cyan-400" />
+            <ZoomIn className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
             <span>ZOOM: {zoomLevel}x</span>
           </button>
 
           <button
             onClick={() => { setZoomLevel(1); setIsAutoRotate(true); }}
-            className="p-1.5 rounded-xl bg-slate-900 text-slate-300 border border-white/10 hover:bg-slate-800 cursor-pointer"
+            className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-300 border border-slate-300 dark:border-white/10 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
           </button>

@@ -79,13 +79,13 @@ export const LaunchSequenceAnimation: React.FC = () => {
 
           <button
             onClick={resetLaunch}
-            className="p-2.5 rounded-xl bg-slate-900 text-slate-300 border border-white/10 hover:bg-slate-800 cursor-pointer"
+            className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-300 border border-slate-300 dark:border-white/10 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="text-amber-400 font-bold text-sm">
+        <div className="text-amber-700 dark:text-amber-400 font-bold text-sm">
           COUNTDOWN TELEMETRY: T-MINUS {countdown}s
         </div>
       </div>

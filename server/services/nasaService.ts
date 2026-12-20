@@ -52,13 +52,13 @@ function setCached(cacheKey: string, source: string, payload: unknown, ttlMs: nu
 
 const FALLBACK_APOD = {
   date: '2026-08-27',
-  title: 'The Pillars of Creation in Infrared (JWST NIRCam)',
+  title: 'The Orion Nebula Stellar Nursery (M42)',
   explanation:
-    'NASA James Webb Space Telescope captured crisp infrared light piercing through interstellar dust clouds inside the Eagle Nebula (M16), revealing newly forming stars 6,500 light-years away.',
-  url: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
-  hdurl: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1400&auto=format&fit=crop',
+    'NASA Hubble Space Telescope Mosaic of the Orion Nebula (M42), capturing young massive stars sculpting towering walls of hydrogen gas and cosmic dust roughly 1,344 light-years away.',
+  url: '/images/evolution/ch15-orion-nebula.jpg',
+  hdurl: '/images/evolution/ch15-orion-nebula.jpg',
   media_type: 'image' as const,
-  copyright: 'NASA, ESA, CSA, STScI (Fallback Baseline)',
+  copyright: 'NASA, ESA, M. Robberto / STScI Hubble Orion Treasury',
   service_version: 'v1',
 };
 

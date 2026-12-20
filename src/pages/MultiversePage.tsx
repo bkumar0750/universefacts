@@ -4,11 +4,13 @@ import { multiverseData } from '../data/multiverseData';
 import { AlertTriangle, Layers } from 'lucide-react';
 import { SourceBadge } from '../components/SourceBadge';
 import { ScienceMediaBadge } from '../components/ScienceMediaBadge';
+import { MultiverseFrontiersStudio } from '../components/deep-space/MultiverseFrontiersStudio';
+import { RelatedContentSection } from '../components/RelatedContentSection';
 
 export const MultiversePage: React.FC = () => {
   const { t } = useTranslation('deep-space');
   return (
-    <div className="space-y-8 pb-8">
+    <div className="space-y-6 pb-8">
       {/* Header */}
       <div className="space-y-2">
         <div className="eyebrow">
@@ -58,6 +60,9 @@ export const MultiversePage: React.FC = () => {
           </svg>
         </div>
       </section>
+
+      {/* Interactive 5-Frontier Empirical & Theoretical Multiverse Studio */}
+      <MultiverseFrontiersStudio />
 
       {/* Multiverse Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -112,6 +117,13 @@ export const MultiversePage: React.FC = () => {
           </div>
         ))}
       </div>
+
+      <RelatedContentSection
+        prev={{ label: 'Observable Universe', sub: '13.8B-yr Cosmic Horizon', path: '/universe' }}
+        next={{ label: 'Black Holes Archive', sub: 'Event Horizons & Relativistic Jets', path: '/black-holes' }}
+        relatedPaths={['/universe', '/black-holes', '/galaxies']}
+        heading="Explore Related Deep Space"
+      />
     </div>
   );
 };

@@ -40,7 +40,7 @@ export const MissionSearchAndComparison: React.FC = () => {
 
         {/* Preset Questions */}
         <div className="space-y-2">
-          <span className="text-[10px] text-slate-400 font-bold block">CLICK SAMPLE VERIFIED MISSION QUESTION:</span>
+          <span className="text-[10px] text-slate-600 dark:text-slate-400 font-bold block">CLICK SAMPLE VERIFIED MISSION QUESTION:</span>
           <div className="flex flex-wrap gap-2">
             {PRESET_QUESTIONS.map((item) => (
               <button

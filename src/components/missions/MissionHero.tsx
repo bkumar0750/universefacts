@@ -29,7 +29,7 @@ export const MissionHero: React.FC = () => {
 
         <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold">
           <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} />
-          <span>NASA / ISRO / ESA / JAXA</span>
+          <span>NASA / ISRO / ESA / JAXA / Commercial</span>
         </span>
       </div>
 
@@ -50,6 +50,13 @@ export const MissionHero: React.FC = () => {
             >
               <span>{t('missions:categories.ALL')}</span>
               <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" strokeWidth={1.75} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToId('launch-watch-2026')}
+              className="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-500/35 text-xs font-semibold transition-colors"
+            >
+              2026 Launch Watch
             </button>
             <button
               type="button"

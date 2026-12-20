@@ -45,28 +45,28 @@ export const RealMissionImageManifestViewer: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         
         {/* Never Box */}
-        <div className="p-4 rounded-2xl bg-rose-950/40 border border-rose-500/30 space-y-2 text-rose-200">
-          <div className="flex items-center gap-1.5 text-rose-400 font-bold text-xs uppercase">
-            <X className="w-4 h-4 text-rose-500" />
+        <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-500/30 space-y-2 text-rose-900 dark:text-rose-200">
+          <div className="flex items-center gap-1.5 text-rose-700 dark:text-rose-400 font-bold text-xs uppercase">
+            <X className="w-4 h-4 text-rose-600 dark:text-rose-500" />
             <span>NEVER DO THIS (STRICT PROHIBITION):</span>
           </div>
           <div className="space-y-1 font-sans text-xs">
             {rulesNever.map((r) => (
-              <div key={r.mis} className="flex justify-between items-center bg-slate-950/60 p-2 rounded-xl border border-rose-500/20">
-                <strong className="text-white font-mono text-[11px]">{r.mis}</strong>
-                <span className="text-rose-400 font-mono text-[10px]">❌ {r.bad}</span>
+              <div key={r.mis} className="flex justify-between items-center bg-white dark:bg-slate-950/80 p-2 rounded-xl border border-rose-200 dark:border-rose-500/20">
+                <strong className="text-slate-900 dark:text-white font-mono text-[11px]">{r.mis}</strong>
+                <span className="text-rose-700 dark:text-rose-400 font-mono text-[10px]">❌ {r.bad}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Always Box */}
-        <div className="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 space-y-2 text-emerald-200">
-          <div className="flex items-center gap-1.5 text-emerald-400 font-bold text-xs uppercase">
-            <Check className="w-4 h-4 text-emerald-500" />
+        <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/30 space-y-2 text-emerald-900 dark:text-emerald-200">
+          <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-bold text-xs uppercase">
+            <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-500" />
             <span>ALWAYS DO THIS (MANDATORY MANIFEST FLOW):</span>
           </div>
-          <div className="p-3 rounded-xl bg-slate-950/60 border border-emerald-500/20 font-mono text-[11px] text-slate-200 space-y-1.5">
+          <div className="p-3 rounded-xl bg-white dark:bg-slate-950/80 border border-emerald-200 dark:border-emerald-500/20 font-mono text-[11px] text-slate-800 dark:text-slate-200 space-y-1.5">
             <div>1. Mission Name ──&gt; Exact Spacecraft</div>
             <div>2. Exact Spacecraft ──&gt; Exact Official Image</div>
             <div>3. Exact Official Image ──&gt; Verified Source &amp; Credit</div>
@@ -78,7 +78,7 @@ export const RealMissionImageManifestViewer: React.FC = () => {
 
       {/* 3. MISSION SELECTOR RIBBON */}
       <div className="space-y-2">
-        <span className="text-[10px] text-slate-400 uppercase font-bold block">
+        <span className="text-[10px] text-slate-600 dark:text-slate-400 uppercase font-bold block">
           SELECT MISSION TO INSPECT DUAL SPACECRAFT vs SCIENCE MANIFEST:
         </span>
         <div className="flex flex-wrap gap-2">
@@ -176,7 +176,7 @@ export const RealMissionImageManifestViewer: React.FC = () => {
               </div>
 
               <div className="pt-2">
-                <SourceBadge sources={[{ name: activeManifest.agency as any, url: activeManifest.hardwareImage.sourceUrl }]} />
+                <SourceBadge tone="darkSurface" sources={[{ name: activeManifest.agency as any, url: activeManifest.hardwareImage.sourceUrl }]} />
               </div>
             </div>
           </div>
@@ -214,7 +214,7 @@ export const RealMissionImageManifestViewer: React.FC = () => {
               </div>
 
               <div className="pt-2">
-                <SourceBadge sources={[{ name: activeManifest.agency as any, url: activeManifest.scienceImage.sourceUrl }]} />
+                <SourceBadge tone="darkSurface" sources={[{ name: activeManifest.agency as any, url: activeManifest.scienceImage.sourceUrl }]} />
               </div>
             </div>
           </div>

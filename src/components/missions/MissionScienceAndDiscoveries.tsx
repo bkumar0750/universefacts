@@ -129,7 +129,7 @@ export const MissionScienceAndDiscoveries: React.FC = () => {
 
       {/* 3. FEATURE 8: VERIFIED MISSION RECORDS */}
       <div className="space-y-4 pt-6 border-t border-slate-200 dark:border-white/10">
-        <div className="flex items-center gap-2 text-amber-600 dark:text-amber-300 font-bold text-sm">
+        <div className="flex items-center gap-2 text-amber-700 dark:text-amber-300 font-bold text-sm">
           <Trophy className="w-4 h-4 text-amber-500" />
           <span>VERIFIED SPACE EXPLORATION RECORDS</span>
         </div>

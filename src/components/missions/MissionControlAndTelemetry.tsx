@@ -54,12 +54,12 @@ export const MissionControlAndTelemetry: React.FC = () => {
   };
 
   const STATUS_LEGEND = [
-    { label: 'ACTIVE', badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40', desc: 'Spacecraft operational & transmitting data' },
-    { label: 'EXTENDED', badge: 'bg-amber-500/20 text-amber-300 border-amber-500/40', desc: 'Primary mission completed, extended science active' },
-    { label: 'COMPLETE', badge: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40', desc: 'All primary & secondary science objectives achieved' },
-    { label: 'PLANNED', badge: 'bg-slate-500/20 text-slate-300 border-slate-500/40', desc: 'Approved for development & scheduled launch' },
-    { label: 'PROPOSED', badge: 'bg-purple-500/20 text-purple-300 border-purple-500/40', desc: 'Concept study under agency evaluation' },
-    { label: 'FAILED', badge: 'bg-rose-500/20 text-rose-300 border-rose-500/40', desc: 'Spacecraft lost during launch or operations' }
+    { label: 'ACTIVE', badge: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/40', desc: 'Spacecraft operational & transmitting data' },
+    { label: 'EXTENDED', badge: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/40', desc: 'Primary mission completed, extended science active' },
+    { label: 'COMPLETE', badge: 'bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border-cyan-500/40', desc: 'All primary & secondary science objectives achieved' },
+    { label: 'PLANNED', badge: 'bg-slate-500/15 text-slate-800 dark:text-slate-300 border-slate-500/40', desc: 'Approved for development & scheduled launch' },
+    { label: 'PROPOSED', badge: 'bg-purple-500/15 text-purple-800 dark:text-purple-300 border-purple-500/40', desc: 'Concept study under agency evaluation' },
+    { label: 'FAILED', badge: 'bg-rose-500/15 text-rose-800 dark:text-rose-300 border-rose-500/40', desc: 'Spacecraft lost during launch or operations' }
   ];
 
   return (
