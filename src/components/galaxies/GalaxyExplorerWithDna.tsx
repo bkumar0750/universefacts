@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Compass, Dna, GitCompare } from 'lucide-react';
 import { COMPREHENSIVE_GALAXIES_DATABASE } from '../../data/galaxiesAtlasData';
 import type { ComprehensiveGalaxy } from '../../data/galaxiesAtlasData';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../SafeImage';
 
 export const GalaxyExplorerWithDna: React.FC = () => {
   const [selectedGalaxyId, setSelectedGalaxyId] = useState<string>('milky-way');
@@ -207,17 +208,21 @@ export const GalaxyExplorerWithDna: React.FC = () => {
           
           {/* Left Galaxy Portrait & Telemetry */}
           <div className="lg:col-span-5 relative rounded-2xl overflow-hidden border border-cyan-500/30 bg-slate-950 flex flex-col justify-end p-5 group min-h-[360px]">
-            <img
+            <SafeImage
               src={selectedGalaxy.images[0].imageUrl}
+              fallbackSrc={DEFAULT_COSMIC_FALLBACK}
               alt={selectedGalaxy.name}
+              loading="eager"
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#020516] via-[#020516]/40 to-transparent" />
 
             <div className="relative z-10 space-y-2 font-mono text-xs">
-              <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 backdrop-blur-md">
-                {selectedGalaxy.images[0].imageType}
-              </span>
+              <div className="inline-block rounded-full bg-slate-950/85">
+                <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 backdrop-blur-md">
+                  {selectedGalaxy.images[0].imageType}
+                </span>
+              </div>
 
               <h3 className="text-2xl font-display font-bold text-white">{selectedGalaxy.name}</h3>
               

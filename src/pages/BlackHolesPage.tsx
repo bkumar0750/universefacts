@@ -9,6 +9,8 @@ import { Flame } from 'lucide-react';
 import { SourceBadge } from '../components/SourceBadge';
 import { ScienceMediaBadge } from '../components/ScienceMediaBadge';
 import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../components/SafeImage';
+import { BlackHolesFrontiersStudio } from '../components/deep-space/BlackHolesFrontiersStudio';
+import { RelatedContentSection } from '../components/RelatedContentSection';
 
 export const BlackHolesPage: React.FC = () => {
   const { t } = useTranslation('black-holes');
@@ -19,7 +21,7 @@ export const BlackHolesPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="space-y-8 pb-8">
+    <div className="space-y-6 pb-8">
       {/* Header */}
       <div className="space-y-2">
         <div className="eyebrow">
@@ -36,6 +38,9 @@ export const BlackHolesPage: React.FC = () => {
 
       {/* Gravitational Lensing, Photon Ring & Horizon Comparison Schematic */}
       <BlackHoleLensingDiagram />
+
+      {/* Interactive 10-Frontier Relativity & Horizon Research Studio */}
+      <BlackHolesFrontiersStudio />
 
       {/* Interactive Black Hole Structure Visualizer */}
       <BlackHoleVisualizer />
@@ -60,16 +65,18 @@ export const BlackHolesPage: React.FC = () => {
                       src={bh.image}
                       fallbackSrc={DEFAULT_COSMIC_FALLBACK}
                       alt={`${bh.name} — ${bh.type}`}
-                      loading="lazy"
+                      loading="eager"
                       className="w-full h-full object-cover opacity-90"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
                     <div className="absolute top-3 start-3 end-3 flex items-center justify-between gap-2 z-10">
-                      <ScienceMediaBadge
-                        kind={isEhtReal ? 'Scientific Observation' : "Artist's Concept"}
-                        source={isEhtReal ? t('ehtSource') : t('simSource')}
-                        compact
-                      />
+                      <div className="rounded-full bg-slate-950/85">
+                        <ScienceMediaBadge
+                          kind={isEhtReal ? 'Scientific Observation' : "Artist's Concept"}
+                          source={isEhtReal ? t('ehtSource') : t('simSource')}
+                          compact
+                        />
+                      </div>
                       <span dir="ltr" className="text-[10px] font-mono text-white/95 bg-slate-950/85 px-2.5 py-0.5 rounded-md border border-white/15">
                         {bh.distanceFromEarth}
                       </span>
@@ -103,6 +110,13 @@ export const BlackHolesPage: React.FC = () => {
           })}
         </div>
       </section>
+
+      <RelatedContentSection
+        prev={{ label: 'Nebulae & Stellar Nurseries', sub: 'Ionized Shells & Protostars', path: '/nebulae' }}
+        next={{ label: 'Multiverse Hypotheses', sub: 'CMB Bounds & Quantum Worlds', path: '/multiverse' }}
+        relatedPaths={['/galaxies', '/nebulae', '/universe']}
+        heading="Explore Related Deep Space"
+      />
     </div>
   );
 };

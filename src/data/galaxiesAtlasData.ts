@@ -121,7 +121,7 @@ export const COMPREHENSIVE_GALAXIES_DATABASE: ComprehensiveGalaxy[] = [
         id: 'mw-recon-01',
         object: 'Milky Way Galaxy',
         title: 'Artist Reconstruction of Milky Way Structure',
-        imageUrl: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop',
+        imageUrl: '/images/evolution/ch18-milky-way-barred-spiral.jpg',
         sourceName: 'NASA / JPL-Caltech',
         sourceUrl: 'https://science.nasa.gov/galaxies/milky-way/',
         telescope: 'Spitzer Space Telescope & Gaia',
@@ -133,10 +133,10 @@ export const COMPREHENSIVE_GALAXIES_DATABASE: ComprehensiveGalaxy[] = [
       }
     ],
     wavelengthData: {
-      visible: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop',
-      infrared: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
-      radio: 'https://images.unsplash.com/photo-1543722530-d2c3201371e7?q=80&w=1200&auto=format&fit=crop',
-      xray: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop'
+      visible: '/images/evolution/ch18-milky-way-barred-spiral.jpg',
+      infrared: '/images/evolution/ch18-milky-way-spitzer.jpg',
+      radio: '/images/evolution/ch18-thick-disk.jpg',
+      xray: '/images/evolution/ch16-overmassive-black-hole.jpg'
     },
     sources: [
       { name: 'NASA', url: 'https://science.nasa.gov/galaxies/milky-way/', articleTitle: 'Milky Way Structure & Demographics' },
@@ -190,7 +190,7 @@ export const COMPREHENSIVE_GALAXIES_DATABASE: ComprehensiveGalaxy[] = [
         id: 'm31-obs-01',
         object: 'Andromeda Galaxy (M31)',
         title: 'Hubble Composite Portrait of Andromeda',
-        imageUrl: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop',
+        imageUrl: '/images/evolution/ch19-andromeda-hubble.jpg',
         sourceName: 'NASA / ESA Hubble',
         sourceUrl: 'https://science.nasa.gov/missions/hubble/',
         telescope: 'Hubble Space Telescope',
@@ -202,9 +202,9 @@ export const COMPREHENSIVE_GALAXIES_DATABASE: ComprehensiveGalaxy[] = [
       }
     ],
     wavelengthData: {
-      visible: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
-      infrared: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
-      radio: 'https://images.unsplash.com/photo-1543722530-d2c3201371e7?q=80&w=1200&auto=format&fit=crop'
+      visible: '/images/evolution/ch19-andromeda-hubble.jpg',
+      infrared: '/images/evolution/ch19-local-group-galactic-neighbours.jpg',
+      radio: '/images/evolution/ch18-thick-disk.jpg'
     },
     sources: [
       { name: 'NASA', url: 'https://science.nasa.gov/missions/hubble/', articleTitle: 'Hubble M31 Survey' }
@@ -253,7 +253,7 @@ export const COMPREHENSIVE_GALAXIES_DATABASE: ComprehensiveGalaxy[] = [
         id: 'm33-obs-01',
         object: 'Triangulum Galaxy (M33)',
         title: 'M33 High Resolution Star Formations',
-        imageUrl: 'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=1200&auto=format&fit=crop',
+        imageUrl: '/images/evolution/ch19-triangulum-hubble.jpg',
         sourceName: 'ESA / Hubble',
         sourceUrl: 'https://www.esa.int/',
         telescope: 'Hubble Space Telescope',
@@ -315,7 +315,7 @@ export const COMPREHENSIVE_GALAXIES_DATABASE: ComprehensiveGalaxy[] = [
         id: 'm51-obs-01',
         object: 'Whirlpool Galaxy (M51)',
         title: 'Grand Design Arms and Companion NGC 5195',
-        imageUrl: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
+        imageUrl: '/images/evolution/ch18-gse-merger.jpg',
         sourceName: 'NASA / ESA STScI',
         sourceUrl: 'https://hubblesite.org/',
         telescope: 'Hubble Space Telescope ACS',
@@ -377,7 +377,7 @@ export const COMPREHENSIVE_GALAXIES_DATABASE: ComprehensiveGalaxy[] = [
         id: 'm104-obs-01',
         object: 'Sombrero Galaxy (M104)',
         title: 'Dense Bulge and Dark Dust Ring of M104',
-        imageUrl: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
+        imageUrl: '/images/evolution/ch18-thick-disk.jpg',
         sourceName: 'NASA / STScI',
         sourceUrl: 'https://hubblesite.org/',
         telescope: 'Hubble & Spitzer',
@@ -435,7 +435,7 @@ export const COMPREHENSIVE_GALAXIES_DATABASE: ComprehensiveGalaxy[] = [
         id: 'lmc-obs-01',
         object: 'Large Magellanic Cloud',
         title: 'Tarantula Nebula and LMC Starburst Regions',
-        imageUrl: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
+        imageUrl: '/images/evolution/ch15-orion-nebula.jpg',
         sourceName: 'ESO / NASA JWST',
         sourceUrl: 'https://www.eso.org/',
         telescope: 'JWST & VLT',
@@ -493,7 +493,7 @@ export const COMPREHENSIVE_GALAXIES_DATABASE: ComprehensiveGalaxy[] = [
         id: 'cartwheel-obs-01',
         object: 'Cartwheel Galaxy',
         title: 'JWST Composite of Cartwheel Cosmic Ring',
-        imageUrl: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
+        imageUrl: '/images/evolution/ch18-protogalaxy-chaos.jpg',
         sourceName: 'NASA / ESA JWST',
         sourceUrl: 'https://webbtelescope.org/',
         telescope: 'James Webb Space Telescope (NIRCam/MIRI)',
@@ -555,7 +555,7 @@ export const COMPREHENSIVE_GALAXIES_DATABASE: ComprehensiveGalaxy[] = [
         id: 'm87-obs-01',
         object: 'Messier 87',
         title: 'M87 Core Jet and EHT Black Hole Shadow',
-        imageUrl: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
+        imageUrl: '/images/evolution/ch16-overmassive-black-hole.jpg',
         sourceName: 'Event Horizon Telescope / NASA',
         sourceUrl: 'https://eventhorizontelescope.org/',
         telescope: 'EHT Network & Hubble',
@@ -618,7 +618,7 @@ export const COMPREHENSIVE_GALAXIES_DATABASE: ComprehensiveGalaxy[] = [
         id: 'm82-obs-01',
         object: 'Messier 82',
         title: 'Hydrogen Outflows in M82 Starburst Galaxy',
-        imageUrl: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
+        imageUrl: '/images/evolution/ch13-hypernova-jet.jpg',
         sourceName: 'NASA Chandra & Hubble',
         sourceUrl: 'https://chandra.harvard.edu/',
         telescope: 'Chandra X-Ray Observatory & Hubble',
@@ -680,7 +680,7 @@ export const COMPREHENSIVE_GALAXIES_DATABASE: ComprehensiveGalaxy[] = [
         id: '3c273-obs-01',
         object: '3C 273 Quasar',
         title: '3C 273 Relativistic Jet and Luminous Core',
-        imageUrl: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
+        imageUrl: '/images/evolution/ch16-super-eddington-cocoon.jpg',
         sourceName: 'NASA Hubble Space Telescope',
         sourceUrl: 'https://hubblesite.org/',
         telescope: 'Hubble Coronagraphic Camera',

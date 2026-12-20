@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ZoomOut, ChevronLeft, ChevronRight } from 'lucide-react';
+import { SafeImage } from '../SafeImage';
 
 interface ScaleStep {
   id: string;
@@ -22,7 +23,7 @@ const SCALE_STEPS: ScaleStep[] = [
     lightTravelTime: '5.6 Nanoseconds',
     objectEstimate: '~8 Billion Humans',
     whatWeCanObserve: 'Biological organisms, surface chemistry, terrestrial atmosphere',
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch100-earth-horizon.jpg',
     desc: 'The human observer scale on Earth. All physical measurements originate from human instruments.'
   },
   {
@@ -33,7 +34,7 @@ const SCALE_STEPS: ScaleStep[] = [
     lightTravelTime: '0.042 Seconds (Equatorial Circumference)',
     objectEstimate: '1 Planet, 8B Humans, 1 Moon',
     whatWeCanObserve: 'Continents, oceans, magnetosphere, low-Earth orbits',
-    image: 'https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/planets/earth.webp',
     desc: 'Our terrestrial home planet inside the inner Solar System habitable zone.'
   },
   {
@@ -44,7 +45,7 @@ const SCALE_STEPS: ScaleStep[] = [
     lightTravelTime: '1.28 Seconds',
     objectEstimate: '1 Natural Satellite (Moon)',
     whatWeCanObserve: 'Lunar craters, cislunar space, Apollo landing sites, Lagrange points',
-    image: 'https://images.unsplash.com/photo-1532693322450-2cb5c511067d?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch91-apollo-earthrise.jpg',
     desc: 'The nearest celestial body bound to Earth by gravity.'
   },
   {
@@ -55,7 +56,7 @@ const SCALE_STEPS: ScaleStep[] = [
     lightTravelTime: '13.8 Hours (Heliosphere Edge)',
     objectEstimate: '8 Major Planets, 200+ Moons, 1M+ Asteroids',
     whatWeCanObserve: 'Sun, planetary magnetospheres, Kuiper belt objects, Voyager probes',
-    image: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/planets/jupiter.webp',
     desc: 'Gravitationally bound system centered on yellow dwarf star Sol.'
   },
   {
@@ -66,7 +67,7 @@ const SCALE_STEPS: ScaleStep[] = [
     lightTravelTime: '1.0 Year',
     objectEstimate: 'Oort Cloud Cometary Reservoir',
     whatWeCanObserve: 'Trillions of icy cometary nuclei, interstellar dust grains',
-    image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch20-structure-of-solar-neighbourhood.jpg',
     desc: 'The metric distance light travels in one Julian year in vacuum.'
   },
   {
@@ -77,7 +78,7 @@ const SCALE_STEPS: ScaleStep[] = [
     lightTravelTime: '100,000 Years Across Disk',
     objectEstimate: '100 - 400 Billion Stars',
     whatWeCanObserve: 'Stellar spiral arms, Sagittarius A*, nebulae, open & globular clusters',
-    image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch18-milky-way-spitzer.jpg',
     desc: 'Barred spiral galaxy home to the Solar System.'
   },
   {
@@ -88,18 +89,18 @@ const SCALE_STEPS: ScaleStep[] = [
     lightTravelTime: '10 Million Years',
     objectEstimate: '50+ Galaxies (M31, Milky Way, M33)',
     whatWeCanObserve: 'Andromeda spiral arms, Magellanic Clouds, dwarf satellite galaxies',
-    image: 'https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch19-andromeda-hubble.jpg',
     desc: 'Gravitationally bound cluster of local galaxies.'
   },
   {
     id: 'cosmic-web',
     name: '8. Cosmic Web Filaments',
-    sizeMeters: '1.0 × 10²5 meters',
+    sizeMeters: '1.0 × 10²⁵ meters',
     sizeHumanReadable: '1 Billion Light-Years',
     lightTravelTime: '1 Billion Years',
     objectEstimate: 'Millions of Galaxy Clusters & Voids',
     whatWeCanObserve: 'Sloan Great Wall, intergalactic gas filaments, cosmic voids',
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch12-first-galaxies-cosmic-structure.jpg',
     desc: 'The large-scale scaffolding of dark matter and galaxy filaments.'
   },
   {
@@ -110,7 +111,7 @@ const SCALE_STEPS: ScaleStep[] = [
     lightTravelTime: '13.8 Billion Years',
     objectEstimate: '2 Trillion Galaxies, 10⁸⁰ Atoms',
     whatWeCanObserve: 'Cosmic Microwave Background (CMB), MoM-z14 galaxy, earliest quasars',
-    image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch10-hubble-deep-field.jpg',
     desc: 'The boundary horizon of all observable matter in the cosmos.'
   }
 ];
@@ -120,7 +121,7 @@ export const UniverseScaleExplorer: React.FC = () => {
   const current = SCALE_STEPS[scaleIdx];
 
   return (
-    <section id="scale-explorer" className="glass-panel p-6 sm:p-10 rounded-3xl border border-cyan-500/40 dark:bg-[#02071a] bg-white/90 space-y-6 shadow-2xl transition-colors">
+    <section id="scale-explorer" className="glass-panel p-5 sm:p-8 rounded-3xl border border-cyan-500/40 space-y-6 shadow-2xl transition-colors">
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-4">
@@ -172,53 +173,60 @@ export const UniverseScaleExplorer: React.FC = () => {
       </div>
 
       {/* Visual Canvas Display Frame */}
-      <div className="relative w-full h-[360px] sm:h-[440px] rounded-2xl border border-slate-300 dark:border-white/15 overflow-hidden shadow-inner group">
-        <img
+      <div className="relative w-full h-[320px] sm:h-[420px] rounded-2xl border border-slate-300 dark:border-white/15 bg-slate-950 overflow-hidden shadow-inner group">
+        <SafeImage
           src={current.image}
+          fallbackSrc="/images/evolution/ch10-hubble-deep-field.jpg"
           alt={current.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-950/20 p-6 flex flex-col justify-between" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-950/25" />
 
-        {/* Top Badges */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
-          <span className="px-3.5 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 backdrop-blur-md">
-            Meters: {current.sizeMeters}
-          </span>
-          <span className="px-3.5 py-1 rounded-full text-xs font-mono font-bold bg-purple-500/30 text-purple-200 border border-purple-400/40 backdrop-blur-md">
-            Light Travel: {current.lightTravelTime}
-          </span>
-        </div>
+        <div className="relative z-10 h-full p-4 sm:p-6 flex flex-col justify-between">
+          {/* Top Badges */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-slate-950/85 text-cyan-200 border border-cyan-400/40 backdrop-blur-md">
+              Meters: {current.sizeMeters}
+            </span>
+            <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-slate-950/85 text-purple-200 border border-purple-400/40 backdrop-blur-md">
+              Light Travel: {current.lightTravelTime}
+            </span>
+          </div>
 
-        {/* Bottom Details */}
-        <div className="relative z-10 space-y-2 max-w-2xl text-white">
-          <h3 className="text-2xl sm:text-3xl font-display font-extrabold drop-shadow">
-            {current.name}
-          </h3>
-          <p className="text-xs sm:text-sm text-slate-200 font-sans leading-relaxed drop-shadow">
-            {current.desc}
-          </p>
+          {/* Bottom Details */}
+          <div className="space-y-1.5 max-w-2xl text-white px-8 sm:px-10">
+            <h3 className="text-xl sm:text-3xl font-display font-extrabold drop-shadow">
+              {current.name}
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-200 font-sans leading-relaxed drop-shadow">
+              {current.desc}
+            </p>
+          </div>
         </div>
 
         {/* Left/Right Buttons */}
-        <div className="absolute inset-y-0 inset-x-4 flex items-center justify-between pointer-events-none z-20">
+        <div className="absolute inset-y-0 inset-x-3 flex items-center justify-between pointer-events-none z-20">
           <button
+            type="button"
+            aria-label="Previous cosmic scale"
             onClick={() => setScaleIdx((prev) => Math.max(0, prev - 1))}
             disabled={scaleIdx === 0}
-            className={`p-3 rounded-full backdrop-blur-md transition-all pointer-events-auto ${
-              scaleIdx === 0 ? 'opacity-30 cursor-not-allowed bg-slate-900/50' : 'bg-slate-900/80 text-white hover:bg-cyan-500 hover:text-black'
+            className={`p-2.5 rounded-full backdrop-blur-md transition-all pointer-events-auto ${
+              scaleIdx === 0 ? 'opacity-30 cursor-not-allowed bg-slate-900/50 text-slate-400' : 'bg-slate-900/85 text-white hover:bg-cyan-500 hover:text-black'
             }`}
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-5 h-5" />
           </button>
           <button
+            type="button"
+            aria-label="Next cosmic scale"
             onClick={() => setScaleIdx((prev) => Math.min(SCALE_STEPS.length - 1, prev + 1))}
             disabled={scaleIdx === SCALE_STEPS.length - 1}
-            className={`p-3 rounded-full backdrop-blur-md transition-all pointer-events-auto ${
-              scaleIdx === SCALE_STEPS.length - 1 ? 'opacity-30 cursor-not-allowed bg-slate-900/50' : 'bg-slate-900/80 text-white hover:bg-cyan-500 hover:text-black'
+            className={`p-2.5 rounded-full backdrop-blur-md transition-all pointer-events-auto ${
+              scaleIdx === SCALE_STEPS.length - 1 ? 'opacity-30 cursor-not-allowed bg-slate-900/50 text-slate-400' : 'bg-slate-900/85 text-white hover:bg-cyan-500 hover:text-black'
             }`}
           >
-            <ChevronRight className="w-6 h-6" />
+            <ChevronRight className="w-5 h-5" />
           </button>
         </div>
       </div>

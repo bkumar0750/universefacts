@@ -147,9 +147,9 @@ export const UniverseMultiWavelengthAndFalseColor: React.FC = () => {
         </div>
 
         <div className="p-6 rounded-3xl bg-slate-950 border border-purple-500/40 text-white space-y-4 shadow-xl">
-          <div className="grid grid-cols-1 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-center text-[10px]">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-2 pb-1 lg:grid lg:grid-cols-7 lg:overflow-visible text-center text-[10px]">
             {PIPELINE.map((p, idx) => (
-              <div key={idx} className="p-3 rounded-xl bg-slate-900 border border-purple-500/30 font-bold text-purple-300 flex items-center justify-center">
+              <div key={idx} className="shrink-0 w-[124px] lg:w-auto snap-start p-3 rounded-xl bg-slate-900 border border-purple-500/30 font-bold text-purple-300 flex items-center justify-center">
                 {p}
               </div>
             ))}

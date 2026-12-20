@@ -1221,5 +1221,192 @@ export async function seedDatabase(): Promise<void> {
         [now],
       );
     }
+
+    // 14. Sync updated local nebulae assets and Cassiopeia A entry
+    const nebulaeUpgradeDone = queryOne<{ key: string }>(
+      "SELECT key FROM site_settings WHERE key = 'seed_nebulae_local_images_v1'",
+    );
+    if (!nebulaeUpgradeDone) {
+      nebulaeData.forEach((n, idx) => {
+        execute(
+          `INSERT INTO atlas_items (
+            id, slug, item_type, title, subtitle, category, description,
+            image, metadata_json, sources_json, sort_order, status, created_at, updated_at
+          ) VALUES (?, ?, 'nebula', ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)
+          ON CONFLICT(id) DO UPDATE SET
+            title = excluded.title,
+            subtitle = excluded.subtitle,
+            category = excluded.category,
+            description = excluded.description,
+            image = excluded.image,
+            metadata_json = excluded.metadata_json,
+            sources_json = excluded.sources_json,
+            sort_order = excluded.sort_order,
+            status = 'published',
+            updated_at = excluded.updated_at`,
+          [
+            `nebula-${n.id}`,
+            n.id,
+            n.name,
+            `${n.type} Nebula • ${n.constellation}`,
+            n.type,
+            n.description,
+            n.image,
+            JSON.stringify({
+              type: n.type,
+              constellation: n.constellation,
+              distance: n.distance,
+              size: n.size,
+            }),
+            JSON.stringify(n.sources),
+            idx + 1,
+            now,
+            now,
+          ],
+        );
+      });
+      execute(
+        `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
+         VALUES ('seed_nebulae_local_images_v1', 'true', ?, 'system')`,
+        [now],
+      );
+    }
+
+    // 15. Sync updated local black hole assets and Abell2744-QSO1 benchmark
+    const bhUpgradeDone = queryOne<{ key: string }>(
+      "SELECT key FROM site_settings WHERE key = 'seed_black_holes_local_images_v1'",
+    );
+    if (!bhUpgradeDone) {
+      blackHolesData.forEach((bh, idx) => {
+        execute(
+          `INSERT INTO atlas_items (
+            id, slug, item_type, title, subtitle, category, description,
+            image, metadata_json, sources_json, sort_order, status, created_at, updated_at
+          ) VALUES (?, ?, 'black-hole', ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)
+          ON CONFLICT(id) DO UPDATE SET
+            title = excluded.title,
+            subtitle = excluded.subtitle,
+            category = excluded.category,
+            description = excluded.description,
+            image = excluded.image,
+            metadata_json = excluded.metadata_json,
+            sources_json = excluded.sources_json,
+            sort_order = excluded.sort_order,
+            status = 'published',
+            updated_at = excluded.updated_at`,
+          [
+            `bh-${bh.id}`,
+            bh.id,
+            bh.name,
+            `${bh.type} Black Hole • ${bh.mass}`,
+            bh.type,
+            bh.description,
+            bh.image,
+            JSON.stringify({
+              type: bh.type,
+              mass: bh.mass,
+              location: bh.location,
+              distanceFromEarth: bh.distanceFromEarth,
+              eventHorizonRadius: bh.eventHorizonRadius,
+              isObserved: bh.isObserved,
+            }),
+            JSON.stringify(bh.sources),
+            idx + 1,
+            now,
+            now,
+          ],
+        );
+      });
+      execute(
+        `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
+         VALUES ('seed_black_holes_local_images_v1', 'true', ?, 'system')`,
+        [now],
+      );
+    }
+
+    // 25. Sync galaxies table images and ensure Messier 87 profile is published
+    const galaxiesLocalImagesDone = queryOne<{ key: string }>(
+      "SELECT key FROM site_settings WHERE key = 'seed_galaxies_local_images_v1'",
+    );
+    if (!galaxiesLocalImagesDone) {
+      galaxiesData.forEach((g) => {
+        execute(
+          `INSERT INTO galaxies (
+            id, slug, name, type, distance, diameter, star_count_estimate,
+            description, notable_features_json, image, sources_json, constellation,
+            central_black_hole, status, created_at, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)
+          ON CONFLICT(id) DO UPDATE SET
+            image = excluded.image,
+            sources_json = excluded.sources_json,
+            updated_at = excluded.updated_at`,
+          [
+            g.id,
+            g.id,
+            g.name,
+            g.type,
+            g.distance,
+            g.diameter,
+            g.starCountEstimate,
+            g.description,
+            JSON.stringify(g.notableFeatures || []),
+            g.image,
+            JSON.stringify(g.sources || []),
+            g.id === 'milky-way' ? 'Sagittarius' : g.id === 'andromeda' ? 'Andromeda' : g.id === 'm87' ? 'Virgo' : 'Deep Sky',
+            g.id === 'milky-way' ? 'Sagittarius A* (4.15M M☉)' : g.id === 'sombrero' ? '1 Billion M☉ SMBH' : g.id === 'm87' ? 'M87* (6.5B M☉)' : null,
+            now,
+            now,
+          ],
+        );
+      });
+      execute(
+        `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
+         VALUES ('seed_galaxies_local_images_v1', 'true', ?, 'system')`,
+        [now],
+      );
+    }
+
+    // 26. Sync stars table images to verified local assets and ensure Crab Pulsar is published
+    const starsLocalImagesDone = queryOne<{ key: string }>(
+      "SELECT key FROM site_settings WHERE key = 'seed_stars_local_images_v1'",
+    );
+    if (!starsLocalImagesDone) {
+      starsData.forEach((s) => {
+        execute(
+          `INSERT INTO stars (
+            id, slug, name, type, constellation, distance_from_earth,
+            mass, radius, temperature, luminosity, description, evolution_stage,
+            image, sources_json, status, created_at, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)
+          ON CONFLICT(id) DO UPDATE SET
+            image = excluded.image,
+            sources_json = excluded.sources_json,
+            updated_at = excluded.updated_at`,
+          [
+            s.id,
+            s.id,
+            s.name,
+            s.type,
+            s.constellation,
+            s.distanceFromEarth,
+            s.mass,
+            s.radius,
+            s.temperature,
+            s.luminosity,
+            s.description,
+            s.evolutionStage,
+            s.image,
+            JSON.stringify(s.sources || []),
+            now,
+            now,
+          ],
+        );
+      });
+      execute(
+        `INSERT OR IGNORE INTO site_settings (key, value_json, updated_at, updated_by)
+         VALUES ('seed_stars_local_images_v1', 'true', ?, 'system')`,
+        [now],
+      );
+    }
   });
 }

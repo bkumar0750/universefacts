@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Disc, ZoomIn, AlertTriangle, ShieldCheck } from 'lucide-react';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../SafeImage';
 
 interface ZoomLevel {
   id: string;
@@ -17,7 +18,7 @@ const ZOOM_LEVELS: ZoomLevel[] = [
     title: '1. ENTIRE GALAXY DISK',
     scale: '100,000 Light-Years across',
     massScale: '~1 Trillion Solar Masses (Stars + Dark Matter)',
-    image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch18-milky-way-barred-spiral.jpg',
     description: 'The galaxy is an enormous gravitational system spanning over 100,000 light-years containing hundreds of billions of stars, interstellar gas clouds, and dark matter halos.',
     scientificFact: 'The galaxy is NOT a black hole. Stars orbit the total mass of the galaxy, not just the central black hole.'
   },
@@ -26,7 +27,7 @@ const ZOOM_LEVELS: ZoomLevel[] = [
     title: '2. CENTRAL GALACTIC BULGE',
     scale: '10,000 Light-Years across',
     massScale: '~20 Billion Solar Masses (Old Population II Stars)',
-    image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch18-milky-way-spitzer.jpg',
     description: 'A spherical, tightly packed stellar hub dominated by ancient red giant stars orbiting in randomized 3D directions.',
     scientificFact: 'Stellar density in the galactic bulge is thousands of times higher than in our solar neighborhood.'
   },
@@ -35,7 +36,7 @@ const ZOOM_LEVELS: ZoomLevel[] = [
     title: '3. SUPERMASSIVE BLACK HOLE',
     scale: '0.1 Astronomical Units (Event Horizon ~24 Million km)',
     massScale: '4.15 Million Solar Masses (Sagittarius A*)',
-    image: 'https://images.unsplash.com/photo-1543722530-d2c3201371e7?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch16-overmassive-black-hole.jpg',
     description: 'A compact gravitational singularity in space-time occupying a tiny fraction of the core radius.',
     scientificFact: 'Sagittarius A* has a mass of 4.15 million Suns, but its event horizon is smaller than Mercury’s orbit!'
   },
@@ -44,7 +45,7 @@ const ZOOM_LEVELS: ZoomLevel[] = [
     title: '4. ACCRETION DISK & FRICTION',
     scale: '10 to 100 AU',
     massScale: 'Superheated Relativistic Plasma (Millions of K)',
-    image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch16-super-eddington-cocoon.jpg',
     description: 'Interstellar gas spiraling inward experiences immense gravitational friction, glowing at millions of degrees in X-rays.',
     scientificFact: 'Accretion disks convert up to 40% of infalling mass into pure radiation energy (compared to 0.7% for nuclear fusion).'
   },
@@ -53,7 +54,7 @@ const ZOOM_LEVELS: ZoomLevel[] = [
     title: '5. RELATIVISTIC GALACTIC JETS',
     scale: '5,000 to 100,000 Light-Years',
     massScale: 'Relativistic Particle Beams near light speed',
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch13-hypernova-jet.jpg',
     description: 'Magnetic field lines channel plasma away from the event horizon poles, blasting jet columns across intergalactic space.',
     scientificFact: 'Active black holes like M87* (6.5 Billion M☉) launch 5,000 light-year jets out of their host galaxies!'
   }
@@ -65,7 +66,7 @@ export const BlackHoleToGalaxyZoom: React.FC = () => {
   const step = ZOOM_LEVELS[activeStepIdx];
 
   return (
-    <section id="black-hole-to-galaxy" className="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020516] space-y-6 animate-fade-in-up">
+    <section id="black-hole-to-galaxy" className="backdrop-blur-md shadow-xl p-5 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020516] space-y-6 animate-fade-in-up">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
           <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">
@@ -115,9 +116,11 @@ export const BlackHoleToGalaxyZoom: React.FC = () => {
         
         {/* Left Frame */}
         <div className="lg:col-span-6 relative rounded-2xl overflow-hidden border border-purple-500/30 bg-slate-950 flex flex-col justify-end p-5 group min-h-[320px]">
-          <img
+          <SafeImage
             src={step.image}
+            fallbackSrc={DEFAULT_COSMIC_FALLBACK}
             alt={step.title}
+            loading="eager"
             className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-85"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#020516] via-[#020516]/40 to-transparent" />

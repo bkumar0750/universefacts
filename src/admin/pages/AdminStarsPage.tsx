@@ -14,7 +14,7 @@ const EMPTY_STAR = {
   luminosity: '',
   description: '',
   evolutionStage: '',
-  image: 'https://images.unsplash.com/photo-1532635241-17e820acc59f?q=80&w=1000&auto=format&fit=crop',
+  image: '/images/evolution/era03-sun-sdo.jpg',
   sourceUrl: 'https://science.nasa.gov/universe/stars/',
   status: 'published' as 'draft' | 'published' | 'archived',
 };

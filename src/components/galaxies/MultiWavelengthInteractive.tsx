@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Radio, Eye, Flame, Zap, ShieldCheck } from 'lucide-react';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../SafeImage';
 
 interface WavelengthConfig {
   id: string;
@@ -23,7 +24,7 @@ const WAVELENGTH_CONFIGS: WavelengthConfig[] = [
     color: 'text-cyan-400',
     borderColor: 'border-cyan-500/50',
     bgColor: 'bg-cyan-500/20',
-    image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch19-andromeda-hubble.jpg',
     reveals: 'Main-Sequence Stars & Interstellar Dust Extinction Lanes',
     explanation: 'The light visible to human eyes (400-700 nm) shows bright starlight from disk stars and dark dust lanes obscuring the core.',
     physicalProcess: 'Thermal blackbody radiation from stellar surfaces (3,000 K to 30,000 K)',
@@ -36,7 +37,7 @@ const WAVELENGTH_CONFIGS: WavelengthConfig[] = [
     color: 'text-amber-400',
     borderColor: 'border-amber-500/50',
     bgColor: 'bg-amber-500/20',
-    image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch18-milky-way-spitzer.jpg',
     reveals: 'Warm Cosmic Dust & Hidden Starbirth Nebulae',
     explanation: 'Infrared light penetrates dense cosmic dust clouds, uncovering embedded protostars and warm interstellar dust grains.',
     physicalProcess: 'Re-emission of heated dust grains and redshifted starlight',
@@ -49,7 +50,7 @@ const WAVELENGTH_CONFIGS: WavelengthConfig[] = [
     color: 'text-emerald-400',
     borderColor: 'border-emerald-500/50',
     bgColor: 'bg-emerald-500/20',
-    image: 'https://images.unsplash.com/photo-1543722530-d2c3201371e7?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch16-overmassive-black-hole.jpg',
     reveals: 'Cold H I Atomic Gas & Synchrotron Jet Beams',
     explanation: 'Radio telescopes map 21cm neutral hydrogen gas clouds spanning far beyond the visible stellar disk, as well as magnetic field particle acceleration.',
     physicalProcess: '21cm H I spin-flip transitions & relativistic particle synchrotron emission',
@@ -62,7 +63,7 @@ const WAVELENGTH_CONFIGS: WavelengthConfig[] = [
     color: 'text-purple-400',
     borderColor: 'border-purple-500/50',
     bgColor: 'bg-purple-500/20',
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch08-bullet-cluster.jpg',
     reveals: '100M K Hot Gas Plasma & Supermassive Black Hole Accretion Disks',
     explanation: 'X-rays highlight extreme high-energy thermal gas surrounding collapsed stellar remnants, supernova shocks, and active black hole cores.',
     physicalProcess: 'Thermal bremsstrahlung gas emission & supermassive black hole accretion disk friction',
@@ -77,7 +78,7 @@ export const MultiWavelengthInteractive: React.FC = () => {
   const IconComponent = activeBand.icon;
 
   return (
-    <section id="multi-wavelength" className="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020618] space-y-6 animate-fade-in-up">
+    <section id="multi-wavelength" className="backdrop-blur-md shadow-xl p-5 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020618] space-y-6 animate-fade-in-up">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
           <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">
@@ -128,9 +129,11 @@ export const MultiWavelengthInteractive: React.FC = () => {
         
         {/* Left Simulated Wavelength Frame */}
         <div className="lg:col-span-6 relative rounded-2xl overflow-hidden border border-cyan-500/30 bg-slate-950 flex flex-col justify-end p-5 group min-h-[320px]">
-          <img
+          <SafeImage
             src={activeBand.image}
+            fallbackSrc={DEFAULT_COSMIC_FALLBACK}
             alt={activeBand.name}
+            loading="eager"
             className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-85"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#020618] via-[#020618]/30 to-transparent" />

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UniverseHero } from '../components/universe/UniverseHero';
 import { UniverseMasterNav, type KnowledgeFilter } from '../components/universe/UniverseMasterNav';
+import { UniverseFrontiersStudio } from '../components/universe/UniverseFrontiersStudio';
 import { UniverseLiveResearchRadar } from '../components/universe/UniverseLiveResearchRadar';
 import { UniverseHowDoWeKnowAndMeasurement } from '../components/universe/UniverseHowDoWeKnowAndMeasurement';
 import { UniverseCoordinatesAnd60Sec } from '../components/universe/UniverseCoordinatesAnd60Sec';
@@ -31,7 +32,7 @@ export const UniversePage: React.FC = () => {
   const [activeKnowledgeFilter, setActiveKnowledgeFilter] = useState<KnowledgeFilter>('ALL');
 
   return (
-    <div className="text-slate-900 dark:text-slate-100 transition-colors duration-300 space-y-8 pb-8">
+    <div className="text-slate-900 dark:text-slate-100 transition-colors duration-300 space-y-6 pb-8">
       
       {/* 1. Cinematic Fly-Through Hero */}
       <UniverseHero />
@@ -49,6 +50,9 @@ export const UniversePage: React.FC = () => {
           <strong>{t(`deep-space:universe.confidence.${activeKnowledgeFilter}`, { defaultValue: activeKnowledgeFilter })}</strong>
         </div>
       )}
+
+      {/* Interactive 2026 Cosmology 5-Frontier Studio */}
+      <UniverseFrontiersStudio />
 
       {/* 3. API-Driven 2026 Live Research Radar Feed */}
       <UniverseLiveResearchRadar />

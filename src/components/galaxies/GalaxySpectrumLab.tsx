@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Radio, Clock } from 'lucide-react';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../SafeImage';
 
 interface BandInfo {
   id: string;
@@ -15,7 +16,7 @@ const WAVELENGTH_BANDS: BandInfo[] = [
     id: 'radio',
     name: 'RADIO (cm - m)',
     reveals: 'Cold H I atomic gas clouds, relativistic jet synchrotron radiation, pulsar beams.',
-    image: 'https://images.unsplash.com/photo-1543722530-d2c3201371e7?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch16-overmassive-black-hole.jpg',
     explanation: 'Radio waves penetrate dense interstellar dust, revealing cold neutral hydrogen gas and active black hole jet emission.',
     telescopes: 'VLA, ALMA, FAST, MeerKAT'
   },
@@ -23,7 +24,7 @@ const WAVELENGTH_BANDS: BandInfo[] = [
     id: 'infrared',
     name: 'INFRARED (μm - mm)',
     reveals: 'Warm cosmic dust, hidden starbirth nebulae, extreme high-redshift early galaxies.',
-    image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch18-milky-way-spitzer.jpg',
     explanation: 'Infrared light passes right through obscurant dust clouds, exposing young protostars and distant redshifted light.',
     telescopes: 'JWST, Spitzer, Herschel'
   },
@@ -31,7 +32,7 @@ const WAVELENGTH_BANDS: BandInfo[] = [
     id: 'visible',
     name: 'VISIBLE OPTICAL (400 - 700 nm)',
     reveals: 'Main-sequence stars, spiral arms, dust lanes, stellar population colors.',
-    image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch19-andromeda-hubble.jpg',
     explanation: 'The light visible to human eyes reveals disk morphology, dust extinction lanes, and stellar brightness.',
     telescopes: 'Hubble, VLT, Keck, Subaru'
   },
@@ -39,7 +40,7 @@ const WAVELENGTH_BANDS: BandInfo[] = [
     id: 'ultraviolet',
     name: 'ULTRAVIOLET (10 - 400 nm)',
     reveals: 'Hot young massive O & B stars, recent starburst episodes.',
-    image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch19-triangulum-hubble.jpg',
     explanation: 'UV radiation traces energetic massive stars that live short lives, pinpointing active star factories.',
     telescopes: 'GALEX, Hubble STIS'
   },
@@ -47,7 +48,7 @@ const WAVELENGTH_BANDS: BandInfo[] = [
     id: 'xray',
     name: 'X-RAY (0.01 - 10 nm)',
     reveals: '100M K hot intracluster gas, black hole accretion disks, supernova remnants.',
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch08-bullet-cluster.jpg',
     explanation: 'X-rays highlight high-energy thermal and magnetic plasma surrounding collapsed compact objects.',
     telescopes: 'Chandra, XMM-Newton, eROSITA'
   }
@@ -59,7 +60,7 @@ export const GalaxySpectrumLab: React.FC = () => {
   const activeBand = WAVELENGTH_BANDS.find((b) => b.id === selectedBandId) || WAVELENGTH_BANDS[2];
 
   return (
-    <section id="spectrum-lab" className="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#02071a] space-y-6 animate-fade-in-up">
+    <section id="spectrum-lab" className="backdrop-blur-md shadow-xl p-5 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#02071a] space-y-6 animate-fade-in-up">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
           <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">
@@ -98,9 +99,11 @@ export const GalaxySpectrumLab: React.FC = () => {
         
         {/* Left Simulated Wavelength Image Frame */}
         <div className="lg:col-span-6 relative rounded-2xl overflow-hidden border border-cyan-500/30 bg-slate-950 min-h-[300px] flex flex-col justify-end p-5 group">
-          <img
+          <SafeImage
             src={activeBand.image}
+            fallbackSrc={DEFAULT_COSMIC_FALLBACK}
             alt={activeBand.name}
+            loading="eager"
             className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#02071a] via-[#02071a]/30 to-transparent" />

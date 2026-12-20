@@ -9,9 +9,9 @@ export const blackHolesData: BlackHole[] = [
     location: 'Galactic Center of Milky Way',
     distanceFromEarth: '26,670 Light Years',
     eventHorizonRadius: '12 Million km (0.08 AU)',
-    description: 'The supermassive black hole anchoring the center of our Milky Way galaxy. Directly imaged by the Event Horizon Telescope (EHT) collaboration in May 2022.',
+    description: 'The supermassive black hole anchoring the center of our Milky Way galaxy, directly imaged by the Event Horizon Telescope (EHT) collaboration.',
     isObserved: true,
-    image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch16-overmassive-black-hole.jpg',
     sources: [{ name: 'ESO', url: 'https://www.eso.org/' }, { name: 'NASA', url: 'https://science.nasa.gov/universe/black-holes/' }]
   },
   {
@@ -22,9 +22,9 @@ export const blackHolesData: BlackHole[] = [
     location: 'Center of Elliptical Galaxy Virgo A (M87)',
     distanceFromEarth: '53.5 Million Light Years',
     eventHorizonRadius: '19 Billion km (120 AU)',
-    description: 'The first black hole ever directly imaged in human history (April 2019). Shoots a relativistic plasma jet over 5,000 light years into deep space.',
+    description: 'First black hole ever directly imaged (April 2019), launching a 5,000-light-year relativistic jet and tracked by multi-epoch EHT polarization campaigns.',
     isObserved: true,
-    image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch16-super-eddington-cocoon.jpg',
     sources: [{ name: 'NSF / EHT', url: 'https://eventhorizontelescope.org/' }]
   },
   {
@@ -35,9 +35,9 @@ export const blackHolesData: BlackHole[] = [
     location: 'Constellation Cygnus',
     distanceFromEarth: '7,200 Light Years',
     eventHorizonRadius: '60 km',
-    description: 'The first generally accepted stellar-mass black hole confirmed in 1971. In a tight binary orbit with a blue supergiant star HDE 226868.',
+    description: 'First widely confirmed stellar-mass black hole (1971), stripping winds in a tight binary orbit with blue supergiant HDE 226868.',
     isObserved: true,
-    image: 'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch14-gw170817-kilonova.jpg',
     sources: [{ name: 'NASA', url: 'https://chandra.harvard.edu/' }]
   },
   {
@@ -48,9 +48,9 @@ export const blackHolesData: BlackHole[] = [
     location: 'Constellation Canes Venatici',
     distanceFromEarth: '18.2 Billion Light Years',
     eventHorizonRadius: '390 Billion km (2,600 AU)',
-    description: 'An ultramassive black hole powering a hyperluminous quasar. One of the most massive black holes ever detected in the observable universe.',
+    description: 'Ultramassive quasar core among the heaviest black holes measured in the cosmos, outshining entire host galaxies across cosmic time.',
     isObserved: true,
-    image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch16-birth-of-supermassive-black-holes.jpg',
     sources: [{ name: 'Peer-Reviewed Literature', url: 'https://arxiv.org/' }]
   },
   {
@@ -61,9 +61,22 @@ export const blackHolesData: BlackHole[] = [
     location: 'Constellation Ophiuchus',
     distanceFromEarth: '1,560 Light Years',
     eventHorizonRadius: '28 km',
-    description: 'The closest known black hole to Earth, discovered by ESA’s Gaia astrometry satellite tracking the orbital motion of a Sun-like host star.',
+    description: 'Nearest known dormant black hole to Earth, revealed by ESA Gaia orbital wobble tracking of a Sun-like companion star.',
     isObserved: true,
-    image: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch18-milky-way-spitzer.jpg',
     sources: [{ name: 'ESA', url: 'https://www.esa.int/Gaia' }]
+  },
+  {
+    id: 'abell2744-qso1',
+    name: 'Abell2744-QSO1 (A2744-QSO1)',
+    type: 'Supermassive',
+    mass: '~50 Million Solar Masses',
+    location: 'Behind Pandora’s Cluster (z ≈ 7.04)',
+    distanceFromEarth: '~13.1 Billion Light Years (z ≈ 7.04)',
+    eventHorizonRadius: '~148 Million km (~1 AU)',
+    description: 'JWST NIRSpec IFU dynamical mass benchmark: a ~50M M☉ black hole outweighing its host galaxy (>2:1 BH-to-stellar ratio) ~700 Myr after the Big Bang.',
+    isObserved: true,
+    image: '/images/evolution/ch16-little-red-dots-jwst.jpg',
+    sources: [{ name: 'NASA', url: 'https://esawebb.org/' }]
   }
 ];

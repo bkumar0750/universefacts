@@ -9,11 +9,12 @@ export const GalaxyDefinitionVisualizer: React.FC = () => {
     { id: 'gas', name: 'COLD GAS & NEBULAE', desc: 'Atomic & molecular hydrogen (H I & H₂ clouds) acting as star nurseries.', color: 'text-cyan-400', bg: 'bg-cyan-500/10 border-cyan-500/30' },
     { id: 'dust', name: 'INTERSTELLAR DUST', desc: 'Microscopic carbon and silicate grains blocking visible light and reradiating in infrared.', color: 'text-rose-400', bg: 'bg-rose-500/10 border-rose-500/30' },
     { id: 'darkmatter', name: 'DARK MATTER HALO', desc: 'Massive invisible halo extending beyond visible stars, providing ~80%+ of total gravitational mass.', color: 'text-purple-400', bg: 'bg-purple-500/10 border-purple-500/30' },
-    { id: 'blackhole', name: 'CENTRAL SUPERMASSIVE BLACK HOLE', desc: 'Harbored at galactic nucleus (millions to billions of M☉). Tiny physical size relative to galaxy.', color: 'text-emerald-400', bg: 'bg-emerald-500/10 border-emerald-500/30' }
+    { id: 'blackhole', name: 'CENTRAL SUPERMASSIVE BLACK HOLE', desc: 'Harbored at galactic nucleus (millions to billions of M☉). Tiny physical size relative to galaxy.', color: 'text-emerald-400', bg: 'bg-emerald-500/10 border-emerald-500/30' },
+    { id: 'remnants', name: 'STELLAR REMNANTS & CIRCUMGALACTIC GAS', desc: 'White dwarfs, neutron stars, and diffuse 10⁶ K ionized halos enriching future stellar generations.', color: 'text-sky-400', bg: 'bg-sky-500/10 border-sky-500/30' }
   ];
 
   return (
-    <section className="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#03081a] space-y-6">
+    <section className="backdrop-blur-md shadow-xl p-5 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#03081a] space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div className="space-y-1">
           <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">

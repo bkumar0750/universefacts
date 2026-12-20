@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Sliders, Sparkles, ShieldCheck } from 'lucide-react';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../SafeImage';
 
 interface GalaxyCategory {
   id: string;
@@ -25,7 +26,7 @@ const GALAXY_LAB_TYPES: GalaxyCategory[] = [
     characteristics: ['Central Bulge', 'Rotating Disk', 'Logarithmic Spiral Arms', 'Active Gas & Dust', 'Young Population I Stars'],
     explanation: 'Spiral arms are dynamic density waves where stars and interstellar gas rotate through transient higher-density zones, sparking star formation.',
     example: 'Milky Way, Andromeda (M31), Whirlpool Galaxy (M51)',
-    image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch19-andromeda-hubble.jpg',
     imageType: 'REAL OBSERVATION',
     source: 'NASA / ESA Hubble',
     sfr: '1 - 5 Solar Masses / Year',
@@ -39,7 +40,7 @@ const GALAXY_LAB_TYPES: GalaxyCategory[] = [
     characteristics: ['Central Linear Stellar Bar', 'Bar-anchored Spiral Arms', 'Inward Gas Funneling', 'Supermassive Core BH'],
     explanation: 'Features a central bar structure composed of stars crossing the nucleus. The bar acts as a gravitational funnel directing interstellar gas toward the center.',
     example: 'Milky Way (SBbc), Large Magellanic Cloud bar',
-    image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch18-milky-way-barred-spiral.jpg',
     imageType: 'SCIENTIFIC RECONSTRUCTION',
     source: 'NASA / JPL-Caltech',
     sfr: '2 - 10 Solar Masses / Year',
@@ -53,7 +54,7 @@ const GALAXY_LAB_TYPES: GalaxyCategory[] = [
     characteristics: ['Smooth Spheroid Light', 'Depleted Cold Gas/Dust', 'Ancient Population II Stars', 'Random Orbit Orbits'],
     explanation: 'Ranges from nearly spherical (E0) to highly elongated (E7). Massive ellipticals grow through major galaxy mergers and have mostly stopped forming new stars.',
     example: 'Messier 87 (M87), Messier 60',
-    image: 'https://images.unsplash.com/photo-1543722530-d2c3201371e7?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch16-overmassive-black-hole.jpg',
     imageType: 'REAL OBSERVATION',
     source: 'NASA / EHT Collaboration',
     sfr: '< 0.1 Solar Masses / Year (Quenched)',
@@ -67,7 +68,7 @@ const GALAXY_LAB_TYPES: GalaxyCategory[] = [
     characteristics: ['Lack Symmetrical Disk/Bulge', 'Gravitationally Distorted', 'Rich in Gas & Dust', 'Violent Starburst Knots'],
     explanation: 'Irregular shapes result from close gravitational encounters, tidal interactions with larger neighbors, or internal starburst feedback.',
     example: 'Large Magellanic Cloud (LMC), Small Magellanic Cloud (SMC)',
-    image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch15-orion-nebula.jpg',
     imageType: 'REAL OBSERVATION',
     source: 'ESO / NASA JWST',
     sfr: '> 5 Solar Masses / Year',
@@ -81,7 +82,7 @@ const GALAXY_LAB_TYPES: GalaxyCategory[] = [
     characteristics: ['Distinct Disk & Bulge', 'Lacks Prominent Spiral Arms', 'Low Gas Abundance', 'Old Stellar Population'],
     explanation: 'S0 galaxies possess a central bulge and a stellar disk but have consumed or lost their spiral dust lanes, transitioning toward an elliptical state.',
     example: 'Sombrero Galaxy (M104 hybrid), NGC 2787',
-    image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch18-thick-disk.jpg',
     imageType: 'REAL OBSERVATION',
     source: 'NASA / STScI',
     sfr: '< 0.5 Solar Masses / Year',
@@ -95,7 +96,7 @@ const GALAXY_LAB_TYPES: GalaxyCategory[] = [
     characteristics: ['100 Million - 1 Billion Stars', 'Low Surface Brightness', 'High Dark Matter Ratio', 'Tidal Satellites'],
     explanation: 'NASA notes dwarf galaxies can contain as few as 100 million stars (vs 1 Trillion in giant ellipticals). Crucial building blocks of hierarchical galaxy assembly.',
     example: 'Fornax Dwarf, SagDEG Satellite',
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch19-local-group-galactic-neighbours.jpg',
     imageType: 'REAL OBSERVATION',
     source: 'NASA / ESA',
     sfr: '0.01 - 0.1 Solar Masses / Year',
@@ -109,7 +110,7 @@ const GALAXY_LAB_TYPES: GalaxyCategory[] = [
     characteristics: ['Spans >300,000 Light-Years', 'Trillions of Stars', 'Massive Dark Matter Halo', 'Giant Central Black Hole (>1B M☉)'],
     explanation: 'Massive cosmic monsters situated at the centers of dense galaxy clusters, formed by multiple galactic cannibalism mergers over cosmic time.',
     example: 'IC 1101, Messier 87',
-    image: 'https://images.unsplash.com/photo-1543722530-d2c3201371e7?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch08-bullet-cluster.jpg',
     imageType: 'REAL OBSERVATION',
     source: 'NASA / EHT',
     sfr: 'Quenched',
@@ -123,7 +124,7 @@ const GALAXY_LAB_TYPES: GalaxyCategory[] = [
     characteristics: ['Extreme Star Formation Rates', 'Superwinds of Gas', 'Bright Infrared Emission', 'Supernova Shockwaves'],
     explanation: 'Forms stars at rates so high the galaxy will exhaust its gas supply in tens of millions of years, often triggered by tidal collisions.',
     example: 'M82 (Cigar Galaxy), Antennae Galaxies',
-    image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch13-hypernova-jet.jpg',
     imageType: 'REAL OBSERVATION',
     source: 'NASA Chandra & Hubble',
     sfr: '10 - 100+ Solar Masses / Year',
@@ -137,7 +138,7 @@ const GALAXY_LAB_TYPES: GalaxyCategory[] = [
     characteristics: ['Active Accretion Disk', 'Relativistic Particle Jets', 'Broad Spectral Lines', 'Extreme Luminosity'],
     explanation: 'Infalling matter onto a supermassive black hole heats up to millions of degrees, causing the galactic nucleus to outshine billions of normal stars.',
     example: '3C 273, Seyfert Galaxy NGC 1068',
-    image: 'https://images.unsplash.com/photo-1543722530-d2c3201371e7?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch16-super-eddington-cocoon.jpg',
     imageType: 'REAL OBSERVATION',
     source: 'NASA Hubble / STScI',
     sfr: 'Variable High',
@@ -151,7 +152,7 @@ const GALAXY_LAB_TYPES: GalaxyCategory[] = [
     characteristics: ['Bright Outer Starburst Ring', 'Collisional Density Wave', 'Rare Morphological Event', 'Central Nucleus'],
     explanation: 'Forms when a smaller companion galaxy punches straight through the central disk of a larger spiral, producing an expanding ring of star formation.',
     example: 'Cartwheel Galaxy (ESO 350-40), Hoag’s Object',
-    image: 'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch18-protogalaxy-chaos.jpg',
     imageType: 'REAL OBSERVATION',
     source: 'NASA / JWST NIRCam',
     sfr: 'High in Ring Edge',
@@ -165,7 +166,7 @@ const GALAXY_LAB_TYPES: GalaxyCategory[] = [
     characteristics: ['Milky-Way Physical Extent', 'Extremely Low Surface Brightness', 'Sparse Star Density', 'High Dark Matter Fraction'],
     explanation: 'Possesses sizes comparable to major spiral galaxies but contains less than 1% of their stellar count, making them extraordinarily faint ghost galaxies.',
     example: 'Dragonfly 44',
-    image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch10-hubble-deep-field.jpg',
     imageType: 'SCIENTIFIC VISUALIZATION',
     source: 'WM Keck Observatory / Gemini',
     sfr: '< 0.01 Solar Masses / Year',
@@ -179,7 +180,7 @@ export const GalaxyClassificationLab: React.FC = () => {
   const selectedCategory = GALAXY_LAB_TYPES.find((t) => t.id === selectedTypeId) || GALAXY_LAB_TYPES[0];
 
   return (
-    <section id="hubble-lab" className="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020718] space-y-6">
+    <section id="hubble-lab" className="backdrop-blur-md shadow-xl p-5 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020718] space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
           <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">
@@ -238,9 +239,11 @@ export const GalaxyClassificationLab: React.FC = () => {
         
         {/* Left Visual Image Frame */}
         <div className="lg:col-span-5 relative rounded-2xl overflow-hidden border border-cyan-500/30 group min-h-[280px] bg-slate-950 flex flex-col justify-end p-4">
-          <img
+          <SafeImage
             src={selectedCategory.image}
+            fallbackSrc={DEFAULT_COSMIC_FALLBACK}
             alt={selectedCategory.name}
+            loading="eager"
             className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#020718] via-[#020718]/40 to-transparent" />
@@ -277,7 +280,14 @@ export const GalaxyClassificationLab: React.FC = () => {
             <span className="text-xs font-mono font-bold text-slate-400 uppercase">Key Observational Markers:</span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {selectedCategory.characteristics.map((char, idx) => (
-                <div key={idx} className="p-2.5 rounded-xl bg-slate-900/80 border border-white/5 text-xs font-mono text-cyan-300 flex items-center gap-2">
+                <div
+                  key={idx}
+                  className={`p-2.5 rounded-xl bg-slate-900/80 border border-white/5 text-xs font-mono text-cyan-300 flex items-center gap-2 ${
+                    selectedCategory.characteristics.length % 2 !== 0 && idx === selectedCategory.characteristics.length - 1
+                      ? 'sm:col-span-2'
+                      : ''
+                  }`}
+                >
                   <Sparkles className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                   <span>{char}</span>
                 </div>

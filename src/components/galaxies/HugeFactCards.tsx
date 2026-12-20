@@ -74,6 +74,15 @@ const HUGE_FACTS: HugeFact[] = [
     badge: 'COSMIC LOOKBACK TIME',
     gradient: 'from-cyan-600/20 via-indigo-600/10 to-transparent',
     borderColor: 'border-cyan-500/40'
+  },
+  {
+    id: 'f8',
+    icon: ShieldCheck,
+    headline: 'Early galaxies assembled far faster than expected.',
+    detail: 'JWST deep surveys like JADES have spectroscopically confirmed massive galaxies and five-galaxy mergers such as JWST’s Quintet within the first 300–800 million years after the Big Bang.',
+    badge: 'JWST EARLY ASSEMBLY',
+    gradient: 'from-violet-600/20 via-fuchsia-600/10 to-transparent',
+    borderColor: 'border-violet-500/40'
   }
 ];
 

@@ -97,7 +97,7 @@ export const MilkyWay3DCutaway: React.FC = () => {
     <section id="milky-way-section" className="space-y-8 animate-fade-in-up">
       
       {/* 3D Model & Outer View Notice */}
-      <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#03081c] space-y-6">
+      <div className="backdrop-blur-md shadow-xl p-5 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#03081c] space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-violet-500/10 border border-violet-500/30 text-violet-300 mb-1">
@@ -127,7 +127,7 @@ export const MilkyWay3DCutaway: React.FC = () => {
       </div>
 
       {/* 8-LAYER CUTAWAY EXPLORER */}
-      <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020616] space-y-6">
+      <div className="backdrop-blur-md shadow-xl p-5 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020616] space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">
@@ -194,7 +194,7 @@ export const MilkyWay3DCutaway: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         {/* Left Interactive Canvas S2 Orbit Simulation */}
-        <div className="lg:col-span-5 glass-panel p-6 rounded-3xl border border-cyan-500/30 bg-[#020512] flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-5 backdrop-blur-md shadow-xl p-5 sm:p-6 rounded-3xl border border-cyan-500/30 bg-[#020512] flex flex-col justify-between space-y-4">
           <div>
             <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
               SECTION 21 · GALACTIC HEART
@@ -219,7 +219,7 @@ export const MilkyWay3DCutaway: React.FC = () => {
         </div>
 
         {/* Right Active Galaxies & Quasars Interactive Suite */}
-        <div className="lg:col-span-7 glass-panel p-6 rounded-3xl border border-cyan-500/30 bg-[#03081c] space-y-6">
+        <div className="lg:col-span-7 backdrop-blur-md shadow-xl p-5 sm:p-6 rounded-3xl border border-cyan-500/30 bg-[#03081c] space-y-6">
           <div>
             <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-purple-500/10 border border-purple-500/30 text-purple-300">
               SECTIONS 24 - 27 · HIGH ENERGY ENGINES

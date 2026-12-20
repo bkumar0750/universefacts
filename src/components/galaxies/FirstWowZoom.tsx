@@ -34,7 +34,7 @@ export const FirstWowZoom: React.FC = () => {
   return (
     <section id="first-wow" className="space-y-6 animate-fade-in-up">
       {/* Wow Card Header */}
-      <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#03081c] space-y-6 relative overflow-hidden shadow-xl">
+      <div className="backdrop-blur-md shadow-xl p-6 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#03081c] space-y-6 relative overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div className="space-y-1">
             <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">

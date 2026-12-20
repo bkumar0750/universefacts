@@ -8,8 +8,8 @@ export const nebulaeData: Nebula[] = [
     constellation: 'Orion',
     distance: '1,344 Light Years',
     size: '24 Light Years across',
-    description: 'The closest massive star-forming region to Earth, visible to the naked eye as a fuzzy patch in Orion’s sword.',
-    image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1200&auto=format&fit=crop',
+    description: 'The closest massive star-forming region and blister H II layer to Earth, visible to the naked eye in Orion’s sword.',
+    image: '/images/evolution/ch15-orion-nebula.jpg',
     sources: [{ name: 'NASA', url: 'https://science.nasa.gov/' }, { name: 'ESA', url: 'https://www.esa.int/' }]
   },
   {
@@ -19,8 +19,8 @@ export const nebulaeData: Nebula[] = [
     constellation: 'Serpens',
     distance: '5,700 Light Years',
     size: '70 × 55 Light Years',
-    description: 'Home to the famous "Pillars of Creation", towering columns of interstellar hydrogen gas and dust sculpting newly birthed stars.',
-    image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
+    description: 'Home to towering interstellar hydrogen gas and dust pillars sculpting newly birthed stars via ultraviolet feedback.',
+    image: '/images/evolution/ch15-stellar-nurseries-new-stars.jpg',
     sources: [{ name: 'NASA', url: 'https://webbtelescope.org/' }]
   },
   {
@@ -30,9 +30,9 @@ export const nebulaeData: Nebula[] = [
     constellation: 'Carina',
     distance: '8,500 Light Years',
     size: '460 Light Years across',
-    description: 'One of the largest diffuse nebulae in our sky, containing hypergiant stars like Eta Carinae, four times larger and brighter than Orion.',
-    image: 'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=1200&auto=format&fit=crop',
-    sources: [{ name: 'ESO', url: 'https://www.eso.org/' }]
+    description: 'Vast diffuse emission nursery hosting Eta Carinae, Trumpler 16, and the cometary Treasure Chest globule shaped by massive stellar winds.',
+    image: '/images/evolution/era02-carina-cliffs.jpg',
+    sources: [{ name: 'ESA', url: 'https://esawebb.org/' }]
   },
   {
     id: 'crab-nebula',
@@ -41,9 +41,20 @@ export const nebulaeData: Nebula[] = [
     constellation: 'Taurus',
     distance: '6,500 Light Years',
     size: '11 Light Years across',
-    description: 'The expanding filamentary remnant of a historical supernova observed by Chinese, Arab, and Native American astronomers in 1054 AD. Powered by a central pulsar.',
-    image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop',
+    description: 'Expanding synchrotron and optical-filament remnant of the 1054 AD supernova, energized continuously by a central pulsar.',
+    image: '/images/evolution/ch14-crab-nebula.jpg',
     sources: [{ name: 'NASA', url: 'https://hubblesite.org/' }]
+  },
+  {
+    id: 'cassiopeia-a',
+    name: 'Cassiopeia A (Cas A)',
+    type: 'Supernova Remnant',
+    constellation: 'Cassiopeia',
+    distance: '11,000 Light Years',
+    size: '10 Light Years across',
+    description: 'Young ~350-year oxygen-rich supernova remnant mapped in mid-infrared by JWST MIRI, revealing reverse-shock dust condensation and the Green Monster.',
+    image: '/images/evolution/ch14-cassiopeia-a.jpg',
+    sources: [{ name: 'NASA', url: 'https://webbtelescope.org/' }]
   },
   {
     id: 'ring-nebula',
@@ -52,8 +63,8 @@ export const nebulaeData: Nebula[] = [
     constellation: 'Lyra',
     distance: '2,570 Light Years',
     size: '1.3 Light Years across',
-    description: 'A glowing barrel-shaped planetary nebula ejected by a dying Sun-like star as it shrank into a white dwarf remnant.',
-    image: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?q=80&w=1200&auto=format&fit=crop',
+    description: 'Glowing ionized gaseous shell expelled by an evolved low-mass star transitioning into a dense white dwarf core.',
+    image: '/images/evolution/ch22-supernova-shockwave-hubble.jpg',
     sources: [{ name: 'NASA', url: 'https://webbtelescope.org/' }]
   }
 ];

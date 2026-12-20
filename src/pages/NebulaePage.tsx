@@ -8,6 +8,8 @@ import { SourceBadge } from '../components/SourceBadge';
 import { NebulaSpectroscopyDiagram } from '../components/diagrams/CosmicAstrophysicsVisuals';
 import { ScienceMediaBadge } from '../components/ScienceMediaBadge';
 import { SafeImage } from '../components/SafeImage';
+import { NebulaeFrontiersStudio } from '../components/deep-space/NebulaeFrontiersStudio';
+import { RelatedContentSection } from '../components/RelatedContentSection';
 
 export const NebulaePage: React.FC = () => {
   const { t } = useTranslation('deep-space');
@@ -25,7 +27,7 @@ export const NebulaePage: React.FC = () => {
   );
 
   return (
-    <div className="space-y-8 pb-8">
+    <div className="space-y-6 pb-8">
       {/* Header */}
       <div className="space-y-2">
         <div className="eyebrow">
@@ -42,6 +44,9 @@ export const NebulaePage: React.FC = () => {
 
       {/* Spectroscopy & Emission Physics Diagram */}
       <NebulaSpectroscopyDiagram />
+
+      {/* Interactive 10-Frontier Nebulae Research Studio */}
+      <NebulaeFrontiersStudio />
 
       {/* Filter Tabs */}
       <div className="flex flex-wrap gap-2">
@@ -78,20 +83,22 @@ export const NebulaePage: React.FC = () => {
         {filteredNebulae.map((nebula) => (
           <div
             key={nebula.id}
-            className="glass-panel rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col justify-between bg-white/90 dark:bg-slate-900/70"
+            className="glass-panel rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col justify-between"
           >
             {nebula.image && (
               <div className="h-44 w-full relative overflow-hidden bg-slate-950">
                 <SafeImage
                   src={nebula.image}
-                  fallbackSrc="/images/evolution/ch04-orion-hydrogen-helium.jpg"
+                  fallbackSrc="/images/evolution/ch15-orion-nebula.jpg"
                   alt={nebula.name}
-                  loading="lazy"
+                  loading="eager"
                   className="w-full h-full object-cover opacity-90"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
                 <div className="absolute top-3 start-3 end-3 flex items-center justify-between gap-2 z-10">
-                  <ScienceMediaBadge kind="Scientific Observation" source="Hubble / JWST" compact />
+                  <div className="rounded-full bg-slate-950/85">
+                    <ScienceMediaBadge kind="Scientific Observation" source="Hubble / JWST" compact />
+                  </div>
                   <span dir="ltr" className="text-[10px] font-mono text-white/95 bg-slate-950/85 px-2.5 py-0.5 rounded-md border border-white/15">
                     {nebula.distance}
                   </span>
@@ -125,6 +132,13 @@ export const NebulaePage: React.FC = () => {
         ))}
       </div>
       )}
+
+      <RelatedContentSection
+        prev={{ label: 'Stars & Stellar Evolution', sub: 'Spectral Classes & Protostars', path: '/stars' }}
+        next={{ label: 'Galaxies & Extragalactic Atlas', sub: 'Spirals, Mergers & Deep Fields', path: '/galaxies' }}
+        relatedPaths={['/stars', '/galaxies', '/black-holes']}
+        heading="Explore Related Deep Space"
+      />
     </div>
   );
 };

@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import {
-  Activity,
   CloudSun,
   Compass,
   ExternalLink,
   Flame,
-  Layers,
   Sparkles,
   Telescope,
 } from 'lucide-react';
@@ -422,62 +420,20 @@ export const JWSTFrontiersStudio: React.FC = () => {
         </div>
       </section>
 
-      {/* ── COMPACT 5-THEORY OVERVIEW MATRIX (NO ORPHANS ON DESKTOP) ────── */}
-      <section className="glass-panel rounded-2xl p-4 sm:p-6 space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm sm:text-base font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Layers className="w-4 h-4 text-sky-600 dark:text-sky-400" />
-            <span>Quick Reference: Webb’s 5 Paradigm Shifts</span>
-          </h3>
-          <span className="text-[10px] font-mono text-slate-600 dark:text-slate-400 hidden sm:inline">
-            Tap any row to jump above
-          </span>
-        </div>
-
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-2.5 pb-1 sm:grid sm:grid-cols-5 sm:overflow-visible">
-          {FRONTIERS.map((f) => {
-            const active = f.id === activeId;
-            return (
-              <button
-                key={f.id}
-                type="button"
-                onClick={() => {
-                  setActiveId(f.id);
-                  document.getElementById('jwst-5-frontiers')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className={`shrink-0 w-[180px] sm:w-auto snap-start p-3 rounded-xl border text-left transition-all flex flex-col justify-between space-y-1.5 ${
-                  active
-                    ? 'border-sky-500 bg-sky-500/10 dark:bg-sky-500/15'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 hover:border-sky-500/40'
-                }`}
-              >
-                <div className="flex items-center justify-between text-[10px] font-mono">
-                  <span className="font-bold text-sky-700 dark:text-sky-300">{f.shortTitle}</span>
-                  <Activity className="w-3 h-3 text-amber-600 dark:text-amber-400 shrink-0" />
-                </div>
-                <p className="text-[11px] font-sans text-slate-700 dark:text-slate-300 line-clamp-2 leading-snug">
-                  {f.keyMetric}
-                </p>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-600 dark:text-slate-400">
-          <span className="inline-flex items-center gap-1.5">
-            <Compass className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
-            <span>Sources: NASA Webb Science · ESA Webb · STScI Cycle 5</span>
-          </span>
-          <a
-            href="https://science.nasa.gov/mission/webb/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sky-700 dark:text-sky-300 hover:underline font-semibold"
-          >
-            Official NASA Webb Portal →
-          </a>
-        </div>
-      </section>
+      <div className="px-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-600 dark:text-slate-400">
+        <span className="inline-flex items-center gap-1.5">
+          <Compass className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
+          <span>Sources: NASA Webb Science · ESA Webb · STScI Cycle 5</span>
+        </span>
+        <a
+          href="https://science.nasa.gov/mission/webb/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sky-700 dark:text-sky-300 hover:underline font-semibold"
+        >
+          Official NASA Webb Portal →
+        </a>
+      </div>
     </div>
   );
 };

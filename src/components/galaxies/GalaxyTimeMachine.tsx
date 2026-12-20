@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Clock, ShieldCheck, Sparkles } from 'lucide-react';
+import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../SafeImage';
 
 interface TimeStep {
   id: string;
@@ -22,7 +23,7 @@ const TIME_STEPS: TimeStep[] = [
     lookbackTime: 'Present to 10 Million Years Ago',
     redshift: 'z ≈ 0.000',
     epoch: 'Present Cosmic Epoch',
-    image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch19-local-group-galactic-neighbours.jpg',
     exampleGalaxy: 'Milky Way, Andromeda (M31), Triangulum (M33)',
     description: 'Fully evolved spiral, barred spiral, and elliptical galaxies with mature stellar populations and established central black holes.',
     telescope: 'Gaia, Ground-Based Observatories'
@@ -34,7 +35,7 @@ const TIME_STEPS: TimeStep[] = [
     lookbackTime: '10 to 100 Million Years Ago',
     redshift: 'z ≈ 0.002 - 0.02',
     epoch: 'Cenozoic Cosmic Era',
-    image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch18-thick-disk.jpg',
     exampleGalaxy: 'Whirlpool (M51), Sombrero (M104), M87 (Virgo Cluster)',
     description: 'Distorted colliding galaxies and grand design spirals showing active gravitational interaction.',
     telescope: 'Hubble Space Telescope, VLT'
@@ -46,7 +47,7 @@ const TIME_STEPS: TimeStep[] = [
     lookbackTime: '1 to 5 Billion Years Ago',
     redshift: 'z ≈ 0.1 - 0.5',
     epoch: 'Cosmic Noon Transition',
-    image: 'https://images.unsplash.com/photo-1543722530-d2c3201371e7?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch16-super-eddington-cocoon.jpg',
     exampleGalaxy: '3C 273 Quasar, Abell 1689 Gravitational Lenses',
     description: 'Luminous quasars powered by supermassive black hole accretion disks outshining host galaxies.',
     telescope: 'Hubble, Chandra X-Ray Observatory'
@@ -58,7 +59,7 @@ const TIME_STEPS: TimeStep[] = [
     lookbackTime: '10 to 13 Billion Years Ago',
     redshift: 'z ≈ 2.0 - 7.0',
     epoch: 'Cosmic Dawn & Peak Starburst Era',
-    image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch10-hubble-deep-field.jpg',
     exampleGalaxy: 'Hubble Ultra Deep Field Galaxies (UDF-430)',
     description: 'Irregular protogalaxies undergoing violent starburst episodes, forming the building blocks of modern spirals.',
     telescope: 'Hubble Ultra Deep Field (HUDF)'
@@ -70,7 +71,7 @@ const TIME_STEPS: TimeStep[] = [
     lookbackTime: '13.3+ Billion Years Ago (Big Bang + 300M Yrs)',
     redshift: 'z > 10.0 (z = 11.9 to 13.2)',
     epoch: 'Reionization Epoch / First Stars',
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop',
+    image: '/images/evolution/ch12-jades-gs-z14-0.png',
     exampleGalaxy: 'GN-z11, JADES-GS-z14-0 (JWST Record Holder)',
     description: 'Compact primeval starburst knots assembling less than 350 million years after the Big Bang, observed in infrared by JWST.',
     telescope: 'James Webb Space Telescope (JWST)'
@@ -83,7 +84,7 @@ export const GalaxyTimeMachine: React.FC = () => {
   const step = TIME_STEPS[activeStepIdx];
 
   return (
-    <section id="galaxy-time-machine" className="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020516] space-y-6 animate-fade-in-up">
+    <section id="galaxy-time-machine" className="backdrop-blur-md shadow-xl p-5 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020516] space-y-6 animate-fade-in-up">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
           <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">
@@ -130,9 +131,11 @@ export const GalaxyTimeMachine: React.FC = () => {
         
         {/* Left Visual Frame */}
         <div className="lg:col-span-6 relative rounded-2xl overflow-hidden border border-amber-500/30 bg-slate-950 flex flex-col justify-end p-5 group min-h-[340px]">
-          <img
+          <SafeImage
             src={step.image}
+            fallbackSrc={DEFAULT_COSMIC_FALLBACK}
             alt={step.name}
+            loading="eager"
             className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#020516] via-[#020516]/40 to-transparent" />

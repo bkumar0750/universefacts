@@ -13,7 +13,7 @@ export const starsData: Star[] = [
     luminosity: '1 L☉ (3.828 × 10²6 Watts)',
     description: 'G-type main-sequence star powering Earth’s climate, weather, ocean currents, and photosynthesis through hydrogen nuclear fusion.',
     evolutionStage: 'Main Sequence (Currently ~4.6 billion years old).',
-    image: 'https://images.unsplash.com/photo-1532635241-17e820acc59f?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/evolution/era03-sun-sdo.jpg',
     sources: [{ name: 'NASA', url: 'https://science.nasa.gov/sun/' }, { name: 'ISRO', url: 'https://www.isro.gov.in/Aditya_L1.html' }]
   },
   {
@@ -28,7 +28,7 @@ export const starsData: Star[] = [
     luminosity: '0.0017 L☉',
     description: 'The closest known star to our Sun. An M-type red dwarf star orbited by at least two exoplanets, including Proxima Centauri b in its habitable zone.',
     evolutionStage: 'Main Sequence Red Dwarf (Will burn hydrogen for trillions of years due to slow convection fusion).',
-    image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/evolution/ch20-alpha-proxima-centauri.jpg',
     sources: [{ name: 'ESA', url: 'https://www.esa.int/' }]
   },
   {
@@ -43,7 +43,7 @@ export const starsData: Star[] = [
     luminosity: '126,000 L☉',
     description: 'A massive red supergiant in Orion’s shoulder nearing the end of its life, expected to explode as a dramatic supernova within 100,000 years.',
     evolutionStage: 'Post-Main Sequence Red Supergiant (Carbon/Oxygen core fusion phase).',
-    image: 'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/evolution/ch13-lives-and-deaths-of-first-stars.jpg',
     sources: [{ name: 'NASA', url: 'https://www.nasa.gov/' }]
   },
   {
@@ -58,7 +58,7 @@ export const starsData: Star[] = [
     luminosity: '25.4 L☉',
     description: 'The brightest star in Earth’s night sky. A binary system consisting of a main-sequence A-type blue-white star and a faint white dwarf companion (Sirius B).',
     evolutionStage: 'Main Sequence (Sirius A) + Stellar Remnant White Dwarf (Sirius B).',
-    image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/evolution/ch20-pleiades-wise.jpg',
     sources: [{ name: 'NASA', url: 'https://hubblesite.org/' }]
   },
   {
@@ -73,7 +73,22 @@ export const starsData: Star[] = [
     luminosity: '270,000 L☉',
     description: 'One of the largest known stars in the universe. If placed at the center of our solar system, its surface would extend beyond Jupiter’s orbit.',
     evolutionStage: 'Red Hypergiant nearing core collapse.',
-    image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1000&auto=format&fit=crop',
+    image: '/images/evolution/ch15-orion-nebula.jpg',
     sources: [{ name: 'Peer-Reviewed Literature', url: 'https://arxiv.org/' }]
+  },
+  {
+    id: 'crab-pulsar',
+    name: 'Crab Pulsar (PSR B0531+21)',
+    type: 'Neutron Star',
+    constellation: 'Taurus',
+    distanceFromEarth: '6,500 Light Years',
+    mass: '1.4 Solar Masses',
+    radius: '~10 km (~0.000014 R☉)',
+    temperature: '~1.6 Million K',
+    luminosity: '75,000 L☉ (Spin-down)',
+    description: 'Rapidly spinning magnetized neutron star rotating 30.2 times per second inside the Crab Nebula supernova remnant recorded by astronomers in 1054 CE.',
+    evolutionStage: 'Core-Collapse Neutron Star Remnant.',
+    image: '/images/evolution/ch14-crab-nebula.jpg',
+    sources: [{ name: 'NASA', url: 'https://chandra.harvard.edu/' }, { name: 'ESA', url: 'https://esahubble.org/' }]
   }
 ];

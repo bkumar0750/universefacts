@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowUp, ChevronDown, ExternalLink, Mail, Radio, ShieldCheck } from 'lucide-react';
+import { ChevronDown, ExternalLink, Mail, Radio, ShieldCheck } from 'lucide-react';
 import { UniverseBrandMark } from './AstronomyIcons';
 
 const FOOTER_NAV = [
@@ -65,10 +65,6 @@ const AGENCY_LINKS = [
 export const Footer: React.FC = () => {
   const { t } = useTranslation(['common', 'navigation']);
   const [openColumn, setOpenColumn] = useState<string | null>('exploreCosmos');
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     <footer className="relative z-10 border-t border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-[#040814] mt-10 pt-10 pb-[max(2rem,env(safe-area-inset-bottom))] px-4 sm:px-6 lg:px-8 transition-colors">
@@ -217,16 +213,6 @@ export const Footer: React.FC = () => {
                 {t(item.tKey, { defaultValue: item.name })}
               </Link>
             ))}
-
-            <button
-              type="button"
-              onClick={scrollToTop}
-              aria-label={t('common:actions.backToTop')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-sky-500/40 transition-colors font-medium"
-            >
-              <span>{t('common:actions.backToTop')}</span>
-              <ArrowUp className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" strokeWidth={1.75} />
-            </button>
           </div>
         </div>
       </div>

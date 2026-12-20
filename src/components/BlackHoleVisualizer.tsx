@@ -28,7 +28,7 @@ export const BlackHoleVisualizer: React.FC = () => {
   };
 
   return (
-    <div className="rounded-2xl glass-panel bg-slate-950 text-white border border-slate-200 dark:border-white/10 p-4 sm:p-6 space-y-6">
+    <div className="rounded-2xl bg-slate-950 text-white border border-slate-800 shadow-xl p-4 sm:p-6 space-y-6">
       
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -92,7 +92,7 @@ export const BlackHoleVisualizer: React.FC = () => {
         </div>
 
         {/* Selected Layer Info Overlay */}
-        <div className="absolute bottom-3 left-3 right-3 glass-panel p-3 rounded-xl border border-white/10 bg-slate-900/95">
+        <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl border border-slate-700/80 bg-slate-950/95 shadow-lg">
           <div className="flex items-center gap-2 text-xs font-mono font-bold text-cyan-300">
             <Info className="w-4 h-4 text-cyan-400 shrink-0" />
             <span>{layerInfo[activeLayer].title}</span>

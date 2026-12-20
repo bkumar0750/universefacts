@@ -8,6 +8,7 @@ import type { Galaxy } from '../types';
 import { WhereAreWeNav } from '../components/galaxies/WhereAreWeNav';
 import { GalaxyHero } from '../components/galaxies/GalaxyHero';
 import { GalaxyResearchRadar } from '../components/galaxies/GalaxyResearchRadar';
+import { GalaxiesFrontiersStudio } from '../components/galaxies/GalaxiesFrontiersStudio';
 import { GalaxyExplorerWithDna } from '../components/galaxies/GalaxyExplorerWithDna';
 import { MultiWavelengthInteractive } from '../components/galaxies/MultiWavelengthInteractive';
 import { GalaxyTimeMachine } from '../components/galaxies/GalaxyTimeMachine';
@@ -27,6 +28,7 @@ import { GalaxyQuizAndMissions } from '../components/galaxies/GalaxyQuizAndMissi
 import { DEFAULT_COSMIC_FALLBACK, SafeImage } from '../components/SafeImage';
 import { GalaxySearchAndDatabase } from '../components/galaxies/GalaxySearchAndDatabase';
 import { CosmicZoomOutFooter } from '../components/galaxies/CosmicZoomOutFooter';
+import { RelatedContentSection } from '../components/RelatedContentSection';
 
 export const GalaxiesPage: React.FC = () => {
   const { t } = useTranslation('deep-space');
@@ -41,19 +43,22 @@ export const GalaxiesPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="space-y-8 pb-8 text-slate-900 dark:text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-800 dark:selection:text-cyan-200 transition-colors duration-300">
+    <div className="space-y-6 pb-6 text-slate-900 dark:text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-800 dark:selection:text-cyan-200 transition-colors duration-300">
       {/* Top Cosmic Location Nav Bar */}
       <div className="rounded-xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-cyan-500/20 py-2.5 px-4 transition-colors">
         <WhereAreWeNav />
       </div>
 
-      <div className="space-y-8">
+      <div className="space-y-6">
         
         {/* Cinematic Hero */}
         <GalaxyHero />
 
         {/* 2026 Research Radar Header Box */}
         <GalaxyResearchRadar />
+
+        {/* 2026 Extragalactic 10 Frontiers Interactive Studio */}
+        <GalaxiesFrontiersStudio />
 
         {/* 1. Galaxy Explorer & GALAXY DNA */}
         <GalaxyExplorerWithDna />
@@ -80,9 +85,9 @@ export const GalaxiesPage: React.FC = () => {
                 className="glass-panel group rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 hover:border-cyan-500/40 transition-all flex flex-col justify-between"
               >
                 <div className="relative h-44 bg-slate-950 overflow-hidden">
-                  <SafeImage src={g.image} fallbackSrc={DEFAULT_COSMIC_FALLBACK} alt={g.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" />
+                  <SafeImage src={g.image} fallbackSrc={DEFAULT_COSMIC_FALLBACK} alt={g.name} loading="eager" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
-                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-950/80 text-cyan-300 border border-cyan-500/30">
+                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-950/90 text-cyan-300 border border-cyan-500/30">
                     {g.type}
                   </span>
                 </div>
@@ -153,6 +158,12 @@ export const GalaxiesPage: React.FC = () => {
 
         {/* 18. Final Perspective Zoom-Out Footer */}
         <CosmicZoomOutFooter />
+
+        <RelatedContentSection
+          prev={{ label: 'Nebulae', sub: 'Star-Forming Nurseries', path: '/nebulae' }}
+          next={{ label: 'Black Holes', sub: 'Event Horizons & Jets', path: '/black-holes' }}
+          relatedPaths={['/black-holes', '/nebulae', '/universe']}
+        />
       </div>
     </div>
   );

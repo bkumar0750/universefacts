@@ -20,7 +20,7 @@ export const CosmicZoomOutFooter: React.FC = () => {
     <section className="space-y-8 animate-fade-in-up pt-6">
       
       {/* FINAL COSMIC ZOOM OUT */}
-      <div className="glass-panel p-6 sm:p-10 rounded-3xl border border-cyan-500/40 bg-[#020514] space-y-6 text-center relative overflow-hidden shadow-2xl">
+      <div className="backdrop-blur-md p-6 sm:p-10 rounded-3xl border border-cyan-500/40 bg-[#020514] space-y-6 text-center relative overflow-hidden shadow-2xl">
         <div className="max-w-2xl mx-auto space-y-3">
           <span className="px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">
             FINAL COSMIC PERSPECTIVE ZOOM

@@ -119,7 +119,7 @@ export const GalaxyCollisionSim: React.FC = () => {
   }, [isPlaying, speedMultiplier, currentStageIdx]);
 
   return (
-    <section id="galaxy-collision-sim" className="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020516] space-y-6 animate-fade-in-up">
+    <section id="galaxy-collision-sim" className="backdrop-blur-md shadow-xl p-5 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020516] space-y-6 animate-fade-in-up">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
           <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">
@@ -233,7 +233,7 @@ export const GalaxyCollisionSim: React.FC = () => {
       {/* Star Separation Modal */}
       {showStarZoomModal && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="glass-panel p-6 rounded-3xl border border-purple-500/40 bg-[#03081c] max-w-2xl w-full space-y-4 font-mono text-xs text-white">
+          <div className="backdrop-blur-md shadow-xl p-5 sm:p-6 rounded-3xl border border-purple-500/40 bg-[#03081c] max-w-2xl w-full space-y-4 font-mono text-xs text-white">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
                 <span className="text-[10px] text-purple-400 font-bold uppercase">ASTROPHYSICAL SCALE COMPARISON</span>

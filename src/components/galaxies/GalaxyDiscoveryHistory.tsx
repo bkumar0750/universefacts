@@ -6,7 +6,7 @@ export const GalaxyDiscoveryHistory: React.FC = () => {
   const [activeSection, setActiveSection] = useState<'wow' | 'myths' | 'debate'>('wow');
 
   return (
-    <section id="discovery-history" className="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#03071b] space-y-6 animate-fade-in-up">
+    <section id="discovery-history" className="backdrop-blur-md shadow-xl p-5 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#03071b] space-y-6 animate-fade-in-up">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
           <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">

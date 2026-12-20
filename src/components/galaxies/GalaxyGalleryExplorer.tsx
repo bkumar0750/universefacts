@@ -12,14 +12,14 @@ export const GalaxyGalleryExplorer: React.FC = () => {
 
   // Interaction Atlas items
   const INTERACTION_ITEMS = [
-    { name: 'Whirlpool Galaxy (M51)', detail: 'Grand design spiral interacting tidally with smaller companion NGC 5195.', image: 'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1200&auto=format&fit=crop' },
-    { name: 'Antennae Galaxies (NGC 4038/4039)', detail: 'Classic major collision launching long tidal tails of stars and dust.', image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop' },
-    { name: 'Cartwheel Galaxy (ESO 350-40)', detail: 'Bullseye collision expanding ring of vigorous starburst nurseries.', image: 'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=1200&auto=format&fit=crop' },
-    { name: 'Mice Galaxies (NGC 4676)', detail: 'Pair of passing spirals displaying long tidal tails resembles mice tails.', image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1200&auto=format&fit=crop' }
+    { name: 'Whirlpool Galaxy (M51)', detail: 'Grand design spiral interacting tidally with smaller companion NGC 5195.', image: '/images/evolution/ch18-milky-way-barred-spiral.jpg' },
+    { name: 'Antennae Galaxies (NGC 4038/4039)', detail: 'Classic major collision launching long tidal tails of stars and dust.', image: '/images/evolution/ch18-gse-merger.jpg' },
+    { name: 'Cartwheel Galaxy (ESO 350-40)', detail: 'Bullseye collision expanding ring of vigorous starburst nurseries.', image: '/images/evolution/ch18-protogalaxy-chaos.jpg' },
+    { name: 'Mice Galaxies (NGC 4676)', detail: 'Pair of passing spirals displaying long tidal tails resembles mice tails.', image: '/images/evolution/ch19-mw-andromeda-encounter.jpg' }
   ];
 
   return (
-    <section id="gallery-explorer" className="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020618] space-y-6 animate-fade-in-up">
+    <section id="gallery-explorer" className="backdrop-blur-md shadow-xl p-5 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020618] space-y-6 animate-fade-in-up">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
           <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">
@@ -93,13 +93,13 @@ export const GalaxyGalleryExplorer: React.FC = () => {
                 return null;
               }
               return (
-                <div key={galaxy.id} className="glass-panel p-4 rounded-2xl border border-white/10 space-y-3 bg-slate-950/80 flex flex-col justify-between">
+                <div key={galaxy.id} className="p-4 rounded-2xl border border-white/10 space-y-3 bg-slate-950/80 flex flex-col justify-between">
                   <div className="relative h-48 rounded-xl overflow-hidden border border-white/10 group">
                     <SafeImage
                       src={img.imageUrl}
                       fallbackSrc={DEFAULT_COSMIC_FALLBACK}
                       alt={galaxy.name}
-                      loading="lazy"
+                      loading="eager"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     {/* Mandatory Rule 68 Badge */}
@@ -133,9 +133,9 @@ export const GalaxyGalleryExplorer: React.FC = () => {
       {activeTab === 'interactions' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {INTERACTION_ITEMS.map((item, idx) => (
-            <div key={idx} className="glass-panel p-4 rounded-2xl border border-pink-500/30 bg-slate-950/80 space-y-3 flex flex-col justify-between">
+            <div key={idx} className="p-4 rounded-2xl border border-pink-500/30 bg-slate-950/80 space-y-3 flex flex-col justify-between">
               <div className="relative h-48 rounded-xl overflow-hidden border border-white/10">
-                <SafeImage src={item.image} fallbackSrc={DEFAULT_COSMIC_FALLBACK} alt={item.name} loading="lazy" className="w-full h-full object-cover" />
+                <SafeImage src={item.image} fallbackSrc={DEFAULT_COSMIC_FALLBACK} alt={item.name} loading="eager" className="w-full h-full object-cover" />
                 <span className="absolute top-2 left-2 px-2.5 py-1 rounded-full text-[9px] font-mono font-bold bg-pink-500/20 border border-pink-500/40 text-pink-300 backdrop-blur-md">
                   GRAVITATIONAL INTERACTION
                 </span>

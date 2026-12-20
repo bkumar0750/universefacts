@@ -7,7 +7,7 @@ export const DarkMatterToggleLab: React.FC = () => {
   const [showGravitationalEffect, setShowGravitationalEffect] = useState<boolean>(true);
 
   return (
-    <section id="dark-matter-visualization" className="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020516] space-y-6 animate-fade-in-up">
+    <section id="dark-matter-visualization" className="backdrop-blur-md shadow-xl p-5 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020516] space-y-6 animate-fade-in-up">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
           <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">

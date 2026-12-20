@@ -9,7 +9,7 @@ export const HubbleDeepFieldExplorer: React.FC = () => {
   const activeGalaxy = DEEP_FIELD_SAMPLE_GALAXIES.find((g) => g.id === selectedGalaxyId) || DEEP_FIELD_SAMPLE_GALAXIES[0];
 
   return (
-    <section id="deep-field" className="glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020518] space-y-6 animate-fade-in-up">
+    <section id="deep-field" className="backdrop-blur-md shadow-xl p-5 sm:p-8 rounded-3xl border border-cyan-500/30 bg-[#020518] space-y-6 animate-fade-in-up">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
           <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">
@@ -87,7 +87,7 @@ export const HubbleDeepFieldExplorer: React.FC = () => {
         </div>
 
         {/* Selected Galaxy Telemetry Card */}
-        <div className="lg:col-span-5 glass-panel p-5 rounded-2xl border border-cyan-500/30 space-y-4 flex flex-col justify-between bg-slate-950/80">
+        <div className="lg:col-span-5 p-5 rounded-2xl border border-cyan-500/30 space-y-4 flex flex-col justify-between bg-slate-950/80">
           <div>
             <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-widest bg-cyan-500/10 px-2.5 py-1 rounded-full border border-cyan-500/30">
               TARGET TELEMETRY INSPECTOR

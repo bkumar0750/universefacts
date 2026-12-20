@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { fetchLiveExoplanets, type NormalizedExoplanet } from '../lib/api/exoplanets';
 import { Disc, Sparkles, CheckCircle, Search, Sliders } from 'lucide-react';
 import { SourceBadge, ConfidenceBadge } from '../components/ImageWithAttribution';
+import { ExoplanetsFrontiersStudio } from '../components/deep-space/ExoplanetsFrontiersStudio';
+import { RelatedContentSection } from '../components/RelatedContentSection';
 
 export const ExoplanetsPage: React.FC = () => {
   const { t } = useTranslation(['deep-space', 'common']);
@@ -55,7 +57,7 @@ export const ExoplanetsPage: React.FC = () => {
   });
 
   return (
-    <div className="space-y-8 pb-8">
+    <div className="space-y-6 pb-8">
       
       {/* Header */}
       <div className="space-y-4">
@@ -149,6 +151,9 @@ export const ExoplanetsPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Interactive 2026 Exoplanets 5-Frontier Studio */}
+      <ExoplanetsFrontiersStudio />
 
       {/* Controls & Search */}
       <div className="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
@@ -261,6 +266,12 @@ export const ExoplanetsPage: React.FC = () => {
         </div>
       )}
 
+      <RelatedContentSection
+        prev={{ label: 'Stars & Stellar Evolution', sub: 'Spectral Classes & Nucleosynthesis', path: '/stars' }}
+        next={{ label: 'Planets & Dwarf Worlds', sub: '13 Solar System Profiles & 3D Lab', path: '/planets' }}
+        relatedPaths={['/planets', '/solar-system', '/universe']}
+        heading="Explore Related Worlds & Cosmology"
+      />
     </div>
   );
 };
